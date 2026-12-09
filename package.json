@@ -43,6 +43,7 @@
     "install:windows-tasks": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/install-windows-tasks.ps1",
     "eas:login": "eas login",
     "build:android-internal": "eas build --platform android --profile preview",
+    "deploy:netlify": "npm run build:web && netlify deploy --prod --dir=dist",
     "server:demo": "node server/index.mjs --demo",
     "build:web": "expo export --platform web"
   },

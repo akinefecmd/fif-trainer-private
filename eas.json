@@ -5,10 +5,11 @@
       "distribution": "internal",
       "android": { "buildType": "apk" },
       "ios": { "buildConfiguration": "Release", "distribution": "internal" },
-      "env": { "EXPO_PUBLIC_API_URL": "http://192.168.178.25:8787" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://fif-trainer-api-l2z1.onrender.com" }
     },
     "production": {
       "android": { "buildType": "app-bundle" },
+      "env": { "EXPO_PUBLIC_API_URL": "https://fif-trainer-api-l2z1.onrender.com" },
       "ios": { "buildConfiguration": "Release" }
     }
   }
