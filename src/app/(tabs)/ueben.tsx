@@ -73,6 +73,17 @@ export default function Ueben() {
         </Row>
       </Card>
 
+      <Card onPress={() => router.push('/karten')}>
+        <Row>
+          <Ionicons name="albums" size={26} color={t.primary2} />
+          <View style={{ flex: 1 }}>
+            <Title size={16}>Karteikarten</Title>
+            <Muted style={{ fontSize: 13 }}>Offene Aufgaben mit Lernkartei (Leitner-System)</Muted>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={t.muted} />
+        </Row>
+      </Card>
+
       <SectionTitle>Nach Thema</SectionTitle>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
         {themen.map(({ k, total, seen, ok }) => (

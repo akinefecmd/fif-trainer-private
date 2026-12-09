@@ -1,0 +1,273 @@
+#!/usr/bin/env node
+// FiF Trainer – interner Lerngruppen-Server (ohne Zusatzpakete, nur Node.js ≥ 18)
+//
+//   node server/index.mjs            → startet auf Port 8787
+//   node server/index.mjs --demo     → legt zusätzlich Demo-Azubis an (zum Ausprobieren)
+//
+// Daten liegen in server/data/ (db.json + config.json). Wenn ../dist existiert
+// (npx expo export --platform web), wird die Web-App gleich mit ausgeliefert.
+
+import { createServer } from 'node:http';
+import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync, createReadStream } from 'node:fs';
+import { dirname, extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { networkInterfaces } from 'node:os';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const DATA = join(HERE, 'data');
+const DIST = join(HERE, '..', 'dist');
+const PORT = Number(process.env.PORT || 8787);
+mkdirSync(DATA, { recursive: true });
+
+// ---------- Konfiguration (Zugangscodes) ----------
+const CFG_FILE = join(DATA, 'config.json');
+function code(prefix) {
+  return prefix + '-' + randomBytes(3).toString('hex').toUpperCase();
+}
+let cfg = existsSync(CFG_FILE) ? JSON.parse(readFileSync(CFG_FILE, 'utf8')) : null;
+if (!cfg) {
+  cfg = { groupName: 'FiF Lerngruppe', groupCode: code('FIF'), trainerCode: code('AUSB') };
+  writeFileSync(CFG_FILE, JSON.stringify(cfg, null, 2));
+}
+if (process.env.GROUP_CODE) cfg.groupCode = process.env.GROUP_CODE;
+if (process.env.TRAINER_CODE) cfg.trainerCode = process.env.TRAINER_CODE;
+
+// ---------- Datenbank (JSON-Datei) ----------
+const DB_FILE = join(DATA, 'db.json');
+let db = existsSync(DB_FILE) ? JSON.parse(readFileSync(DB_FILE, 'utf8')) : { users: {} };
+let saveTimer = null;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    const tmp = DB_FILE + '.tmp';
+    writeFileSync(tmp, JSON.stringify(db));
+    renameSync(tmp, DB_FILE);
+  }, 300);
+}
+
+const FAECHER = ['PuB', 'PuD', 'WiSo'];
+const DAY = 86400000;
+
+export function tierOf(p) {
+  if (p >= 90) return 'S';
+  if (p >= 80) return 'A';
+  if (p >= 65) return 'B';
+  if (p >= 50) return 'C';
+  if (p >= 25) return 'D';
+  return 'E';
+}
+
+function num(v, min = 0, max = 1e9) {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : 0;
+}
+function str(v, max = 60) {
+  return String(v ?? '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, max);
+}
+
+/** Übernimmt nur bekannte Felder aus den gesendeten Statistiken. */
+function cleanStats(s = {}) {
+  const per = {};
+  for (const f of FAECHER) per[f] = num(s.perFach?.[f], 0, 100);
+  const days = {};
+  for (const [k, v] of Object.entries(s.days ?? {}).slice(-60)) if (/^\d{4}-\d\d-\d\d$/.test(k)) days[k] = num(v, 0, 5000);
+  const themes = {};
+  for (const [k, v] of Object.entries(s.themes ?? {}).slice(0, 20)) if (/^[A-Z]$/.test(k)) themes[k] = { n: num(v?.n), ok: num(v?.ok) };
+  const exams = (Array.isArray(s.exams) ? s.exams : []).slice(-20).map((e) => ({
+    ts: num(e?.ts), x: str(e?.x, 8), f: str(e?.f, 6), n: num(e?.n, 0, 200), r: num(e?.r, 0, 200),
+  }));
+  return {
+    readiness: num(s.readiness, 0, 100),
+    perFach: per,
+    seen: num(s.seen), total: num(s.total), mastered: num(s.mastered),
+    answered: num(s.answered), correct: num(s.correct),
+    week: num(s.week), streak: num(s.streak, 0, 10000),
+    days, themes, exams,
+  };
+}
+
+function publicUser(u) {
+  const s = u.stats ?? cleanStats();
+  return {
+    id: u.id, name: u.showName === false ? 'Anonym' : u.name, lehrjahr: u.lehrjahr,
+    readiness: s.readiness, tier: tierOf(s.readiness), perFach: s.perFach,
+    week: s.week, streak: s.streak, mastered: s.mastered, lastActive: u.lastSync ?? u.created,
+  };
+}
+
+// ---------- HTTP ----------
+function send(res, status, body) {
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+  });
+  res.end(JSON.stringify(body));
+}
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    req.on('data', (c) => {
+      raw += c;
+      if (raw.length > 200_000) { reject(new Error('zu groß')); req.destroy(); }
+    });
+    req.on('end', () => { try { resolve(raw ? JSON.parse(raw) : {}); } catch { reject(new Error('ungültiges JSON')); } });
+  });
+}
+function eq(a, b) {
+  const x = Buffer.from(String(a).toUpperCase()), y = Buffer.from(String(b).toUpperCase());
+  return x.length === y.length && timingSafeEqual(x, y);
+}
+function auth(req) {
+  const tok = (req.headers.authorization ?? '').replace(/^Bearer /, '');
+  if (!tok) return null;
+  return Object.values(db.users).find((u) => u.token === tok) ?? null;
+}
+
+// Einfache Bremse gegen Durchprobieren der Codes
+const tries = new Map();
+function limited(ip) {
+  const now = Date.now();
+  const t = (tries.get(ip) ?? []).filter((x) => now - x < 10 * 60000);
+  t.push(now);
+  tries.set(ip, t);
+  return t.length > 20;
+}
+
+async function api(req, res, path) {
+  if (req.method === 'OPTIONS') return send(res, 204, {});
+
+  if (path === '/api/info' && req.method === 'GET') {
+    return send(res, 200, { ok: true, groupName: cfg.groupName, members: Object.values(db.users).filter((u) => u.role === 'azubi').length });
+  }
+
+  if (path === '/api/join' && req.method === 'POST') {
+    if (limited(req.socket.remoteAddress)) return send(res, 429, { error: 'Zu viele Versuche. Bitte später nochmal.' });
+    const b = await readBody(req);
+    const name = str(b.name, 40);
+    if (name.length < 2) return send(res, 400, { error: 'Bitte einen Namen eingeben.' });
+    if (!eq(b.groupCode ?? '', cfg.groupCode)) return send(res, 403, { error: 'Gruppencode stimmt nicht.' });
+    const trainer = !!str(b.trainerCode);
+    if (trainer && !eq(b.trainerCode, cfg.trainerCode)) return send(res, 403, { error: 'Ausbilder-Code stimmt nicht.' });
+    const id = randomBytes(6).toString('hex');
+    const u = {
+      id, token: randomBytes(24).toString('hex'), name, role: trainer ? 'ausbilder' : 'azubi',
+      lehrjahr: num(b.lehrjahr, 1, 3) || 1, showName: b.showName !== false, created: Date.now(), lastSync: null, stats: null,
+    };
+    db.users[id] = u;
+    save();
+    return send(res, 200, { token: u.token, user: { id, name: u.name, role: u.role, lehrjahr: u.lehrjahr, showName: u.showName }, groupName: cfg.groupName });
+  }
+
+  const me = auth(req);
+  if (!me) return send(res, 401, { error: 'Nicht angemeldet.' });
+
+  if (path === '/api/me' && req.method === 'POST') {
+    const b = await readBody(req);
+    if (b.name !== undefined && str(b.name, 40).length >= 2) me.name = str(b.name, 40);
+    if (b.lehrjahr !== undefined) me.lehrjahr = num(b.lehrjahr, 1, 3) || me.lehrjahr;
+    if (b.showName !== undefined) me.showName = !!b.showName;
+    save();
+    return send(res, 200, { user: { id: me.id, name: me.name, role: me.role, lehrjahr: me.lehrjahr, showName: me.showName } });
+  }
+  if (path === '/api/me' && req.method === 'DELETE') {
+    delete db.users[me.id];
+    save();
+    return send(res, 200, { ok: true });
+  }
+
+  if (path === '/api/sync' && req.method === 'POST') {
+    const b = await readBody(req);
+    if (me.role === 'azubi') {
+      me.stats = cleanStats(b.stats);
+      me.lastSync = Date.now();
+      save();
+    }
+    return send(res, 200, { ok: true });
+  }
+
+  if (path === '/api/leaderboard' && req.method === 'GET') {
+    const list = Object.values(db.users).filter((u) => u.role === 'azubi' && u.stats).map(publicUser);
+    for (const p of list) if (p.id === me.id) p.me = true;
+    return send(res, 200, { groupName: cfg.groupName, list });
+  }
+
+  if (path === '/api/dashboard' && req.method === 'GET') {
+    if (me.role !== 'ausbilder') return send(res, 403, { error: 'Nur für Ausbilder.' });
+    const azubis = Object.values(db.users).filter((u) => u.role === 'azubi').map((u) => {
+      const s = u.stats ?? cleanStats();
+      return { ...publicUser(u), name: u.name, created: u.created, synced: !!u.stats, seen: s.seen, total: s.total, answered: s.answered, correct: s.correct, days: s.days, themes: s.themes, exams: s.exams };
+    });
+    const themes = {};
+    for (const a of azubis) for (const [k, v] of Object.entries(a.themes)) {
+      themes[k] = themes[k] ?? { n: 0, ok: 0 };
+      themes[k].n += v.n;
+      themes[k].ok += v.ok;
+    }
+    return send(res, 200, { groupName: cfg.groupName, groupCode: cfg.groupCode, azubis, themes, now: Date.now() });
+  }
+
+  return send(res, 404, { error: 'Unbekannt.' });
+}
+
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.ico': 'image/x-icon', '.ttf': 'font/ttf', '.svg': 'image/svg+xml' };
+function serveStatic(req, res, path) {
+  if (!existsSync(DIST)) {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('FiF Trainer Server läuft. (Web-App nicht gebaut: npx expo export --platform web)');
+  }
+  let p = normalize(join(DIST, decodeURIComponent(path)));
+  if (!p.startsWith(DIST) || !existsSync(p) || statSync(p).isDirectory()) p = join(DIST, 'index.html');
+  res.writeHead(200, { 'Content-Type': MIME[extname(p)] ?? 'application/octet-stream' });
+  createReadStream(p).pipe(res);
+}
+
+// ---------- Demo-Daten ----------
+function seedDemo() {
+  if (Object.values(db.users).some((u) => u.demo)) return;
+  const names = ['Lena K.', 'Murat Y.', 'Sophie B.', 'Jonas W.', 'Aylin D.', 'Tim R.', 'Mia S.', 'Kevin L.', 'Elif A.', 'Paul H.', 'Nina F.', 'Ben T.'];
+  const themesK = ['R', 'Z', 'F', 'K', 'T', 'S', 'B', 'N', 'U', 'L', 'A', 'V', 'W'];
+  names.forEach((name, i) => {
+    const base = [94, 86, 81, 77, 69, 63, 55, 48, 40, 31, 22, 12][i];
+    const perFach = { PuB: Math.min(100, base + 4 - (i % 3) * 3), PuD: Math.max(0, base - 6 + (i % 2) * 5), WiSo: Math.min(100, base + 3) };
+    const readiness = Math.round((perFach.PuB + perFach.PuD + perFach.WiSo) / 3);
+    const days = {};
+    for (let d = 0; d < 14; d++) {
+      if ((d + i) % (i > 8 ? 5 : 2) === 0 && !(i === 11 && d < 10)) {
+        const dt = new Date(Date.now() - d * DAY);
+        days[dt.toISOString().slice(0, 10)] = 10 + ((i * 7 + d * 13) % 45);
+      }
+    }
+    const week = Object.entries(days).filter(([k]) => Date.now() - Date.parse(k) < 7 * DAY).reduce((a, [, v]) => a + v, 0);
+    const themes = {};
+    themesK.forEach((k, j) => { const n = 20 + ((i + j) * 7) % 60; themes[k] = { n, ok: Math.round(n * Math.min(1, Math.max(0.1, base / 100 + (((j * 5 + i) % 7) - 3) / 12))) }; });
+    const exams = [0, 1, 2].map((j) => ({ ts: Date.now() - (j * 3 + i) * DAY, x: ['W2025', 'S2025', 'W2024'][j], f: FAECHER[j], n: 25, r: Math.round(25 * Math.min(1, base / 100 + (j - 1) * 0.05)) }));
+    const id = 'demo' + i;
+    db.users[id] = {
+      id, demo: true, token: randomBytes(24).toString('hex'), name, role: 'azubi', lehrjahr: 1 + (i % 3), showName: true,
+      created: Date.now() - 60 * DAY, lastSync: Date.now() - (i === 11 ? 11 : i % 4) * DAY,
+      stats: cleanStats({ readiness, perFach, seen: Math.round(1476 * base / 100), total: 1476, mastered: Math.round(1476 * base / 130), answered: 300 + base * 25, correct: Math.round((300 + base * 25) * (0.45 + base / 250)), week, streak: i === 11 ? 0 : 1 + ((i * 3) % 12), days, themes, exams }),
+    };
+  });
+  save();
+}
+if (process.argv.includes('--demo')) seedDemo();
+
+createServer(async (req, res) => {
+  const path = (req.url ?? '/').split('?')[0];
+  try {
+    if (path.startsWith('/api/')) return await api(req, res, path);
+    return serveStatic(req, res, path);
+  } catch (e) {
+    return send(res, 400, { error: String(e.message ?? e) });
+  }
+}).listen(PORT, () => {
+  const ips = Object.values(networkInterfaces()).flat().filter((n) => n && n.family === 'IPv4' && !n.internal).map((n) => n.address);
+  console.log(`\n  FiF Trainer Server läuft auf Port ${PORT}`);
+  for (const ip of ips) console.log(`  → im WLAN erreichbar unter:  http://${ip}:${PORT}`);
+  console.log(`\n  Gruppencode (für Azubis):     ${cfg.groupCode}`);
+  console.log(`  Ausbilder-Code:               ${cfg.trainerCode}`);
+  console.log(`  (Codes ändern: server/data/config.json)\n`);
+});

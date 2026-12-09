@@ -13,6 +13,8 @@ sowie 13 Themen.
 - **Prüfung:** echte Prüfungen unter Prüfungsbedingungen, Timer, Auswertung mit IHK-Note und „bestanden/nicht bestanden“
 - **Karteikarten:** zum Umdrehen, Wiederholung nach Lernkartei-System (1, 3, 7, 14, 30 Tage)
 - **Statistik:** Trefferquote, letzte 7 Tage, Schwächen je Thema, Tagesziel einstellen
+- **Rangliste:** Prüfungsreife in % (wie bei Fahrschul-Apps), Tierlist S/A/B/C/D/E und Wochen-Ranking der Lerngruppe
+- **Ausbilder-Dashboard:** Lernstand, Aktivität, Prüfungssimulationen und Schwachstellen aller Azubis
 - Hell- und Dunkelmodus, Fortschritt wird lokal auf dem Gerät gespeichert (offline nutzbar)
 
 ## Starten
@@ -23,15 +25,61 @@ npx expo start
 Dann den QR-Code mit der App **Expo Go** (iPhone: Kamera, Android: Expo-Go-App) scannen.
 Im Browser: `npx expo start --web`.
 
+## Lerngruppe: Rangliste & Ausbilder-Dashboard
+Die Rangliste braucht einen kleinen Server, auf dem die Ergebnisse der Gruppe zusammenlaufen.
+Er braucht **nur Node.js** – keine Datenbank, keine Zusatzpakete.
+
+```bash
+npm run server        # echter Betrieb
+npm run server:demo   # mit 12 Demo-Azubis zum Ausprobieren
+```
+Im Fenster stehen danach die **Adresse** (z. B. `http://192.168.178.20:8787`), der **Gruppencode** für die Azubis
+und der **Ausbilder-Code**. Die Codes stehen in `server/data/config.json` und lassen sich dort ändern
+(z. B. `"groupName": "FiF Ausbildung 2025"`). Die Daten liegen in `server/data/db.json`.
+
+1. In der App auf **Rangliste** tippen → Name, Gruppencode, Lehrjahr und Server-Adresse eingeben → *Beitreten*.
+2. Ausbilder setzen zusätzlich den Haken **„Ich bin Ausbilder/in“** und geben den Ausbilder-Code ein.
+   Dann erscheint der Knopf **Ausbilder-Dashboard**. Am PC ist das Dashboard zweispaltig.
+3. Die App überträgt den Lernstand automatisch nach dem Lernen. Wenn kein Server erreichbar ist, wird lokal
+   weitergelernt und später übertragen.
+
+**Was wird geteilt?** Nur Kennzahlen: Prüfungsreife je Fach, Anzahl beantworteter Fragen, Lerntage,
+Trefferquote je Thema und Ergebnisse der Prüfungssimulationen. Keine einzelnen Antworten.
+Azubis können ihren Namen in der Rangliste ausblenden („Anonym“) – Ausbilder sehen ihn trotzdem.
+„Gruppe verlassen“ löscht das Konto auf dem Server.
+
+**Prüfungsreife:** Jede der 1476 Fragen zählt: sicher gelernt (2× hintereinander richtig) = 100 %,
+zuletzt richtig = 60 %, falsch/nie gesehen = 0 %. Mittelwert je Fach, Gesamtwert = Mittel der drei Fächer.
+Tiers: **S** ≥ 90 % (prüfungsreif) · **A** ≥ 80 · **B** ≥ 65 · **C** ≥ 50 · **D** ≥ 25 · **E** darunter.
+
+**Wo läuft der Server?** Zum Testen auf einem PC im selben WLAN. Für den Alltag auf einem Rechner,
+den alle erreichen (Server im Betrieb, Raspberry Pi, kleiner Cloud-Server). Läuft er übers Internet,
+unbedingt **HTTPS** davorschalten (z. B. Caddy oder nginx), sonst gehen Daten unverschlüsselt durchs Netz.
+Wenn die Web-App gebaut ist (`npm run build:web`), liefert der Server sie gleich mit aus – dann reicht
+für Ausbilder am PC ein Browser: `http://<server>:8787/ausbilder`.
+
+## Als APK bauen (Android)
+Zum Ausprobieren reicht **Expo Go** (siehe oben). Für eine echte APK, die man ohne Expo Go installiert:
+```bash
+npm install -g eas-cli
+eas login                 # kostenloses Expo-Konto
+eas build -p android --profile preview
+```
+Nach ca. 10–15 Minuten gibt es einen Download-Link zur APK. Die Server-Adresse kann man fest einbauen:
+in `eas.json` bei `EXPO_PUBLIC_API_URL` eintragen (z. B. `https://lernen.example.de`).
+Ohne Cloud geht es lokal mit Android Studio: `npx expo prebuild -p android` und dann
+`cd android && ./gradlew assembleRelease` (APK in `android/app/build/outputs/apk/release/`).
+
 ## Neue Prüfungen hinzufügen
 1. Prüfung als JSON (gleiches Format wie `content/exams/W2025.json`) nach `content/exams/` legen.
    Werkzeuge zum Erstellen aus den PDFs liegen in `tools/pipeline/` (siehe `LIESMICH-Claude-Code.md`).
 2. `npm run data` ausführen → erzeugt `src/data/content.json`.
 
 ## Projektstruktur
-- `src/app/` – Bildschirme (Expo Router): Tabs `index`, `ueben`, `pruefung`, `karten`, `statistik`; `quiz`, `karten-lernen`
+- `src/app/` – Bildschirme (Expo Router): Tabs `index`, `ueben`, `pruefung`, `rangliste`, `statistik`; `quiz`, `karten`, `karten-lernen`, `ausbilder`
 - `src/components/ui.tsx` – Design-Bausteine (Karten, Buttons, Ringe, Balken)
 - `src/lib/` – Farben/Theme, Fortschritt (AsyncStorage), Fragenauswahl
+- `server/index.mjs` – Gruppen-Server für Rangliste und Dashboard
 - `content/exams/` – Quelldaten der Prüfungen
 
 ## Wichtig: Urheberrecht

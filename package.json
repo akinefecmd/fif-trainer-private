@@ -31,7 +31,10 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "data": "node scripts/build-data.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "server": "node server/index.mjs",
+    "server:demo": "node server/index.mjs --demo",
+    "build:web": "expo export --platform web"
   },
   "private": true
 }

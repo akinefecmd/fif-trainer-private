@@ -9,7 +9,7 @@ const TABS: { name: string; title: string; icon: Icon; iconActive: Icon }[] = [
   { name: 'index', title: 'Start', icon: 'home-outline', iconActive: 'home' },
   { name: 'ueben', title: 'Üben', icon: 'school-outline', iconActive: 'school' },
   { name: 'pruefung', title: 'Prüfung', icon: 'stopwatch-outline', iconActive: 'stopwatch' },
-  { name: 'karten', title: 'Karten', icon: 'albums-outline', iconActive: 'albums' },
+  { name: 'rangliste', title: 'Rangliste', icon: 'trophy-outline', iconActive: 'trophy' },
   { name: 'statistik', title: 'Statistik', icon: 'stats-chart-outline', iconActive: 'stats-chart' },
 ];
 
@@ -38,6 +38,7 @@ export default function TabLayout() {
           }}
         />
       ))}
+      <Tabs.Screen name="karten" options={{ href: null, title: 'Karten' }} />
     </Tabs>
   );
 }
