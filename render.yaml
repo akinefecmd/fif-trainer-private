@@ -2,21 +2,17 @@ services:
   - type: web
     name: fif-trainer-api
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm ci
     startCommand: node server/index.mjs
     healthCheckPath: /health
-    disk:
-      name: fif-trainer-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
         value: 8787
       - key: DATA_DIR
-        value: /var/data
+        value: /tmp/fif-trainer-data
       - key: GROUP_NAME
         sync: false
       - key: GROUP_CODE
