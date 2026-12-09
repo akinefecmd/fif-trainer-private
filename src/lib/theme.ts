@@ -2,44 +2,44 @@ import { useColorScheme } from 'react-native';
 import type { Fach } from '../data';
 
 const brand = {
-  primary: '#0B5E4F',
-  primary2: '#13896F',
-  accent: '#F2A900',
-  success: '#16A34A',
+  primary: '#1F3562',
+  primary2: '#1488CA',
+  accent: '#FF6900',
+  success: '#1488CA',
   error: '#E5484D',
 };
 
 export const light = {
   ...brand,
   dark: false,
-  bg: '#F3F5F2',
+  bg: '#F3F5F8',
   card: '#FFFFFF',
-  cardAlt: '#EEF2EF',
-  border: '#E3E8E4',
-  text: '#10201C',
-  muted: '#63736E',
-  primarySoft: '#DDF0EA',
+  cardAlt: '#EDF1F6',
+  border: '#DFE5EE',
+  text: '#13213D',
+  muted: '#66758C',
+  primarySoft: '#DFEAF4',
   successSoft: '#DCFCE7',
   errorSoft: '#FDE4E4',
-  accentSoft: '#FFF2CC',
-  heroGradient: ['#0B5E4F', '#13896F'] as readonly [string, string],
+  accentSoft: '#FFE9DA',
+  heroGradient: ['#1F3562', '#1488CA'] as readonly [string, string],
   shadow: 'rgba(16,32,28,0.08)',
 };
 
 export const dark: typeof light = {
   ...brand,
   dark: true,
-  bg: '#0B1311',
-  card: '#14201D',
-  cardAlt: '#1B2A26',
-  border: '#22332E',
-  text: '#E9F1EE',
-  muted: '#8FA39D',
-  primarySoft: '#173A31',
+  bg: '#0B1324',
+  card: '#14233D',
+  cardAlt: '#1A2D4D',
+  border: '#263C62',
+  text: '#EDF3FA',
+  muted: '#9DAFC7',
+  primarySoft: '#18365D',
   successSoft: '#123522',
   errorSoft: '#3A1719',
-  accentSoft: '#3A2E0A',
-  heroGradient: ['#0A4A3F', '#11735E'] as const,
+  accentSoft: '#4A2A17',
+  heroGradient: ['#1F3562', '#1488CA'] as const,
   shadow: 'rgba(0,0,0,0.4)',
 };
 
@@ -50,9 +50,9 @@ export function useTheme(): Theme {
 }
 
 export const FACH: Record<Fach, { name: string; short: string; color: string; icon: string }> = {
-  PuB: { name: 'Personenverkehr & Beförderungsleistungen', short: 'Personenverkehr', color: '#0E9F7E', icon: 'people' },
-  PuD: { name: 'Planung & Disposition des Fahrbetriebes', short: 'Planung & Disposition', color: '#2F6FED', icon: 'git-network' },
-  WiSo: { name: 'Wirtschafts- & Sozialkunde', short: 'WiSo', color: '#E89B0C', icon: 'briefcase' },
+  PuB: { name: 'Personenverkehr & Beförderungsleistungen', short: 'Personenverkehr', color: '#1F3562', icon: 'people' },
+  PuD: { name: 'Planung & Disposition des Fahrbetriebes', short: 'Planung & Disposition', color: '#1488CA', icon: 'git-network' },
+  WiSo: { name: 'Wirtschafts- & Sozialkunde', short: 'WiSo', color: '#FF6900', icon: 'briefcase' },
 };
 
 /**

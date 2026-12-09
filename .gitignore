@@ -40,3 +40,7 @@ yarn-error.*
 /ios
 /android
 server/data/
+screenshots/
+
+# Local Netlify folder
+.netlify

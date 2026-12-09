@@ -8,14 +8,15 @@
 // (npx expo export --platform web), wird die Web-App gleich mit ausgeliefert.
 
 import { createServer } from 'node:http';
-import { randomBytes, timingSafeEqual } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync, createReadStream } from 'node:fs';
+import { pbkdf2Sync, randomBytes, timingSafeEqual } from 'node:crypto';
+import { DatabaseSync } from 'node:sqlite';
+import { appendFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { networkInterfaces } from 'node:os';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const DATA = join(HERE, 'data');
+const DATA = process.env.DATA_DIR ? normalize(process.env.DATA_DIR) : join(HERE, 'data');
 const DIST = join(HERE, '..', 'dist');
 const PORT = Number(process.env.PORT || 8787);
 mkdirSync(DATA, { recursive: true });
@@ -27,15 +28,51 @@ function code(prefix) {
 }
 let cfg = existsSync(CFG_FILE) ? JSON.parse(readFileSync(CFG_FILE, 'utf8')) : null;
 if (!cfg) {
-  cfg = { groupName: 'FiF Lerngruppe', groupCode: code('FIF'), trainerCode: code('AUSB') };
+  cfg = {
+    groupName: 'FiF Lerngruppe',
+    groupCode: code('FIF'),
+    azubiPassword: code('AZU'),
+    testPassword: code('TEST'),
+    trainerCode: code('AUSB'),
+    trainerPassword: code('AUSB'),
+  };
   writeFileSync(CFG_FILE, JSON.stringify(cfg, null, 2));
 }
+if (process.env.GROUP_NAME) cfg.groupName = process.env.GROUP_NAME;
 if (process.env.GROUP_CODE) cfg.groupCode = process.env.GROUP_CODE;
 if (process.env.TRAINER_CODE) cfg.trainerCode = process.env.TRAINER_CODE;
+if (process.env.AZUBI_PASSWORD) cfg.azubiPassword = process.env.AZUBI_PASSWORD;
+if (process.env.TEST_PASSWORD) cfg.testPassword = process.env.TEST_PASSWORD;
+if (process.env.TRAINER_PASSWORD) cfg.trainerPassword = process.env.TRAINER_PASSWORD;
+// Kompatibilität für bestehende Konfigurationen
+cfg.azubiPassword ||= code('AZU');
+cfg.testPassword ||= code('TEST');
+cfg.trainerPassword ||= cfg.trainerCode || code('AUSB');
 
-// ---------- Datenbank (JSON-Datei) ----------
+// ---------- Datenbank (SQLite) ----------
 const DB_FILE = join(DATA, 'db.json');
-let db = existsSync(DB_FILE) ? JSON.parse(readFileSync(DB_FILE, 'utf8')) : { users: {} };
+const SQLITE_FILE = join(DATA, 'fif-trainer.sqlite');
+const BACKUP_DIR = join(DATA, 'backups');
+const AUDIT_FILE = join(DATA, 'audit.log');
+mkdirSync(BACKUP_DIR, { recursive: true });
+function audit(action, me, details = '') {
+  appendFileSync(AUDIT_FILE, `${new Date().toISOString()}\t${me?.id ?? '-'}\t${me?.role ?? '-'}\t${action}\t${String(details).replace(/[\r\n\t]/g, ' ')}\n`);
+}
+const sqlite = new DatabaseSync(SQLITE_FILE);
+sqlite.exec('CREATE TABLE IF NOT EXISTS app_state (id TEXT PRIMARY KEY, value TEXT NOT NULL)');
+
+let migrated = sqlite.prepare('SELECT value FROM app_state WHERE id = ?').get('state');
+let db;
+if (migrated) {
+  db = JSON.parse(migrated.value);
+} else if (existsSync(DB_FILE)) {
+  db = JSON.parse(readFileSync(DB_FILE, 'utf8'));
+  sqlite.prepare('INSERT INTO app_state (id, value) VALUES (?, ?)').run('state', JSON.stringify(db));
+  renameSync(DB_FILE, join(BACKUP_DIR, `db-before-sqlite-${new Date().toISOString().replace(/[:.]/g, '-')}.json`));
+} else {
+  db = { users: {} };
+  sqlite.prepare('INSERT INTO app_state (id, value) VALUES (?, ?)').run('state', JSON.stringify(db));
+}
 db.tests = db.tests ?? {};
 db.news = db.news ?? [];
 db.reports = db.reports ?? {}; // { [userId]: { [woche 'YYYY-Www']: Eintrag } }
@@ -44,11 +81,18 @@ let saveTimer = null;
 function save() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
-    const tmp = DB_FILE + '.tmp';
-    writeFileSync(tmp, JSON.stringify(db));
-    renameSync(tmp, DB_FILE);
+    sqlite.prepare("INSERT INTO app_state (id, value) VALUES ('state', ?) ON CONFLICT(id) DO UPDATE SET value = excluded.value").run(JSON.stringify(db));
   }, 300);
 }
+function createBackup() {
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const backup = join(BACKUP_DIR, `fif-trainer-${stamp}.sqlite`);
+  sqlite.exec(`VACUUM INTO '${backup.replace(/'/g, "''")}'`);
+  const retained = readdirSync(BACKUP_DIR).filter((x) => /^fif-trainer-.*\.sqlite$/.test(x)).sort().reverse();
+  for (const old of retained.slice(30)) unlinkSync(join(BACKUP_DIR, old));
+  return backup;
+}
+setInterval(createBackup, 24 * 60 * 60 * 1000).unref();
 
 const FAECHER = ['PuB', 'PuD', 'WiSo'];
 const DAY = 86400000;
@@ -130,6 +174,7 @@ function publicUser(u) {
   const s = u.stats ?? cleanStats();
   return {
     id: u.id, name: u.showName === false ? 'Anonym' : u.name, lehrjahr: u.lehrjahr,
+    profilePicture: u.profilePicture ?? null,
     readiness: s.readiness, tier: tierOf(s.readiness), perFach: s.perFach,
     week: s.week, streak: s.streak, mastered: s.mastered, lastActive: u.lastSync ?? u.created,
   };
@@ -139,6 +184,10 @@ function publicUser(u) {
 function send(res, status, body) {
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
@@ -159,10 +208,22 @@ function eq(a, b) {
   const x = Buffer.from(String(a).toUpperCase()), y = Buffer.from(String(b).toUpperCase());
   return x.length === y.length && timingSafeEqual(x, y);
 }
+function passwordHash(password, salt) {
+  return pbkdf2Sync(password, salt, 100000, 32, 'sha256').toString('hex');
+}
+function verifyPersonalPassword(password, u) {
+  if (!u.personalPasswordSalt || !u.personalPasswordHash) return false;
+  const actual = Buffer.from(passwordHash(password, u.personalPasswordSalt), 'hex');
+  const expected = Buffer.from(u.personalPasswordHash, 'hex');
+  return actual.length === expected.length && timingSafeEqual(actual, expected);
+}
 function auth(req) {
   const tok = (req.headers.authorization ?? '').replace(/^Bearer /, '');
   if (!tok) return null;
-  return Object.values(db.users).find((u) => u.token === tok) ?? null;
+  const u = Object.values(db.users).find((x) => x.token === tok) ?? null;
+  if (!u) return null;
+  if (u.tokenExpires && u.tokenExpires < Date.now()) return null;
+  return u;
 }
 
 // Einfache Bremse gegen Durchprobieren der Codes
@@ -176,10 +237,41 @@ function limited(ip) {
 }
 
 async function api(req, res, path, query) {
-  if (req.method === 'OPTIONS') return send(res, 204, {});
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+      'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+      'Cache-Control': 'no-store',
+    });
+    return res.end();
+  }
 
-  if (path === '/api/info' && req.method === 'GET') {
+  if ((path === '/api/info' || path === '/health') && req.method === 'GET') {
     return send(res, 200, { ok: true, groupName: cfg.groupName, members: azubis().length });
+  }
+
+  if (path === '/api/login' && req.method === 'POST') {
+    if (limited(req.socket.remoteAddress)) return send(res, 429, { error: 'Zu viele Versuche. Bitte später nochmal.' });
+    const b = await readBody(req);
+    const name = str(b.name, 40);
+    const password = str(b.password, 100);
+    if (!name || !password) return send(res, 400, { error: 'Name und Passwort eingeben.' });
+    if (!eq(b.groupCode ?? '', cfg.groupCode)) return send(res, 403, { error: 'Gruppencode stimmt nicht.' });
+    const u = Object.values(db.users).find((x) => x.name.toLowerCase() === name.toLowerCase());
+    if (!u) return send(res, 404, { error: 'Konto nicht gefunden. Bitte zuerst beitreten.' });
+    if (u.inactive) return send(res, 403, { error: 'Dieses Konto wurde vom Ausbilder deaktiviert.' });
+    const valid = u.role === 'ausbilder'
+      ? !!cfg.trainerPassword && eq(password, cfg.trainerPassword)
+      : u.personalPasswordHash
+        ? verifyPersonalPassword(password, u)
+        : !!cfg.azubiPassword && eq(password, cfg.azubiPassword);
+    if (!valid) return send(res, 403, { error: 'Passwort stimmt nicht.' });
+    u.token = randomBytes(24).toString('hex');
+    u.tokenExpires = Date.now() + 30 * 24 * 60 * 60 * 1000;
+    u.lastSync = u.lastSync ?? null;
+    save();
+    return send(res, 200, { token: u.token, user: { id: u.id, name: u.name, role: u.role, lehrjahr: u.lehrjahr, showName: u.showName }, groupName: cfg.groupName });
   }
 
   if (path === '/api/join' && req.method === 'POST') {
@@ -188,20 +280,34 @@ async function api(req, res, path, query) {
     const name = str(b.name, 40);
     if (name.length < 2) return send(res, 400, { error: 'Bitte einen Namen eingeben.' });
     if (!eq(b.groupCode ?? '', cfg.groupCode)) return send(res, 403, { error: 'Gruppencode stimmt nicht.' });
-    const trainer = !!str(b.trainerCode);
-    if (trainer && !eq(b.trainerCode, cfg.trainerCode)) return send(res, 403, { error: 'Ausbilder-Code stimmt nicht.' });
+    const trainer = !!str(b.trainerPassword) || !!str(b.trainerCode);
+    if (trainer) {
+      const passwordOk = !!cfg.trainerPassword && eq(str(b.trainerPassword), cfg.trainerPassword);
+      const legacyCodeOk = !!cfg.trainerCode && !!str(b.trainerCode) && eq(str(b.trainerCode), cfg.trainerCode);
+      if (!passwordOk && !legacyCodeOk) return send(res, 403, { error: 'Ausbilder-Passwort stimmt nicht.' });
+    } else {
+      if (!cfg.azubiPassword || !eq(str(b.azubiPassword), cfg.azubiPassword)) return send(res, 403, { error: 'Azubi-Passwort stimmt nicht.' });
+    }
     const id = randomBytes(6).toString('hex');
     const u = {
       id, token: randomBytes(24).toString('hex'), name, role: trainer ? 'ausbilder' : 'azubi',
       lehrjahr: num(b.lehrjahr, 1, 3) || 1, showName: b.showName !== false, created: Date.now(), lastSync: null, stats: null,
+      tokenExpires: Date.now() + 30 * 24 * 60 * 60 * 1000,
     };
+    if (!trainer && str(b.personalPassword, 100).length >= 8) {
+      u.personalPasswordSalt = randomBytes(16).toString('hex');
+      u.personalPasswordHash = passwordHash(str(b.personalPassword, 100), u.personalPasswordSalt);
+    }
     db.users[id] = u;
     save();
     return send(res, 200, { token: u.token, user: { id, name: u.name, role: u.role, lehrjahr: u.lehrjahr, showName: u.showName }, groupName: cfg.groupName });
   }
 
   const me = auth(req);
-  if (!me) return send(res, 401, { error: 'Nicht angemeldet.' });
+  if (!me) {
+    if (path !== '/api/join' && path !== '/api/login') audit('zugriff_abgelehnt', null, path);
+    return send(res, 401, { error: 'Nicht angemeldet oder Sitzung abgelaufen.' });
+}
   const trainer = me.role === 'ausbilder';
   const onlyTrainer = () => send(res, 403, { error: 'Nur für Ausbilder.' });
 
@@ -221,14 +327,62 @@ async function api(req, res, path, query) {
     if (b.name !== undefined && str(b.name, 40).length >= 2) me.name = str(b.name, 40);
     if (b.lehrjahr !== undefined) me.lehrjahr = num(b.lehrjahr, 1, 3) || me.lehrjahr;
     if (b.showName !== undefined) me.showName = !!b.showName;
+    if (b.profilePicture !== undefined) {
+      const picture = String(b.profilePicture ?? '');
+      me.profilePicture = /^data:image\/\w+;base64,[A-Za-z0-9+/=]+$/.test(picture) && picture.length <= 300000 ? picture : undefined;
+    }
     save();
     return send(res, 200, { user: { id: me.id, name: me.name, role: me.role, lehrjahr: me.lehrjahr, showName: me.showName } });
   }
   if (path === '/api/me' && req.method === 'DELETE') {
     removeUser(me.id);
+    audit('konto_geloescht', me);
     save();
     return send(res, 200, { ok: true });
   }
+
+  if (path === '/api/me/password' && req.method === 'POST') {
+    if (me.role !== 'azubi') return send(res, 403, { error: 'Nur für Azubis.' });
+    const b = await readBody(req);
+    const oldPassword = str(b.oldPassword, 100);
+    const newPassword = str(b.newPassword, 100);
+    if (!oldPassword || !newPassword) return send(res, 400, { error: 'Aktuelles und neues Passwort eingeben.' });
+    if (newPassword.length < 8) return send(res, 400, { error: 'Das neue Passwort braucht mindestens 8 Zeichen.' });
+    const valid = me.personalPasswordHash
+      ? verifyPersonalPassword(oldPassword, me)
+      : !!cfg.azubiPassword && eq(oldPassword, cfg.azubiPassword);
+    if (!valid) return send(res, 403, { error: 'Das aktuelle Passwort stimmt nicht.' });
+    const salt = randomBytes(16).toString('hex');
+    me.personalPasswordSalt = salt;
+    me.personalPasswordHash = passwordHash(newPassword, salt);
+    save();
+    return send(res, 200, { ok: true });
+  }
+
+  if (path === '/api/passwords' && req.method === 'POST') {
+    if (!trainer) return onlyTrainer();
+    const b = await readBody(req);
+    const kind = str(b.kind, 20);
+    const fields = {
+      azubi: 'azubiPassword',
+      test: 'testPassword',
+      ausbilder: 'trainerPassword',
+    };
+    const field = fields[kind];
+    if (!field) return send(res, 400, { error: 'Unbekannter Passworttyp.' });
+    const oldPassword = str(b.oldPassword, 100);
+    const newPassword = str(b.newPassword, 100);
+    if (!oldPassword || !newPassword) return send(res, 400, { error: 'Altes und neues Passwort eingeben.' });
+    if (newPassword.length < 8) return send(res, 400, { error: 'Das neue Passwort braucht mindestens 8 Zeichen.' });
+    if (!eq(oldPassword, cfg[field])) {
+      return send(res, 403, { error: 'Das alte Passwort stimmt nicht.' });
+    }
+    cfg[field] = newPassword;
+    writeFileSync(CFG_FILE, JSON.stringify(cfg, null, 2));
+    audit('passwort_geaendert', me, kind);
+    return send(res, 200, { ok: true, kind });
+  }
+
   if (me.inactive) return send(res, 403, { error: 'Dein Konto wurde vom Ausbilder deaktiviert.' });
 
   if (path === '/api/sync' && req.method === 'POST') {
@@ -285,8 +439,9 @@ async function api(req, res, path, query) {
     if (!tst) return send(res, 404, { error: 'Test nicht gefunden.' });
     if (tm[2] && req.method === 'POST') {
       if (!assigned(tst, me)) return send(res, 403, { error: 'Dieser Test ist nicht für dich.' });
-      if (tst.results[me.id]) return send(res, 200, { ok: true, already: true, result: tst.results[me.id] });
       const b = await readBody(req);
+      if (!cfg.testPassword || !eq(str(b.testPassword), cfg.testPassword)) return send(res, 403, { error: 'Test-Passwort stimmt nicht.' });
+      if (tst.results[me.id]) return send(res, 200, { ok: true, already: true, result: tst.results[me.id] });
       const n = tst.qids.length;
       const r = num(b.r, 0, n);
       tst.results[me.id] = { ts: Date.now(), r, n, secs: num(b.secs, 0, 86400), wrong: (Array.isArray(b.wrong) ? b.wrong : []).map((x) => str(x, 30)).filter((x) => tst.qids.includes(x)) };
@@ -419,6 +574,7 @@ async function api(req, res, path, query) {
   // ---------- Export (CSV für Excel) ----------
   if (path === '/api/export' && req.method === 'GET') {
     if (!trainer) return onlyTrainer();
+    audit('csv_export', me);
     const tests = Object.values(db.tests).sort((a, b) => a.created - b.created);
     const head = ['Name', 'Lehrjahr', 'Status', 'Note (Prüfungsreife)', 'Prüfungsreife %', 'PuB %', 'PuD %', 'WiSo %', 'Fragen gesehen', 'Antworten gesamt', 'Trefferquote %', 'Fragen diese Woche', 'Lernserie (Tage)', 'Zuletzt aktiv', 'Berichtsheft abgezeichnet', 'Berichtsheft offen', ...tests.map((t) => 'Test: ' + t.title)];
     const rows = azubis().sort((a, b) => a.lehrjahr - b.lehrjahr || a.name.localeCompare(b.name)).map((u) => {
@@ -444,6 +600,7 @@ async function api(req, res, path, query) {
 
   if (path === '/api/dashboard' && req.method === 'GET') {
     if (me.role !== 'ausbilder') return send(res, 403, { error: 'Nur für Ausbilder.' });
+    audit('dashboard_geoeffnet', me);
     const list = azubis().map((u) => {
       const s = u.stats ?? cleanStats();
       return { ...publicUser(u), name: u.name, created: u.created, inactive: !!u.inactive, synced: !!u.stats, seen: s.seen, total: s.total, answered: s.answered, correct: s.correct, days: s.days, themes: s.themes, exams: s.exams, reports: reportSummary(u.id) };
@@ -561,6 +718,8 @@ createServer(async (req, res) => {
   console.log(`\n  FiF Trainer Server läuft auf Port ${PORT}`);
   for (const ip of ips) console.log(`  → im WLAN erreichbar unter:  http://${ip}:${PORT}`);
   console.log(`\n  Gruppencode (für Azubis):     ${cfg.groupCode}`);
-  console.log(`  Ausbilder-Code:               ${cfg.trainerCode}`);
-  console.log(`  (Codes ändern: server/data/config.json)\n`);
+  console.log(`  Azubi-Passwort:               ${cfg.azubiPassword}`);
+  console.log(`  Test-Passwort:                ${cfg.testPassword}`);
+  console.log(`  Ausbilder-Passwort:           ${cfg.trainerPassword}`);
+  console.log(`  (Zugänge ändern: server/data/config.json)\n`);
 });

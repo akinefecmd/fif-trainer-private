@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, Card, Muted, ProgressBar, Row, SectionTitle, Title } from '../components/ui';
+import { Button, Card, Input, Muted, ProgressBar, Row, SectionTitle, Title } from '../components/ui';
 import { QUESTION_BY_ID } from '../data';
 import { call, useAccount } from '../lib/account';
 import { dueLabel, useTests, type TestInfo } from '../lib/tests';
@@ -90,9 +90,14 @@ function Grade({ r, n }: { r: number; n: number }) {
 function AzubiTest({ test: x }: { test: TestInfo }) {
   const t = useTheme();
   const due = dueLabel(x.due);
-  const start = () => router.push({ pathname: '/quiz', params: { mode: 'test', testId: x.id, ids: x.qids.join(','), title: x.title } });
+  const [prompt, setPrompt] = useState(false);
+  const [testPassword, setTestPassword] = useState('');
+  const start = () => {
+    if (!testPassword) return;
+    router.push({ pathname: '/quiz', params: { mode: 'test', testId: x.id, ids: x.qids.join(','), title: x.title, testPassword } });
+  };
   return (
-    <Card onPress={x.result ? undefined : start} style={{ gap: 8 }}>
+    <Card onPress={x.result ? undefined : () => setPrompt(true)} style={{ gap: 8 }}>
       <Row>
         <View style={{ width: 46, height: 46, borderRadius: 14, backgroundColor: x.result ? t.successSoft : t.accentSoft, alignItems: 'center', justifyContent: 'center' }}>
           <Ionicons name={x.result ? 'checkmark-done' : 'document-text'} size={24} color={x.result ? t.success : t.accent} />
@@ -107,6 +112,16 @@ function AzubiTest({ test: x }: { test: TestInfo }) {
         {x.result ? <Grade r={x.result.r} n={x.result.n} /> : <Ionicons name="play-circle" size={34} color={t.primary2} />}
       </Row>
       {x.note ? <Muted style={{ fontSize: 13, fontStyle: 'italic' }}>„{x.note}“</Muted> : null}
+      {prompt && !x.result ? (
+        <View style={{ gap: 8, borderTopWidth: 1, borderTopColor: t.border, paddingTop: 10 }}>
+          <Muted style={{ fontSize: 13, fontWeight: '700' }}>Test-Passwort</Muted>
+          <Input value={testPassword} onChange={setTestPassword} placeholder="Test-Passwort eingeben" secure />
+          <Row style={{ gap: 8 }}>
+            <View style={{ flex: 1 }}><Button title="Abbrechen" variant="secondary" onPress={() => { setPrompt(false); setTestPassword(''); }} /></View>
+            <View style={{ flex: 1 }}><Button title="Test starten" icon="play" onPress={start} disabled={!testPassword} /></View>
+          </Row>
+        </View>
+      ) : null}
     </Card>
   );
 }

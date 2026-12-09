@@ -4,7 +4,7 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TierBadge, TierList, type Entry } from '../components/rank';
-import { Button, Card, Chip, Muted, ProgressBar, Row, SectionTitle, Title } from '../components/ui';
+import { Button, Card, Chip, Input, Muted, ProgressBar, Row, SectionTitle, Title } from '../components/ui';
 import { FAECHER, type Fach } from '../data';
 import { agoLabel, call, useAccount } from '../lib/account';
 import { dateLabel, errText } from '../lib/remote';
@@ -50,6 +50,12 @@ export default function Ausbilder() {
   const [open, setOpen] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [exportMsg, setExportMsg] = useState<string | null>(null);
+  const [passwordOpen, setPasswordOpen] = useState(false);
+  const [passwordKind, setPasswordKind] = useState<'azubi' | 'test' | 'ausbilder'>('ausbilder');
+  const [oldPassword, setOldPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [passwordMsg, setPasswordMsg] = useState<string | null>(null);
+  const [passwordBusy, setPasswordBusy] = useState(false);
 
   const load = useCallback(async () => {
     if (!account) return;
@@ -96,6 +102,25 @@ export default function Ausbilder() {
     const themeList = Object.entries(themes).filter(([, v]) => v.n > 0).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n);
     return { all, active, avg, ready, act7, weekSum, inactive, perFach, list, themeList, now, deactivated, pendingReports };
   }, [data, sort, lj]);
+
+  const changePassword = async () => {
+    if (!account) return;
+    setPasswordBusy(true);
+    setPasswordMsg(null);
+    try {
+      await call(account.server, '/api/passwords', {
+        token: account.token,
+        body: { kind: passwordKind, oldPassword, newPassword },
+      });
+      setPasswordMsg('Passwort erfolgreich geändert.');
+      setOldPassword('');
+      setNewPassword('');
+    } catch (e) {
+      setPasswordMsg(errText(e));
+    } finally {
+      setPasswordBusy(false);
+    }
+  };
 
   const exportCsv = async () => {
     if (!account) return;
@@ -180,6 +205,40 @@ export default function Ausbilder() {
             <Action wide={wide} icon="download" color="#64748B" title="Export" sub="Lernstand als CSV (Excel)" onPress={exportCsv} />
           </View>
           {exportMsg ? <Muted style={{ fontSize: 13 }}>{exportMsg}</Muted> : null}
+
+          <Card style={{ gap: 12 }}>
+            <Row style={{ justifyContent: 'space-between' }}>
+              <View>
+                <Title size={16}>Passwörter verwalten</Title>
+                <Muted style={{ fontSize: 12 }}>Portal-, Test- und Ausbilderzugang</Muted>
+              </View>
+              <Button
+                title={passwordOpen ? 'Schließen' : 'Passwort ändern'}
+                icon={passwordOpen ? 'close' : 'key-outline'}
+                variant="secondary"
+                onPress={() => { setPasswordOpen(!passwordOpen); setPasswordMsg(null); }}
+                style={{ paddingHorizontal: 12 }}
+              />
+            </Row>
+            {passwordOpen ? (
+              <View style={{ gap: 10 }}>
+                <Row style={{ gap: 8, flexWrap: 'wrap' }}>
+                  <Chip label="Ausbilder" active={passwordKind === 'ausbilder'} onPress={() => setPasswordKind('ausbilder')} />
+                  <Chip label="Azubi" active={passwordKind === 'azubi'} onPress={() => setPasswordKind('azubi')} />
+                  <Chip label="Test" active={passwordKind === 'test'} onPress={() => setPasswordKind('test')} />
+                </Row>
+                <Input value={oldPassword} onChange={setOldPassword} placeholder="Aktuelles Passwort" secure />
+                <Input value={newPassword} onChange={setNewPassword} placeholder="Neues Passwort (mindestens 8 Zeichen)" secure />
+                {passwordMsg ? <Text style={{ color: passwordMsg.includes('erfolgreich') ? t.success : t.error, fontWeight: '600' }}>{passwordMsg}</Text> : null}
+                <Button
+                  title={passwordBusy ? 'Wird gespeichert …' : 'Neues Passwort speichern'}
+                  icon="save-outline"
+                  onPress={changePassword}
+                  disabled={passwordBusy || !oldPassword || newPassword.length < 8}
+                />
+              </View>
+            ) : null}
+          </Card>
 
           {view.inactive.length ? (
             <Card style={{ backgroundColor: t.accentSoft, borderColor: t.accentSoft }}>

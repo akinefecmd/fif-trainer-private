@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 import { pct, TIER_ORDER, TIERS, type Tier } from '../lib/readiness';
 import { useTheme } from '../lib/theme';
 import { Card } from './ui';
@@ -14,6 +14,7 @@ export interface Entry {
   week: number;
   streak: number;
   mastered: number;
+  profilePicture?: string;
   lastActive: number;
   me?: boolean;
 }
@@ -54,9 +55,18 @@ export function TierList({ list, onPress }: { list: Entry[]; onPress?: (e: Entry
                       borderColor: TIERS[tier].color,
                     }}
                   >
-                    <Text style={{ color: t.text, fontSize: 13, fontWeight: '700' }}>
-                      {e.me ? 'Du' : e.name} <Text style={{ color: t.muted, fontWeight: '600' }}>{pct(e.readiness)}</Text>
-                    </Text>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                      {e.profilePicture ? (
+                        <Image source={{ uri: e.profilePicture }} style={{ width: 28, height: 28, borderRadius: 14 }} />
+                      ) : (
+                        <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: t.cardAlt, alignItems: 'center', justifyContent: 'center' }}>
+                          <Text style={{ color: t.muted, fontSize: 12, fontWeight: '800' }}>{(e.me ? 'Du' : e.name).slice(0, 1).toUpperCase()}</Text>
+                        </View>
+                      )}
+                      <Text style={{ color: t.text, fontSize: 13, fontWeight: '700' }}>
+                        {e.me ? 'Du' : e.name} <Text style={{ color: t.muted, fontWeight: '600' }}>{pct(e.readiness)}</Text>
+                      </Text>
+                    </View>
                   </Pressable>
                 ))
               ) : (

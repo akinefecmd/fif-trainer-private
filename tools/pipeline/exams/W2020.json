@@ -1,0 +1,1133 @@
+{
+"Q": [
+{
+"f": "PuB",
+"n": 1,
+"q": "Ein kommunales Verkehrsunternehmen hat die Rechtsform einer Aktiengesellschaft. Wer ist in der Regel der Aktionär?",
+"o": [
+"Die Bürgerinnen und Bürger eines Landkreises, einer Stadt oder der Gemeinde",
+"Der Oberbürgermeister/Die Oberbürgermeisterin",
+"Die Mitglieder des Kreistags, des Stadtrats oder des Gemeinderats",
+"Die privaten Investoren und Unternehmen",
+"Der Landkreis, die Stadt oder die Gemeinde"
+],
+"a": 5,
+"t": "W",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 2,
+"q": "Welcher Linienverkehr mit Kraftfahrzeugen gilt als Personenfernverkehr nach dem Personenbeförderungsgesetz (PBefG)?",
+"o": [
+"Jeder Linienverkehr, der über 50 km Linienlänge hat und nicht zum öffentlichen Personennahverkehr gehört",
+"Nur der Linienverkehr, der nicht zum öffentlichen Personennahverkehr gehört",
+"Nur der Linienverkehr, der zu den Sonderformen des Linienverkehrs gehört",
+"Der Personenfernverkehr ist grundsätzlich keine Form des Linienverkehrs mit Kraftfahrzeugen",
+"Personenfernverkehr sind alle Linien, deren Linienwege über Bundesautobahnen führen"
+],
+"a": 1,
+"t": "R",
+"x": "W2020",
+"e": "§ 42a PBefG: Fernlinienverkehr ist Linienverkehr, der nicht zum ÖPNV gehört; im Regelfall über 50 km."
+},
+{
+"f": "PuB",
+"n": 3,
+"q": "Die Allgemeinen Beförderungsbedingungen (BefBedV) sind als Verordnung für den Unternehmer bindend. Zu welchem Zweck kann der Unternehmer bei der Genehmigungsbehörde Abweichungen beantragen?",
+"o": [
+"Zur Berücksichtigung besonderer Verhältnisse in seinem Verkehrsgebiet",
+"Zum Haftungsausschluss des Unternehmers",
+"Zur Anerkennung des Handyvertriebs als Fernabsatzgeschäft",
+"Zur Reduzierung der Verkehrsleistung im Spätverkehr",
+"Zur Einnahmenverbesserung durch Anhebung des erhöhten Beförderungsentgelts"
+],
+"a": 1,
+"t": "R",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 4,
+"q": "Der Busunternehmer bekommt von einem Kunden eine Schadensrechnung. Zweifelsfrei hat der Busfahrer den Schaden verursacht. Welche Versicherung wird den Schadensausgleich abwickeln?",
+"o": [
+"Die Haftpflichtversicherung des Busfahrers",
+"Die Hausratversicherung des Kunden",
+"Die Elementarschadenversicherung des Unternehmers",
+"Die Betriebshaftpflicht des Unternehmers",
+"Die Privathaftpflicht des Unternehmers"
+],
+"a": 4,
+"t": "R",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 5,
+"q": "Welche Aussage über die Besetzung der Sitzplätze im KOM ist richtig?",
+"o": [
+"Die Höchstbesetzung des KOM darf überschritten werden, wenn der Fahrzeugführer Inhaber eines Führerscheins der Klasse DE ist.",
+"Die Höchstbesetzung darf überschritten werden, solange die zulässige Gesamtmasse des Fahrzeugs nicht überschritten wird.",
+"Die Höchstbesetzung darf nur im Schülerverkehr und nicht länger als für zwei Haltestellen überschritten werden.",
+"Die Höchstbesetzung darf nur bei der letzten Fahrt in den Abend- oder Nachtstunden um maximal fünf Personen überschritten werden.",
+"Im KOM dürfen nicht mehr Personen befördert werden, als nach den Angaben in der Zulassungsbescheinigung Teil I Plätze zulässig sind."
+],
+"a": 5,
+"t": "R",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 6,
+"q": "In welchem Fall dürfen Sie als Fahrer eines Linien-KOM Kunden mit Sachen oder Tieren nicht von der Beförderung ausschließen?",
+"o": [
+"Wenn ein Blindenführhund eine mobilitätseingeschränkte Person begleitet",
+"Wenn ein Kunde eine Sense ungeschützt auf der Schulter trägt",
+"Wenn aggressive Hunde ohne Maulkorb mitgeführt werden",
+"Wenn ein voller Kanister Benzin von einem Kunden transportiert wird",
+"Wenn sich frei laufende Ratten auf der Schulter des Kunden bewegen"
+],
+"a": 1,
+"t": "S",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 7,
+"q": "Wie hat sich ein Fahrer im Linienverkehr eigenverantwortlich zu verhalten, wenn Verspätungen aufgetreten sind?",
+"o": [
+"Die zulässige Höchstgeschwindigkeit darf überschritten werden, um einen Ausgleich zu erreichen.",
+"Bei eng beieinander liegenden Haltestellen können einzelne Haltestellen ausgelassen werden.",
+"Die Fahrt wird normal fortgesetzt, der Zeitverlust muss hingenommen werden.",
+"Es kann vom normalen Fahrweg abgewichen werden, um auf einem kürzeren Weg zur Endstation zu gelangen.",
+"Die Fahrt wird an entsprechender Stelle abgebrochen und in Gegenrichtung nach Fahrplan wieder aufgenommen."
+],
+"a": 3,
+"t": "L",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 8,
+"q": "Während der Beförderung von Fahrgästen im Linienverkehr sind KOM-Fahrer vielen Belastungen ausgesetzt. Was ist für den Fahrer im Rahmen des Kundendiensts dennoch unerlässlich?",
+"o": [
+"Auskunft zu erteilen",
+"Sich mit Fahrgästen über die lokalen Neuigkeiten auszutauschen",
+"Die Fahrgäste mit dem Rundfunkgerät zu erheitern",
+"Vertriebsaufgaben zur Kundenbindung wie Abo-Abschlüsse vornehmen",
+"Den Fahrgästen beim Verstauen ihres Gepäcks behilflich zu sein"
+],
+"a": 1,
+"t": "S",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 9,
+"q": "Besteht für Fahrgäste im Linienverkehr grundsätzlich Anspruch auf einen Sitzplatz?",
+"o": [
+"Ja, das Fahrpersonal hat dafür zu sorgen.",
+"Ja, aber nur bei Fahrgästen, die über 55 Jahre alt sind.",
+"Ja, wenn die Linienlänge bis zu 50 km beträgt.",
+"Ja, wenn der durchschnittliche Haltestellenabstand über 3 km beträgt.",
+"Nein, es besteht kein Anspruch."
+],
+"a": 5,
+"t": "R",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 10,
+"q": "Welcher Zeitpunkt eignet sich besonders gut für eine Verkehrszählung, um ein aussagekräftiges Ergebnis für die allgemeine Benutzung zu bekommen?",
+"o": [
+"Ferienzeiten",
+"Feiertage",
+"Brückentage",
+"Dienstage",
+"Sonntage"
+],
+"a": 4,
+"t": "F",
+"x": "W2020",
+"e": "Normale Werktage in der Wochenmitte (Di–Do) bilden den typischen Verkehr ab."
+},
+{
+"f": "PuB",
+"n": 11,
+"q": "Bis zu welchem Zeitpunkt soll die vollständige Barrierefreiheit im öffentlichen Personennahverkehr ermöglicht bzw. umgesetzt werden?",
+"o": [
+"1.1.2020",
+"1.1.2022",
+"1.1.2025",
+"1.1.2028",
+"1.1.2030"
+],
+"a": 2,
+"t": "R",
+"x": "W2020",
+"e": "§ 8 Abs. 3 PBefG: Der Nahverkehrsplan soll bis 1.1.2022 vollständige Barrierefreiheit erreichen."
+},
+{
+"f": "PuB",
+"n": 12,
+"q": "Welchen wesentlichen Vorteil bietet ein U-Bahn-System in Großstädten?",
+"o": [
+"Günstige Unterhaltskosten wegen großer Haltestellenabstände",
+"Zuverlässiges und pünktliches System, da unabhängig vom Individualverkehr",
+"Kurze Bauzeit, da die Oberfläche nicht beeinträchtigt wird",
+"Kurzer und direkter Zugang zur Station",
+"Schneller Zugang für Hilfskräfte im Störungsfall aufgrund ausreichender Tunnelquerschnitte"
+],
+"a": 2,
+"t": "N",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 13,
+"q": "Was ist in einer Grafik abgebildet, die einen Stadtausschnitt mit Straßennamen, Haltestellen und farbigen Linienverläufen zeigt?",
+"o": [
+"Ein Umgebungsplan des ÖPNV",
+"Eine physische Karte",
+"Der Linienlageplan mehrerer Verkehrsunternehmen",
+"Ein SPNV-Fahrplan eines Tarifverbunds",
+"Der Liniennetzplan einer Stadt"
+],
+"a": 5,
+"t": "F",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 14,
+"q": "In einem Tarifsystem wird ausschließlich ein Zeittarif angewandt. Umsteigende Kunden zeigen Ihr Ticket vor. Welches sind Ihre ausschlaggebenden Prüfmerkmale zur Anerkennung des Tickets?",
+"o": [
+"Waben- oder Tarifgebietsnummer der Einstiegshaltestelle",
+"Datum und Uhrzeit",
+"Linienverlauf des zurückgelegten Wegs",
+"Im Zeittarif ist ein Umstieg grundsätzlich ausgeschlossen.",
+"Einstiegs- und Zielhaltestelle"
+],
+"a": 2,
+"t": "T",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 15,
+"q": "Ein Verkehrsverbund bietet für die Fahrgäste eine Reihe von Vorteilen. Welche treffen zu?",
+"o": [
+"Fahrgäste müssen nie umsteigen, einheitliches Tarifsystem",
+"Flächentarif und unternehmensübergreifendes Mobilitätsangebot",
+"Einheitliches Tarifsystem, einfaches und unternehmensübergreifendes Mobilitätsangebot",
+"Fahrgäste müssen nicht umsteigen, weil ein Einheitstarif besteht",
+"Anschlusssicherung ist immer garantiert, einheitlicher Fuhrpark"
+],
+"a": 3,
+"t": "T",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 16,
+"q": "Welche Aussage über Mietomnibusfahrten ist richtig?",
+"o": [
+"Der Unternehmer vermittelt einen KOM und Fahrer mit Verpflegung, der Abfahrtsort ist für alle Teilnehmer gleich.",
+"Die KOM werden auf öffentlichen Plätzen zur Benutzung angeboten.",
+"Der Mieter bestimmt Zweck, Ziel und Ablauf der Fahrt, der KOM wird im Ganzen gemietet.",
+"Die Fahrgäste müssen kein zusammengehöriger Personenkreis sein, es kann ein Einzelplatzverkauf stattfinden.",
+"Die gefahrenen Kilometer werden grundsätzlich nach dem Kilometerzähler des EG-Kontrollgeräts berechnet."
+],
+"a": 3,
+"t": "R",
+"x": "W2020",
+"e": "§ 49 PBefG: Der Mieter bestimmt Zweck, Ziel und Ablauf; der KOM wird im Ganzen angemietet."
+},
+{
+"f": "PuB",
+"n": 17,
+"q": "Wer setzt beim Gelegenheitsverkehr das Beförderungsentgelt fest?",
+"o": [
+"Der Aufgabenträger",
+"Die Genehmigungsbehörde",
+"Der Verkehrsverbund",
+"Der Unternehmer",
+"Die Fahrgäste"
+],
+"a": 4,
+"t": "T",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 18,
+"q": "Welche Umstände werden buchhalterisch durch die planmäßige Abschreibung erfasst?",
+"o": [
+"Der Wertverlust des Umlaufvermögens im Zeitablauf",
+"Die Inflation des Unternehmerlohns im Laufe der Zeit",
+"Der Wertverlust des Privatvermögens des Unternehmers",
+"Der Wertverlust des Anlagevermögens im Zeitablauf",
+"Die negative Verzinsung des Anlagekapitals"
+],
+"a": 4,
+"t": "K",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 20,
+"q": "Wer ist dafür verantwortlich, dass die Feuerlöscher in Fahrzeugen termingerecht geprüft werden?",
+"o": [
+"Der Kundendienst des Herstellers",
+"Der Einkäufer der Feuerlöscher",
+"Der Fahrdienstleiter",
+"Der Fahrzeughalter",
+"Der Fahrzeugführer"
+],
+"a": 4,
+"t": "U",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 21,
+"q": "Nach einem Unfall mit Personenschaden bleibt der KOM auf der Fahrbahn mit einem Defekt stehen. Was hat das Fahrpersonal unverzüglich zu tun?",
+"o": [
+"Den Unternehmer benachrichtigen und dessen Anweisungen abwarten",
+"Nach dem Absichern der Unfallstelle Meldung absetzen und Erste Hilfe leisten",
+"Die Unfallstelle absichern und für die sofortige Weiterbeförderung der Fahrgäste sorgen",
+"Die Unfallstelle absichern und das Abschleppen des KOM veranlassen",
+"Die Unfallstelle absichern und den Verkehr so lange regeln, bis die Polizei eintrifft"
+],
+"a": 2,
+"t": "U",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 22,
+"q": "Welche der folgenden Aufgaben fällt nicht in den Bereich der Berufsgenossenschaft?",
+"o": [
+"Übernahme der Heilbehandlung nach einem Arbeitsunfall",
+"Übernahme der Heilbehandlung nach einem Wegeunfall",
+"Übernahme der Heilbehandlung einer Berufskrankheit",
+"Übernahme der Heilbehandlung nach einem Unfall zu Hause",
+"Verhütung von Arbeitsunfällen"
+],
+"a": 4,
+"t": "V",
+"x": "W2020"
+},
+{
+"f": "PuB",
+"n": 23,
+"q": "Sie stellen eine Rechnung über 2 175,00 EUR brutto aus und müssen die Umsatzsteuer ausweisen. Wie hoch ist der Umsatzsteuerbetrag (damaliger Regelsteuersatz 16 %, Ende 2020)?",
+"o": [
+"16,00 EUR",
+"48,00 EUR",
+"300,00 EUR",
+"348,00 EUR",
+"1 875,00 EUR"
+],
+"a": 3,
+"t": "K",
+"x": "W2020",
+"e": "2 175 € : 1,16 = 1 875 € netto; 2 175 € − 1 875 € = 300 € USt. (Hinweis: heute gilt wieder 19 %.)"
+},
+{
+"f": "PuB",
+"n": 24,
+"q": "Das Lehrmaterial eines Auszubildenden kostet 35,00 EUR. Für den innerbetrieblichen Unterricht wird Lehrmaterial für 20 Auszubildende bestellt und ein Rabatt von 8 % gewährt. Wie hoch sind die gesamten Kosten?",
+"o": [
+"28,75 EUR",
+"56,00 EUR",
+"644,00 EUR",
+"700,00 EUR",
+"756,00 EUR"
+],
+"a": 3,
+"t": "K",
+"x": "W2020",
+"e": "20 × 35 € = 700 €; 700 € − 8 % (56 €) = 644 €."
+},
+{
+"f": "PuB",
+"n": 25,
+"q": "Ein Verkehrsunternehmen hatte vom 01.01. bis zum 31.08. im Gelegenheitsverkehr Einnahmen von 112 000 EUR. Unter der Annahme, dass sich die Einnahmen gleichmäßig auf die Monate verteilen: Wie hoch sind die Jahreseinnahmen?",
+"o": [
+"74 667 EUR",
+"149 333 EUR",
+"168 000 EUR",
+"192 000 EUR",
+"224 000 EUR"
+],
+"a": 3,
+"t": "K",
+"x": "W2020",
+"e": "112 000 € : 8 Monate × 12 Monate = 168 000 €."
+},
+{
+"f": "PuD",
+"n": 1,
+"q": "Welches der aufgeführten Verhältnisse ergibt den Dienstplanwirkungsgrad?",
+"o": [
+"Umlaufweg/Gesamtstreckenlänge",
+"Fahrzeit/Umlaufzeit",
+"Dienstzeit/Wendezeit",
+"Umlaufzeit/Dienstzeit",
+"Gesamtdienstlänge/Umlaufweg"
+],
+"a": 4,
+"t": "F",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 2,
+"q": "Welcher Wert wird mit dem Fahrplanwirkungsgrad dargestellt?",
+"o": [
+"Die Wirtschaftlichkeit eines Fahr- bzw. Umlaufplans",
+"Die Erfüllung der durchgeführten Fahrten",
+"Die pünktlich durchgeführten Fahrten",
+"Die Effizienz des Kraftstoffverbrauchs",
+"Die Wirtschaftlichkeit des Dienstplans"
+],
+"a": 1,
+"t": "F",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 3,
+"q": "Welche der aufgeführten Zeiten ist die produktivste Zeit bei der Planung von Fahrzeug- und Personaleinsatz?",
+"o": [
+"Haltestellenaufenthaltszeit",
+"Anschlusssicherungszeit",
+"Umlaufzeit",
+"Wendezeit",
+"Beförderungszeit"
+],
+"a": 5,
+"t": "F",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 4,
+"q": "Die Umlaufzeit t(u) bildet die Summe aus den Fahrzeiten t(r) in der Hin- und Rückrichtung und den Wendezeiten t(w) an den beiden Wendehaltestellen. Welche Formel ist richtig?",
+"o": [
+"t(w2) = t(w1) + t(w2) + t(u)",
+"t(w1) = t(w1) + t(w2) + t(u)",
+"t(r) = t(r) + t(w2) + t(u)",
+"t(u) = t(r1) + t(r2) + t(w1) + t(w2)",
+"t(u) = t(w1) + t(w2) + t(r)"
+],
+"a": 4,
+"t": "F",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 5,
+"q": "Nach welchen Gesichtspunkten richten sich Art und Größe der einzusetzenden Fahrzeuge?",
+"o": [
+"Personalbedarf und Dienstplan",
+"Fahrgastaufkommen und Streckenverlauf",
+"Sichtverhältnisse und Witterung",
+"Personalverfügbarkeit und Fahrzeitvorgabe",
+"Netzlänge und Personalreserve"
+],
+"a": 2,
+"t": "F",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 6,
+"q": "Sie waren drei Tage als Fahrer im Linienverkehr (Linienlänge größer als 50 km) eingesetzt. Von Freitag bis Sonntag sollen Sie nun eine Reisegruppe im Gelegenheitsverkehr von Berlin nach Kiel fahren. Welche Tage müssen Sie gemäß VO (EG) Nr. 561/2006 nachweisen?",
+"o": [
+"Es ist kein Nachweis erforderlich.",
+"Es ist nur der vorangegangene Tag nachzuweisen.",
+"Nachweispflichtig sind der laufende Tag und die vorangegangenen 28 Tage.",
+"Die vorangegangenen drei Tage der laufenden Woche und die nachweispflichtigen sieben Tage der Vorwoche.",
+"Die vorangegangenen sieben Tage sowie die nachweispflichtigen fünf Tage der Vorwoche."
+],
+"a": 3,
+"t": "Z",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 7,
+"q": "Aufgrund einer kleinen Gleisbaustelle (für zwei Tage) werden eine Umleitung und Ersatzverkehr mit KOM notwendig, die auch die Verlegung einer Haltestelle bedingt. Was beantragen Sie bei Ihrer Genehmigungsbehörde?",
+"o": [
+"Sie beantragen die betreffende Liniengenehmigung komplett neu.",
+"Sie stellen keinen Antrag, da Abweichungen von der Liniengenehmigung bis zu 72 h Dauer ohne Zustimmung der Behörde möglich sind; eine Information zu Umfang und Dauer der Baumaßnahme ist jedoch sinnvoll.",
+"Sie stellen keinen Antrag und informieren die Genehmigungsbehörde auch nicht.",
+"Sie müssen nichts unternehmen, da diese baubedingte Abweichung in den Allgemeinen Beförderungsbedingungen festgelegt ist.",
+"Sie beantragen die Liniengenehmigung nicht neu, da sich die Fahrzeit durch die Umleitung um maximal 5 min verlängert."
+],
+"a": 2,
+"t": "R",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 8,
+"q": "Wie lange muss die Lenkzeit mindestens unterbrochen werden, wenn ein Fahrer im Mietomnibusverkehr 4,5 h gelenkt hat?",
+"o": [
+"30 min oder 3 × 15 min",
+"30 min oder 2 × 20 min oder 3 × 15 min",
+"40 min oder 2 × 25 min oder 3 × 15 min",
+"45 min oder mehr",
+"45 min oder 30 min plus 15 min"
+],
+"a": 4,
+"t": "Z",
+"x": "W2020",
+"e": "Nach VO (EG) 561/2006 sind 45 min nötig; aufgeteilt nur in der Reihenfolge erst 15, dann 30 min – „30 plus 15“ ist daher falsch."
+},
+{
+"f": "PuD",
+"n": 9,
+"q": "Sie sind als Busfahrer im Fernlinienverkehr tätig. Wie lange dürfen Sie bei einer Zweifahrerbesetzung zwischen zwei Tagesruhezeiten nach VO (EG) Nr. 561/2006 regelmäßig lenken?",
+"o": [
+"6 h",
+"8 h",
+"9 h",
+"10 h",
+"11 h"
+],
+"a": 3,
+"t": "Z",
+"x": "W2020",
+"e": "Die tägliche Lenkzeit beträgt regelmäßig 9 h (zweimal pro Woche 10 h) – auch bei Mehrfahrerbesetzung."
+},
+{
+"f": "PuD",
+"n": 10,
+"q": "Ein Straßenbahnfahrer beendet nach zwei freien Tagen seinen ersten Dienst um 22:40 Uhr. Wann darf er ohne abweichende Regelungen seinen Dienst am nächsten Tag frühestens antreten?",
+"o": [
+"07:40 Uhr",
+"08:40 Uhr",
+"09:40 Uhr",
+"10:40 Uhr",
+"11:40 Uhr"
+],
+"a": 3,
+"t": "Z",
+"x": "W2020",
+"e": "11 Stunden Ruhezeit nach § 5 ArbZG: 22:40 Uhr + 11 h = 09:40 Uhr."
+},
+{
+"f": "PuD",
+"n": 11,
+"q": "Es ist 09:30 Uhr. Ein U-Bahn-Fahrer hat die erste Diensthälfte um 06:15 Uhr begonnen. Bis wann darf der Fahrer noch maximal fahren, wenn keine Pause vorhanden war?",
+"o": [
+"10:45 Uhr",
+"11:00 Uhr",
+"11:30 Uhr",
+"11:45 Uhr",
+"12:15 Uhr"
+],
+"a": 5,
+"t": "Z",
+"x": "W2020",
+"e": "Nach § 4 ArbZG darf ohne Ruhepause höchstens 6 Stunden gearbeitet werden: 06:15 Uhr + 6 h = 12:15 Uhr."
+},
+{
+"f": "PuD",
+"n": 12,
+"q": "Ein Fahrdienstleiter muss ein Konfliktgespräch mit einem Fahrer führen. Wie sollte er dies nicht führen?",
+"o": [
+"Er hört sich den Standpunkt des Fahrers an.",
+"Er setzt „Ich-Botschaften“ statt „Du-Botschaften“ ein.",
+"Er sucht nach einer gemeinsamen Lösung.",
+"Er sorgt dafür, dass keiner Gewinner des Gesprächs wird.",
+"Er setzt „Wir-Botschaften“ statt „Ich-Botschaften“ ein."
+],
+"a": 5,
+"t": "S",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 13,
+"q": "Was ist unter dem Begriff „Fahrtüchtigkeit“ zu verstehen?",
+"o": [
+"Ärztliches Untersuchungsergebnis des Arbeitsmedizinischen Diensts",
+"Allgemeines Wohlbefinden und keine Beeinträchtigungen durch Alkohol, Drogen, Übermüdung, Arzneimittel oder andere Mittel",
+"Erforderliche regelmäßige Untersuchungen beim Hausarzt und amtliche Bestätigung durch eine unabhängige Institution",
+"Von der Krankenkasse bezahlte Vorsorgeuntersuchung, die eine Gültigkeit von 24 h nicht überschreiten darf",
+"Das Bestehen des „Wiener Tests“"
+],
+"a": 2,
+"t": "U",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 14,
+"q": "Welche Aussage zur elektromagnetischen Induktion ist richtig?",
+"o": [
+"Die elektromagnetische Induktion ist die Differenz von Stromstärke und Spannung.",
+"Die elektromagnetische Induktion entsteht in einem elektrischen Leiter, der von einem veränderlichen Magnetfeld umgeben ist oder quer durch ein Magnetfeld bewegt wird.",
+"Die elektromagnetische Induktion entsteht durch Reibung und Wärme.",
+"Die elektromagnetische Induktion ist vom Stromfluss völlig unabhängig.",
+"Die elektromagnetische Induktion ist das Verhältnis von elektrischer Spannung und Temperatur."
+],
+"a": 2,
+"t": "N",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 15,
+"q": "Welcher Zusammenhang besteht bei Straßen- und Stadtbahnen zwischen Haftreibung von Rad/Schiene und Fahrzeit?",
+"o": [
+"Gar keiner.",
+"Bei schlechter Haftreibung muss langsam beschleunigt und vorsichtig gebremst werden, deshalb verlängert sich die Fahrzeit.",
+"Bei schlechter Haftreibung muss schneller beschleunigt und zügiger gebremst werden, damit der Fahrplan gehalten werden kann.",
+"Bei schlechter Haftreibung kann gefahren und gebremst werden wie immer, weil das Fahrzeug durch die Schienen nicht ausbrechen kann.",
+"Da der Fahrplan im Vordergrund steht, muss eine schlechte Haftreibung immer mit Sand kompensiert werden."
+],
+"a": 2,
+"t": "N",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 16,
+"q": "In welchem Fall darf der Fahrer eines KOM seine Fahrt mit Fahrgästen nicht fortsetzen?",
+"o": [
+"Wenn die Funktion der Bremseinrichtung eingeschränkt ist",
+"Wenn ein Nothammer fehlt",
+"Wenn eine Entwertung der Fahrscheine nicht mehr möglich ist",
+"Wenn die Innenbeleuchtung nur noch teilweise funktionsfähig ist",
+"Wenn die Funkanlage defekt ist"
+],
+"a": 1,
+"t": "B",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 17,
+"q": "Welche Voraussetzung muss erfüllt sein, damit in Schienenfahrzeugen Fahrgäste stehend befördert werden können?",
+"o": [
+"Im Fahrzeug müssen alle Sitzplätze besetzt sein, bevor Fahrgäste stehend befördert werden können.",
+"Im Fahrzeug dürfen maximal doppelt so viele Stehplätze wie Sitzplätze vorhanden sein.",
+"Die Fahrgeschwindigkeit darf bei stehenden Fahrgästen 40 km/h nicht überschreiten.",
+"Es müssen im Fahrzeug ausreichend geeignete Haltevorrichtungen vorhanden sein.",
+"Bei stehenden Fahrgästen darf ausschließlich die Betriebsbremse betätigt werden."
+],
+"a": 4,
+"t": "N",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 18,
+"q": "Welche der folgenden Antworten zu Rückhalteeinrichtungen ist richtig?",
+"o": [
+"Im Linienverkehr dürfen grundsätzlich keine Sicherheitsgurte vorhanden sein.",
+"Im Gelegenheitsverkehr muss der Fahrer nach jedem Halt auf die Gurtpflicht hinweisen.",
+"Kleinkinder dürfen im Gelegenheitsverkehr ausschließlich in Kindersitzen befördert werden.",
+"Sind im KOM Sicherheitsgurte vorhanden, müssen diese zwingend benutzt werden.",
+"KOM mit 100er-Zulassung benötigen Drei-Punkt-Sicherheitsgurte."
+],
+"a": 2,
+"t": "B",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 19,
+"q": "Im ÖPNV werden geleaste Fahrzeuge eingesetzt. Welche Aussage stellt die Vorteile des Leasens in den Vordergrund?",
+"o": [
+"Leasingfahrzeuge müssen nicht in der eigenen Werkstatt gewartet und gereinigt werden.",
+"Firmenspezifische Ausrüstungsgegenstände müssen vom Leasingpartner bereitgestellt werden, sodass man stets einen modernen Fuhrpark hat.",
+"Leasingverträge können an die Laufzeiten von Verkehrsverträgen mit Aufgabenträgern angepasst werden; das Verkehrsunternehmen hat ein geringeres Risiko beim Vorhalten eines Fuhrparks.",
+"Das Fahrpersonal braucht die Fahrzeuge nicht so pfleglich zu behandeln, kleine Schäden sind grundsätzlich vertraglich abgedeckt.",
+"Leasingfahrzeuge bringen einen Haftungsausschluss des Verkehrsunternehmens mit sich."
+],
+"a": 3,
+"t": "W",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 20,
+"q": "Welchen Vorteil haben elektronische interaktive Fahrplanauskunftssysteme gegenüber den üblichen Printmedien (Fahrplanbücher, Aushänge, Fahrplanflyer)?",
+"o": [
+"Sie müssen nicht gewartet werden.",
+"Alle Bürger können diese ohne technische Hilfsmittel nutzen.",
+"Die Wendezeiten werden mit angezeigt.",
+"Höhere Aktualität",
+"Die Haltestellennamen lassen sich täglich verändern."
+],
+"a": 4,
+"t": "T",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 21,
+"q": "Über Datengeräte an Fahrerarbeitsplätzen können „kodierte Meldungen“ abgegeben werden. Was bedeutet dieser Begriff?",
+"o": [
+"Kurzmitteilungen an Fahrgäste, die per Datenfunk übermittelt werden",
+"Spezifizierte Kurzmitteilungen an die Leitstelle, die per Datenfunk gesendet werden",
+"Merker, die im Bordsystem dauerhaft gespeichert werden",
+"Großschadensmeldungen, die direkt an die Werkstatt gesendet werden",
+"Betriebsgeheimnisse, die vom Fahrgast nicht gehört werden dürfen"
+],
+"a": 2,
+"t": "L",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 22,
+"q": "Was bedeutet bei Schienenfahrzeugen die Abkürzung „ATC“?",
+"o": [
+"Acute Toxicity Commission",
+"Air Traffic Control",
+"Automatic Train Conditioning",
+"Automatic Train Control",
+"Air Train Control"
+],
+"a": 4,
+"t": "N",
+"x": "W2020"
+},
+{
+"f": "PuD",
+"n": 23,
+"q": "Die gesamte tägliche Dienstplanmasse eines Betriebshofs beträgt 110 Dienste mit einer durchschnittlichen Länge von 7 h 41 min. Durch diesen Betriebshof werden Fahrzeugumläufe von 811 h erbracht. Wie hoch ist der tägliche Dienstplanwirkungsgrad (in %)?",
+"o": [
+"92,6 %",
+"94,5 %",
+"95,0 %",
+"96,0 %",
+"97,5 %"
+],
+"a": 4,
+"t": "K",
+"x": "W2020",
+"e": "110 × 7 h 41 min = 845,2 h; 811 h : 845,2 h = 0,96 → 96 %."
+},
+{
+"f": "PuD",
+"n": 24,
+"q": "Auf einer Linie wird im 5-min-Takt mit 18 Fahrzeugen gefahren. Wie lang ist die Fahrzeit t (in min) pro Richtung, wenn die Wendezeiten jeweils 5 min betragen?",
+"o": [
+"t = 40 min",
+"t = 45 min",
+"t = 50 min",
+"t = 80 min",
+"t = 90 min"
+],
+"a": 1,
+"t": "K",
+"x": "W2020",
+"e": "Umlaufzeit = 18 × 5 min = 90 min; minus 2 × 5 min Wendezeit = 80 min; pro Richtung 40 min."
+},
+{
+"f": "PuD",
+"n": 25,
+"q": "Wegen fehlender Wendemöglichkeiten sind zwei Straßenbahnlinien miteinander verknüpft. Die Fahrzeit je Richtung beträgt 60 min. Die Umlaufzeit (A → B → C → B → A) beträgt 135 min. Am Endpunkt C sind keine Wendezeiten möglich. Wie viele Fahrzeuge benötigen Sie für beide Linien bei einem 10-min-Takt?",
+"o": [
+"8 Fahrzeuge",
+"13 Fahrzeuge",
+"14 Fahrzeuge",
+"17 Fahrzeuge",
+"27 Fahrzeuge"
+],
+"a": 3,
+"t": "K",
+"x": "W2020",
+"e": "135 min : 10 min = 13,5 → aufgerundet 14 Fahrzeuge."
+},
+{
+"f": "WiSo",
+"n": 1,
+"q": "Welche der genannten Kosten gehören zu den Lohnnebenkosten?",
+"o": [
+"Rentenversicherungsbeiträge des Arbeitnehmers",
+"Lohnfortzahlung im Krankheitsfall",
+"Materialkosten in der Produktion",
+"Kapitalertragsteuer",
+"Kosten der Personalverwaltung"
+],
+"a": 2,
+"t": "V",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 2,
+"q": "Welche Aussage beschreibt die „gleitende Arbeitszeit“?",
+"o": [
+"Der Arbeitnehmer kann seine tägliche Arbeitszeit völlig frei gestalten.",
+"Der Arbeitnehmer kann Beginn und Ende seiner täglichen Arbeitszeit innerhalb eines bestimmten Rahmens variabel gestalten.",
+"Der Arbeitgeber setzt die tägliche Arbeitszeit entsprechend den jeweiligen betrieblichen Gegebenheiten fest.",
+"Arbeitnehmer, die sich einen Arbeitsplatz teilen, können den Zeitpunkt ihrer „Ablösung“ selbstständig festlegen.",
+"Konjunkturell bedingte Kurzarbeit wird bei besserer Auftragslage durch Überstunden ausgeglichen."
+],
+"a": 2,
+"t": "A",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 3,
+"q": "Ein Arbeitnehmer glaubt, dass ihm eine tarifvertraglich zugesicherte Geldleistung nicht gewährt wird, und möchte klagen. Welches Gericht ist zuständig?",
+"o": [
+"Finanzgericht",
+"Amtsgericht",
+"Sozialgericht",
+"Verwaltungsgericht",
+"Arbeitsgericht"
+],
+"a": 5,
+"t": "A",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 4,
+"q": "Was ist der Sinn von Kündigungsfristen aus der Sicht von Arbeitnehmern?",
+"o": [
+"Während der Kündigungsfrist kann er sich überlegen, ob er das Vertragsverhältnis fortsetzen will.",
+"In der Kündigungsfrist kann der Arbeitnehmer mit dem Arbeitgeber über die Rücknahme der Kündigung verhandeln.",
+"Der Arbeitnehmer kann sich eine neue Stelle suchen.",
+"In der Kündigungsfrist ist der Arbeitnehmer nicht mehr an den Arbeitsvertrag gebunden.",
+"Kündigungsfristen sind die Zeiträume für den Resturlaub vor dem Ende des Vertrags."
+],
+"a": 3,
+"t": "A",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 5,
+"q": "Sie erkranken während Ihres gesamten Urlaubs. Welche Regelung gilt?",
+"o": [
+"Ihre Urlaubstage bleiben Ihnen auf jeden Fall erhalten.",
+"Durch die Krankheitstage geht die Hälfte des Jahresurlaubs verloren.",
+"Ihre Urlaubstage bleiben Ihnen erhalten, wenn Sie eine Arbeitsunfähigkeitsbescheinigung vorlegen.",
+"Durch die Krankheitstage gehen Ihnen nur dann Urlaubstage verloren, wenn Sie im Ausland erkranken.",
+"Durch die Krankheitstage gehen Ihnen nur dann Urlaubstage verloren, wenn Sie ins Krankenhaus müssen."
+],
+"a": 3,
+"t": "A",
+"x": "W2020",
+"e": "§ 9 BUrlG: Durch ärztliches Zeugnis nachgewiesene Krankheitstage werden nicht auf den Urlaub angerechnet."
+},
+{
+"f": "WiSo",
+"n": 6,
+"q": "Ein Produktionsbetrieb plant, 40 Arbeitsplätze durch die Einführung von Fertigungsautomaten zu ersetzen. Es wird ein Sozialplan erstellt. Wer sind die Verhandlungspartner?",
+"o": [
+"Arbeitgeber und Agentur für Arbeit",
+"Gewerkschaft und Betriebsrat",
+"Arbeitgeber und Integrationsamt",
+"Arbeitgeber und Betriebsrat",
+"Gewerkschaft und Berufsgenossenschaft"
+],
+"a": 4,
+"t": "A",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 7,
+"q": "Unter welcher Voraussetzung darf die Jugend- und Auszubildendenvertretung (JAV) an Betriebsratssitzungen teilnehmen?",
+"o": [
+"Der Betriebsrat behandelt Kündigungen von Mitarbeitern.",
+"Der Betriebsrat tagt außerhalb der Arbeitszeit.",
+"Der Betriebsrat hat zu wenig Sitzungsteilnehmer.",
+"Der Betriebsrat tagt öffentlich.",
+"Der Betriebsrat behandelt in seiner Sitzung Angelegenheiten von Auszubildenden."
+],
+"a": 5,
+"t": "A",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 8,
+"q": "Welche Aussage zur Aussperrung ist richtig?",
+"o": [
+"Die Aussperrung führt zur Beendigung des Arbeitsverhältnisses.",
+"Die Aussperrung muss durch ein Arbeitsgericht genehmigt worden sein.",
+"Während der Zeit der Aussperrung ruht die Lohnzahlungspflicht.",
+"Von der Aussperrung müssen besonders schutzbedürftige Arbeitnehmergruppen ausgenommen werden.",
+"Nur Arbeitnehmer, die sich am Streik beteiligen, können ausgesperrt werden."
+],
+"a": 3,
+"t": "A",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 9,
+"q": "Welcher Kompetenzbegriff kennzeichnet die Fähigkeit, im Betrieb mit allen Mitarbeitern vertrauensvoll zusammenzuarbeiten?",
+"o": [
+"Fachkompetenz",
+"Methodenkompetenz",
+"Führungskompetenz",
+"Sozialkompetenz",
+"Verantwortungskompetenz"
+],
+"a": 4,
+"t": "A",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 10,
+"q": "Ein Unternehmen mit Sitz in Essen möchte seine Produkte auch in den Niederlanden anbieten. Darf es dies tun?",
+"o": [
+"Nein, dies ist aus steuerlichen Gründen nicht möglich.",
+"Ja, das Unternehmen muss dann aber eine Zweigniederlassung in den Niederlanden eröffnen.",
+"Ja, aber das Unternehmen muss zuerst eine Genehmigung der IHK beantragen.",
+"Ja, der freie Waren- und Dienstleistungsverkehr in der EU macht das möglich.",
+"Ja, das Unternehmen muss aber nachweisen, dass es ausschließlich niederländische Mitarbeiter beschäftigt."
+],
+"a": 4,
+"t": "W",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 11,
+"q": "Ein Auszubildender wird nach bestandener Abschlussprüfung arbeitslos. Welche Voraussetzung muss erfüllt sein, damit er Anspruch auf Arbeitslosengeld I (ALG I) hat?",
+"o": [
+"Die erste Beitragszahlung zur Arbeitslosenversicherung muss erfolgt sein.",
+"Das ALG I wird voraussetzungslos bei jeder Arbeitslosigkeit gezahlt.",
+"Das ALG I wird nur gezahlt, wenn es in dem betreffenden Beruf keine offenen Stellen in Deutschland gibt.",
+"Er muss fünf Jahre lang versichert gewesen sein.",
+"Er muss die Anwartschaftszeit erfüllt haben."
+],
+"a": 5,
+"t": "V",
+"x": "W2020",
+"e": "Anwartschaftszeit: mindestens 12 Monate versicherungspflichtige Beschäftigung innerhalb von 30 Monaten."
+},
+{
+"f": "WiSo",
+"n": 12,
+"q": "Welche Aussage über den Beitrag, den ein Unternehmer zur gesetzlichen Unfallversicherung zahlen muss, ist richtig?",
+"o": [
+"Der Beitrag ist für alle Unternehmen gleich hoch.",
+"Der Beitrag ist an die Bundesagentur für Arbeit zu entrichten.",
+"Der Beitrag richtet sich nach der Geschäftsentwicklung des Unternehmens.",
+"Der Beitrag wird durch die Unternehmen festgelegt.",
+"Der Beitrag ist von der Gefahrklasse abhängig."
+],
+"a": 5,
+"t": "V",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 13,
+"q": "Wer überweist für Arbeitnehmer die Sozialversicherungsbeiträge an die gesetzliche Krankenversicherung?",
+"o": [
+"Der Arbeitnehmer selbst",
+"Die Agentur für Arbeit",
+"Der Arbeitgeber",
+"Das Finanzamt",
+"Der Arbeitgeber und der Arbeitnehmer"
+],
+"a": 3,
+"t": "V",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 14,
+"q": "Welchen Nachteil hat es, wenn Sie zur privaten Altersvorsorge Aktien kaufen?",
+"o": [
+"Aktien können vom Kartellamt abgewertet werden.",
+"Aktien müssen mindestens fünf Jahre gehalten werden.",
+"Der Nennwert von Aktien ist stark inflationsabhängig.",
+"Aktien können starken Kursschwankungen unterliegen.",
+"Aktienkäufe müssen durch eine Kreditausfallversicherung abgesichert werden."
+],
+"a": 4,
+"t": "W",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 15,
+"q": "Die Lohnsteuer ist eine direkte Steuer. Welche weitere Steuer ist eine direkte Steuer?",
+"o": [
+"Mehrwertsteuer",
+"Kfz-Steuer",
+"Mineralölsteuer",
+"Tabaksteuer",
+"Kaffeesteuer"
+],
+"a": 2,
+"t": "V",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 16,
+"q": "Müller und Schulze sind die Gesellschafter der Bau GmbH. Wie ist im Fall einer Insolvenz des Unternehmens die Haftung geregelt?",
+"o": [
+"Müller haftet nur mit dem Geschäftsvermögen, Schulze überhaupt nicht.",
+"Die GmbH haftet mit ihrem Geschäftsvermögen.",
+"Müller und Schulze haften auch mit ihrem Privatvermögen.",
+"Schulze haftet mit seinem Geschäfts- und Privatvermögen, Müller überhaupt nicht.",
+"Schulze haftet nur mit dem Geschäftsvermögen, Müller überhaupt nicht."
+],
+"a": 2,
+"t": "W",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 17,
+"q": "Welches Merkmal trifft auf Unternehmen der öffentlichen Hand zu?",
+"o": [
+"Sie sind am Markt beweglicher als private Unternehmungen.",
+"Sie erwirtschaften in der Regel größere Gewinne.",
+"Sie arbeiten meist rationeller.",
+"Sie betreiben keine Werbung.",
+"Sie sollen bei der Preisgestaltung auch soziale Gesichtspunkte berücksichtigen."
+],
+"a": 5,
+"t": "W",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 18,
+"q": "Ein lediger Arbeitnehmer finanziert seinen neuen Pkw mit einem Kredit. Wodurch sichert die Bank diesen Kredit ab?",
+"o": [
+"Hinterlegung des Kfz-Scheins (Teil I der Zulassungsbescheinigung)",
+"Hinterlegung des Kfz-Briefs (Teil II der Zulassungsbescheinigung)",
+"Hinterlegung des Zweitschlüssels für das Kfz",
+"Vorlage der Verdienstbescheinigung der Freundin",
+"Hinterlegung der Kreditkarte"
+],
+"a": 2,
+"t": "W",
+"x": "W2020",
+"e": "Sicherungsübereignung: Die Bank behält den Kfz-Brief (Zulassungsbescheinigung Teil II)."
+},
+{
+"f": "WiSo",
+"n": 19,
+"q": "Welche Aussage über die Vertragsfreiheit ist richtig?",
+"o": [
+"Jeder abgeschlossene Vertrag ist wirksam.",
+"Der Grundsatz der Vertragsfreiheit gilt nur für Volljährige.",
+"Verträge können im Rahmen der Gesetze nach dem freien Willen der Vertragspartner gestaltet werden.",
+"Jeder Vertrag kann formfrei abgeschlossen werden.",
+"Alle Menschen können rechtswirksam Verträge abschließen."
+],
+"a": 3,
+"t": "W",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 20,
+"q": "Lukas Bauer kauft einen neuen Flachbildschirm. Die Lieferung erfolgt „frei Haus“. Was bedeutet dieser Vermerk im Kaufvertrag?",
+"o": [
+"Lukas Bauer trägt das komplette Transportrisiko.",
+"Lukas Bauer holt die Ware beim Händler ab.",
+"Lukas Bauer muss keine Transportkosten zahlen.",
+"Lukas Bauer zahlt die Lieferung.",
+"Lukas Bauer bezahlt die Verpackungskosten."
+],
+"a": 3,
+"t": "W",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 21,
+"q": "Lukas Bauer schließt für den Kauf eines Flachbildschirms einen Verbraucherkreditvertrag ab. Welches Recht hat er?",
+"o": [
+"Falls er arbeitslos wird, kann er die Zahlung der Raten aussetzen.",
+"Er kann den Kreditvertrag jederzeit ohne Nachteile kündigen, wenn er ein besseres Angebot erhält.",
+"Er kann den Kreditvertrag ohne Angabe von Gründen innerhalb von zwei Wochen nach Vertragsabschluss widerrufen.",
+"Er kann den Kreditvertrag einseitig verlängern, wenn er das Geld nicht so schnell wie vereinbart zurückzahlen möchte.",
+"Er kann die Höhe der Raten verändern, je nachdem wie gut seine finanzielle Situation ist."
+],
+"a": 3,
+"t": "W",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 22,
+"q": "Sie gründen einen Pizza-Lieferservice in der Rechtsform der GmbH. Welche Voraussetzung muss dafür erfüllt sein?",
+"o": [
+"Sie müssen sich vorher bei einer Krankenkasse anmelden.",
+"Sie müssen einen Mitgesellschafter finden.",
+"Sie müssen das Mindestgründungskapital aufbringen.",
+"Sie müssen vorher einen Aufsichtsrat berufen.",
+"Sie müssen sich vorher beim Finanzamt eine Steuerklasse zuweisen lassen."
+],
+"a": 3,
+"t": "W",
+"x": "W2020",
+"e": "Stammkapital der GmbH: mindestens 25 000 €."
+},
+{
+"f": "WiSo",
+"n": 23,
+"q": "In welcher Antwort sind fixe Kosten genannt?",
+"o": [
+"Mietkosten für die Lagerhalle",
+"Reparaturkosten",
+"Kosten für den Toner des Druckers",
+"Kosten für Fertigungsmaterial",
+"Energiekosten für die Produktion"
+],
+"a": 1,
+"t": "W",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 24,
+"q": "Warum schließen sich Unternehmen zusammen?",
+"o": [
+"Die Entwicklungskosten für Produkte sollen gesteigert werden.",
+"Ein Unternehmen strebt eine marktbeherrschende Stellung an.",
+"Durch den Zusammenschluss soll die Position der Arbeitnehmer gestärkt werden.",
+"Übergroße Vertriebsnetze sollen weiter ausgebaut werden.",
+"Die Anzahl der Anbieter auf dem Markt soll erhöht werden."
+],
+"a": 2,
+"t": "W",
+"x": "W2020"
+},
+{
+"f": "WiSo",
+"n": 25,
+"q": "Welches Merkmal kennzeichnet das Modell der freien Marktwirtschaft?",
+"o": [
+"Staatliche Investitionslenkung",
+"Eingeschränkter Wettbewerb",
+"Staatliche Bedarfsdeckung",
+"Angebot und Nachfrage regeln den Preis",
+"Gemeineigentum an Produktionsmitteln"
+],
+"a": 4,
+"t": "W",
+"x": "W2020"
+}
+],
+"C": []
+}

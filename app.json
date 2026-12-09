@@ -8,7 +8,10 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "de.fif.trainer"
+      "bundleIdentifier": "de.fif.trainer",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -30,6 +33,17 @@
       "image": "./assets/icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#0B5E4F"
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "4bdee3ee-76db-4f68-9694-7932c07879e6"
+      }
+    },
+    "owner": "akinefes-team"
   }
 }

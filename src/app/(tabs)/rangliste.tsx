@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, RefreshControl, ScrollView, Switch, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, RefreshControl, ScrollView, Switch, Text, TextInput, View } from 'react-native';
+import * as ImagePicker from 'expo-image-picker';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, Card, Chip, Muted, PageTitle, ProgressBar, Ring, Row, SectionTitle, Title } from '../../components/ui';
+import { Button, Card, Chip, Input, Muted, PageTitle, ProgressBar, Ring, Row, SectionTitle, Title } from '../../components/ui';
 import { FAECHER } from '../../data';
 import { agoLabel, call, defaultServer, useAccount } from '../../lib/account';
 import { saveText } from '../../lib/share';
@@ -23,12 +24,15 @@ export default function Rangliste() {
 function JoinScreen() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
-  const { join } = useAccount();
+  const { join, login } = useAccount();
   const [server, setServer] = useState(defaultServer());
   const [name, setName] = useState('');
   const [groupCode, setGroupCode] = useState('');
   const [trainer, setTrainer] = useState(false);
-  const [trainerCode, setTrainerCode] = useState('');
+  const [azubiPassword, setAzubiPassword] = useState('');
+  const [personalPassword, setPersonalPassword] = useState('');
+  const [trainerPassword, setTrainerPassword] = useState('');
+  const [mode, setMode] = useState<'join' | 'login'>('join');
   const [lehrjahr, setLehrjahr] = useState(1);
   const [showName, setShowName] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -38,7 +42,11 @@ function JoinScreen() {
     setBusy(true);
     setErr(null);
     try {
-      await join({ server, name, groupCode, trainerCode: trainer ? trainerCode : undefined, lehrjahr, showName });
+      if (mode === 'login') {
+        await login({ server, name, groupCode, password: trainer ? trainerPassword : personalPassword });
+      } else {
+        await join({ server, name, groupCode, azubiPassword: trainer ? undefined : azubiPassword, personalPassword: trainer ? undefined : personalPassword, trainerPassword: trainer ? trainerPassword : undefined, lehrjahr, showName });
+      }
     } catch (e) {
       setErr(e instanceof Error ? e.message : String(e));
     } finally {
@@ -60,6 +68,13 @@ function JoinScreen() {
       </Card>
 
       <Card style={{ gap: 14 }}>
+        <View style={{ gap: 8 }}>
+          <Label>Aktion</Label>
+          <Row style={{ gap: 8 }}>
+            <Chip label="Erstmal beitreten" active={mode === 'join'} onPress={() => setMode('join')} />
+            <Chip label="Mit Konto anmelden" active={mode === 'login'} onPress={() => setMode('login')} />
+          </Row>
+        </View>
         <Field label="Dein Name" value={name} onChange={setName} placeholder="z. B. Lena K." />
         <Field label="Gruppencode" value={groupCode} onChange={setGroupCode} placeholder="FIF-XXXXXX" caps />
         {!trainer ? (
@@ -81,16 +96,31 @@ function JoinScreen() {
             <Switch value={showName} onValueChange={setShowName} trackColor={{ true: t.primary2 }} />
           </Row>
         ) : null}
-        <Pressable onPress={() => setTrainer(!trainer)}>
-          <Row>
-            <Ionicons name={trainer ? 'checkbox' : 'square-outline'} size={22} color={t.primary2} />
-            <Text style={{ color: t.text, fontSize: 15, fontWeight: '600' }}>Ich bin Ausbilder/in</Text>
+        <View style={{ gap: 8 }}>
+          <Label>Portal auswählen</Label>
+          <Row style={{ gap: 8 }}>
+            <Chip label="Azubi-Portal" active={!trainer} onPress={() => setTrainer(false)} />
+            <Chip label="Ausbilder-Portal" active={trainer} onPress={() => setTrainer(true)} />
           </Row>
-        </Pressable>
-        {trainer ? <Field label="Ausbilder-Code" value={trainerCode} onChange={setTrainerCode} placeholder="AUSB-XXXXXX" caps /> : null}
+        </View>
+        {trainer
+          ? <Field label="Ausbilder-Passwort" value={trainerPassword} onChange={setTrainerPassword} placeholder="Dein Ausbilder-Passwort" />
+          : mode === 'join'
+            ? (
+              <>
+                <Field label="Gruppen-Azubi-Passwort" value={azubiPassword} onChange={setAzubiPassword} placeholder="Vom Ausbilder erhalten" />
+                <Field label="Eigenes neues Passwort" value={personalPassword} onChange={setPersonalPassword} placeholder="Mindestens 8 Zeichen" />
+              </>
+            )
+            : <Field label="Dein persönliches Passwort" value={personalPassword} onChange={setPersonalPassword} placeholder="Passwort eingeben" />}
         <Field label="Server-Adresse" value={server} onChange={setServer} placeholder="z. B. 192.168.178.20:8787" hint="Steht im Fenster, in dem der Server läuft." />
         {err ? <Text style={{ color: t.error, fontWeight: '600' }}>{err}</Text> : null}
-        <Button title={busy ? 'Verbinde …' : 'Beitreten'} icon="log-in-outline" onPress={submit} disabled={busy || name.trim().length < 2 || !groupCode || !server} />
+        <Button
+          title={busy ? 'Verbinde …' : mode === 'login' ? 'Anmelden' : trainer ? 'Als Ausbilder beitreten' : 'Als Azubi beitreten'}
+          icon="log-in-outline"
+          onPress={submit}
+          disabled={busy || name.trim().length < 2 || !groupCode || !server || (trainer ? !trainerPassword : mode === 'login' ? !personalPassword : !azubiPassword || personalPassword.length < 8)}
+        />
       </Card>
     </ScrollView>
   );
@@ -132,6 +162,14 @@ function Board() {
   const [view, setView] = useState<'tier' | 'week'>('tier');
   const [refreshing, setRefreshing] = useState(false);
   const [confirmOut, setConfirmOut] = useState(false);
+  const [confirmLogout, setConfirmLogout] = useState(false);
+  const [passwordOpen, setPasswordOpen] = useState(false);
+  const [oldPassword, setOldPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [passwordMsg, setPasswordMsg] = useState<string | null>(null);
+  const [passwordBusy, setPasswordBusy] = useState(false);
+  const [profileBusy, setProfileBusy] = useState(false);
+  const [profileMsg, setProfileMsg] = useState<string | null>(null);
   const isAzubi = account?.role === 'azubi';
 
   const load = useCallback(async () => {
@@ -156,6 +194,68 @@ function Board() {
     setRefreshing(true);
     await load();
     setRefreshing(false);
+  };
+
+  const chooseProfilePicture = async () => {
+    if (!account) return;
+    setProfileBusy(true);
+    setProfileMsg(null);
+    try {
+      const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!permission.granted) {
+        setProfileMsg('Der Zugriff auf Fotos wurde nicht erlaubt.');
+        return;
+      }
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ['images'],
+        allowsEditing: true,
+        aspect: [1, 1],
+        quality: 0.55,
+        base64: true,
+      });
+      if (result.canceled || !result.assets[0]?.base64) return;
+      const base64 = `data:${result.assets[0].mimeType ?? 'image/jpeg'};base64,${result.assets[0].base64}`;
+      await update({ profilePicture: base64 });
+      setProfileMsg('Profilbild wurde gespeichert.');
+    } catch (e) {
+      setProfileMsg(e instanceof Error ? e.message : 'Profilbild konnte nicht gespeichert werden.');
+    } finally {
+      setProfileBusy(false);
+    }
+  };
+
+  const removeProfilePicture = async () => {
+    if (!account) return;
+    setProfileBusy(true);
+    setProfileMsg(null);
+    try {
+      await update({ profilePicture: undefined });
+      await call(account.server, '/api/me', { token: account.token, body: { profilePicture: '' } });
+      setProfileMsg('Profilbild wurde entfernt.');
+    } catch (e) {
+      setProfileMsg(e instanceof Error ? e.message : 'Profilbild konnte nicht entfernt werden.');
+    } finally {
+      setProfileBusy(false);
+    }
+  };
+
+  const changePersonalPassword = async () => {
+    if (!account) return;
+    setPasswordBusy(true);
+    setPasswordMsg(null);
+    try {
+      await call(account.server, '/api/me/password', {
+        token: account.token,
+        body: { oldPassword, newPassword },
+      });
+      setPasswordMsg('Dein persönliches Passwort wurde geändert.');
+      setOldPassword('');
+      setNewPassword('');
+    } catch (e) {
+      setPasswordMsg(e instanceof Error ? e.message : String(e));
+    } finally {
+      setPasswordBusy(false);
+    }
   };
 
   if (!account) return null;
@@ -231,7 +331,14 @@ function Board() {
 
       <SectionTitle>Konto</SectionTitle>
       <Card style={{ gap: 12 }}>
-        <Row style={{ justifyContent: 'space-between' }}>
+        <Row style={{ gap: 14 }}>
+          {account.profilePicture ? (
+            <Image source={{ uri: account.profilePicture }} style={{ width: 72, height: 72, borderRadius: 36 }} />
+          ) : (
+            <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: t.cardAlt, alignItems: 'center', justifyContent: 'center' }}>
+              <Ionicons name="person" size={34} color={t.muted} />
+            </View>
+          )}
           <View style={{ flex: 1 }}>
             <Title size={15}>{account.name}</Title>
             <Muted style={{ fontSize: 12 }}>
@@ -240,11 +347,56 @@ function Board() {
             {syncError && isAzubi ? <Text style={{ color: t.error, fontSize: 12 }}>{syncError}</Text> : null}
           </View>
         </Row>
+        <Row style={{ gap: 8 }}>
+          <View style={{ flex: 1 }}>
+            <Button
+              title={profileBusy ? 'Bitte warten …' : 'Profilbild ändern'}
+              icon="camera-outline"
+              variant="secondary"
+              onPress={chooseProfilePicture}
+              disabled={profileBusy}
+            />
+          </View>
+          {account.profilePicture ? (
+            <View style={{ flex: 1 }}>
+              <Button
+                title="Bild entfernen"
+                icon="trash-outline"
+                variant="ghost"
+                onPress={removeProfilePicture}
+                disabled={profileBusy}
+              />
+            </View>
+          ) : null}
+        </Row>
+        {profileMsg ? <Text style={{ color: profileMsg.includes('gespeichert') || profileMsg.includes('entfernt') ? t.success : t.error, fontWeight: '600' }}>{profileMsg}</Text> : null}
         {isAzubi ? (
-          <Row style={{ justifyContent: 'space-between' }}>
-            <Text style={{ color: t.text, fontSize: 14, flex: 1 }}>Name in der Rangliste zeigen</Text>
-            <Switch value={account.showName} onValueChange={(v) => update({ showName: v }).then(load).catch(() => {})} trackColor={{ true: t.primary2 }} />
-          </Row>
+          <>
+            <Row style={{ justifyContent: 'space-between' }}>
+              <Text style={{ color: t.text, fontSize: 14, flex: 1 }}>Name in der Rangliste zeigen</Text>
+              <Switch value={account.showName} onValueChange={(v) => update({ showName: v }).then(load).catch(() => {})} trackColor={{ true: t.primary2 }} />
+            </Row>
+            <Button
+              title={passwordOpen ? 'Passwort-Bereich schließen' : 'Mein persönliches Passwort ändern'}
+              icon="key-outline"
+              variant="secondary"
+              onPress={() => { setPasswordOpen(!passwordOpen); setPasswordMsg(null); }}
+            />
+            {passwordOpen ? (
+              <View style={{ gap: 10 }}>
+                <Muted style={{ fontSize: 12 }}>Beim ersten Mal: aktuelles Gruppen-Azubi-Passwort eingeben.</Muted>
+                <Input value={oldPassword} onChange={setOldPassword} placeholder="Aktuelles Passwort" secure />
+                <Input value={newPassword} onChange={setNewPassword} placeholder="Neues eigenes Passwort (mindestens 8 Zeichen)" secure />
+                {passwordMsg ? <Text style={{ color: passwordMsg.includes('geändert') ? t.success : t.error, fontWeight: '600' }}>{passwordMsg}</Text> : null}
+                <Button
+                  title={passwordBusy ? 'Wird gespeichert …' : 'Eigenes Passwort speichern'}
+                  icon="save-outline"
+                  onPress={changePersonalPassword}
+                  disabled={passwordBusy || !oldPassword || newPassword.length < 8}
+                />
+              </View>
+            ) : null}
+          </>
         ) : null}
         <Button
           title="Meine gespeicherten Daten herunterladen"
@@ -257,8 +409,14 @@ function Board() {
           }
         />
         <Button
-          title={confirmOut ? 'Konto auf dem Server löschen? Nochmal tippen' : 'Gruppe verlassen'}
+          title={confirmLogout ? 'Abmelden bestätigen? Nochmal tippen' : 'Abmelden'}
           icon="log-out-outline"
+          variant="secondary"
+          onPress={() => (confirmLogout ? logout(false) : setConfirmLogout(true))}
+        />
+        <Button
+          title={confirmOut ? 'Konto auf dem Server löschen? Nochmal tippen' : 'Gruppe verlassen'}
+          icon="trash-outline"
           variant="ghost"
           onPress={() => (confirmOut ? logout(true) : setConfirmOut(true))}
         />

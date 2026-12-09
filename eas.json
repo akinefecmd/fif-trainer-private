@@ -4,10 +4,12 @@
     "preview": {
       "distribution": "internal",
       "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_API_URL": "" }
+      "ios": { "buildConfiguration": "Release", "distribution": "internal" },
+      "env": { "EXPO_PUBLIC_API_URL": "http://192.168.178.25:8787" }
     },
     "production": {
-      "android": { "buildType": "app-bundle" }
+      "android": { "buildType": "app-bundle" },
+      "ios": { "buildConfiguration": "Release" }
     }
   }
 }

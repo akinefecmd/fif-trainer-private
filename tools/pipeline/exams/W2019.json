@@ -1,0 +1,1154 @@
+{
+"Q": [
+{
+"f": "PuB",
+"n": 1,
+"q": "Sie sollen für den planmäßigen Betrieb Straßenbahneinzelfahrzeuge kuppeln. Welche Aussage über die maximale Zuglänge im Sichtfahrbereich ist richtig?",
+"o": [
+"Straßenbahnzüge dürfen nicht länger als 18,75 m sein.",
+"Straßenbahnzüge dürfen nicht länger als 75 m sein.",
+"Die Länge des Straßenbahnzugs entspricht maximal dem Lichtsignalabstand auf straßenbündigem Bahnkörper.",
+"Die Länge des Straßenbahnzugs ergibt sich aus dem Lichtraumprofil der zu befahrenden Strecke.",
+"Die Länge der längsten Haltestelle definiert die Länge von zum Zug gekuppelten Schienenfahrzeugen."
+],
+"a": 2,
+"t": "N",
+"x": "W2019",
+"e": "§ 55 BOStrab: Züge im Sichtfahrbetrieb dürfen höchstens 75 m lang sein."
+},
+{
+"f": "PuB",
+"n": 2,
+"q": "Ein Linienbus ist im Linienverkehr für 45 Sitzplätze und 54 Stehplätze zugelassen. Wie viele Personen dürfen Sie mit diesem Bus im Gelegenheitsverkehr höchstens befördern?",
+"o": [
+"40 Personen",
+"45 Personen",
+"50 Personen",
+"54 Personen",
+"99 Personen"
+],
+"a": 2,
+"t": "R",
+"x": "W2019",
+"e": "Im Gelegenheitsverkehr dürfen keine Stehplätze genutzt werden – nur die 45 Sitzplätze."
+},
+{
+"f": "PuB",
+"n": 3,
+"q": "Welche der genannten Personenbeförderungen unterliegt nicht dem Personenbeförderungsgesetz (PBefG)?",
+"o": [
+"Die entgeltliche Beförderung von Personen mit Schienenfahrzeugen der Deutschen Bahn AG",
+"Die geschäftsmäßige Beförderung von Personen mit Taxis",
+"Die Beförderung von Personen mit Pkw, wenn das Entgelt die Betriebskosten übersteigt",
+"Die entgeltliche Personenbeförderung mit KOM",
+"Die entgeltliche Beförderung von Personen mit Straßenbahnen"
+],
+"a": 1,
+"t": "R",
+"x": "W2019",
+"e": "Eisenbahnen fallen unter das Allgemeine Eisenbahngesetz (AEG), nicht unter das PBefG."
+},
+{
+"f": "PuB",
+"n": 4,
+"q": "Wann kommt im ÖPNV ein Beförderungsvertrag zustande?",
+"o": [
+"Die Tür öffnen und den Fahrgast einsteigen lassen",
+"Dem Fahrgast einen Fahrschein verkaufen",
+"Den Fahrgast auf die Allgemeinen Beförderungsbedingungen hinweisen",
+"Den Personalausweis des Fahrgasts vorzeigen lassen",
+"Den Abschluss des Beförderungsvertrags unterschreiben"
+],
+"a": 1,
+"t": "T",
+"x": "W2019",
+"e": "Der Vertrag kommt durch schlüssiges Handeln (konkludent) beim Einsteigen zustande."
+},
+{
+"f": "PuB",
+"n": 5,
+"q": "Wer beantragt eine Erhöhung der Beförderungsentgelte im Linienverkehr?",
+"o": [
+"Unternehmer",
+"Industrie- und Handelskammer",
+"Genehmigungsbehörde",
+"Entgeltstelle",
+"Verbände des Verkehrsgewerbes"
+],
+"a": 1,
+"t": "T",
+"x": "W2019"
+},
+{
+"f": "PuB",
+"n": 6,
+"q": "Was muss in einem genehmigten Fahrplan nicht aufgeführt werden?",
+"o": [
+"Führung der Linie",
+"Ausgangs- und Endpunkt",
+"Haltestellen",
+"Abfahrtszeiten",
+"Umsteigemöglichkeiten"
+],
+"a": 5,
+"t": "R",
+"x": "W2019"
+},
+{
+"f": "PuB",
+"n": 7,
+"q": "Welche Aussage zum Kommunikationsmodell (die 4 Seiten einer Nachricht) von Friedemann Schulz von Thun trifft zu?",
+"o": [
+"Kommunikation findet immer nur auf der Sachebene statt.",
+"Kommunikation findet unter anderem auf der Sach- und Beziehungsebene statt.",
+"Die Beziehungsebene ist nur vorhanden, wenn es Streit gibt.",
+"Bei der Kommunikation zwischen Fahrgast und Fahrer gibt es keine Ebenen.",
+"In der Kommunikation gibt es grundsätzlich keine Ebenen."
+],
+"a": 2,
+"t": "S",
+"x": "W2019",
+"e": "Die 4 Seiten: Sachinhalt, Selbstoffenbarung, Beziehung, Appell."
+},
+{
+"f": "PuB",
+"n": 8,
+"q": "Welcher Fahrschein-Vertriebsweg soll langfristig zur Kostensenkung in ÖPNV-Unternehmen führen?",
+"o": [
+"Verkauf durch den Fahrer",
+"Fahrkartenautomat in Fahrzeugen",
+"Fahrkartenautomat an Haltestellen",
+"Handyticket",
+"Verkauf im Kundencenter"
+],
+"a": 4,
+"t": "T",
+"x": "W2019"
+},
+{
+"f": "PuB",
+"n": 9,
+"q": "Welcher Fahrplan eignet sich zur Auskunftserteilung mit einer Umsteigebeziehung?",
+"o": [
+"Dienstfahrplan",
+"Fahrplanmitteilung",
+"Grafischer Fahrplan",
+"Taschenfahrplan",
+"Haltestellenfahrplan"
+],
+"a": 4,
+"t": "S",
+"x": "W2019"
+},
+{
+"f": "PuB",
+"n": 10,
+"q": "Welche Aussage zu Tangentiallinien ist richtig?",
+"o": [
+"Tangentiallinien sind Zubringerlinien für Bahnhöfe.",
+"Tangentiallinien durchqueren äußere Verkehrsgebiete. Sie fahren nicht in Zentren.",
+"Tangentiallinien umfahren Innenstädte nur in einer Richtung.",
+"Tangentiallinien beschreiben Linien im Vorort- und Regionalverkehr, die Personen direkt in Oberzentren befördern.",
+"Tangentiallinien sind Linien, die im 90°-Winkel Fahrgäste aus Wohngebieten in ein Oberzentrum befördern."
+],
+"a": 2,
+"t": "F",
+"x": "W2019"
+},
+{
+"f": "PuB",
+"n": 11,
+"q": "Welche Aussage zum Begriff Qualitätsmanagement ist richtig?",
+"o": [
+"Das Qualitätsmanagement sorgt dafür, dass der einmal erreichte Standard nicht mehr überschritten wird.",
+"Das Qualitätsmanagement unterstützt die Unternehmensführung. Es regelt Abläufe, legt Zuständigkeiten fest und sorgt dafür, dass Ergebnisse gesichert werden, die zu Verbesserungen führen.",
+"Das Qualitätsmanagement beinhaltet ein Verbot der Leistungskürzung im Liniennetz.",
+"Das Qualitätsmanagement ist nur ein Soll-Ist-Vergleich.",
+"Das Qualitätsmanagement ersetzt das Beschwerdemanagement."
+],
+"a": 2,
+"t": "L",
+"x": "W2019"
+},
+{
+"f": "PuB",
+"n": 12,
+"q": "Welche Institution ist Herausgeber der Unfallverhütungsvorschriften?",
+"o": [
+"Arbeitgeberverband",
+"Umweltbundesamt",
+"Technischer Überwachungsverein",
+"Gewerbeaufsichtsamt",
+"Berufsgenossenschaft"
+],
+"a": 5,
+"t": "U",
+"x": "W2019"
+},
+{
+"f": "PuB",
+"n": 13,
+"q": "In welchem der beschriebenen Fälle kann das erhöhte Beförderungsentgelt nicht in voller Höhe erhoben werden?",
+"o": [
+"Wenn ein personalisierter Fahrausweis von einer anderen Person benutzt wird",
+"Wenn ein so stark beschädigter Fahrausweis vorgelegt wird, dass er nicht mehr geprüft werden kann",
+"Wenn eine Monatskarte ohne das vorgeschriebene Lichtbild vorgelegt wird",
+"Wenn ein personalisierter Fahrausweis bei der Prüfung nicht vorgelegt werden kann und der Fahrgast ihn innerhalb der Frist beim Verkehrsunternehmen vorlegt",
+"Wenn bei einer Monatskarte die gültige Wertmarke fehlt und der Fahrgast verspricht, diese innerhalb einer Woche nachzukaufen"
+],
+"a": 4,
+"t": "T",
+"x": "W2019",
+"e": "Dann wird nur ein ermäßigtes Bearbeitungsentgelt (z. B. 7 €) fällig."
+},
+{
+"f": "PuB",
+"n": 14,
+"q": "Was ist hinsichtlich der Beförderungspreise (Tarife) vorgeschrieben?",
+"o": [
+"Sie müssen jedem Fahrgast zur Kenntnis gebracht werden.",
+"Sie sind im Fahrzeug für jeden sichtbar anzubringen.",
+"Sie sind in den Fahrzeugen mitzuführen und den Fahrgästen auf Verlangen vorzulegen.",
+"Sie sind den Fahrgästen auf Verlangen zuzusenden.",
+"Sie müssen als Broschüre gedruckt und den Fahrgästen zum Kauf angeboten werden."
+],
+"a": 3,
+"t": "T",
+"x": "W2019"
+},
+{
+"f": "PuB",
+"n": 15,
+"q": "Warum haben Verkehrsunternehmen ein großes Interesse, möglichst viele Abonnementtickets zu verkaufen?",
+"o": [
+"Abonnementtickets führen grundsätzlich zu keiner Beanstandung in der Fahrausweisprüfung.",
+"Jede einzelne Fahrt eines Abonnementkunden führt zu einer zusätzlichen Einnahme.",
+"Die Bezahlung des Abonnementpreises erfolgt verlässlich immer bis zum 3. eines Monats im Kundencenter.",
+"Die Einnahmen der Abonnementkunden sind stabil, unabhängig von der Fahrtenhäufigkeit.",
+"Abonnementeinnahmen brauchen bei der Einnahmenaufteilung eines Verkehrsverbunds nicht berücksichtigt zu werden."
+],
+"a": 4,
+"t": "T",
+"x": "W2019"
+},
+{
+"f": "PuB",
+"n": 16,
+"q": "Bei der Kalkulation ist ein Posten der sogenannte „kalkulatorische Unternehmerlohn“. Was ist darunter zu verstehen?",
+"o": [
+"Der Kostenanteil, den ein Unternehmer als Lohnzahlung für sich bei einer bestimmten Leistungserbringung ansetzt",
+"Der Lohn, der unter allen Omnibusunternehmern aufgeteilt wird",
+"Das Entgelt, das für Risiken und Wagnisse angesetzt und dem Unternehmer im Schadensfall ausgezahlt wird",
+"Der Mindestlohn für Unternehmer, der immer ausgezahlt werden muss, damit nicht gegen das Wettbewerbsgesetz verstoßen wird",
+"Der Gewinn des Unternehmens"
+],
+"a": 1,
+"t": "K",
+"x": "W2019"
+},
+{
+"f": "PuB",
+"n": 17,
+"q": "Welche Information ist zur Ermittlung der Selbstkosten erforderlich?",
+"o": [
+"Das Angebot der Konkurrenz",
+"Der Mehrwertsteuersatz",
+"Der Fahrerlohn",
+"Der Gewerkschaftsbeitrag des Fahrpersonals",
+"Der außerordentliche Ertrag des Unternehmens"
+],
+"a": 3,
+"t": "K",
+"x": "W2019"
+},
+{
+"f": "PuB",
+"n": 18,
+"q": "Bei der linearen Abschreibung wird ein jährlicher Abschreibungsbetrag ermittelt. Welche Antwort ist richtig?",
+"o": [
+"Der Abschreibungsbetrag variiert von Jahr zu Jahr und wird im Zeitablauf immer kleiner.",
+"Der Abschreibungsbetrag wird im Jahr der Anschaffung erstmals als Aufwand gebucht.",
+"Bei einem Anschaffungswert von 364 000 EUR und einer Nutzungsdauer von zehn Jahren beträgt der jährliche Abschreibungsbetrag 3 640 EUR.",
+"Je niedriger die Anschaffungskosten, desto höher der Abschreibungsbetrag.",
+"Der Abschreibungsbetrag errechnet sich aus der Differenz von Anschaffungsbetrag und Nutzungsdauer."
+],
+"a": 2,
+"t": "K",
+"x": "W2019"
+},
+{
+"f": "PuB",
+"n": 19,
+"q": "Nach welchem Gesichtspunkt ist die Fahrgeschwindigkeit zwischen zwei Haltestellen im Innenstadtbereich einzurichten?",
+"o": [
+"Der Fahrer muss jederzeit in der Lage sein, den Pflichten nach StVO nachzukommen.",
+"Die Fahrgeschwindigkeit richtet sich vorrangig nach dem Fahrplan.",
+"Die Fahrgeschwindigkeit richtet sich nach dem Verspätungsgrad.",
+"Eine durchschnittliche Reisegeschwindigkeit von 19 km/h ist einzuhalten.",
+"Die in der Dienstanweisung vorgeschriebene Mindestgeschwindigkeit von 10 km/h ist einzuhalten."
+],
+"a": 1,
+"t": "L",
+"x": "W2019"
+},
+{
+"f": "PuB",
+"n": 20,
+"q": "Welche Art von Zeichen wird dargestellt: schwarzes Symbol auf weißem Grund mit rotem Rand (und rotem Querbalken)?",
+"o": [
+"Gebotszeichen",
+"Verbotszeichen",
+"Warnzeichen",
+"Rettungszeichen",
+"Brandschutzzeichen"
+],
+"a": 2,
+"t": "U",
+"x": "W2019",
+"e": "Verbotszeichen: rund, weißer Grund, roter Rand und Balken, schwarzes Symbol."
+},
+{
+"f": "PuB",
+"n": 21,
+"q": "Wo können Sie in einem Verkehrsunternehmen die Sicherheitsvorschriften der Berufsgenossenschaft einsehen?",
+"o": [
+"Sie müssen nur beim Sicherheitsbeauftragten hinterlegt sein.",
+"Sie dürfen nur beim Betriebsrat eingesehen werden.",
+"Sie sollen in der Kantine ausgehängt werden.",
+"Die Unternehmensleitung muss sie einsehbar bereithalten.",
+"Sie lagern ausschließlich im Tresor des Betriebsleiters."
+],
+"a": 4,
+"t": "U",
+"x": "W2019"
+},
+{
+"f": "PuB",
+"n": 22,
+"q": "Ein Fahrer verletzt sich während seiner Arbeitszeit. Wen hat der Fahrer zu informieren?",
+"o": [
+"Das Staatliche Amt für Arbeitsschutz",
+"Das Gewerbeaufsichtsamt",
+"Den Arbeitgeber",
+"Die Krankenkasse",
+"Die Berufsgenossenschaft"
+],
+"a": 3,
+"t": "U",
+"x": "W2019"
+},
+{
+"f": "PuB",
+"n": 23,
+"q": "Der Kaufpreis für einen KOM beträgt 147 125 EUR. Durch Anpassung der Ausstattung und einen Mengenrabatt sinkt der Preis pro Fahrzeug um 12,5 %. Was kosten sechs KOM in der gewünschten Ausstattung?",
+"o": [
+"993 093,75 EUR",
+"882 750,00 EUR",
+"882 675,00 EUR",
+"772 406,25 EUR",
+"110 343,72 EUR"
+],
+"a": 4,
+"t": "K",
+"x": "W2019",
+"e": "147 125 € × 0,875 = 128 734,38 €; × 6 = 772 406,25 €."
+},
+{
+"f": "PuB",
+"n": 24,
+"q": "Eine Einzelfahrkarte kostet 2,80 EUR. Das Verkehrsunternehmen beantragt eine Erhöhung um 7,14 %. Genehmigt werden 50 % der beantragten Steigerung. Wie viel kostet die Fahrkarte nach der Erhöhung?",
+"o": [
+"2,81 EUR",
+"2,85 EUR",
+"2,90 EUR",
+"3,00 EUR",
+"4,15 EUR"
+],
+"a": 3,
+"t": "K",
+"x": "W2019",
+"e": "Genehmigt: 3,57 %; 2,80 € × 1,0357 = 2,90 €."
+},
+{
+"f": "PuB",
+"n": 25,
+"q": "Ein Bus wird mit Anschaffungskosten von 360 000 EUR und einer Nutzungsdauer von 8 Jahren linear abgeschrieben. Mit welchem Buchwert steht der Bus am Ende des 5. Jahres im Anlagevermögen?",
+"o": [
+"45 000 EUR",
+"90 000 EUR",
+"135 000 EUR",
+"180 000 EUR",
+"225 000 EUR"
+],
+"a": 3,
+"t": "K",
+"x": "W2019",
+"e": "Jährliche AfA 45 000 €; nach 5 Jahren 225 000 € abgeschrieben; 360 000 € − 225 000 € = 135 000 €."
+},
+{
+"f": "PuD",
+"n": 1,
+"q": "Welche Vorschrift ist für die Regelung der Lenk- und Ruhezeiten relevant?",
+"o": [
+"BOStrab bzw. BOKraft",
+"Bundesurlaubsgesetz",
+"Tarifvertragsgesetz",
+"Fahrpersonalverordnung",
+"Betriebsverfassungsgesetz"
+],
+"a": 4,
+"t": "Z",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 2,
+"q": "Welches Verhältnis gibt den Fahrplanwirkungsgrad an?",
+"o": [
+"Wendezeit zu Fahrzeit",
+"Vorbereitungszeit zu Lenkzeit",
+"Fahrzeit zu Umlaufzeit",
+"Umlaufzeit zu Fahrzeit",
+"Lenkzeit zu Beförderungszeit"
+],
+"a": 3,
+"t": "F",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 3,
+"q": "Welche Verbindung darf im nationalen Linienfernverkehr mit KOM nicht angeboten werden?",
+"o": [
+"Hamburg–Hannover (170 km)",
+"Hamburg–Kiel (118 km)",
+"Hamburg–Bremen (102 km)",
+"Hamburg–Lüneburg (56 km)",
+"Hamburg–Stade (48 km)"
+],
+"a": 5,
+"t": "R",
+"x": "W2019",
+"e": "Fernbuslinien müssen zwischen zwei Halten mehr als 50 km liegen (§ 42a PBefG)."
+},
+{
+"f": "PuD",
+"n": 4,
+"q": "Welche Reihenfolge der Pläne bei der Dienstplangestaltung ist richtig?",
+"o": [
+"Fahrplan – Nahverkehrsplan – Dienstplan – Dienstzuteilungsplan",
+"Nahverkehrsplan – Fahrplan – Dienstplan – Dienstzuteilungsplan",
+"Nahverkehrsplan – Dienstplan – Fahrplan – Dienstzuteilungsplan",
+"Nahverkehrsplan – Dienstzuteilungsplan – Fahrplan – Dienstplan",
+"Nahverkehrsplan – Fahrplan – Dienstzuteilungsplan – Dienstplan"
+],
+"a": 2,
+"t": "F",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 5,
+"q": "Sie kalkulieren für eine Veranstaltung einen Shuttleverkehr: 2 KOM je 2 h im Einsatz, Einsatzzeit der Fahrer je 2,5 h, Information über den Einsatzbeginn erfolgt kurzfristig. Welche Personalentscheidung erfordert den geringsten Aufwand?",
+"o": [
+"Nur Vollzeitbeschäftigte einsetzen",
+"Gültige Tarifverträge umgehen",
+"Aushilfskräfte auf Stundenbasis einplanen",
+"Den Dienstplan für das Fahrpersonal Bus kurzfristig ändern lassen",
+"Alle Fahrpersonale ohne Berücksichtigung der Wochenruhezeit verplanen"
+],
+"a": 3,
+"t": "F",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 6,
+"q": "Die Stunden aller Fahrzeugumläufe sowie die Stunden aller Dienste sind erfasst. Welchen Wirkungsgrad können Sie anhand dieser Werte berechnen?",
+"o": [
+"Fahrplanwirkungsgrad",
+"Personalwirkungsgrad",
+"Umlaufwirkungsgrad",
+"Dienstplanwirkungsgrad",
+"Fahrzeitwirkungsgrad"
+],
+"a": 4,
+"t": "F",
+"x": "W2019",
+"e": "Dienstplanwirkungsgrad = Umlaufzeit : Dienstzeit."
+},
+{
+"f": "PuD",
+"n": 7,
+"q": "Welche Aussage über Zuständigkeit und Rechtmäßigkeit bei der Erstellung von Fahrplänen für den Linienverkehr mit KOM ist richtig?",
+"o": [
+"Er wird vom Unternehmer erstellt und tritt nach ortsüblicher Bekanntmachung in Kraft.",
+"Er wird vom Unternehmer erstellt und bedarf der Zustimmung der Genehmigungsbehörde. Er ist ortsüblich bekannt zu machen.",
+"Er wird von der Genehmigungsbehörde aufgestellt und muss nicht bekannt gemacht werden.",
+"Er wird vom Unternehmer aufgestellt und der Genehmigungsbehörde zur Kenntnis gebracht.",
+"Er wird dem wechselnden Bedarf entsprechend vom Unternehmer von Fall zu Fall geändert und tritt nach Bekanntmachung in den Betriebseinrichtungen in Kraft."
+],
+"a": 2,
+"t": "R",
+"x": "W2019",
+"e": "§ 40 PBefG."
+},
+{
+"f": "PuD",
+"n": 8,
+"q": "Was beinhaltet der Begriff „Tagesganglinie“ in Bezug auf die Fahrgastnachfrage?",
+"o": [
+"Die Anzahl der von einem Kunden durchgeführten Fahrten an einem Tag",
+"Die in Intervallen durchgeführte Schwerbehindertenerhebung",
+"Die durchschnittliche Umsteigequote der Fahrgäste im Netz",
+"Die Häufigkeitsverteilung des Fahrgastaufkommens über den Betriebstag",
+"Die Auswertung der Fahrgastströme an zentralen Umsteigepunkten"
+],
+"a": 4,
+"t": "F",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 9,
+"q": "Ein Fahrer fährt einen KOM im Linienverkehr (Haltestellenabstand im Schnitt 2 km, Linienlänge 35 km). Seine Schicht wird mehrmals ausschließlich durch Fahrtunterbrechungen von 12 min unterbrochen. Wie lang muss die Gesamtdauer der anrechenbaren Lenkzeitunterbrechung mindestens sein?",
+"o": [
+"30 min",
+"60 min",
+"1/6 der Lenkzeit",
+"1/4 der Lenkzeit",
+"1/3 der Lenkzeit"
+],
+"a": 3,
+"t": "Z",
+"x": "W2019",
+"e": "Im Linienverkehr bis 50 km (FPersV/§ 21 ArbZG) können Unterbrechungen ab 8 min angerechnet werden; sie müssen insgesamt mindestens 1/6 der Lenkzeit betragen."
+},
+{
+"f": "PuD",
+"n": 10,
+"q": "Ein Mitarbeiter fährt täglich mit seinem Pkw zum Dienst. Hin- und Rückfahrt dauern jeweils 45 min. Welche Auswirkung hat das auf die Tageslenkzeit?",
+"o": [
+"Die Tageslenkzeit verringert sich um 30 min, wenn der Arbeitsweg mehr als 50 km beträgt.",
+"Die Tageslenkzeit verringert sich um 60 min.",
+"Die Tageslenkzeit verringert sich um 45 min.",
+"Die Tageslenkzeit verringert sich um 25 min, wenn der Arbeitsweg weniger als 50 km beträgt.",
+"Es hat keinen Einfluss auf die Tageslenkzeit."
+],
+"a": 5,
+"t": "Z",
+"x": "W2019",
+"e": "Die Fahrt mit dem Privat-Pkw zur Arbeit zählt nicht als Lenkzeit."
+},
+{
+"f": "PuD",
+"n": 11,
+"q": "Welche Maßnahme im Rahmen einer betrieblichen Gesundheitsförderung ist sinnvoll?",
+"o": [
+"Geselligkeit durch Betriebsfeiern",
+"Gutscheine für den benachbarten Imbiss",
+"Gutscheine für den benachbarten Supermarkt",
+"Gutscheine für bewegungsfördernde Maßnahmen",
+"Kopierer und Drucker direkt am Arbeitsplatz zur Schonung des Bewegungsapparats"
+],
+"a": 4,
+"t": "U",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 12,
+"q": "Welche Person muss die Fahrtauglichkeit zum gewerblichen Führen eines Schienenfahrzeugs feststellen?",
+"o": [
+"Jeder Verkehrsteilnehmer selbst",
+"Der Gutachter der Berufsgenossenschaft",
+"Der Arbeitsmediziner",
+"Der Unternehmer",
+"Der Betriebsleiter"
+],
+"a": 3,
+"t": "U",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 13,
+"q": "Welche Aussage über die Einnahme von Medikamenten vor Beginn einer Fahrt ist richtig?",
+"o": [
+"Der Fahrer sollte grundsätzlich keine Medikamente einnehmen.",
+"Der Fahrer kann alle Medikamente einnehmen, wenn die Dosierung klein ist.",
+"Der Fahrer kann alle ärztlich verordneten Medikamente einnehmen.",
+"Der Fahrer sollte Medikamente nur nach einer reichlichen Mahlzeit einnehmen.",
+"Der Fahrer muss die Beschreibung der Medikamente daraufhin überprüfen, ob sie Angaben über eine mögliche Beeinträchtigung der Fahrtüchtigkeit enthält."
+],
+"a": 5,
+"t": "U",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 14,
+"q": "Statistisch neigen Mitarbeiter im Fahrdienst zu Übergewicht. Wie lässt sich Übergewicht auf Dauer vermeiden?",
+"o": [
+"Obst und Gemüse meiden, da diese zu Wassereinlagerungen führen",
+"Durch regelmäßige Einnahme von Schlankheits- und Abführmitteln",
+"Eine Umstellung der Ernährungs- und Essgewohnheiten in Verbindung mit körperlicher Betätigung",
+"Wenig essen und wenig trinken",
+"Nur noch eine Mahlzeit am Tag essen und dazu viel Kaffee trinken"
+],
+"a": 3,
+"t": "U",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 15,
+"q": "Welche Person ist in erster Linie für die Fahrtüchtigkeit zum gewerblichen Führen eines Kraftfahrzeugs verantwortlich?",
+"o": [
+"Der Verkehrsteilnehmer selbst",
+"Der Gutachter der Berufsgenossenschaft",
+"Der Arbeitsmediziner",
+"Der Unternehmer",
+"Der Betriebsleiter"
+],
+"a": 1,
+"t": "U",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 16,
+"q": "Was wird unter dem Begriff „Lichtraumprofil“ verstanden?",
+"o": [
+"Der gut ausgeleuchtete Bereich in Fahrzeugen des Personenverkehrs",
+"Der vor einem Fahrzeug ausgeleuchtete Bereich, der mindestens 20 m betragen muss",
+"Der lichte Durchmesserbereich eines Tunnels, der frei von Einbauten gehalten ist",
+"Die in der BOStrab festgelegte maximale Fahrzeugbreite für Schienenfahrzeuge von 2,65 m",
+"Der gesamte Platzbedarf, den ein Fahrzeug in Breite, Höhe und auch bei dynamischen Fahrbewegungen einnimmt"
+],
+"a": 5,
+"t": "N",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 17,
+"q": "Eine Fachkraft im Fahrbetrieb hat um 23 Uhr 1,08 Promille Alkohol im Blut. Pro Stunde werden 0,12 Promille abgebaut. Wann darf sie den Fahrdienst frühestens aufnehmen, wenn der Abbau um eine Stunde verzögert beginnt?",
+"o": [
+"Um 8:00 Uhr des Folgetags",
+"Um 8:30 Uhr des Folgetags",
+"Um 9:00 Uhr des Folgetags",
+"Um 9:30 Uhr des Folgetags",
+"Um 10:00 Uhr des Folgetags"
+],
+"a": 3,
+"t": "U",
+"x": "W2019",
+"e": "1,08 : 0,12 = 9 h Abbau + 1 h Verzögerung = 10 h → 23 Uhr + 10 h = 9:00 Uhr."
+},
+{
+"f": "PuD",
+"n": 18,
+"q": "In nahezu allen Anlagen und Fahrzeugen des ÖPNV erfolgt eine Videobeobachtung. Wer darf auf Antrag auf diese Aufzeichnungen jederzeit zugreifen?",
+"o": [
+"Die Staatsanwaltschaft",
+"Die abgebildeten Personen",
+"Der Fahrdienstleiter",
+"Das Fahrpersonal",
+"Die Arbeitnehmervertretung"
+],
+"a": 1,
+"t": "R",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 19,
+"q": "Wofür steht die Abkürzung GPS?",
+"o": [
+"Geographic Point Sent",
+"Global Positioning System",
+"Global Personal Stand",
+"Geographic Positioning System",
+"Global Positioning Sending"
+],
+"a": 2,
+"t": "L",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 20,
+"q": "Sie wollen für die Dienstzuteilung einen IT-basierten „Wunschdienstplan/Flexplan“ einführen. Welche Möglichkeit muss Ihr Personaldispositionssystem dazu besitzen?",
+"o": [
+"Alle Wünsche müssen erfüllt werden.",
+"Zugang ausschließlich über Smartphone",
+"Bei Nichterfüllung des Wunsches muss eine Alternative im gleichen Zeitfenster angeboten werden.",
+"Jeder teilnehmende Mitarbeiter muss einen persönlichen Zugang zum System haben.",
+"Familienangehörige müssen mit gesonderten Systemzugängen ausgestattet werden."
+],
+"a": 4,
+"t": "F",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 21,
+"q": "An verschiedenen Haltestellen wurden dynamische Fahrgastinformationsanzeigen installiert, die die aktuelle Ankunftszeit anzeigen. Über welches technische Verfahren wird die Ankunftszeit vom Fahrzeug übermittelt?",
+"o": [
+"Uhr im IBIS-Gerät",
+"Öffnungsintervalle an Türen",
+"Physikalische Ortungssysteme",
+"Geschwindigkeitsanzeige im Fahrzeug",
+"Datenfunk"
+],
+"a": 5,
+"t": "L",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 22,
+"q": "Für Fahr- und Dienstplanung sowie Personaldisposition stehen verschiedene Datensysteme zur Verfügung. Was muss bezüglich der Funktionsweise dieser Systeme gewährleistet sein?",
+"o": [
+"Alle Systeme müssen von einem Anbieter kommen.",
+"Die Vernetzung der Systeme zum Datenaustausch",
+"Alle Systeme müssen internetfähig sein.",
+"Die Systeme müssen GPS-kompatibel sein.",
+"Die Systeme müssen ITCS-kompatibel sein."
+],
+"a": 2,
+"t": "L",
+"x": "W2019"
+},
+{
+"f": "PuD",
+"n": 23,
+"q": "Wie viel produktive Arbeitszeit (in h) arbeitet ein Fahrdienstmitarbeiter in einem Jahr (kein Schaltjahr) bei einer 40-h-Woche und einer Abwesenheit von 420 h/Jahr?",
+"o": [
+"1 265 h/Jahr",
+"1 500 h/Jahr",
+"1 580 h/Jahr",
+"1 660 h/Jahr",
+"2 080 h/Jahr"
+],
+"a": 4,
+"t": "K",
+"x": "W2019",
+"e": "52 Wochen × 40 h = 2 080 h − 420 h = 1 660 h."
+},
+{
+"f": "PuD",
+"n": 24,
+"q": "Ihr Betriebshof hat einen Tank für 30 000 L Diesel. Lieferfrist: 2 Tage nach Bestelleingang. Täglicher Verbrauch: 4 000 L. Mindestbestand: 8 000 L. Bei welchem Tankinhalt muss spätestens bestellt werden?",
+"o": [
+"8 000 L",
+"12 000 L",
+"16 000 L",
+"20 000 L",
+"24 000 L"
+],
+"a": 3,
+"t": "K",
+"x": "W2019",
+"e": "Meldebestand = Mindestbestand + Verbrauch × Lieferzeit = 8 000 L + 2 × 4 000 L = 16 000 L."
+},
+{
+"f": "PuD",
+"n": 25,
+"q": "Der Fahrplanwirkungsgrad eines Verkehrsunternehmens sinkt von 93 % auf 91,5 %. Was muss beim Dienstplanwirkungsgrad korrigiert werden, um eine unveränderte Planungseffizienz zu erhalten?",
+"o": [
+"Der Dienstplanwirkungsgrad muss um 2 % sinken.",
+"Der Dienstplanwirkungsgrad muss konstant gehalten werden.",
+"Eine Korrektur des Dienstplanwirkungsgrads ist nicht erforderlich.",
+"Der Dienstplanwirkungsgrad muss von 89,0 % auf 90,46 % steigen.",
+"Der Dienstplanwirkungsgrad muss um 2 % steigen."
+],
+"a": 4,
+"t": "K",
+"x": "W2019",
+"e": "Gesamteffizienz = Fahrplan- × Dienstplanwirkungsgrad: 0,93 × 0,89 = 0,8277; 0,8277 : 0,915 = 0,9046."
+},
+{
+"f": "WiSo",
+"n": 1,
+"q": "Worüber muss ein Arbeitnehmer in einem Vorstellungsgespräch wahrheitsgemäß Auskunft geben?",
+"o": [
+"Parteimitgliedschaft",
+"Schwangerschaft",
+"Religionszugehörigkeit",
+"Gewerkschaftsmitgliedschaft",
+"Berufliche Kenntnisse"
+],
+"a": 5,
+"t": "A",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 2,
+"q": "Welche Aussage zur Probezeit eines Arbeitsverhältnisses ist richtig?",
+"o": [
+"Es wird kein Urlaubsanspruch erworben.",
+"Die Bezahlung kann bis zu 20 Prozent unter dem vereinbarten Lohn liegen.",
+"Das Arbeitszeitgesetz gilt nicht.",
+"Der Vertrag kann unter erleichterten Bedingungen gekündigt werden.",
+"Tarifverträge sind in dieser Zeit nicht anzuwenden."
+],
+"a": 4,
+"t": "A",
+"x": "W2019",
+"e": "In der Probezeit gilt eine Kündigungsfrist von zwei Wochen (§ 622 Abs. 3 BGB)."
+},
+{
+"f": "WiSo",
+"n": 3,
+"q": "Sie haben Anspruch auf bezahlten Erholungsurlaub und beantragen 12 zusätzliche Arbeitstage unbezahlten Urlaub. Muss der Arbeitgeber dem Antrag stattgeben?",
+"o": [
+"Ja, wenn Sie sich bereit erklären, mindestens die Hälfte der Zeit vorzuarbeiten",
+"Ja, wenn der Betriebsrat dem Antrag zustimmt",
+"Nein, weil es keinen Rechtsanspruch auf unbezahlten Urlaub gibt",
+"Ja, wenn Sie die Kosten für eine Vertretung übernehmen",
+"Ja, wenn Sie eine Vertretung besorgen"
+],
+"a": 3,
+"t": "A",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 4,
+"q": "Welche Aussage über die Urlaubsplanung ist richtig?",
+"o": [
+"Bei der Urlaubsplanung ist der Arbeitgeber völlig frei.",
+"Bei der Urlaubsplanung sind die Wünsche des Arbeitnehmers zu berücksichtigen.",
+"Der Arbeitgeber muss den Urlaub genehmigen, wenn der Arbeitnehmer bereits gebucht hat.",
+"Bei der Urlaubsplanung ist der Arbeitnehmer völlig frei.",
+"Ist der Urlaubstermin festgelegt, kann der Arbeitnehmer diesen nicht mehr ändern."
+],
+"a": 2,
+"t": "A",
+"x": "W2019",
+"e": "§ 7 BUrlG."
+},
+{
+"f": "WiSo",
+"n": 5,
+"q": "Eine Arbeitnehmerin spricht mit dem Betriebsrat über ihre Kündigung. Welche Aussage ist richtig?",
+"o": [
+"Eine mündlich ausgesprochene Kündigung ist rechtswirksam.",
+"Eine Kündigung ist ohne Anhörung des Betriebsrats wirksam.",
+"Eine Kündigung kann einseitig rechtswirksam zurückgenommen werden.",
+"Eine fristlose Kündigung kann nur vom Arbeitnehmer ausgesprochen werden.",
+"Eine Kündigung bedarf der Schriftform."
+],
+"a": 5,
+"t": "A",
+"x": "W2019",
+"e": "§ 623 BGB."
+},
+{
+"f": "WiSo",
+"n": 6,
+"q": "Ein Betrieb hat 22 Mitarbeiter. In welchem Fall hat der Arbeitgeber zusammen mit dem Betriebsrat einen Sozialplan auszuarbeiten?",
+"o": [
+"Betriebserweiterung",
+"Betriebsschließung",
+"Einführung von Kurzarbeit",
+"Einführung einer betrieblichen Altersversorgung",
+"Aussperrung der Arbeitnehmer"
+],
+"a": 2,
+"t": "A",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 7,
+"q": "Ein Unternehmen hat 100 Mitarbeiter und möchte eine weitere Mitarbeiterin einstellen. Was kann der Betriebsrat rechtmäßig fordern?",
+"o": [
+"Die Bewerberin muss Mitglied der Gewerkschaft sein.",
+"Der Arbeitgeber soll dem Betriebsrat die Bewerbungsunterlagen vorlegen.",
+"Es sollen nur Frauen eingestellt werden.",
+"Die Bewerberin soll nur befristet eingestellt werden.",
+"Der Arbeitgeber soll die Bewerberin ohne Probezeit einstellen."
+],
+"a": 2,
+"t": "A",
+"x": "W2019",
+"e": "§ 99 BetrVG: Mitbestimmung bei Einstellungen in Betrieben mit mehr als 20 Arbeitnehmern."
+},
+{
+"f": "WiSo",
+"n": 8,
+"q": "Ein Arbeitnehmer möchte einen persönlichen Eindruck von der Arbeit des Betriebsrats erhalten. Darf er an der nächsten Betriebsratssitzung teilnehmen?",
+"o": [
+"Nein, weil er nicht Mitglied in der Gewerkschaft ist",
+"Ja, wenn er länger als 6 Monate dem Betrieb angehört",
+"Ja, weil das seine Kollegen unterstützen",
+"Ja, wenn der Arbeitgeber zustimmt",
+"Nein, weil nur Betriebsratsmitglieder teilnehmen dürfen"
+],
+"a": 5,
+"t": "A",
+"x": "W2019",
+"e": "Betriebsratssitzungen sind nicht öffentlich (§ 30 BetrVG)."
+},
+{
+"f": "WiSo",
+"n": 9,
+"q": "Warum wird die berufliche Flexibilität für Arbeitnehmer immer wichtiger?",
+"o": [
+"Die Unternehmen verlegen immer häufiger und schneller den Standort ihrer Betriebe.",
+"Die technischen und wirtschaftlichen Verhältnisse in der Arbeitswelt ändern sich immer schneller.",
+"Die Lebensarbeitszeit lässt sich erheblich verkürzen.",
+"Die Arbeitsplätze sind immer schlechter mit öffentlichen Verkehrsmitteln erreichbar.",
+"Die Freizeitgestaltung wird immer einfacher."
+],
+"a": 2,
+"t": "A",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 10,
+"q": "Ein Unternehmen mit Sitz in Essen möchte seine Produkte auch in den Niederlanden anbieten. Darf es dies tun?",
+"o": [
+"Nein, dies ist aus steuerlichen Gründen nicht möglich.",
+"Ja, es muss dann aber eine Zweigniederlassung in den Niederlanden eröffnen.",
+"Ja, aber es muss zuerst eine Genehmigung der IHK beantragen.",
+"Ja, der freie Waren- und Dienstleistungsverkehr in der EU macht das möglich.",
+"Ja, es muss aber nachweisen, dass es ausschließlich niederländische Mitarbeiter beschäftigt."
+],
+"a": 4,
+"t": "W",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 11,
+"q": "Welches Ziel hat das Netz der sozialen Sicherung in der Bundesrepublik Deutschland?",
+"o": [
+"Ausgleich der unterschiedlichen Einkommen der Erwerbstätigen",
+"Schutz vor allen erdenklichen Lebensrisiken",
+"Sicherstellung einer menschenwürdigen Existenz bei persönlicher oder beruflicher Notlage",
+"Ersatz der Verpflichtung zur Eigenvorsorge durch staatliche Fürsorge",
+"Humanisierung privatwirtschaftlicher Erwerbsverhältnisse"
+],
+"a": 3,
+"t": "V",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 12,
+"q": "Welche Aussage über die Leistungen der gesetzlichen Krankenversicherung ist richtig?",
+"o": [
+"Die von der Krankenkasse zu übernehmenden Regelleistungen sind gesetzlich vorgeschrieben.",
+"Mehrleistungen dürfen die Krankenkassen nur mit Genehmigung des Bundeswirtschaftsministers übernehmen.",
+"Leistungen dürfen nur Versicherten gewährt werden, die länger als sechs Wochen Mitglied sind.",
+"Der Umfang der Leistungen richtet sich nach dem Alter des Versicherten.",
+"Leistungen werden höchstens für die Dauer von 26 Wochen gewährt."
+],
+"a": 1,
+"t": "V",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 13,
+"q": "Welche Aussage zur gesetzlichen Pflegeversicherung ist richtig?",
+"o": [
+"Die Leistungen sind abhängig vom Pflegegrad.",
+"Der Arbeitgeber zahlt 100 Prozent der Beiträge.",
+"Der Arbeitnehmer zahlt 100 Prozent der Beiträge.",
+"Die Agentur für Arbeit ist Träger der Pflegeversicherung.",
+"Alle Arbeitnehmer sind freiwillig versichert."
+],
+"a": 1,
+"t": "V",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 14,
+"q": "Welche Aussage über das Sparbuch ist richtig?",
+"o": [
+"Ein Sparbuch wird erst ab einem Guthaben von 1 000 EUR ausgestellt.",
+"Der Zinssatz liegt immer über der Inflationsrate.",
+"Es dient dem bargeldlosen Zahlungsverkehr.",
+"Sparbücher können an der Börse gehandelt werden.",
+"Die Geldanlage ist risikoarm."
+],
+"a": 5,
+"t": "W",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 15,
+"q": "Jeder Staat benötigt Geld zur Finanzierung seiner Aufgaben. Wie kann die Bundesrepublik Deutschland sich die erforderlichen Einnahmen verschaffen?",
+"o": [
+"Große Vermögenswerte enteignen",
+"Geld drucken",
+"Überschüsse aus den Lebensversicherungen der Bürger verwenden",
+"Leistungen der Krankenkassen kürzen",
+"Staatseigentum verkaufen"
+],
+"a": 5,
+"t": "V",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 16,
+"q": "Was ist das oberste Ziel einer erwerbswirtschaftlich betriebenen Unternehmung?",
+"o": [
+"Erwirtschaften von Gewinn",
+"Produktion von Gütern oder Dienstleistungen",
+"Steigerung des Umsatzes",
+"Sicherung der Arbeitsplätze",
+"Marktgerechte Versorgung der Verbraucher"
+],
+"a": 1,
+"t": "W",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 17,
+"q": "Welchen Vorteil hat die Rechtsform der Einzelunternehmung für den Inhaber eines kleinen Industriebetriebs?",
+"o": [
+"Er bekommt in schlechten Zeiten schneller staatliche Unterstützung als eine Kapitalgesellschaft.",
+"Er haftet für Verbindlichkeiten nur mit dem Geschäftsvermögen.",
+"Er kann schnell entscheiden, ohne sich mit anderen Miteigentümern abstimmen zu müssen.",
+"Er braucht keine Beiträge an die IHK zu entrichten.",
+"Er trägt ein geringeres Risiko als bei einer Kapitalgesellschaft."
+],
+"a": 3,
+"t": "W",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 18,
+"q": "Welche Form eines Preisnachlasses wird mit dem Begriff Skonto bezeichnet?",
+"o": [
+"Preisnachlass bei Abnahme einer größeren Menge",
+"Preisnachlass für langjährige Kunden",
+"Preisnachlass für das vorzeitige Zahlen einer Rechnung innerhalb der Zahlungsfrist",
+"Preisnachlass für die Werbung eines neuen Kunden",
+"Preisnachlass für Großkunden"
+],
+"a": 3,
+"t": "W",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 19,
+"q": "Was bedeutet die Abkürzung AGB?",
+"o": [
+"Allgemein gültige Bedingungen",
+"Allgemeine Geschäftsbedingungen",
+"Anerkannte Geschäftsbedingungen",
+"Aktuelle Geschäftsbedingungen",
+"Alltägliche Geschäftsbedingungen"
+],
+"a": 2,
+"t": "W",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 20,
+"q": "Für Käufe im Internet gelten besondere Widerrufsrechte. Welche Regelung gilt?",
+"o": [
+"Es besteht generell kein Widerrufsrecht.",
+"Es besteht ein Widerrufsrecht innerhalb einer Woche.",
+"Es besteht ein Widerrufsrecht innerhalb von 14 Tagen.",
+"Es besteht ein Widerrufsrecht innerhalb von 21 Tagen.",
+"Es besteht ein Widerrufsrecht innerhalb von 28 Tagen."
+],
+"a": 3,
+"t": "W",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 21,
+"q": "Welche Aussage über den Ratenkreditvertrag ist richtig?",
+"o": [
+"Für einen Ratenkreditvertrag verlangt die Bank keine Sicherheiten.",
+"Die Kreditaufnahme erfolgt durch Überziehung des Girokontos.",
+"Die Laufzeit ist unbefristet.",
+"Die Rückzahlung wird vertraglich vereinbart.",
+"Der effektive Jahreszins ist deutlich höher als beim Überziehungskredit."
+],
+"a": 4,
+"t": "W",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 22,
+"q": "Bei welcher Unternehmung richtet sich der Betriebsstandort in erster Linie nach dem Absatzgebiet?",
+"o": [
+"Fernsehgerätefabrik",
+"Tankstelle",
+"Bekleidungsfabrik",
+"Zigarettenfabrik",
+"Automobilunternehmung"
+],
+"a": 2,
+"t": "W",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 23,
+"q": "Wodurch unterscheiden sich die Rechtsformen der Unternehmen?",
+"o": [
+"Durch die Pflicht, einen Betriebsrat einzurichten",
+"Durch die Fertigungsart der Produkte",
+"Durch die unterschiedlichen Haftungsregelungen",
+"Durch die Wahl des Standorts",
+"Durch die Anzahl der Beschäftigten"
+],
+"a": 3,
+"t": "W",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 24,
+"q": "Ein Existenzgründer muss verschiedene Fragen klären. Welche der fünf Fragen gehört dazu?",
+"o": [
+"Welche Krankenkasse sollen die Mitarbeiter wählen?",
+"Wo soll der Sitz des Unternehmens sein?",
+"In welcher Kammer soll das Unternehmen Mitglied werden?",
+"Soll das Unternehmen in den Deutschen Gewerkschaftsbund (DGB) eintreten?",
+"Welche Steuern sollen bezahlt werden?"
+],
+"a": 2,
+"t": "W",
+"x": "W2019"
+},
+{
+"f": "WiSo",
+"n": 25,
+"q": "Eine Großunternehmung ist mit anderen Unternehmungen weltweit so verbunden, dass man von Muttergesellschaft und Tochtergesellschaften spricht. Wie wird ein solcher Zusammenschluss bezeichnet?",
+"o": [
+"Kartell",
+"Syndikat",
+"Trust",
+"Konzern",
+"Genossenschaft"
+],
+"a": 4,
+"t": "W",
+"x": "W2019"
+}
+],
+"C": []
+}

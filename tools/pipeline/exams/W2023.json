@@ -1,0 +1,1131 @@
+{
+"Q": [
+{
+"f": "PuB",
+"n": 1,
+"q": "Welches Ziel muss nach dem PBefG die Planung des Nahverkehrsangebots durch den Aufgabenträger verfolgen?",
+"o": [
+"Das Nahverkehrsangebot muss ausreichend und umweltverträglich sein.",
+"Kostendeckend und kundenfreundlich",
+"Interkulturell und interaktiv",
+"Nachhaltig und kompetent",
+"Qualitativ und zertifiziert"
+],
+"a": 1,
+"t": "R",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 2,
+"q": "Durch welche Handlung kommt im ÖPNV ein Beförderungsvertrag zustande?",
+"o": [
+"Die Tür öffnen und den Fahrgast einsteigen lassen",
+"Dem Fahrgast einen Fahrschein verkaufen",
+"Auf die Beförderungsbedingungen hinweisen",
+"Personalausweis vorzeigen lassen",
+"Vertrag unterschreiben"
+],
+"a": 1,
+"t": "T",
+"x": "W2023",
+"e": "Der Vertrag entsteht durch schlüssiges Handeln."
+},
+{
+"f": "PuB",
+"n": 3,
+"q": "Nach DSGVO muss die Videoaufzeichnung z. B. an Bahnanlagen mit einem Kamera-Piktogramm angezeigt werden. Welche weiteren Informationen müssen ersichtlich sein?",
+"o": [
+"Komplette Anschrift, DSGVO-Auszug, Kamerastandorte, Speicherdauer",
+"Überwachte Räume, Betriebszeiten, Serverstandort",
+"Datenschutzbeauftragter der Aufsichtsbehörde, Internetadresse, Speicherdauer",
+"Unternehmen inkl. Datenschutzbeauftragtem, berechtigtes Interesse, Zweck und Rechtsgrundlage",
+"Bei DIN-Piktogramm keine weiteren Angaben"
+],
+"a": 4,
+"t": "R",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 4,
+"q": "Gelegenheitsverkehr mit digitalem Kontrollgerät: Wann müssen Sie einen Ausdruck erstellen?",
+"o": [
+"Bei defekter Fahrerkarte, um mit Werkstattkarte weiterzufahren",
+"Schichtende, wenn morgen analog gefahren wird",
+"Schichtbeginn nach analogem Vortag",
+"Wenn die Fahrerkarte defekt ist oder bei Verlust, um einen handschriftlichen Eintrag zu machen",
+"Nur am Schichtende bei defekter Karte"
+],
+"a": 4,
+"t": "Z",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 5,
+"q": "Im Linienverkehr müssen bestimmte Vorschriften mitgeführt werden. In welche ist den Fahrgästen auf Verlangen Einsicht zu gewähren?",
+"o": [
+"Dienstzeit und Dienstlänge",
+"Ruhe- und Wendezeiten",
+"Beförderungsentgelt und Anschlüsse",
+"Vorschriften über EU-Fahrgastrechte",
+"Ausrüstung des Fahrzeugs"
+],
+"a": 4,
+"t": "T",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 6,
+"q": "Welche Aussage zum Fahrauftrag trifft zu?",
+"o": [
+"Im Gelegenheitsverkehr nur bei Auslandsfahrten",
+"Im Linienverkehr ist neben Fahr- und Dienstplan kein zusätzlicher Fahrauftrag erforderlich.",
+"FiF-Azubis müssen namentlich genannt sein",
+"Fahrer füllt ihn bei Kontrollen aus",
+"Ausdruck der verbindlichen Fahrstrecke"
+],
+"a": 2,
+"t": "R",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 7,
+"q": "Sie stehen mit einer Stadtbahn an einer Haltestelle, Abfahrtszeit erreicht, ein geplanter Anschluss steht noch aus. Wie verhalten Sie sich?",
+"o": [
+"Kontakt zur Leitstelle aufnehmen und nach Anweisung handeln",
+"Eigenständig abfahren",
+"Zwei Minuten warten, dann fahren",
+"Eigenständig abfahren wegen Ruhezeiten",
+"Warten und Zeit durch zügiges Fahren aufholen"
+],
+"a": 1,
+"t": "S",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 8,
+"q": "Welche Aussage wird im Sinne der BOKraft/BOStrab als Grundregel bezeichnet?",
+"o": [
+"Sauber und ordentlich erscheinen",
+"Höflich, besonders gegenüber Älteren",
+"Dienstkleidung pflegen",
+"Sorgfalt für Fahrzeuge als Eigentum",
+"Das eingesetzte Personal hat die besondere Sorgfalt anzuwenden, die sich daraus ergibt, dass ihm Personen zur Beförderung anvertraut sind."
+],
+"a": 5,
+"t": "R",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 9,
+"q": "Über die Standortbestimmung des Handys lässt sich ein streckengebundenes Handyticket automatisch beenden, ohne dass der Kunde etwas tun muss. Wie heißt das Vertriebsverfahren?",
+"o": [
+"Check-in",
+"Check-out",
+"Künstliche Intelligenz",
+"Be-in-Verfahren",
+"Be-out-Verfahren"
+],
+"a": 5,
+"t": "T",
+"x": "W2023",
+"e": "Be-out: Das System erkennt das Aussteigen selbst."
+},
+{
+"f": "PuB",
+"n": 10,
+"q": "Zur Erhöhung des Sicherheitsgefühls sind U-Bahn-Zugänge mit blauem Licht beleuchtet. Was bewirkt das?",
+"o": [
+"Warme Atmosphäre",
+"Schalldämpfung",
+"Weniger Taschendiebstähle",
+"Ein Drogenkonsum wird durch das Licht erschwert.",
+"Weniger Rutschgefahr"
+],
+"a": 4,
+"t": "S",
+"x": "W2023",
+"e": "Unter blauem Licht sind Venen schwer zu erkennen."
+},
+{
+"f": "PuB",
+"n": 11,
+"q": "Welcher Faktor hat KEINEN Einfluss auf die Nachfrage im ÖPNV?",
+"o": [
+"Kraftstoffkosten",
+"Niedrige Taktfrequenzen",
+"Servicebereitschaft des Personals",
+"Image des Unternehmens",
+"Gehaltspolitik des Nahverkehrsunternehmens"
+],
+"a": 5,
+"t": "S",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 12,
+"q": "Bei Fahrgastzählungen wird die Anzahl der freifahrtberechtigten Schwerbehinderten gesondert erfasst. Warum?",
+"o": [
+"Für die Bestimmung möglicher Ausgleichszahlungen",
+"Mehr Fördermittel für Mobilitätseingeschränkte",
+"Teilhabe statistisch belegen",
+"Barrierefreie Zugänge planen",
+"Umstellungsphasen beim Schwerbehindertenausweis"
+],
+"a": 1,
+"t": "T",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 13,
+"q": "Das Auskunftssystem zeigt im Verbund eine Verbindung mit ICE. Der Kunde will keinen Zuschlag zahlen. Worauf achten Sie?",
+"o": [
+"Eingabe korrigieren und auf Nahverkehrszüge beschränken",
+"DB-Servicenummer anrufen",
+"Nichts – vom System ermittelt",
+"Im Gang stehen ohne Zuschlag",
+"Distanz ausrechnen"
+],
+"a": 1,
+"t": "T",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 14,
+"q": "„Die Wertmarken zur Monatskarte sind bis zum ersten Werktag des Folgemonats gültig.“ Kalender: 31.3. Do · 1.4. Fr (Karfreitag, Feiertag) · 2.4. Sa · 3.4. So (Ostersonntag) · 4.4. Mo (Ostermontag, Feiertag) · 5.4. Di. Wie lange gilt die März-Wertmarke?",
+"o": [
+"Bis 31. März",
+"Bis 01. April",
+"Bis 03. April",
+"Bis 04. April",
+"Bis 05. April"
+],
+"a": 5,
+"t": "T",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 15,
+"q": "Jahreskarte 2.850 EUR oder Monats-Abo 250 EUR. Warum wählen viele trotzdem das Monats-Abo?",
+"o": [
+"150 EUR günstiger",
+"Nur 11 Monate berechnet",
+"Das Monats-Abo ist innerhalb des Jahres kündbar.",
+"52,14 Wochen Gültigkeit",
+"Verlust wird immer ersetzt"
+],
+"a": 3,
+"t": "T",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 16,
+"q": "Welche Angaben beinhaltet der Jahresabschluss eines Unternehmens?",
+"o": [
+"Bilanz, GuV, Planungsrechnung, Lagebericht",
+"Bilanz, Gewinn- und Verlustrechnung, Anhang, Lagebericht",
+"Bilanz, Wirtschaftsplan, Anhang, Inventar",
+"GuV, Statistik, Lagebericht, HGB",
+"GuV, Anhang, Lagebericht, Kassenbuch"
+],
+"a": 2,
+"t": "K",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 17,
+"q": "Welche Aussage zur Kraftfahrzeugsteuer für KOM mit Verbrennungsmotor ist richtig?",
+"o": [
+"KOM sind befreit, wenn mehr als 50 % der jährlichen Kilometerleistung im Liniennahverkehr gefahren werden.",
+"Befreit bei 100 %",
+"Grundsätzlich befreit",
+"Grundsätzlich nicht befreit",
+"Nur auf besonderen Linien befreit"
+],
+"a": 1,
+"t": "B",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 18,
+"q": "Welche Angabe muss bei der Preiskalkulation eines Sonderverkehrs berücksichtigt werden?",
+"o": [
+"Nur Fixkosten",
+"Nur verbrauchte Kosten",
+"Nächster Ölwechsel",
+"Die Betriebskosten",
+"Aktueller Umsatzsteuersatz"
+],
+"a": 4,
+"t": "K",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 20,
+"q": "Bei Linienfahrten treten Fliehkräfte auf, die zu Unfällen führen können. Welche physikalische Größe beeinflusst die Fliehkraft am meisten?",
+"o": [
+"Erdanziehung",
+"Fahrgeschwindigkeit",
+"Masse des Fahrzeugs",
+"Kurvenradius",
+"Haftbeiwert des Reifens"
+],
+"a": 2,
+"t": "U",
+"x": "W2023",
+"e": "Fliehkraft wächst mit dem Quadrat der Geschwindigkeit."
+},
+{
+"f": "PuB",
+"n": 21,
+"q": "Welche Situation stellt eine Gefährdung im Straßenverkehr dar?",
+"o": [
+"Abblendlicht am Tag",
+"Rückwärtsfahrt mit Sicherungsposten",
+"Falsche Beschilderung",
+"Dauerhaft eingeschaltete Innenbeleuchtung",
+"Abbiegen ohne Anzeigen der Fahrtrichtungsänderung"
+],
+"a": 5,
+"t": "U",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 22,
+"q": "Wie häufig muss eine Unterweisung zur Unfallverhütung bei volljährigen Arbeitnehmern mindestens durchgeführt werden?",
+"o": [
+"Monatlich",
+"Alle drei Monate",
+"Halbjährlich",
+"Jährlich",
+"Alle zwei Jahre"
+],
+"a": 4,
+"t": "U",
+"x": "W2023"
+},
+{
+"f": "PuB",
+"n": 23,
+"q": "Eine Reise wurde mit 12.500 EUR angeboten und auf 11.500 EUR gesenkt. Wie groß ist der Preisnachlass in %?",
+"o": [
+"0,8 %",
+"0,9 %",
+"4,3 %",
+"8,0 %",
+"8,7 %"
+],
+"a": 4,
+"t": "K",
+"x": "W2023",
+"e": "IHK-Lösung: 1.000 von 12.500 = 8,0 %."
+},
+{
+"f": "PuB",
+"n": 24,
+"q": "Umfrage zum Fahrpreis einer Kurzstrecke: 10 Kunden 1,50 · 15 Kunden 1,70 · 25 Kunden 2,00 · 30 Kunden 0,50 EUR. Durchschnittspreis?",
+"o": [
+"1,20 EUR",
+"1,32 EUR",
+"1,43 EUR",
+"1,50 EUR",
+"1,70 EUR"
+],
+"a": 2,
+"t": "K",
+"x": "W2023",
+"e": "(15 + 25,5 + 50 + 15) : 80 = 1,32 EUR (gewichteter Durchschnitt)."
+},
+{
+"f": "PuB",
+"n": 25,
+"q": "Eine Rechnung über 2.364,00 EUR brutto wurde mit 19 % statt 7 % Umsatzsteuer erstellt. Um welchen Betrag reduziert sie sich?",
+"o": [
+"154,65 EUR",
+"165,45 EUR",
+"238,39 EUR",
+"377,45 EUR",
+"449,16 EUR"
+],
+"a": 3,
+"t": "K",
+"x": "W2023",
+"e": "Netto 2.364 : 1,19 = 1.986,55; × 1,07 = 2.125,61 → Differenz 238,39 EUR."
+},
+{
+"f": "PuD",
+"n": 1,
+"q": "Sie möchten mit einem Kollegen einen Dienst tauschen. Was muss die Dienstzuteilung dabei beachten?",
+"o": [
+"Nichts Besonderes",
+"Die Ruhezeiten müssen eingehalten werden.",
+"Gleiche Dienstlänge",
+"Pausenzeiten",
+"Rüstzeiten"
+],
+"a": 2,
+"t": "F",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 2,
+"q": "Elektrobusse (Depotlader) mit 300 km Reichweite: Was müssen Sie bei der Umlaufplanung berücksichtigen?",
+"o": [
+"Nur auf Gefällstrecken einteilen",
+"Nur auf Steigungsstrecken",
+"Höchstgeschwindigkeit",
+"Die Umlauflänge ist zu berücksichtigen.",
+"Aufenthaltszeiten an Endhaltestellen"
+],
+"a": 4,
+"t": "B",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 3,
+"q": "In welcher Reihenfolge sind die Dienste nach Wichtigkeit (absteigend) bestmöglich zusammengestellt?",
+"o": [
+"Ruhezeiten – vollständige Dienstbesetzung – Wirtschaftlichkeit – Wunscherfüllung",
+"Wirtschaftlichkeit – Dienstbesetzung – Wünsche – Ruhezeiten",
+"Wünsche – Ruhezeiten – Dienstbesetzung – Wirtschaftlichkeit",
+"Dienstbesetzung – Wünsche – Wirtschaftlichkeit – Ruhezeiten",
+"Ruhezeiten – Wirtschaftlichkeit – Wünsche – Dienstbesetzung"
+],
+"a": 1,
+"t": "F",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 4,
+"q": "Welche Zeit ist im Linienverkehr die produktivste?",
+"o": [
+"Haltestellenaufenthaltszeit",
+"Anschlusssicherungszeit",
+"Umlaufzeit",
+"Wendezeit",
+"Beförderungszeit"
+],
+"a": 5,
+"t": "F",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 5,
+"q": "Wen müssen Sie bei der Erstellung von Dienstplänen in jedem Fall aktiv beteiligen?",
+"o": [
+"Gewerbeaufsichtsamt",
+"Gewerkschaft",
+"Genehmigungsbehörde",
+"Betriebs- oder Personalrat des Unternehmens",
+"Alle Fahrpersonale"
+],
+"a": 4,
+"t": "F",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 6,
+"q": "Wonach richten sich Art und Größe des einzusetzenden Fahrzeugs?",
+"o": [
+"Personalbedarf und Dienstplan",
+"Fahrgastaufkommen und Streckenverlauf",
+"Straßenbreite und Witterung",
+"Steigungen und Fahrerqualifikation",
+"Netzlänge und Personalreserve"
+],
+"a": 2,
+"t": "F",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 7,
+"q": "Aus welchem Plan sind Ihre dienstfreien Tage ersichtlich?",
+"o": [
+"Ferienplan",
+"Jahresfahrplan",
+"Stellenplan",
+"Turnusplan",
+"Kursplan"
+],
+"a": 4,
+"t": "F",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 8,
+"q": "Welcher Zusammenhang wird in einem grafischen Fahrplan dargestellt?",
+"o": [
+"Weg-Geschwindigkeit",
+"Strecke-Fahrpersonal",
+"Geschwindigkeit-Zeit",
+"Weg-Zeit-Darstellung",
+"Weg-Streckenlängen"
+],
+"a": 4,
+"t": "F",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 9,
+"q": "Wie ermitteln Sie für eine neue innerstädtische Buslinie die Abfahrtszeiten entlang des Linienverlaufs?",
+"o": [
+"Alle 1–2 Minuten eine Haltestelle",
+"Basis sind die durchschnittliche Reisegeschwindigkeit und die Länge der Teilstrecken.",
+"Nur Haltestellenaufenthalte hochrechnen",
+"Höchstgeschwindigkeit beachten",
+"Routenplaner"
+],
+"a": 2,
+"t": "F",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 10,
+"q": "Ihr Dienst als Straßenbahnfahrer beginnt um 07:12 Uhr und endet um 16:14 Uhr. Wie viel Pause muss Ihnen nach ArbZG mindestens gewährt werden?",
+"o": [
+"1 × 30 + 15 min",
+"2 × 30 min",
+"30 min",
+"45 min",
+"45 + 15 min"
+],
+"a": 3,
+"t": "Z",
+"x": "W2023",
+"e": "9 h 2 min Dienst inkl. Pause → Arbeitszeit unter 9 h → 30 min."
+},
+{
+"f": "PuD",
+"n": 11,
+"q": "Wie oft darf die Tagesruhezeit eines KOM-Fahrers zwischen zwei wöchentlichen Ruhezeiten verkürzt werden?",
+"o": [
+"1-mal",
+"2-mal",
+"3-mal",
+"4-mal",
+"5-mal"
+],
+"a": 3,
+"t": "Z",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 12,
+"q": "Durch wen wird die Fahrtüchtigkeit während des Fahrdiensts in erster Linie eingeschätzt?",
+"o": [
+"Durch den Verkehrsteilnehmer selbst",
+"Verkehrsmeister",
+"Arbeitsmediziner",
+"Unternehmer",
+"Betriebsleiter"
+],
+"a": 1,
+"t": "U",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 13,
+"q": "Welche Zuglänge ist im öffentlichen Verkehrsraum gemäß BOStrab maximal zulässig?",
+"o": [
+"45 m",
+"65 m",
+"75 m",
+"85 m",
+"95 m"
+],
+"a": 3,
+"t": "N",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 14,
+"q": "Wie funktioniert eine Federspeicherbremse?",
+"o": [
+"Mit Hilfsmittel wird die Feder zusammengedrückt und die Bremse angelegt",
+"Durch Wegnahme des Hilfsmittels entspannt sich die Feder und die Bremse wird angelegt.",
+"Kolben bewegt sich, Feder wird auseinandergezogen",
+"Hilfsmittel drückt auf Kolben",
+"Feder wird zusammengedrückt und wirkt auf Bremszylinder"
+],
+"a": 2,
+"t": "B",
+"x": "W2023",
+"e": "Sicherheitsprinzip: Fällt die Druckluft weg, bremst die Feder."
+},
+{
+"f": "PuD",
+"n": 15,
+"q": "Vollelektrische Linienbusse müssen während des Betriebs nachladen. Welches System hat den höchsten Wirkungsgrad?",
+"o": [
+"Nachladung per Pantograf an Endhaltestellen",
+"Rekuperation",
+"Induktive Nachladung",
+"Ladesäule während der Anschlusssicherung",
+"Stecker und mobile Dieselgeneratoren"
+],
+"a": 1,
+"t": "B",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 16,
+"q": "Was kennzeichnet „rekuperatives Bremsen“?",
+"o": [
+"ABS greift ein",
+"Neue Bremsbeläge werden eingefahren",
+"Bremsassistent verstärkt die Kraft",
+"Beim Bremsen wird elektrische Energie gewonnen.",
+"Räder rutschen"
+],
+"a": 4,
+"t": "B",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 17,
+"q": "Welche Maßnahme dient der Laufzeitverlängerung der Kohleschleifstücke eines Stromabnehmers?",
+"o": [
+"Leicht gegen die Fahrleitung gedrückt",
+"Fest verbunden",
+"Die Fahrleitung wird zickzackförmig gespannt.",
+"Oft abgesenkt",
+"Mit Kohlenstaub beschichtet"
+],
+"a": 3,
+"t": "N",
+"x": "W2023",
+"e": "So werden die Schleifstücke gleichmäßig über die Breite abgenutzt."
+},
+{
+"f": "PuD",
+"n": 18,
+"q": "Welchen Zweck erfüllen Reversiereinrichtungen in Fahrzeugen?",
+"o": [
+"Schnell anhalten",
+"Bordsteinabstand",
+"Rekuperation",
+"Retarder schonen",
+"Verhindern, dass Fahrgäste in den Türen eingeklemmt werden"
+],
+"a": 5,
+"t": "B",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 19,
+"q": "Welchen Vorteil hat ein Schienenfahrzeugrad mit Radreifen gegenüber einem Monoblockrad?",
+"o": [
+"Es ist im Fahrbetrieb wirtschaftlicher.",
+"Höhere Festigkeit",
+"Wartungsfrei",
+"Verschleißfrei",
+"Schwerer und spurstabiler"
+],
+"a": 1,
+"t": "N",
+"x": "W2023",
+"e": "Nur der abgenutzte Radreifen wird getauscht, nicht das ganze Rad."
+},
+{
+"f": "PuD",
+"n": 20,
+"q": "Welche Einrichtung muss in allen Straßenbahnfahrzeugen zwingend vorhanden sein?",
+"o": [
+"Lichtschranken an allen Türen",
+"Kontaktlose Fahrscheinentwertung",
+"Fahrgastfernsehen",
+"Klimaanlage",
+"Informationseinrichtung zur Durchsage von Informationen oder Störungen"
+],
+"a": 5,
+"t": "N",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 21,
+"q": "Welche Aussage zu Datensystemen ist richtig?",
+"o": [
+"Nur ein Empfänger",
+"Handytickets nur über ITCS",
+"Vernetzte Datenverarbeitungssysteme ermöglichen automatisierte Schnittstellenarbeiten im Verkehrsunternehmen.",
+"Nur ein Sender",
+"Zählsysteme brauchen kleine Türen"
+],
+"a": 3,
+"t": "L",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 22,
+"q": "Welche für den Fahrgast wichtigen Funktionen werden über das ITCS gesteuert?",
+"o": [
+"Fahrzeitabweichungen, Funk, Standort",
+"Infotainment, Linienverlauf, Fahreransagen",
+"DFI-Anzeigen, Haltestellenanzeige/-ansage im Fahrzeug, Linien- und Zielanzeigen",
+"Notruf, Überfallruf, GPS, Besetzungsgrad",
+"Fahrzeitkontrollen, Entwerter, Umleitungen"
+],
+"a": 3,
+"t": "L",
+"x": "W2023"
+},
+{
+"f": "PuD",
+"n": 23,
+"q": "SEV für 3 h: Fahrzeit 17 min je Richtung, Wenden 4 min auf der einen und 5 min auf der anderen Seite, 10-min-Takt. Wie viele Kurse/Umläufe brauchen Sie?",
+"o": [
+"2",
+"3",
+"4",
+"5",
+"6"
+],
+"a": 4,
+"t": "F",
+"x": "W2023",
+"e": "Umlauf 17 + 4 + 17 + 5 = 43 min → aufgerundet 50 min : 10 = 5."
+},
+{
+"f": "PuD",
+"n": 24,
+"q": "Welche Strecke legt ein Fahrzeug in einer Sekunde mehr zurück, wenn es statt 50 km/h mit 54 km/h fährt?",
+"o": [
+"0,11 m",
+"0,60 m",
+"1,11 m",
+"2,22 m",
+"11,11 m"
+],
+"a": 3,
+"t": "K",
+"x": "W2023",
+"e": "Differenz 4 km/h = 4 : 3,6 = 1,11 m/s."
+},
+{
+"f": "PuD",
+"n": 25,
+"q": "Tank 30.000 L Diesel, Lieferfrist 2 Tage, Tagesverbrauch 4.000 L, Mindestbestand 8.000 L. Bei welchem Tankinhalt muss spätestens bestellt werden?",
+"o": [
+"8.000 L",
+"12.000 L",
+"16.000 L",
+"20.000 L",
+"24.000 L"
+],
+"a": 3,
+"t": "K",
+"x": "W2023",
+"e": "Meldebestand = 2 × 4.000 + 8.000 = 16.000 L."
+},
+{
+"f": "WiSo",
+"n": 1,
+"q": "Welches Gesetz regelt Arbeitsbedingungen der Arbeitnehmer?",
+"o": [
+"Jugendschutzgesetz",
+"Einkommensteuergesetz",
+"Arbeitszeitgesetz (ArbZG)",
+"Vermögensbildungsgesetz",
+"Berufsbildungsgesetz"
+],
+"a": 3,
+"t": "A",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 2,
+"q": "Woran werden die unterschiedlichen beruflichen Chancen von Männern und Frauen besonders deutlich?",
+"o": [
+"Männer sind häufiger in Leitungsfunktionen.",
+"Männer erhalten weniger Lohn",
+"Männer scheiden früher aus",
+"Männer erhalten weniger Urlaub",
+"Männer haben schlechtere Aufstiegschancen"
+],
+"a": 1,
+"t": "A",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 3,
+"q": "Welche Gesetze und Verordnungen regeln die duale Berufsausbildung?",
+"o": [
+"Berufsbildungsgesetz, Ausbildungsordnung",
+"JArbSchG, ArbZG",
+"BetrVG, Arbeitsstättenverordnung",
+"JArbSchG, Ausbildungsförderungsgesetz",
+"BUrlG, ArbZG"
+],
+"a": 1,
+"t": "A",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 4,
+"q": "Sie nehmen 10 Tage Resturlaub. Am Montag der zweiten Woche werden Sie für fünf Tage krankgeschrieben. Was gilt nach BUrlG?",
+"o": [
+"Urlaubstage aufgebraucht",
+"Urlaub eine Woche verlängern",
+"10 Tage nur bei Krankenhaus",
+"Ihnen bleiben fünf Urlaubstage erhalten.",
+"Arbeitgeber streicht Entgelt"
+],
+"a": 4,
+"t": "A",
+"x": "W2023",
+"e": "Nachgewiesene Krankheitstage werden nicht auf den Urlaub angerechnet."
+},
+{
+"f": "WiSo",
+"n": 5,
+"q": "Der Arbeitgeber verweigert das Urlaubsentgelt. Welches Gericht ist zuständig?",
+"o": [
+"Arbeitsgericht",
+"Sozialgericht",
+"Amtsgericht",
+"Finanzgericht",
+"Verwaltungsgericht"
+],
+"a": 1,
+"t": "A",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 6,
+"q": "Was versteht man unter Aussperrung?",
+"o": [
+"Aufruf der Gewerkschaft zur Arbeitsniederlegung",
+"Kündigung der gesamten Belegschaft",
+"Kündigung aus Solidarität",
+"Der Ausschluss der Arbeitnehmer von der Arbeit durch den Arbeitgeber",
+"Streikposten am Werkstor"
+],
+"a": 4,
+"t": "A",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 7,
+"q": "Welcher Sachverhalt ist im Betriebsverfassungsgesetz (BetrVG) geregelt?",
+"o": [
+"Die Mitbestimmung des Betriebsrats",
+"Bedingungen für den Arbeitskampf",
+"Abschluss eines Tarifvertrags",
+"Bestandteile des Arbeitsvertrags",
+"Beschäftigung von Jugendlichen"
+],
+"a": 1,
+"t": "A",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 8,
+"q": "Wie alt muss man mindestens sein, um den Betriebsrat wählen zu können?",
+"o": [
+"16 Jahre",
+"19 Jahre",
+"21 Jahre",
+"24 Jahre",
+"25 Jahre"
+],
+"a": 1,
+"t": "A",
+"x": "W2023",
+"e": "Seit 2021 ab 16 Jahren."
+},
+{
+"f": "WiSo",
+"n": 9,
+"q": "Eine Erstausbildung reicht meist nicht für das ganze Arbeitsleben. Welches Konzept soll die Anpassungsfähigkeit sichern?",
+"o": [
+"Lebenslanges Lernen",
+"Hochschulreife als Mindestabschluss",
+"Weiterbildungspflicht für alle",
+"Kostenlose VHS-Kurse",
+"Pflicht zur Fortbildung in allen Berufen"
+],
+"a": 1,
+"t": "A",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 10,
+"q": "Sie wollen nach der Prüfung ein Auslandspraktikum machen. Welches EU-Programm unterstützt Sie?",
+"o": [
+"Erasmus+",
+"Europäischer Sozialfonds",
+"LIFE+",
+"Comenius",
+"Lingua"
+],
+"a": 1,
+"t": "A",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 11,
+"q": "Die Menschen werden immer älter. Durch welche Maßnahme soll die Finanzierung der Rentenversicherung gesichert werden?",
+"o": [
+"Stufenweise Anhebung des Renteneintrittsalters",
+"Senkung der Unternehmenssteuern",
+"Senkung der Gewerbesteuer",
+"Steuerentlastung",
+"Senkung der Beitragsbemessungsgrenze"
+],
+"a": 1,
+"t": "V",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 12,
+"q": "Wer legt die Höhe der Beiträge für die gesetzliche Rentenversicherung fest?",
+"o": [
+"Berufsgenossenschaften",
+"Arbeitgeber und Gewerkschaften",
+"Geschäftsführung der DRV",
+"Bundesagentur für Arbeit",
+"Bundestag"
+],
+"a": 5,
+"t": "V",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 13,
+"q": "Wonach richtet sich die Höhe des Arbeitnehmerbeitrags zur Arbeitslosenversicherung?",
+"o": [
+"Arbeitsentgelt und Familienangehörige",
+"Arbeitsentgelt und Beschäftigungsjahre",
+"Arbeitsentgelt und Risiko",
+"Nach dem Arbeitsentgelt",
+"Nach dem Versicherungsrisiko"
+],
+"a": 4,
+"t": "V",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 14,
+"q": "Bruttoentgelt 2.200 EUR, Steuerfreibetrag 100 EUR monatlich. Was bedeutet das?",
+"o": [
+"Lohnsteuer sinkt um 100 EUR",
+"Brutto steigt um 100 EUR",
+"Das lohnsteuerpflichtige Entgelt vermindert sich monatlich um 100 EUR.",
+"Erstattung 1.200 EUR am Jahresende",
+"SV-Beiträge sinken um 100 EUR"
+],
+"a": 3,
+"t": "V",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 15,
+"q": "Sie wollen Ihren Wohlstand im Alter sichern. Welche Anlageform hat das höchste Risiko?",
+"o": [
+"Aktien",
+"Immobilie für Eigenbedarf",
+"Sparbuch",
+"Lebensversicherung",
+"Betriebliche Altersvorsorge"
+],
+"a": 1,
+"t": "W",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 16,
+"q": "Rechtsformen: Einzelunternehmung, (1) mit OHG und KG, (2) mit GmbH und AG. Welcher Begriff gehört in Feld 2?",
+"o": [
+"Genossenschaften",
+"Personengesellschaften",
+"Kartelle",
+"Kapitalgesellschaften",
+"Verbände"
+],
+"a": 4,
+"t": "W",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 17,
+"q": "Welche Rechtsform ist in Deutschland am häufigsten?",
+"o": [
+"Einzelunternehmung",
+"OHG",
+"AG",
+"KG",
+"eG"
+],
+"a": 1,
+"t": "W",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 18,
+"q": "Was wird als Inflation bezeichnet?",
+"o": [
+"Ständige Steuererhöhungen",
+"Fortschreitender Preisverfall",
+"Fortschreitende Geldentwertung",
+"Hebung des Geldwerts",
+"Steigende Staatsschulden"
+],
+"a": 3,
+"t": "W",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 19,
+"q": "Wie könnte die Arbeitsproduktivität eines Betriebs mit Fließbandfertigung gesteigert werden?",
+"o": [
+"Zweites Fließband",
+"Bandgeschwindigkeit verringern",
+"Schichtarbeit",
+"Die Arbeitsbedingungen (Beleuchtung, Belüftung, Geräuschdämpfung) verbessern",
+"Mehr Mitarbeiter"
+],
+"a": 4,
+"t": "W",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 20,
+"q": "Welches Verhalten verstößt gegen das Gesetz gegen den unlauteren Wettbewerb (UWG)?",
+"o": [
+"Mehr Werbung",
+"Preissenkungen",
+"Neue Märkte",
+"Vertrieb von Produkten unter dem Warenzeichen der Konkurrenz",
+"Preisempfehlung für Markenartikel"
+],
+"a": 4,
+"t": "W",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 21,
+"q": "Welches Rechtsgeschäft muss ein Notar beurkunden?",
+"o": [
+"Pkw-Kauf",
+"Mietvertrag",
+"Arbeitsvertrag",
+"Kauf eines Grundstücks",
+"Ausbildungsvertrag"
+],
+"a": 4,
+"t": "W",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 22,
+"q": "Ein Kunde holt eine bestellte Ware nicht rechtzeitig ab. Welche Vertragsstörung liegt vor?",
+"o": [
+"Schlechtleistung",
+"Zahlungsverzug",
+"Lieferungsverzug",
+"Annahmeverzug",
+"Schuldnerverzug"
+],
+"a": 4,
+"t": "W",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 23,
+"q": "Welchen Nachteil hat ein Automobilhersteller mit automatisierter Serienfertigung?",
+"o": [
+"Hohe Lohnkosten",
+"Viele Arbeitskräfte",
+"Nähe zu Rohstoffen nötig",
+"Nähe zu Verbrauchern nötig",
+"Die kurzfristige Umstellung auf andere Erzeugnisse ist nicht möglich."
+],
+"a": 5,
+"t": "W",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 24,
+"q": "Ein Maschinenhersteller lässt Bauteile in Asien produzieren. Welchen Vorteil verspricht er sich?",
+"o": [
+"Know-how verbreiten",
+"Transportkosten sparen",
+"Weniger Montageschritte",
+"Er kann Produktionskosten senken.",
+"Belegschaft vergrößern"
+],
+"a": 4,
+"t": "W",
+"x": "W2023"
+},
+{
+"f": "WiSo",
+"n": 25,
+"q": "Welches Merkmal trifft für die Marktwirtschaft zu?",
+"o": [
+"Staatliche Lohnfestsetzung",
+"Staatliche Produktionsplanung",
+"Kollektives Eigentum",
+"Privateigentum an den Produktionsmitteln",
+"Vollbeschäftigungsgarantie"
+],
+"a": 4,
+"t": "W",
+"x": "W2023"
+}
+],
+"C": []
+}

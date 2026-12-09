@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import React, { useMemo } from 'react';
-import { Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Card, IconBubble, Muted, ProgressBar, Ring, Row, Screen, SectionTitle, Title, type IconName } from '../../components/ui';
 import { CARDS, FAECHER, QUESTIONS } from '../../data';
@@ -46,6 +46,14 @@ export default function Home() {
 
   const header = (
     <LinearGradient colors={t.heroGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ paddingTop: insets.top + 18, paddingHorizontal: 20, paddingBottom: 52, borderBottomLeftRadius: 32, borderBottomRightRadius: 32 }}>
+      <View style={{ alignItems: 'center', marginBottom: 14 }}>
+        <View style={{ width: 172, height: 44, borderRadius: 8, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 10 }}>
+          <Image
+            source={require('../../../assets/mobiel-logo.png')}
+            style={{ width: 152, height: 35, resizeMode: 'contain' }}
+          />
+        </View>
+      </View>
       <Row style={{ justifyContent: 'space-between' }}>
         <View style={{ flex: 1 }}>
           <Text style={{ color: '#CFEDE4', fontSize: 15, fontWeight: '600' }}>{greeting()} 👋</Text>

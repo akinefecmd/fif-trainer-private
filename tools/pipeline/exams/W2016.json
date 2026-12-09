@@ -1,0 +1,1156 @@
+{
+"Q": [
+{
+"f": "PuB",
+"n": 1,
+"q": "Sie fahren innerhalb einer geschlossenen Ortschaft im Linienverkehr mit einem KOM. Einige Fahrgäste möchten stehen, obwohl noch Sitzplätze frei sind. Wie schnell dürfen Sie im Allgemeinen nach StVO in dieser Situation maximal fahren?",
+"o": [
+"30 km/h",
+"50 km/h",
+"60 km/h",
+"80 km/h",
+"100 km/h"
+],
+"a": 2,
+"t": "R",
+"x": "W2016",
+"e": "Innerorts gilt allgemein 50 km/h."
+},
+{
+"f": "PuB",
+"n": 2,
+"q": "Welche außergewöhnlichen Ereignisse sind durch den Unternehmer bzw. den Betriebsleiter unverzüglich der Genehmigungsbehörde zu melden?",
+"o": [
+"Besonders hohes Fahrgastaufkommen aufgrund von Veranstaltungen",
+"Betriebsvorkommnisse, die öffentliches Aufsehen erregen",
+"Unfälle, bei denen Sachschäden entstanden sind",
+"Weichenstörung in der Abstellanlage",
+"Fundsachen von hohem Wert"
+],
+"a": 2,
+"t": "R",
+"x": "W2016"
+},
+{
+"f": "PuB",
+"n": 3,
+"q": "Welche Beförderungen sind nach der Freistellungsverordnung (FrStllgV) vom Personenbeförderungsgesetz (PBefG) freigestellt?",
+"o": [
+"Beförderung ohne Beförderungsentgelt mit Kraftfahrzeugen durch oder für Kindergartenträger zwischen Wohnung und Kindergarten",
+"Beförderung mit Beförderungsentgelt mit Kraftfahrzeugen durch oder für Kindergartenträger zwischen Wohnung und Kindergarten",
+"Beförderung mit Beförderungsentgelt von Arbeitnehmern durch den Arbeitgeber zwischen Arbeitsstätten desselben Betriebs",
+"Beförderung ohne Beförderungsentgelt von Arbeitnehmern durch den Arbeitgeber zwischen Arbeitsstätten und Wohnsitz",
+"Beförderung mit Beförderungsentgelt mit Kraftfahrzeugen durch oder für Schulträger zum und vom Unterricht"
+],
+"a": 1,
+"t": "R",
+"x": "W2016"
+},
+{
+"f": "PuB",
+"n": 4,
+"q": "An wen richten sich die Beförderungsbedingungen?",
+"o": [
+"Betriebsleiter",
+"Werkstattleiter",
+"Genehmigungsbehörde",
+"Fahrgast",
+"Aufgabenträger"
+],
+"a": 4,
+"t": "R",
+"x": "W2016"
+},
+{
+"f": "PuB",
+"n": 5,
+"q": "Welche Form des Gelegenheitsverkehrs ist gemäß PBefG zulässig?",
+"o": [
+"Verkehr mit Mietomnibussen und Mietwagen",
+"Theaterfahrten",
+"Schülerverkehr",
+"Marktfahrten",
+"Anruflinientaxi"
+],
+"a": 1,
+"t": "R",
+"x": "W2016",
+"e": "§ 46 PBefG: Taxi, Ausflugsfahrten/Ferienziel-Reisen, Mietomnibusse und Mietwagen."
+},
+{
+"f": "PuB",
+"n": 6,
+"q": "Was versteht man unter Tarifpflicht (Beförderungsentgelte) im ÖPNV?",
+"o": [
+"Das Verkehrsunternehmen ist verpflichtet, die Beförderungsentgelte mindestens für ein Jahr einzuhalten.",
+"Das Verkehrsunternehmen ist verpflichtet, Tarife an die Einkommensentwicklung der Bürger anzupassen.",
+"Das Verkehrsunternehmen ist verpflichtet, für die Beförderung in seinem Bediengebiet ein einheitliches und allgemeingültiges Entgelt zu erheben.",
+"Das Verkehrsunternehmen muss das Beförderungsentgelt und die Beförderungsbedingungen nur intern bekannt machen.",
+"Die Kunden sind verpflichtet, für die Beförderung grundsätzlich kein entsprechendes Entgelt zu entrichten."
+],
+"a": 3,
+"t": "T",
+"x": "W2016"
+},
+{
+"f": "PuB",
+"n": 7,
+"q": "Aus Ihrem Dienstplan geht hervor, dass die Beförderungszeit Ihres Dienstes 6,1 h beträgt. Was beschreibt dieser Wert?",
+"o": [
+"Die Zeit von der Ankunft und bis zur Abfahrt an den Endhaltestellen",
+"Die Summe der Fahr- und Leerfahrzeiten",
+"Die Summe aus Fahrzeit und Anschlusssicherungszeit",
+"Die Summe der Fahrzeiten ohne Personenbeförderung",
+"Die Zeit zwischen zwei Pausen"
+],
+"a": 3,
+"t": "F",
+"x": "W2016"
+},
+{
+"f": "PuB",
+"n": 8,
+"q": "Besteht für Fahrgäste im Linienverkehr grundsätzlich Anspruch auf einen Sitzplatz?",
+"o": [
+"Ja, das Fahrpersonal hat dafür zu sorgen.",
+"Ja, aber nur bei Fahrgästen, die über 55 Jahre alt sind.",
+"Ja, wenn die Linienlänge über 3 km beträgt.",
+"Ja, wenn die Linienlänge über 5 km beträgt.",
+"Nein, es besteht kein Anspruch."
+],
+"a": 5,
+"t": "R",
+"x": "W2016"
+},
+{
+"f": "PuB",
+"n": 9,
+"q": "Welche Auswahlantwort enthält sämtliche Angaben eines Fahrplanhefts/Taschenfahrplans?",
+"o": [
+"Abfahrtszeiten, Fahrgastzahlen, Linien, Namen der Haltestellen",
+"Abfahrtszeiten, Fahrgastzahlen, Fahrzeughersteller, Linien",
+"Abfahrtszeiten, Linien, Namen der Haltestellen, Streckenverlauf",
+"Fahrwegbeschaffenheit, Namen der Haltestellen, Streckenverlauf",
+"Fahrgastzahl, Fahrwegbeschaffenheit, Linien, Namen der Haltestellen"
+],
+"a": 3,
+"t": "S",
+"x": "W2016"
+},
+{
+"f": "PuB",
+"n": 10,
+"q": "Welche Bedeutung hat der Begriff „Direktvergabe“ für ein Verkehrsunternehmen?",
+"o": [
+"Kommunale Verkehrsunternehmen können sich an Ausschreibungen nicht direkt beteiligen.",
+"Ein Verkehrsunternehmen kann durch ein kostengünstiges Angebot die Haushaltslage der Kommunen direkt entlasten.",
+"Aufgabenträger können die zu erbringende Verkehrsleistung direkt an ihr Verkehrsunternehmen vergeben.",
+"Die Verkehrsunternehmen werden verpflichtet, ihre Fahrpreise dem Nahverkehrsmarkt in der betreffenden Region direkt anzupassen.",
+"Verkehrsleistungen werden nur direkt an die kommunalen Verkehrsunternehmen vergeben."
+],
+"a": 3,
+"t": "R",
+"x": "W2016",
+"e": "Direktvergabe nach VO (EG) 1370/2007 an einen internen Betreiber."
+},
+{
+"f": "PuB",
+"n": 11,
+"q": "Ein Fahrgast möchte von Punkt A nach Punkt D. Dazu kommen laut Netzplan mehrere Linien mit Umstiegen in Frage. Welches Kriterium brauchen Sie bei Ihrer Auskunft nicht zu berücksichtigen?",
+"o": [
+"Umsteigemöglichkeiten",
+"Umsteigezeiten",
+"Anschlussmöglichkeiten",
+"Gesamtfahrzeit",
+"Wendezeit"
+],
+"a": 5,
+"t": "S",
+"x": "W2016",
+"e": "Die Wendezeit an der Endhaltestelle betrifft den Fahrgast nicht."
+},
+{
+"f": "PuB",
+"n": 12,
+"q": "Welche Aussage zum Begriff Qualitätsmanagement ist richtig?",
+"o": [
+"Das Qualitätsmanagement sorgt dafür, dass der einmal erreichte Standard nicht mehr überschritten wird.",
+"Das Qualitätsmanagement unterstützt die Unternehmensführung. Es regelt Abläufe, legt Zuständigkeiten fest und sorgt dafür, dass Ergebnisse gesichert werden, die zu Verbesserung führen.",
+"Das Qualitätsmanagement beinhaltet ein Verbot der Leistungskürzung im Liniennetz.",
+"Das Qualitätsmanagement ist nur ein SOLL-IST-Vergleich.",
+"Das Qualitätsmanagement ersetzt das Beschwerdemanagement."
+],
+"a": 2,
+"t": "S",
+"x": "W2016"
+},
+{
+"f": "PuB",
+"n": 13,
+"q": "Ein Verkehrsverbund bietet für die Fahrgäste eine Reihe von Vorteilen. Welche treffen zu?",
+"o": [
+"Fahrgäste müssen nicht umsteigen, einheitliches Tarifsystem",
+"Flächentarif und unternehmensübergreifendes Mobilitätsangebot",
+"Einheitliches Tarifsystem, einfaches und unternehmensübergreifendes Mobilitätsangebot",
+"Fahrgäste müssen nicht umsteigen, weil ein Einheitstarif besteht.",
+"Anschlusssicherung ist immer garantiert, einheitlicher Fuhrpark"
+],
+"a": 3,
+"t": "T",
+"x": "W2016"
+},
+{
+"f": "PuB",
+"n": 14,
+"q": "Was ist bei der Preiskalkulation von Gelegenheitsverkehr zu berücksichtigen?",
+"o": [
+"Fahrzeugfixkosten",
+"Mehrwertsteuer",
+"Kosten für Haltestelleneinrichtung",
+"Gewerkschaftsbeitrag",
+"Ordnungswidrigkeitskosten des Fahrpersonals"
+],
+"a": 1,
+"t": "W",
+"x": "W2016"
+},
+{
+"f": "PuB",
+"n": 15,
+"q": "Welche Strategie kann ein Verkehrsunternehmen im Rahmen des Marketing-Mixes beim Fahrscheinverkauf verfolgen?",
+"o": [
+"Preispolitik: „So kostengünstig wie möglich“",
+"Distributionspolitik: „Fernseher und Plakate“",
+"Kommunikationspolitik: „Nur über die Filialen“",
+"Unternehmenspolitik: „Linienfahrten an jeden beliebigen Ort“",
+"Motto: „Öffentliche Förderung nutzen“"
+],
+"a": 1,
+"t": "S",
+"x": "W2016"
+},
+{
+"f": "PuB",
+"n": 16,
+"q": "Welchen Kosten wird das „AdBlue“ zugerechnet?",
+"o": [
+"Den Fixkosten",
+"Den kalkulatorischen Kosten",
+"Den variablen Kosten",
+"Den Allgemeinkosten",
+"Den Werkstattkosten"
+],
+"a": 3,
+"t": "W",
+"x": "W2016",
+"e": "AdBlue-Verbrauch hängt von der Fahrleistung ab."
+},
+{
+"f": "PuB",
+"n": 17,
+"q": "Welche Kosten werden in der Regel von Mitarbeitern im ÖPNV mit beeinflusst?",
+"o": [
+"Die Steuerlast des Unternehmens",
+"Die tarifvertraglichen Lohnkosten",
+"Die Kosten für vermeidbare Abwesenheitszeiten",
+"Die Kosten durch Urlaubstage",
+"Die Kosten für den Winterdienst"
+],
+"a": 3,
+"t": "W",
+"x": "W2016"
+},
+{
+"f": "PuB",
+"n": 18,
+"q": "Wer ist für den sicheren und ordnungsgemäßen Zustand des Fahrzeugs bei der Abfahrt verantwortlich?",
+"o": [
+"Die Werkstatt",
+"Der Fahrzeughalter",
+"Der Betriebsleiter",
+"Der Unternehmer",
+"Der Fahrer"
+],
+"a": 5,
+"t": "B",
+"x": "W2016",
+"e": "§ 23 StVO: Der Fahrzeugführer ist für den vorschriftsmäßigen Zustand verantwortlich."
+},
+{
+"f": "PuB",
+"n": 19,
+"q": "Wodurch kann hauptsächlich eine für den Fahrgast spürbare elektrostatische Aufladung im Fahrzeug entstehen?",
+"o": [
+"Durch Bewegungen zwischen Kleidung und textilbespannten Sitzen",
+"Durch das Bewegen des Scheibenwischers auf der Frontscheibe",
+"Durch das Öffnen von elektrischen Fahrzeugtüren",
+"Durch das Betätigen von kunststoffbeschichteten Schaltern im Fahrzeug",
+"Durch das Einschalten der Fahrzeuginnenbeleuchtung"
+],
+"a": 1,
+"t": "B",
+"x": "W2016"
+},
+{
+"f": "PuB",
+"n": 20,
+"q": "Was gehört nach Unfallverhütungsvorschrift zur persönlichen Schutzausrüstung?",
+"o": [
+"Warndreieck",
+"Erste-Hilfe-Kasten",
+"Warnweste",
+"Feuerlöscher",
+"Windsichere Handlampe"
+],
+"a": 3,
+"t": "U",
+"x": "W2016"
+},
+{
+"f": "PuB",
+"n": 21,
+"q": "Wo besteht gemäß dem Regelwerk zur Unfallverhütung ein Rauchverbot?",
+"o": [
+"In Waschräumen",
+"In Akkumulatorladeräumen",
+"In Sozialräumen",
+"In Räumen, in denen Betriebsversammlungen stattfinden",
+"In Leitstellen"
+],
+"a": 2,
+"t": "U",
+"x": "W2016",
+"e": "Beim Laden von Batterien kann Knallgas entstehen – Explosionsgefahr."
+},
+{
+"f": "PuB",
+"n": 22,
+"q": "Welche Aussage über Sicherheitsbeauftragte nach den allgemeinen Regeln der Unfallverhütung (§ 20 DGUV-Vorschrift 1) ist falsch?",
+"o": [
+"Der Unternehmer hat Sicherheitsbeauftragte in einer bestimmten Anzahl zu bestellen.",
+"Die Sicherheitsbeauftragten machen andere Mitarbeiter auf Unfall- und Gesundheitsgefahren aufmerksam.",
+"Die Sicherheitsbeauftragten unterstützen den Unternehmer bei der Durchführung der Maßnahmen zur Prävention von Berufskrankheiten.",
+"Der Sicherheitsbeauftragte ist ein Ansprechpartner der Versicherten bei Unfällen.",
+"Der Sicherheitsbeauftragte muss dem Betriebsrat in regelmäßigen Abständen einen Sicherheitsbericht vorlegen."
+],
+"a": 5,
+"t": "U",
+"x": "W2016"
+},
+{
+"f": "PuB",
+"n": 23,
+"q": "Bei einer Umfrage, welchen Fahrpreis die Kunden bereit wären für eine Kurzstrecke (maximal 2 km bzw. 5 Haltestellen) zu bezahlen, erhielt man folgende Ergebnisse: 10 Kunden: 1,50 EUR; 15 Kunden: 1,70 EUR; 25 Kunden: 2,00 EUR; 30 Kunden: 0,50 EUR. Welcher Durchschnittspreis (in EUR) ergibt sich hieraus?",
+"o": [
+"1,20 EUR",
+"1,32 EUR",
+"1,43 EUR",
+"1,50 EUR",
+"1,70 EUR"
+],
+"a": 2,
+"t": "K",
+"x": "W2016",
+"e": "(15 + 25,50 + 50 + 15) EUR ÷ 80 Kunden = 1,32 EUR (gewogener Durchschnitt)."
+},
+{
+"f": "PuB",
+"n": 24,
+"q": "Der Bruttolohn eines Mitarbeiters beträgt monatlich 2250 EUR. Zuzüglich werden tarifliche Nebenleistungen von 1100 EUR jährlich bezahlt. Die Lohnnebenkosten betragen 25 %. Wie hoch sind die jährlichen Lohnkosten (in EUR) des Arbeitgebers?",
+"o": [
+"35125 EUR",
+"40200 EUR",
+"42150 EUR",
+"50250 EUR",
+"62127 EUR"
+],
+"a": 1,
+"t": "K",
+"x": "W2016",
+"e": "(2250 × 12 + 1100) × 1,25 = 28100 × 1,25 = 35125 EUR."
+},
+{
+"f": "PuB",
+"n": 25,
+"q": "Ein Bus wird angeschafft und mit folgenden Daten linear abgeschrieben: Anschaffungskosten 360000 EUR, Nutzungsdauer 8 Jahre, jährliche Fahrleistung 150000 km, Nutzungsdauer 300 Tage/Jahr. Mit welchem Buchwert (in EUR) steht der Bus am Ende des 5. Jahres im Anlagevermögen?",
+"o": [
+"45000 EUR",
+"90000 EUR",
+"135000 EUR",
+"180000 EUR",
+"225000 EUR"
+],
+"a": 3,
+"t": "K",
+"x": "W2016",
+"e": "AfA 360000 ÷ 8 = 45000 EUR/Jahr; 360000 − 5 × 45000 = 135000 EUR."
+},
+{
+"f": "PuD",
+"n": 1,
+"q": "Ein Fahrer fährt einen KOM im Linienverkehr mit einem durchschnittlichen Haltestellenabstand von 2 km und einer Linienlänge von 35 km. Seine Arbeitsschicht wird mehrmals nach einer bestimmten Zeit ausschließlich durch Fahrtunterbrechung von 12 Minuten Dauer unterbrochen. Wie lang muss in diesem Fall die Gesamtdauer der anrechenbaren Lenkzeitunterbrechung mindestens sein?",
+"o": [
+"30 Minuten",
+"60 Minuten",
+"1/6 der reinen Lenkzeit",
+"1/4 der reinen Lenkzeit",
+"1/3 der reinen Lenkzeit"
+],
+"a": 3,
+"t": "Z",
+"x": "W2016",
+"e": "Linienverkehr bis 50 km (FPersV): Unterbrechungen von mind. 1/6 der Lenkzeit, wenn Teile unter 15 min (aber mind. 8 min) genutzt werden."
+},
+{
+"f": "PuD",
+"n": 2,
+"q": "Verkehrsplanungsmodelle stellen einen Bezug zwischen dem Verkehrsaufkommen in einem Gebiet und den Einflussgrößen dieser Verkehrsnachfrage her. Welche der aufgeführten Einflussgrößen muss nicht berücksichtigt werden?",
+"o": [
+"Bevölkerungsstruktur",
+"Wirtschaftsstruktur",
+"Energieversorgungsstruktur",
+"Verkehrsinfrastruktur",
+"Stadtgebietsstruktur"
+],
+"a": 3,
+"t": "L",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 3,
+"q": "Wodurch wird das Verhältnis von produktiven und unproduktiven Zeiten im Fahrzeugumlauf ausgedrückt?",
+"o": [
+"Durch die Beförderungskapazität",
+"Durch den Fahrerwirkungsgrad",
+"Durch den Fahrplanwirkungsgrad",
+"Durch den Dienstplanexponenten",
+"Durch die Fahrzeugkapazität"
+],
+"a": 3,
+"t": "F",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 4,
+"q": "Sie sollen einen Buslinienverkehr zwischen Sachsen und Bayern planen. Müssen Sie das PBefG (Personenbeförderungsgesetz) beachten?",
+"o": [
+"Nein, da das PBefG in diesem Fall nur in Sachsen gilt. Für den bayerischen Linienteil ist das BBefG (Bayerisches Beförderungsgesetz) anzuwenden.",
+"Nein, da Ländergrenzen überschreitender Verkehr generell Fernverkehr ist.",
+"Ja, da entgeltlich Personen befördert werden. Bundesländergrenzen spielen keine Rolle.",
+"Ja, da neben Personen hauptsächlich deren Reisegepäck entgeltlich befördert wird.",
+"Ja, da es sich um einen neuen Buslinienverkehr handelt, den auch Schüler gemäß der Freistellungsverordnung (FrStllV) nutzen."
+],
+"a": 3,
+"t": "R",
+"x": "W2016",
+"e": "Das PBefG ist ein Bundesgesetz."
+},
+{
+"f": "PuD",
+"n": 5,
+"q": "Ein Mitarbeiter fährt pro Tag mit seinem Pkw zum Dienst. Die Hin- und Rückfahrt dauert jeweils 45 Minuten. Welche Auswirkung hat das auf die Tageslenkzeit des Mitarbeiters?",
+"o": [
+"Tageslenkzeit verringert sich um 90 Minuten, wenn der Arbeitsweg mehr als 50 km beträgt.",
+"Tageslenkzeit verringert sich um 60 Minuten.",
+"Tageslenkzeit verringert sich um 45 Minuten.",
+"Tageslenkzeit verringert sich um 25 Minuten, wenn der Arbeitsweg weniger als 50 km beträgt.",
+"Es hat keinen Einfluss auf die Tageslenkzeit."
+],
+"a": 5,
+"t": "Z",
+"x": "W2016",
+"e": "Der private Arbeitsweg mit dem eigenen Pkw ist keine Lenkzeit."
+},
+{
+"f": "PuD",
+"n": 6,
+"q": "Die Umlaufzeit t mit Index u bildet die Summe aus den Fahrzeiten t_f in der Hin- und in der Rückrichtung und den Wendezeiten t_w an den beiden Wendehaltestellen. Welche Formel ist richtig?",
+"o": [
+"t_w2 = t_w1 + t_f + t_u",
+"t_w1 = t_w1 + t_w2 + t_u",
+"t_f = t_f + t_w2 + t_u",
+"t_u = 2 · t_f + t_w1 + t_w2",
+"t_w2 = t_w1 + t_w2 + t_f"
+],
+"a": 4,
+"t": "F",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 7,
+"q": "Welche Möglichkeit ist für Sie als Busfahrer zu wählen, um bei namensgleichen Orten den richtigen Weg zu finden?",
+"o": [
+"Ich fahre eine Strecke ab, auch auf die Gefahr hin, einen falschen Ort anzufahren.",
+"Ich richte mich nach dem Vorwegweiser der Bundesstraße.",
+"Über das Ortsregister im Atlas und die dazugehörige Postleitzahl.",
+"Nur über das Ortsregister im Atlas.",
+"Ich orientiere mich mithilfe der Straßenkarte."
+],
+"a": 3,
+"t": "S",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 8,
+"q": "Welcher der genannten Fahrpläne dient den Fahrgästen als Verkaufsangebot?",
+"o": [
+"Taschenfahrplanbuch",
+"Dienstfahrplan",
+"Fahrplanmitteilung",
+"Grafischer Fahrplan",
+"Haltestellenfahrplan"
+],
+"a": 1,
+"t": "F",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 9,
+"q": "Welches Verfahren ist gemäß PBefG vor Baubeginn einer neuen Straßenbahnlinie vorgeschrieben?",
+"o": [
+"Kontroll- und Organisationsverfahren",
+"Durchführungsprüfverfahren",
+"Prozessbeschreibungsverfahren",
+"Baufortschrittgenehmigungsverfahren",
+"Planfeststellungsverfahren"
+],
+"a": 5,
+"t": "R",
+"x": "W2016",
+"e": "§ 28 PBefG."
+},
+{
+"f": "PuD",
+"n": 10,
+"q": "Welche der aufgeführten Zeiten sind nicht im Dienstplan ausgewiesen?",
+"o": [
+"Arbeitsbeginn und -ende, auch außerhalb des Betriebshofs",
+"Einsatzzeiten",
+"Wochenruhezeiten und Verkürzungen",
+"Pausenzeiten",
+"Arbeitszeiten"
+],
+"a": 3,
+"t": "F",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 11,
+"q": "Was beinhaltet der Begriff „Tagesganglinie“ in Bezug auf die Fahrgastnachfrage?",
+"o": [
+"Die Anzahl der von einem Kunden durchgeführten Fahrten an einem Tag",
+"Die in Intervallen durchgeführte Schwerbehindertenerhebung",
+"Die durchschnittliche Umsteigequote der Fahrgäste im Netz",
+"Die Häufigkeitsverteilung des Fahrgastaufkommens über den Betriebstag",
+"Die Auswertung der Fahrgastströme an zentralen Umsteigepunkten"
+],
+"a": 4,
+"t": "F",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 12,
+"q": "Nach welchem Gesichtspunkt ist die Fahrgeschwindigkeit zwischen zwei Haltestellen im Innenstadtbereich einzurichten?",
+"o": [
+"Der Fahrer muss jederzeit in der Lage sein, den Pflichten nach StVO nachzukommen.",
+"Die Fahrgeschwindigkeit richtet sich ausschließlich nach dem Fahrplan.",
+"Die ausgewiesene Höchstgeschwindigkeit (in Innenstädten 30 km/h) darf nicht überschritten werden.",
+"Eine durchschnittliche Mindestgeschwindigkeit von 8 km/h ist einzuhalten.",
+"Die in der Dienstanweisung für den Fahrdienst vorgeschriebene Mindestgeschwindigkeit von 10 km/h ist einzuhalten."
+],
+"a": 1,
+"t": "R",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 13,
+"q": "Sie arbeiten als Personaldisponent. Von welchem Kriterium darf nicht abgewichen werden?",
+"o": [
+"Einhaltung der Ruhezeiten",
+"Wirtschaftlichkeit",
+"Vollständige Dienstbesetzung",
+"Wunscherfüllung der Kollegen",
+"Besetzung aller Fahrzeuge"
+],
+"a": 1,
+"t": "F",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 14,
+"q": "Zu welchem Zweck werden Reversiereinrichtungen in Fahrzeugen des Personenverkehrs eingebaut?",
+"o": [
+"Um schnell anhalten zu können",
+"Um den Abstand zum Bordstein besser einschätzen zu können",
+"Um eine Rekuperation im Fahrzeug durchführen zu können",
+"Um den Retarder am Motor zu schonen",
+"Um zu verhindern, dass sich Fahrgäste in den Türen eingeklemmt werden"
+],
+"a": 5,
+"t": "B",
+"x": "W2016",
+"e": "Die Reversiereinrichtung öffnet die Tür wieder, wenn sie beim Schließen auf ein Hindernis trifft."
+},
+{
+"f": "PuD",
+"n": 15,
+"q": "Welche der aufgeführten Zeiten ist die produktivste Zeit bei der Planung von Fahrzeug- und Personaleinsatz?",
+"o": [
+"Haltestellenaufenthaltszeit",
+"Anschlusssicherungszeit",
+"Umlaufzeit",
+"Wendezeit",
+"Beförderungszeit"
+],
+"a": 5,
+"t": "F",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 16,
+"q": "Welches Verhältnis gibt der Dienstplanwirkungsgrad an?",
+"o": [
+"Arbeitszeit zur Urlaubszeit",
+"Fahrzeugumlaufzeit zur Dienstplanzeit",
+"Dienstplanzeit zur Lohnstunden",
+"Dienstplanzeit zur Fehlzeit",
+"Beförderungszeit zur Dienstplanzeit"
+],
+"a": 2,
+"t": "F",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 17,
+"q": "In welchem Fall muss der Fahrer seine Fahrt unterbrechen und darf sie nicht fortsetzen?",
+"o": [
+"Wenn die Funktion der Bremseinrichtung nicht mehr gegeben ist",
+"Wenn eine Tür nicht mehr funktionsfähig ist",
+"Wenn eine Entwertung der Fahrscheine nicht mehr möglich ist",
+"Wenn das Fahrzeug voll besetzt ist",
+"Wenn die Funkanlage defekt ist"
+],
+"a": 1,
+"t": "B",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 18,
+"q": "Welche Aussage ist richtig?",
+"o": [
+"Mit einem ITCS/RBL können alle Anschlüsse gehalten werden.",
+"Ein ITCS/RBL dient unter anderem zur Qualitätssicherung.",
+"Mit Datenverarbeitungs-Systemen lassen sich alle Pünktlichkeitsprobleme lösen.",
+"Unkonstante Fahrzeiten mit großer Streuung werden mit einem ITCS/RBL stabiler und die Streuung verringert.",
+"Je länger die vorgeplanten Anschlusssicherungszeiten, umso größer sind die Streuungsbreiten der Fahrprofile."
+],
+"a": 2,
+"t": "L",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 19,
+"q": "Auf Ihren Linien wurden an unterschiedlichen Haltestellen dynamische Fahrgastinformationseinrichtungen installiert. Dort wird die aktuelle Ankunftszeit den Fahrgästen mitgeteilt. Über welches technische Verfahren wird vom Fahrzeug die Ankunftszeit übermittelt?",
+"o": [
+"Uhr im IBIS-Gerät",
+"Öffnungsintervalle an Türen",
+"Physikalische Ortungssysteme",
+"Geschwindigkeitsanzeige im Fahrzeug",
+"Datenfunk"
+],
+"a": 5,
+"t": "L",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 20,
+"q": "Sie wollen in Ihrem Unternehmen für die Dienstzuteilung einen sogenannten „Wunschdienstplan/Flexplan“ einführen. Welche Funktionalität muss dazu Ihr Personaldispositionssystem besitzen?",
+"o": [
+"Alle Wünsche müssen erfüllt werden.",
+"Zugang ausschließlich über „Smart-Phone“ möglich.",
+"Bei Nichterfüllung des Wunsches muss eine Alternative im gleichen Zeitfenster angeboten werden.",
+"Jeder teilnehmende Mitarbeiter muss einen persönlichen Zugang zum System haben.",
+"Familienangehörige müssen mit gesonderten Systemzugängen ausgestattet werden."
+],
+"a": 4,
+"t": "F",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 21,
+"q": "Welche für den Fahrgast sichtbaren Funktionen werden über ein Intermodal-Traffic-Control-System (ITCS) gesteuert?",
+"o": [
+"Fahrzeitabweichungen, Funkverbindung, Standortbestimmung",
+"Steuerung des Infotainments, Linienverlauf, Ansagen durch den Fahrer",
+"Dynamische Fahrgastinformation-Anzeigen (DFI), Haltestellenanzeige-Ansage im Fahrzeug, Linien- und Zielanzeigen",
+"Notruf, Überfallruf, GPS-Ortung, Besetzungsgrad",
+"Fahrzeitkontrollen, Entwerterkontrolle, operative Umleitungen"
+],
+"a": 3,
+"t": "L",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 22,
+"q": "Welcher Fahrschein-Vertriebsweg führt langfristig zur Kostensenkung in ÖPNV-Unternehmen?",
+"o": [
+"Verkauf durch den Fahrer",
+"Fahrkartenautomat in Fahrzeugen",
+"Fahrkartenautomat an Haltestellen",
+"Handyticket",
+"Verkauf im Kundencenter"
+],
+"a": 4,
+"t": "T",
+"x": "W2016"
+},
+{
+"f": "PuD",
+"n": 23,
+"q": "Wie groß ist der Nutzungsgrad eines Fahrzeugs (in %), wenn die reine Fahrzeit 5 h 24 min und die Gesamtarbeitszeit 8 h 30 min beträgt?",
+"o": [
+"35,4 %",
+"36,2 %",
+"54,7 %",
+"60,8 %",
+"63,5 %"
+],
+"a": 5,
+"t": "K",
+"x": "W2016",
+"e": "324 min ÷ 510 min = 63,5 %."
+},
+{
+"f": "PuD",
+"n": 24,
+"q": "Es soll eine Sonderlinie gefahren werden. Die Fahrzeit in eine Richtung beträgt 50 Minuten, die Wendezeit beträgt an jeder Endhaltestelle 10 Minuten. Wie viele Fahrzeuge müssen eingesetzt werden, um einen 20-Minuten-Takt sicherzustellen?",
+"o": [
+"2 Fahrzeuge",
+"3 Fahrzeuge",
+"4 Fahrzeuge",
+"5 Fahrzeuge",
+"6 Fahrzeuge"
+],
+"a": 5,
+"t": "K",
+"x": "W2016",
+"e": "Umlaufzeit 2 × 50 + 2 × 10 = 120 min; 120 ÷ 20 = 6 Fahrzeuge."
+},
+{
+"f": "PuD",
+"n": 25,
+"q": "Sie haben 3000 Personen nach einem Veranstaltungsende mit Straßenbahnen (Kapazität 200 Fahrgäste pro Fahrzeug) zu befördern. Wie viele Fahrzeuge müssen Sie bei 90 % Auslastung einsetzen, wenn jedes Fahrzeug nur einmal fahren kann?",
+"o": [
+"13 Fahrzeuge",
+"14 Fahrzeuge",
+"15 Fahrzeuge",
+"16 Fahrzeuge",
+"17 Fahrzeuge"
+],
+"a": 5,
+"t": "K",
+"x": "W2016",
+"e": "200 × 90 % = 180 Fahrgäste; 3000 ÷ 180 = 16,7 → 17 Fahrzeuge."
+},
+{
+"f": "WiSo",
+"n": 1,
+"q": "In welchem der genannten Fälle gilt das Berufsbildungsgesetz (BBiG)?",
+"o": [
+"Herr Müller wird zum Werkzeugmechaniker umgeschult.",
+"Frau Hader studiert nach dem Abitur Wirtschaftswissenschaften.",
+"Frau Fischer besucht die Berufsfachschule, um elektronische Assistentin zu werden.",
+"Herr Meier beginnt den Vorbereitungsdienst für die Polizeilaufbahn.",
+"Frau Meißner besucht einen Spanischkurs an der Volkshochschule."
+],
+"a": 1,
+"t": "A",
+"x": "W2016",
+"e": "Das BBiG regelt Ausbildung, Fortbildung und Umschulung."
+},
+{
+"f": "WiSo",
+"n": 2,
+"q": "Welche Aussage zur Personalakte im Betrieb ist richtig?",
+"o": [
+"Eine Personalakte darf nur in Papierform, aber nicht digital geführt werden.",
+"Mitglieder des Betriebsrats dürfen alle Personalakten jederzeit einsehen.",
+"Die Personalakte muss dem Arbeitnehmer nach dem Ende des Arbeitsverhältnisses ausgehändigt werden.",
+"Der Arbeitnehmer hat das Recht, eigene Erklärungen zum Inhalt in die Akte aufnehmen zu lassen.",
+"Die Personalakte darf nur vom Arbeitgeber eingesehen werden."
+],
+"a": 4,
+"t": "A",
+"x": "W2016",
+"e": "§ 83 BetrVG."
+},
+{
+"f": "WiSo",
+"n": 3,
+"q": "Welche Aussage über die fristlose Kündigung ist richtig?",
+"o": [
+"Die fristlose Kündigung eines Auszubildenden ist nicht möglich.",
+"Betriebsräten kann nicht fristlos gekündigt werden.",
+"Die fristlose Kündigung leitender Angestellter ist nur mit Zustimmung des Betriebsrats möglich.",
+"Die fristlose Kündigung kann nur innerhalb von zwei Wochen erfolgen, nachdem der Arbeitgeber den Kündigungsgrund erfahren hat.",
+"Die fristlose Kündigung eines Jugend- und Auszubildendenvertreters ist nicht möglich."
+],
+"a": 4,
+"t": "A",
+"x": "W2016",
+"e": "§ 626 Abs. 2 BGB."
+},
+{
+"f": "WiSo",
+"n": 4,
+"q": "Zwei Wochen vor Ende seines Arbeitsverhältnisses erkrankt ein Arbeitnehmer und ist sechs Wochen arbeitsunfähig. Wie lange muss der Arbeitgeber das Arbeitsentgelt fortzahlen?",
+"o": [
+"Bis zum Ende der Arbeitsunfähigkeit",
+"Zehn Wochen",
+"Sechs Wochen",
+"Bis zum Ende des Arbeitsverhältnisses, also zwei Wochen",
+"Eine Pflicht zur Fortzahlung des Arbeitsentgelts besteht nicht, weil das Arbeitsverhältnis gekündigt ist"
+],
+"a": 4,
+"t": "A",
+"x": "W2016",
+"e": "Die Entgeltfortzahlung endet grundsätzlich mit dem Arbeitsverhältnis."
+},
+{
+"f": "WiSo",
+"n": 5,
+"q": "In welchem Fall ist die Zuordnung von Streitfall und Gericht korrekt?",
+"o": [
+"Das Sozialgericht entscheidet über die Rechtmäßigkeit einer Kündigung wegen Verletzung der Sozialauswahl.",
+"Das Finanzgericht entscheidet bei Streitigkeiten zwischen einem Arbeitnehmer und einem Arbeitgeber über die Höhe des Arbeitsentgelts.",
+"Das Verwaltungsgericht entscheidet über den Streit eines öffentlichen Arbeitgebers mit einem Arbeitnehmer wegen der Verweigerung einer Leistungsprämie.",
+"Das Arbeitsgericht entscheidet über die Rechtmäßigkeit einer Sperre des Arbeitslosengelds I (ALG I).",
+"Das Arbeitsgericht entscheidet bei Streit zwischen Arbeitgeber und Arbeitnehmer wegen der Zahlung von Überstundenzuschlägen."
+],
+"a": 5,
+"t": "A",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 6,
+"q": "Frau Müller tritt in die Gewerkschaft ein. Welcher Vorteil ergibt sich dadurch für sie?",
+"o": [
+"Sie erhält ein höheres Gehalt als ihre nicht organisierten Kolleginnen.",
+"Sie hat Anspruch auf gewerkschaftlichen Rechtsschutz bei einem Arbeitsgerichtsverfahren.",
+"Sie darf bei einer Tarifauseinandersetzung nicht ausgesperrt werden.",
+"Sie hat Anspruch auf fünf Tage Bildungsurlaub.",
+"Sie darf an den Bildungsmaßnahmen sämtlicher Gewerkschaften teilnehmen."
+],
+"a": 2,
+"t": "A",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 7,
+"q": "Was bedeutet der Begriff Tarifautonomie?",
+"o": [
+"Das Recht der Arbeitgeber, übertarifliche Löhne zu zahlen",
+"Das Recht der Gewerkschaften, einen Streik auszurufen",
+"Das Recht des Arbeitgebers, den Urlaub zu verweigern",
+"Das Recht der Gewerkschaften, die Rente ab 63 Jahren zu fordern",
+"Das Recht der Tarifvertragsparteien, unabhängig vom Staat Tarifverträge auszuhandeln"
+],
+"a": 5,
+"t": "A",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 8,
+"q": "Welche Aussage über Tarifverträge ist richtig?",
+"o": [
+"Tarifverträge können zwischen einem Betriebsrat und einem Arbeitgeberverband abgeschlossen werden.",
+"Tarifverträge zwischen Gewerkschaften und einzelnen Unternehmen sind grundsätzlich verboten.",
+"Tarifverträge können zwischen der Agentur für Arbeit und einem Arbeitgeberverband abgeschlossen werden.",
+"Flächentarifverträge bedürfen der Zustimmung des Bundeswirtschaftsministeriums.",
+"Tarifverträge können zwischen einer Gewerkschaft und einem Arbeitgeberverband abgeschlossen werden."
+],
+"a": 5,
+"t": "A",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 9,
+"q": "Wovon ist die Anzahl der Mitglieder des Betriebsrats in einem Unternehmen abhängig?",
+"o": [
+"Von der Anzahl der wahlberechtigten Arbeitnehmer im Unternehmen",
+"Von der Anzahl der gewerkschaftlich organisierten Mitarbeiter im Unternehmen",
+"Von der Anzahl der Betriebsstandorte",
+"Von der Anzahl aller Beschäftigten im Unternehmen",
+"Von der Anzahl aller unbefristet Beschäftigten im Unternehmen"
+],
+"a": 1,
+"t": "A",
+"x": "W2016",
+"e": "§ 9 BetrVG."
+},
+{
+"f": "WiSo",
+"n": 10,
+"q": "In welchem Fall handelt es sich um eine Maßnahme der beruflichen Fortbildung?",
+"o": [
+"Fahrsicherheitstraining für Auszubildende",
+"Lehrgang für Industriemechaniker/-innen zu Normänderungen",
+"CAD-Lehrgang für Auszubildende in einer überbetrieblichen Ausbildungsstätte",
+"Seminar für neu gewählte Betriebsräte",
+"Englischkurs zum Erwerb des mittleren Bildungsabschlusses"
+],
+"a": 2,
+"t": "A",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 11,
+"q": "Eine deutsche Brauerei möchte ihre Produkte auch in den Niederlanden anbieten. Darf die Brauerei dies tun?",
+"o": [
+"Nein, dies ist aus steuerlichen Gründen nicht möglich.",
+"Ja, sie muss dann aber eine Zweigniederlassung in den Niederlanden eröffnen.",
+"Ja, aber sie muss zuerst eine Genehmigung der IHK beantragen.",
+"Ja, der freie Waren- und Dienstleistungsverkehr in der EU macht das möglich.",
+"Ja, sie muss aber nachweisen, dass sie ausschließlich niederländische Mitarbeiter beschäftigt."
+],
+"a": 4,
+"t": "W",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 12,
+"q": "Welche Aussage über die gesetzliche Rentenversicherung ist richtig?",
+"o": [
+"Altersrente kann ohne Rentenminderung vorzeitig in Anspruch genommen werden.",
+"In der gesetzlichen Rentenversicherung gibt es keine allgemeine Wartezeit.",
+"Das Renteneintrittsalter wird stufenweise angehoben.",
+"Die Ausgaben der Rentenversicherung werden allein durch die Beiträge finanziert.",
+"Familienmitglieder sind in der Rentenversicherung beitragsfrei versichert."
+],
+"a": 3,
+"t": "V",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 13,
+"q": "In welchem Fall ist die genannte Person in der gesetzlichen Unfallversicherung nicht versichert?",
+"o": [
+"Der fünfjährige Klaus fällt im Kindergarten vom Stuhl und bricht sich den Arm.",
+"Die 14-jährige Ilse fällt in der Schule die Treppe herunter und bricht sich ein Bein.",
+"Herr Müller rettet einen Autofahrer aus dem im Straßengraben liegenden Auto und zieht sich dabei erhebliche Schnittverletzungen zu.",
+"Der Polier Herr Schulz stürzt auf der Baustelle und bricht sich den Knöchel.",
+"Frau Maier putzt die Fenster ihrer Wohnung. Dabei fällt sie von der Leiter und bricht sich ein Bein."
+],
+"a": 5,
+"t": "V",
+"x": "W2016",
+"e": "Hausarbeit im eigenen Haushalt ist nicht gesetzlich unfallversichert."
+},
+{
+"f": "WiSo",
+"n": 14,
+"q": "Welche Voraussetzung muss ein Arbeitsloser unter anderem erfüllen, um Arbeitslosengeld I (ALG I) zu erhalten?",
+"o": [
+"Er muss bedürftig sein.",
+"Er muss das 21. Lebensjahr vollendet haben.",
+"Er darf nicht älter als 63 Jahre sein.",
+"Er darf im letzten Jahr vor der Arbeitslosigkeit monatlich nicht mehr als 3500,– EUR verdient haben.",
+"Er muss in den letzten zwei Jahren mindestens 12 Monate versicherungspflichtig beschäftigt gewesen sein."
+],
+"a": 5,
+"t": "V",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 15,
+"q": "Zur Finanzierung seiner Aufgaben benötigt der Staat Geld. Welche der genannten Möglichkeiten hat die Bundesrepublik Deutschland, um sich die erforderlichen Einnahmen zu verschaffen?",
+"o": [
+"Große Vermögenswerte enteignen",
+"Geld drucken",
+"Überschüsse aus den Lebensversicherungen der Bürger verwenden",
+"Neuverschuldung senken",
+"Staatseigentum verkaufen"
+],
+"a": 5,
+"t": "V",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 16,
+"q": "Was ist unter Logistik im Unternehmen zu verstehen?",
+"o": [
+"Die Präsentation von Waren im Verkauf",
+"Die Beratung beim Verkauf von Waren",
+"Die Personalplanung und die Einstellung von Personal",
+"Die Abwicklung von Materialflüssen von der Bestellung bis zur Versendung",
+"Die Überwachung der Produktion"
+],
+"a": 4,
+"t": "W",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 17,
+"q": "In welcher Auswahlantwort ist der Betrieb dem Wirtschaftsbereich richtig zugeordnet?",
+"o": [
+"Großbäckerei → Grundstoffindustrie",
+"Maschinenfabrik → Konsumgüterindustrie",
+"Möbelfabrik → Investitionsgüterindustrie",
+"Salzbergwerk → Urproduktion",
+"Tiefbauunternehmen → Konsumgüterindustrie"
+],
+"a": 4,
+"t": "W",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 18,
+"q": "In welchem Fall ist die genannte Person Besitzer und Eigentümer zugleich?",
+"o": [
+"Eine Auszubildende leiht eine DVD aus.",
+"Ein Landwirt pachtet das Nachbargrundstück.",
+"Ein Unternehmen least für seine Mitarbeiter Pkws.",
+"Ein Unternehmer kauft für seinen Betrieb eine neue Maschine.",
+"Ein Unternehmen mietet eine Produktionshalle."
+],
+"a": 4,
+"t": "W",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 19,
+"q": "Welcher Altersabschnitt umfasst die gesamte Zeit der „beschränkten Geschäftsfähigkeit“?",
+"o": [
+"Unter 7 Jahre",
+"Unter 14 Jahre",
+"7 bis unter 14 Jahre",
+"7 bis unter 18 Jahre",
+"14 bis unter 18 Jahre"
+],
+"a": 4,
+"t": "W",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 20,
+"q": "Welches Rechtsgeschäft kann eine 17-Jährige ohne Zustimmung ihrer gesetzlichen Vertreter rechtswirksam vornehmen?",
+"o": [
+"Ratenkauf einer Stereoanlage",
+"Abschluss eines Mietvertrags",
+"Abschluss eines Berufsausbildungsvertrags",
+"Annahme eines Laptops als Geschenk",
+"Aufnahme eines Darlehens"
+],
+"a": 4,
+"t": "W",
+"x": "W2016",
+"e": "Ein Geschenk ist lediglich rechtlich vorteilhaft (§ 107 BGB)."
+},
+{
+"f": "WiSo",
+"n": 21,
+"q": "Welches Ziel hat die Preisangabenverordnung (PAngV)?",
+"o": [
+"Information und Schutz der Verbraucher",
+"Schutz des Anbieters",
+"Senkung der Preise",
+"Stabilität der Preise",
+"Information und Schutz des Lieferanten"
+],
+"a": 1,
+"t": "W",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 22,
+"q": "Warum fördert der Staat Existenzgründungen?",
+"o": [
+"Um den Wettbewerb zu schwächen",
+"Um Arbeitsplätze zu schaffen",
+"Um den Krankenkassen mehr Mitglieder zu verschaffen",
+"Um die Konjunktur zu dämpfen",
+"Um das Kapital in Arbeitnehmerhänden zu vergrößern"
+],
+"a": 2,
+"t": "W",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 23,
+"q": "Zusammen mit einem Bekannten bringen Sie ein Gründungskapital von 10000,– EUR auf und wollen damit gemeinsam einen Pizza-Lieferservice gründen und führen. Welche der genannten Rechtsformen kommt infrage?",
+"o": [
+"Einzelunternehmen",
+"Gesellschaft bürgerlichen Rechts (GbR)",
+"Kommanditgesellschaft (KG)",
+"Gesellschaft mit beschränkter Haftung (GmbH)",
+"Aktiengesellschaft (AG)"
+],
+"a": 2,
+"t": "W",
+"x": "W2016",
+"e": "Zwei Gründer, beide in der Geschäftsführung, Kapital unter dem GmbH-Mindeststammkapital."
+},
+{
+"f": "WiSo",
+"n": 24,
+"q": "In welchem Fall sind fixe Kosten genannt?",
+"o": [
+"Energiekosten für die Produktion",
+"Fertigungslöhne",
+"Kosten für den Toner des Druckers",
+"Kosten für Fertigungsmaterial",
+"Flatrate für das Firmenhandy"
+],
+"a": 5,
+"t": "W",
+"x": "W2016"
+},
+{
+"f": "WiSo",
+"n": 25,
+"q": "Welche Aussage über die freie Marktwirtschaft ist richtig?",
+"o": [
+"Der Staat bestimmt die Höhe aller Arbeitsentgelte.",
+"Der Staat sorgt für einen freien Wettbewerb.",
+"Der Staat legt Höchstpreise fest.",
+"Der Staat sorgt für kostenlose Krankenbehandlung.",
+"Der Staat erlaubt kein Privateigentum."
+],
+"a": 2,
+"t": "W",
+"x": "W2016"
+}
+],
+"C": []
+}

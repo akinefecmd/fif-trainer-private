@@ -217,6 +217,7 @@ export function Input({
   multiline,
   lines = 4,
   editable = true,
+  secure = false,
 }: {
   value: string;
   onChange: (s: string) => void;
@@ -224,6 +225,7 @@ export function Input({
   multiline?: boolean;
   lines?: number;
   editable?: boolean;
+  secure?: boolean;
 }) {
   const t = useTheme();
   return (
@@ -234,6 +236,9 @@ export function Input({
       placeholderTextColor={t.muted}
       multiline={multiline}
       editable={editable}
+      secureTextEntry={secure}
+      autoCapitalize="none"
+      autoCorrect={false}
       style={{
         backgroundColor: t.cardAlt,
         borderRadius: 14,

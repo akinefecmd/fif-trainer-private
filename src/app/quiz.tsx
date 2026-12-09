@@ -11,7 +11,7 @@ import { useProgress, type Session } from '../lib/progress';
 import { filterQuestions, pickSmart, shuffle, wrongQuestions } from '../lib/select';
 import { FACH, THEMEN, examLabel, ihkNote, useTheme } from '../lib/theme';
 
-type Params = { mode?: string; f?: string; t?: string; x?: string; n?: string; ordered?: string; ids?: string; lj?: string; testId?: string; title?: string };
+type Params = { mode?: string; f?: string; t?: string; x?: string; n?: string; ordered?: string; ids?: string; lj?: string; testId?: string; title?: string; testPassword?: string };
 type SendState = 'idle' | 'sending' | 'sent' | 'error';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -108,7 +108,7 @@ export default function Quiz() {
       setSendState('sending');
       call(account.server, `/api/tests/${params.testId}/result`, {
         token: account.token,
-        body: { r, secs: finalSecs, wrong: list.filter((qq, i) => answers[i] !== qq.a).map((qq) => qq.id) },
+        body: { r, secs: finalSecs, testPassword: params.testPassword, wrong: list.filter((qq, i) => answers[i] !== qq.a).map((qq) => qq.id) },
       })
         .then(() => setSendState('sent'))
         .catch(() => setSendState('error'));

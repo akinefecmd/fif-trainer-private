@@ -1,0 +1,1149 @@
+{
+"Q": [
+{
+"f": "PuB",
+"n": 1,
+"q": "Welches Merkmal hat der Linienverkehr nach dem PBefG?",
+"o": [
+"Linien haben einen Anfangs- und Endpunkt.",
+"Linien haben Zwischenhaltestellen.",
+"Linienverkehre müssen immer auf befestigten Straßen/Wegen erfolgen.",
+"Linienfahrzeuge tragen im Betrieb die Liniennummer.",
+"Linienverkehre müssen nach einem Fahrplan erfolgen."
+],
+"a": 1,
+"t": "R",
+"x": "S2016",
+"e": "§ 42 PBefG: regelmäßige Verkehrsverbindung zwischen bestimmten Ausgangs- und Endpunkten."
+},
+{
+"f": "PuB",
+"n": 2,
+"q": "Sie nähern sich auf öffentlicher Straße einem Bahnübergang mit Andreaskreuz. Welche Aussage ist richtig?",
+"o": [
+"Schienenfahrzeuge haben immer Vorrang.",
+"Fahrzeugführer dürfen an Bahnübergängen Kraftfahrzeuge überholen.",
+"Fahrzeuge müssen hinter dem Andreaskreuz warten, wenn sich ein Schienenfahrzeug nähert.",
+"Fahrzeuge müssen vor dem Andreaskreuz warten, auch wenn das Blinklicht oder Lichtzeichen dunkel ist.",
+"Fußgänger dürfen an beliebiger Stelle vor dem Bahnübergang warten, sobald die Schranken senken."
+],
+"a": 1,
+"t": "R",
+"x": "S2016",
+"e": "§ 19 StVO."
+},
+{
+"f": "PuB",
+"n": 3,
+"q": "Eine Fachkraft im Fahrbetrieb hat um 23 Uhr einen Alkoholgehalt von 1,08 ‰ im Blut. Pro Stunde werden 0,12 ‰ abgebaut. Wann darf diese Person den Fahrdienst frühestens aufnehmen, wenn der Alkoholabbau um eine Stunde verzögert beginnt?",
+"o": [
+"Um 8:00 Uhr des Folgetags",
+"Um 8:30 Uhr des Folgetags",
+"Um 9:00 Uhr des Folgetags",
+"Um 9:30 Uhr des Folgetags",
+"Um 10:00 Uhr des Folgetags"
+],
+"a": 3,
+"t": "K",
+"x": "S2016",
+"e": "1,08 ÷ 0,12 = 9 h Abbau + 1 h Verzögerung = 10 h → 9:00 Uhr."
+},
+{
+"f": "PuB",
+"n": 4,
+"q": "Welche Betriebe fallen nicht unter die Verordnung über den Betrieb von Kraftfahrunternehmen im Personenverkehr (BOKraft)?",
+"o": [
+"Betriebe mit Taxis und Mietwagen",
+"Betriebe mit Standardlinienbussen",
+"Betriebe mit Oberleitungsbussen",
+"Betriebe mit Doppelgelenkbussen",
+"Betriebe mit U- und Straßenbahnen"
+],
+"a": 5,
+"t": "R",
+"x": "S2016",
+"e": "Für Straßen- und U-Bahnen gilt die BOStrab."
+},
+{
+"f": "PuB",
+"n": 5,
+"q": "Durch die Nutzung des öffentlichen Nahverkehrs kommt ein Beförderungsvertrag zwischen dem Kunden und dem Leistungserbringer zustande. Welche Institution muss den Änderungen von Beförderungsentgelten im ÖPNV zustimmen?",
+"o": [
+"Genehmigungsbehörde",
+"Deutscher Bundestag",
+"Europäische Union",
+"Deutscher Städtetag",
+"Verband Deutscher Verkehrsunternehmen"
+],
+"a": 1,
+"t": "T",
+"x": "S2016",
+"e": "§ 39 PBefG."
+},
+{
+"f": "PuB",
+"n": 6,
+"q": "Welche Kennzeichnungspflicht haben Omnibusse bei Schulfahrten nach BOKraft?",
+"o": [
+"Warnblinkanlage während der Fahrt",
+"Stirn- und Rückseite mit einem Schulbus-Schild",
+"Blinkende LED-Anzeige vorne",
+"Nur Stirnseite mit einem Schulbus-Schild",
+"Seitliche Kennzeichnung mit Schulkind-Schild"
+],
+"a": 2,
+"t": "R",
+"x": "S2016"
+},
+{
+"f": "PuB",
+"n": 7,
+"q": "Ein Verkehrsunternehmen, das die Rechtsform einer Aktiengesellschaft hat, ist zu einem Jahresabschluss verpflichtet. Was ist kein Bestandteil dieses Abschlusses?",
+"o": [
+"Bilanz",
+"Gewinn- und Verlustrechnung",
+"Anhang des Jahresabschlusses",
+"Lagebericht der Geschäftsführung",
+"Lagebericht der gewerblichen Meister"
+],
+"a": 5,
+"t": "W",
+"x": "S2016"
+},
+{
+"f": "PuB",
+"n": 8,
+"q": "Wie viele Stunden beträgt die maximale Lenkzeit zwischen zwei täglichen Ruhezeiten?",
+"o": [
+"8,0 Stunden",
+"9,0 Stunden",
+"10,0 Stunden",
+"11,0 Stunden",
+"12,0 Stunden"
+],
+"a": 3,
+"t": "Z",
+"x": "S2016",
+"e": "9 h, zweimal pro Woche auf 10 h verlängerbar."
+},
+{
+"f": "PuB",
+"n": 9,
+"q": "Sie sind im Kundendienst eingesetzt, als sich ein aufgebrachter Kunde über die Verspätung seines Verkehrsmittels beschwert. Wie verhalten Sie sich kundenorientiert?",
+"o": [
+"Sie hören aufmerksam zu, lassen sich aber von Ihrer bisherigen Arbeit nicht ablenken.",
+"Sie reagieren ruhig auf die verbalen Angriffe und lenken das Gespräch auf eine sachliche Ebene.",
+"Sie erklären kurz und bündig, dass die Verkehrsgesellschaft keine Schuld treffe.",
+"Sie zeigen Verständnis für den Kunden und dessen Situation und weisen die Schuld dem Fahrer zu.",
+"Sie verbitten sich diesen Ton und erläutern dem Kunden die Regeln des kundenorientierten Gesprächsverhaltens."
+],
+"a": 2,
+"t": "S",
+"x": "S2016"
+},
+{
+"f": "PuB",
+"n": 10,
+"q": "Welche Sichtweise spiegelt die Kundenorientierung wider?",
+"o": [
+"Eine Verkaufssituation zielt nur auf die Gewinnsteigerung ab.",
+"Die Kundenbeziehung wird nicht nachhaltig aufgebaut.",
+"Der Kunde wird als Person mit Erwartungen, Gefühlen und Zielen betrachtet.",
+"Der Kunde wird stets als berechenbare Person betrachtet.",
+"Alle Entscheidungen werden nur anhand der Konkurrenzsituation getroffen."
+],
+"a": 3,
+"t": "S",
+"x": "S2016"
+},
+{
+"f": "PuB",
+"n": 11,
+"q": "Bei der Qualität von Verkehrsleistungen wird zwischen Bedienungs- und Beförderungsqualität unterschieden. Was beinhaltet der Begriff „Bedienungsqualität“?",
+"o": [
+"Haltestellenentfernungen",
+"Federungskomfort",
+"Klimatisierung",
+"Behindertenfreundliche Ausstattung der Haltestellen",
+"Fahrzeugemissionen"
+],
+"a": 1,
+"t": "S",
+"x": "S2016",
+"e": "Bedienungsqualität = Erreichbarkeit/Angebot (Haltestellenabstand, Takt, Bedienzeiten)."
+},
+{
+"f": "PuB",
+"n": 12,
+"q": "Welcher der folgenden Sachverhalte verstößt gegen die geltende Arbeitszeitregelung?",
+"o": [
+"Der Fahrer eines Reisebusses ist mehrere Monate im Pendelverkehr nach Spanien eingesetzt. Seine regelmäßige wöchentliche Lenkzeit endet nach 40 Stunden.",
+"Die tägliche Ruhezeit bei einer Mehrfahrerbesatzung beträgt 8 Stunden innerhalb von 30 Stunden.",
+"Für eine Busreise vereinbart der Unternehmer mit der Reisegruppe, dass die erste Fahrtzeitunterbrechung 15 Minuten und die zweite Fahrtzeitunterbrechung 30 Minuten innerhalb der ersten 270 Minuten Fahrzeit beträgt.",
+"Die wöchentliche Ruhezeit beträgt in der Regel 45 Stunden.",
+"Die wöchentliche Ruhezeit muss spätestens nach 6 Tagen/Tageslenkzeiten genommen werden."
+],
+"a": 2,
+"t": "Z",
+"x": "S2016",
+"e": "Mehrfahrerbesatzung: mindestens 9 h tägliche Ruhezeit innerhalb von 30 h."
+},
+{
+"f": "PuB",
+"n": 13,
+"q": "Ein Schüler fährt mit dem ÖPNV und nutzt dabei folgende Verkehrsmittel und Linien: U1 (U-Bahn) Stadthalle–Rathaus, U2 (U-Bahn) Rathaus–Hbf, Linie 8 (Straßenbahn) Hbf–Ost-Bf; alle Linien werden vom selben Verkehrsunternehmen (BAG) betrieben. Wie viele Beförderungsfälle liegen vor?",
+"o": [
+"Ein Unternehmensbeförderungsfall und drei Linienbeförderungsfälle",
+"Drei Unternehmensbeförderungsfälle und drei Linienbeförderungsfälle",
+"Ein Betriebszweigbeförderungsfall und ein Unternehmensbeförderungsfall",
+"Zwei Betriebszweigbeförderungsfälle und drei Unternehmensbeförderungsfälle",
+"Drei Linienbeförderungsfälle und ein Betriebszweigbeförderungsfall"
+],
+"a": 1,
+"t": "T",
+"x": "S2016",
+"e": "Ein Unternehmen → 1 Unternehmensbeförderungsfall; drei Linien → 3 Linienbeförderungsfälle."
+},
+{
+"f": "PuB",
+"n": 15,
+"q": "Welche Kosten sind direkt in die Kostenträgerrechnung zu übernehmen?",
+"o": [
+"Materialgemeinkosten",
+"Verwaltungskosten",
+"Lohneinzelkosten",
+"Steuerzahlungen",
+"Kalkulatorischer Unternehmergewinn"
+],
+"a": 3,
+"t": "W",
+"x": "S2016",
+"e": "Einzelkosten lassen sich dem Kostenträger direkt zurechnen."
+},
+{
+"f": "PuB",
+"n": 16,
+"q": "Fahrgeldeinnahmen, Zuschüsse und Fahrerlöhne werden in der Gewinn- und Verlustrechnung erfasst. Welche Zuordnungen gemäß der Gewinn- und Verlustrechnung sind richtig?",
+"o": [
+"Aufwand: Fahrgeldeinnahmen – Ertrag: Löhne und Zuschüsse",
+"Aufwand: Löhne und Zuschüsse – Ertrag: Fahrgeldeinnahmen",
+"Aktiva: Löhne und Fahrgeldeinnahmen – Passiva: Zuschüsse",
+"Kostenträger: Zuschüsse und Fahrgeldeinnahmen – Kostenstelle: Löhne",
+"Aufwand: Löhne – Ertrag: Fahrgeldeinnahmen und Zuschüsse"
+],
+"a": 5,
+"t": "W",
+"x": "S2016"
+},
+{
+"f": "PuB",
+"n": 17,
+"q": "Bei Linienverkehren nach dem PBefG können die Erträge aus der Beförderungsleistung und den Zuschüssen höher sein als der Aufwand. Wie nennt man diese Verkehre?",
+"o": [
+"Volkswirtschaftliche Verkehre",
+"Gemeinwirtschaftliche Verkehre",
+"Betriebswirtschaftliche Verkehre",
+"Eigenwirtschaftliche Verkehre",
+"Verkehrswirtschaftliche Verkehre"
+],
+"a": 4,
+"t": "R",
+"x": "S2016",
+"e": "§ 8 Abs. 4 PBefG."
+},
+{
+"f": "PuB",
+"n": 18,
+"q": "Ein Verkehrsunternehmen möchte eine vergünstigte Fahrkarte für kinderreiche Familien einführen. Welches Tarifziel wird damit verfolgt?",
+"o": [
+"Tarifergiebigkeit",
+"Tarifeinheitlichkeit",
+"Tarifgerechtigkeit",
+"Tarifmachbarkeit",
+"Tariferhöhung"
+],
+"a": 3,
+"t": "T",
+"x": "S2016"
+},
+{
+"f": "PuB",
+"n": 19,
+"q": "Was kann in der Fahrzeugkostenrechnung unter allgemeinen Verwaltungskosten aufgeführt sein?",
+"o": [
+"Mieten, Fahrerlohn, Werbung, Fahrzeugabnutzung, Umlaufvermögen",
+"Mieten, Werbung, Strom, Gas, Telefonkosten, Faxkosten",
+"Mieten, Werbung, Strom, Gas, Unternehmerlohn und Risiko",
+"Mieten, Werbung, Strom, Gas, Kaufpreis des Fahrzeugs und variable Kosten",
+"Kaufpreis des Fahrzeugs und Fahrerlohn"
+],
+"a": 2,
+"t": "W",
+"x": "S2016"
+},
+{
+"f": "PuB",
+"n": 20,
+"q": "Welcher Stelle muss gemäß der Unfallverhütungsvorschrift (UVV) jeder Unfall gemeldet werden?",
+"o": [
+"Der zuständigen Industrie- und Handelskammer",
+"Der zuständigen betrieblichen Stelle",
+"Dem Gesundheitsamt",
+"Der Aufsichtsbehörde nach dem PBefG",
+"Der Unfallversicherung"
+],
+"a": 2,
+"t": "U",
+"x": "S2016"
+},
+{
+"f": "PuB",
+"n": 21,
+"q": "Der Unternehmer hat dafür zu sorgen, dass die Versicherten in dem Verhalten bei Unfällen unterwiesen werden. Wie häufig muss eine solche Unterweisung mindestens durchgeführt werden?",
+"o": [
+"Monatlich",
+"Alle drei Monate",
+"Halbjährlich",
+"Jährlich",
+"Alle zwei Jahre"
+],
+"a": 4,
+"t": "U",
+"x": "S2016",
+"e": "§ 4 DGUV Vorschrift 1: mindestens einmal jährlich."
+},
+{
+"f": "PuB",
+"n": 22,
+"q": "Während der Linienfahrt mit einer Straßenbahn lässt sich an einer Haltestelle die Tür nicht mehr automatisch schließen. Was ist zu tun?",
+"o": [
+"Die Weiterfahrt bis zur nächsten Haltestelle ist möglich. Dort ist das Fahrzeug stillzulegen.",
+"Die Tür ist mechanisch zu schließen und gegen unbefugte Benutzung abzusichern. Die Weiterfahrt ist möglich.",
+"Erst wenn sich ein Fahrgast bereit erklärt, den Türbereich abzusichern, ist eine Weiterfahrt möglich.",
+"Die Weiterfahrt ist nicht möglich, die Fahrgäste müssen aussteigen und das Fahrzeug ist dem Betriebshof zuzuführen.",
+"Die Tür muss nur mit einem Störungsschild gekennzeichnet werden. Die Weiterfahrt ist möglich."
+],
+"a": 2,
+"t": "N",
+"x": "S2016"
+},
+{
+"f": "PuB",
+"n": 23,
+"q": "Als Unfallversicherter sind festgestellte Unfallgefahren zu melden. Wem müssen erhebliche Gefahren nach der Unfallverhütungsvorschrift unverzüglich gemeldet werden?",
+"o": [
+"Allen Mitarbeitern im Verkehrsunternehmen",
+"Dem Verursacher zur Beseitigung der Gefahr",
+"Dem Unternehmer oder dem zuständigen Vorgesetzten",
+"Nur der Fachkraft für Arbeitssicherheit und dem Sicherheitsbeauftragten",
+"Nur dem Betriebsarzt"
+],
+"a": 3,
+"t": "U",
+"x": "S2016"
+},
+{
+"f": "PuB",
+"n": 24,
+"q": "Unfallversicherte Arbeitnehmer haben Pflichten nach der Unfallverhütungsvorschrift (UVV) einzuhalten. Welche Maßnahmen dürfen die versicherten Arbeitnehmer nicht unterstützen?",
+"o": [
+"Verhütung von Arbeitsunfällen",
+"Verhütung von Berufskrankheiten",
+"Erste Hilfe leisten",
+"Verhütung arbeitsbedingter Gesundheitsgefahren",
+"Anordnungen gegen die Arbeitssicherheit"
+],
+"a": 5,
+"t": "U",
+"x": "S2016"
+},
+{
+"f": "PuB",
+"n": 25,
+"q": "Eine Einzelfahrkarte kostet 2,80 EUR. Aufgrund gestiegener Energiekosten beantragt das Verkehrsunternehmen die Erhöhung des Ticketpreises für die Einzelfahrt um 7,14 %. Genehmigt wird eine Erhöhung von 50 % der beantragten Tarifsteigerung. Wie viel kostet die Fahrkarte nach der Erhöhung?",
+"o": [
+"2,81 EUR",
+"2,85 EUR",
+"2,90 EUR",
+"3,00 EUR",
+"4,15 EUR"
+],
+"a": 3,
+"t": "K",
+"x": "S2016",
+"e": "2,80 EUR × (1 + 3,57 %) ≈ 2,90 EUR."
+},
+{
+"f": "PuD",
+"n": 1,
+"q": "Als Sachbearbeiter in der Dienstplanung verringern Sie bei sechs Frühdiensten die Dienstzeit um 5 Minuten. Im Gegenzug verlängern Sie zwei Spätdienste um jeweils 15 Minuten. Welche der nachfolgenden Aussagen ist richtig?",
+"o": [
+"Der Dienstschnitt erhöht sich um 5 Minuten.",
+"Die VO (EU) Nr. 561/2006 muss nicht berücksichtigt werden.",
+"Der Betriebsleiter BOKraft des Unternehmens muss eine Meldung an die Aufsichtsbehörde machen.",
+"Der Dienstschnitt bleibt unverändert.",
+"Der Betriebsrat des Unternehmens muss nicht beteiligt werden."
+],
+"a": 4,
+"t": "F",
+"x": "S2016",
+"e": "6 × (−5 min) + 2 × 15 min = 0 – der Dienstschnitt bleibt gleich."
+},
+{
+"f": "PuD",
+"n": 2,
+"q": "Wie wird der Dienstplanwirkungsgrad berechnet?",
+"o": [
+"Umlaufstücke mal Gesamtdienstlänge",
+"Fahrzeit plus Umlaufzeit",
+"Umlaufstücke geteilt durch Gesamtdienstlänge",
+"Umlaufzeit geteilt durch Dienstzeit",
+"Gesamtdienstlänge geteilt durch Umlaufstücke"
+],
+"a": 4,
+"t": "F",
+"x": "S2016"
+},
+{
+"f": "PuD",
+"n": 3,
+"q": "Ein nationales Fernbusunternehmen bietet eine Linie innerhalb Deutschlands an: Stadt A – 42 km – Stadt B – 53 km – Stadt C – 36 km – Stadt D – 64 km – Stadt E – 74 km – Stadt F. Welches Ticket darf nicht angeboten werden?",
+"o": [
+"Ticket von Stadt A nach Stadt B",
+"Ticket von Stadt A nach Stadt C",
+"Ticket von Stadt B nach Stadt E",
+"Ticket von Stadt C nach Stadt E",
+"Ticket von Stadt D nach Stadt F"
+],
+"a": 1,
+"t": "R",
+"x": "S2016",
+"e": "§ 42a PBefG: Im Fernbusverkehr keine Beförderung zwischen Haltestellen mit weniger als 50 km Abstand."
+},
+{
+"f": "PuD",
+"n": 4,
+"q": "Welches Verfahren ist gemäß PBefG vor Baubeginn einer neuen Straßenbahnlinie vorgeschrieben?",
+"o": [
+"Kontroll- und Organisationsverfahren",
+"Durchführungsprüfverfahren",
+"Prozessbeschreibungsverfahren",
+"Baufortschrittgenehmigungsverfahren",
+"Planfeststellungsverfahren"
+],
+"a": 5,
+"t": "R",
+"x": "S2016",
+"e": "§ 28 PBefG."
+},
+{
+"f": "PuD",
+"n": 5,
+"q": "Verkehrserzeugungsmodelle stellen einen Bezug zwischen dem Verkehrsaufkommen in einem Gebiet und den Einflussgrößen dieser Verkehrsnachfrage her. Welche der aufgeführten Einflussgrößen muss nicht berücksichtigt werden?",
+"o": [
+"Bevölkerungsstruktur",
+"Wirtschaftsstruktur",
+"Energieversorgungsstruktur",
+"Verkehrsinfrastruktur",
+"Stadtgebietsstruktur"
+],
+"a": 3,
+"t": "L",
+"x": "S2016"
+},
+{
+"f": "PuD",
+"n": 6,
+"q": "Welcher Umstand verlangt eine deutliche Reduzierung der Geschwindigkeit beim Annähern an eine Haltestelle?",
+"o": [
+"Es sitzen Fahrgäste auf Haltestellenbänken.",
+"Es befinden sich Barzahler unter den Fahrgästen.",
+"Die Polizei überwacht die allgemeine Verkehrssituation.",
+"An der Haltestelle befinden sich Schulkinder.",
+"Die Haltestelle ist als Haltestellenkap ausgeführt."
+],
+"a": 4,
+"t": "U",
+"x": "S2016"
+},
+{
+"f": "PuD",
+"n": 7,
+"q": "Welche der aufgeführten Zeiten sind nicht im Dienstplan ausgewiesen?",
+"o": [
+"Arbeitsbeginn und -ende, auch außerhalb des Betriebshofs",
+"Einsatzzeiten",
+"Wochenruhezeiten und Verkürzungen",
+"Pausenzeiten",
+"Arbeitszeiten"
+],
+"a": 3,
+"t": "F",
+"x": "S2016"
+},
+{
+"f": "PuD",
+"n": 8,
+"q": "Was durchquert eine Tangentiallinie?",
+"o": [
+"Eine Tangentiallinie durchquert das Zentrum eines Planungsgebiets.",
+"Eine Tangentiallinie durchquert achtförmig die Außenbereiche eines Planungsgebiets und hat dort Anschlüsse mit anderen Verkehrsträgern.",
+"Eine Tangentiallinie durchquert in der Regel das äußere Planungsgebiet, kommt jedoch nicht in das Zentrum.",
+"Eine Tangentiallinie durchquert die Außenbereiche eines Planungsgebiets und hat im Zentrum Anschluss mit anderen Verkehrsträgern.",
+"Eine Tangentiallinie durchquert das Planungsgebiet parallel mit einer zweiten Linie."
+],
+"a": 3,
+"t": "L",
+"x": "S2016"
+},
+{
+"f": "PuD",
+"n": 9,
+"q": "Was beinhaltet der Begriff „Tagesganglinie“ in Bezug auf die Fahrgastnachfrage?",
+"o": [
+"Die Anzahl der von einem Kunden durchgeführten Fahrten an einem Tag",
+"Die in Intervallen durchgeführte Schwerbehindertenerhebung",
+"Die durchschnittliche Umsteigequote der Fahrgäste im Netz",
+"Die Häufigkeitsverteilung des Fahrgastaufkommens über den Betriebstag",
+"Die Auswertung der Fahrgastströme an zentralen Umsteigepunkten"
+],
+"a": 4,
+"t": "F",
+"x": "S2016"
+},
+{
+"f": "PuD",
+"n": 10,
+"q": "Ihr Unternehmen beteiligt sich am jährlichen „Girls' Day“, den die Auszubildenden zur Fachkraft im Fahrbetrieb organisieren und gestalten sollen. Welcher Arbeitsablauf ist sinnvoll und zielführend?",
+"o": [
+"Organisation – Kontrolle – Aufgabenzuweisung – Durchführung – Planung",
+"Planung – Organisation – Aufgabenzuweisung – Durchführung – Kontrolle",
+"Planung – Aufgabenzuweisung – Kontrolle – Organisation – Durchführung",
+"Aufgabenzuweisung – Planung – Organisation – Kontrolle – Durchführung",
+"Organisation – Planung – Aufgabenzuweisung – Kontrolle – Durchführung"
+],
+"a": 2,
+"t": "W",
+"x": "S2016"
+},
+{
+"f": "PuD",
+"n": 11,
+"q": "Sie arbeiten als Personaldisponent. Von welchem Kriterium darf nicht abgewichen werden?",
+"o": [
+"Einhaltung der Ruhezeiten",
+"Wirtschaftlichkeit",
+"Vollständige Dienstbesetzung",
+"Wunscherfüllung der Kollegen",
+"Besetzung aller Fahrzeuge"
+],
+"a": 1,
+"t": "F",
+"x": "S2016"
+},
+{
+"f": "PuD",
+"n": 12,
+"q": "Wer erteilt in Verkehrsunternehmen nach BOStrab die Fahrerlaubnis für Schienenfahrzeuge?",
+"o": [
+"Der Unternehmer",
+"Der Betriebsleiter",
+"Der Leiter der Fahrschule",
+"Die Technische Aufsichtsbehörde",
+"Die Genehmigungsbehörde"
+],
+"a": 2,
+"t": "R",
+"x": "S2016"
+},
+{
+"f": "PuD",
+"n": 13,
+"q": "Im Rahmen einer Fahrzeugbeschaffung soll das Life-Cycle-Costing-Verfahren angewendet werden. Welches Kriterium muss nicht in diese Kostenberechnung aufgenommen werden?",
+"o": [
+"Wartungsintervalle",
+"Garantievereinbarungen",
+"Lagerkapazitäten für Fahrzeugteile",
+"Verschleiß von Fahrzeugkomponenten",
+"Fahrerlohn"
+],
+"a": 5,
+"t": "W",
+"x": "S2016"
+},
+{
+"f": "PuD",
+"n": 14,
+"q": "Für den Verlauf einer Straßenbahnlinie werden die Bahnsteige an den Haltestellen ausgelegt. Dabei ist die maximal zulässige Zuglänge zu berücksichtigen. Welche Länge ist für diese Züge im öffentlichen Verkehrsraum gemäß BOStrab maximal zugelassen?",
+"o": [
+"45 Meter",
+"65 Meter",
+"75 Meter",
+"85 Meter",
+"95 Meter"
+],
+"a": 3,
+"t": "N",
+"x": "S2016",
+"e": "§ 55 BOStrab."
+},
+{
+"f": "PuD",
+"n": 15,
+"q": "Sie kalkulieren für eine Veranstaltung einen Shuttle-Verkehr mit folgenden Daten: Einsatzdauer von 2 KOM mit je 2 Stunden; Einsatzzeit der Fahrer mit je 2,5 Stunden; Information über den Einsatzbeginn erfolgt kurzfristig. Wie gehen Sie bei der Personaleinsatzplanung für diese Veranstaltung vor, um ein günstiges Angebot abgeben zu können?",
+"o": [
+"Nur Vollzeitbeschäftigte einsetzen",
+"Gültige Tarifverträge umgehen",
+"Teilzeitkräfte auf Stundenbasis einplanen",
+"Sie lassen den Dienstplan für das Fahrpersonal Bus kurzfristig ändern",
+"Alle Fahrpersonale können ohne Berücksichtigung der Wochenruhezeit für den Einsatz verplant werden"
+],
+"a": 3,
+"t": "F",
+"x": "S2016"
+},
+{
+"f": "PuD",
+"n": 16,
+"q": "Was wird unter dem Begriff „Lichtraumprofil“ verstanden?",
+"o": [
+"Das Lichtraumprofil umfasst den gut ausgeleuchteten Bereich in Fahrzeugen des Personenverkehrs.",
+"Das Lichtraumprofil umfasst den vor einem Fahrzeug ausgeleuchteten Bereich, dieser muss mindestens 20 m betragen.",
+"Das Lichtraumprofil bezeichnet den lichten Durchmesserbereich eines Tunnels, der frei von Einbauten gehalten ist.",
+"Das Lichtraumprofil ist die in der BOStrab festgelegte maximale Fahrzeugbreite für Schienenfahrzeuge von 2,65 m.",
+"Das Lichtraumprofil ist der gesamte Platzbedarf, den ein Fahrzeug in Breite, Höhe und auch bei dynamischen Fahrbewegungen einnimmt."
+],
+"a": 5,
+"t": "N",
+"x": "S2016"
+},
+{
+"f": "PuD",
+"n": 17,
+"q": "In Ihrem Unternehmen sollen neue Straßenbahnen beschafft werden. In Ihrem Streckennetz gibt es Kurven mit Radien von 25 m. 73 % der Gleise sind straßenbündig. Auf welches Kriterium müssen Sie in diesem Zusammenhang besonders achten?",
+"o": [
+"Auf die Möglichkeit, automatisch zu kuppeln",
+"Es müssen Niederflurfahrzeuge eingesetzt werden",
+"Auf die Begrünung der Gleisanlage",
+"Auf den Haltestellenabstand",
+"Auf die Hüllkurve der Fahrzeuge"
+],
+"a": 5,
+"t": "N",
+"x": "S2016",
+"e": "Enge Radien + Straßenverkehr: Der Überhang (Hüllkurve) der Wagen in Kurven ist entscheidend."
+},
+{
+"f": "PuD",
+"n": 18,
+"q": "Sie haben in Ihrem Unternehmen für die Fahr- und Dienstplanung sowie Personaldisposition verschiedene Datenverarbeitungssysteme zur Verfügung. Was muss bezüglich der Funktionsweise dieser Systeme gewährleistet sein?",
+"o": [
+"Alle Systeme müssen von einem Anbieter kommen.",
+"Die Vernetzung der Systeme zum Datenaustausch.",
+"Alle Systeme müssen internetfähig sein.",
+"Die Systeme müssen RBL-kompatibel sein.",
+"Die Systeme müssen ITCS-kompatibel sein."
+],
+"a": 2,
+"t": "L",
+"x": "S2016"
+},
+{
+"f": "PuD",
+"n": 19,
+"q": "Welcher Fahrschein-Vertriebsweg führt langfristig zur Kostensenkung in ÖPNV-Unternehmen?",
+"o": [
+"Verkauf durch den Fahrer",
+"Fahrkartenautomat in Fahrzeugen",
+"Fahrkartenautomat an Haltestellen",
+"Handyticket",
+"Verkauf im Kundencenter"
+],
+"a": 4,
+"t": "T",
+"x": "S2016"
+},
+{
+"f": "PuD",
+"n": 20,
+"q": "Mit welcher technischen Einrichtung kann die Ankunftszeit an Haltestellen übermittelt werden?",
+"o": [
+"Uhr im IBIS-Gerät",
+"Öffnungsintervalle an Türen",
+"Physikalische Ortungssysteme",
+"Geschwindigkeitsanzeige im Fahrzeug",
+"Datenfunk"
+],
+"a": 5,
+"t": "L",
+"x": "S2016"
+},
+{
+"f": "PuD",
+"n": 21,
+"q": "Die produktive Zeit je Fahrer betrug im Vorjahr 1524 h. In diesem Jahr hat sich die Produktivität um 1,5 % verschlechtert. Wie viel produktive Zeit (in h) hat jeder Fahrer geleistet?",
+"o": [
+"1449 h",
+"1495 h",
+"1499 h",
+"1501 h",
+"1547 h"
+],
+"a": 4,
+"t": "K",
+"x": "S2016",
+"e": "1524 h × 0,985 ≈ 1501 h."
+},
+{
+"f": "PuD",
+"n": 22,
+"q": "Sie verkaufen auf einer Ferienzielreise Speisen und Getränke in Ihrem Bus. Sie sind an diesen Einnahmen Ihres Unternehmens in Höhe von 184,50 EUR mit 7,5 % beteiligt. Wie hoch ist Ihr Anteil am Verkauf der Speisen und Getränke bei dieser Fahrt?",
+"o": [
+"9,96 EUR",
+"13,84 EUR",
+"18,04 EUR",
+"19,94 EUR",
+"24,60 EUR"
+],
+"a": 2,
+"t": "K",
+"x": "S2016",
+"e": "184,50 EUR × 7,5 % = 13,84 EUR."
+},
+{
+"f": "PuD",
+"n": 23,
+"q": "Welche Strecke (in m) legt ein Fahrzeug bei gleichbleibender Geschwindigkeit in einer Sekunde mehr zurück, wenn anstatt der erlaubten 50 km/h eine Geschwindigkeit von 54 km/h gefahren wird?",
+"o": [
+"0,11 m",
+"0,60 m",
+"1,11 m",
+"2,22 m",
+"11,11 m"
+],
+"a": 3,
+"t": "K",
+"x": "S2016",
+"e": "4 km/h ÷ 3,6 = 1,11 m/s."
+},
+{
+"f": "PuD",
+"n": 24,
+"q": "Die fahrplanmäßige Lenkzeit eines Diensts beträgt 6 h und 45 min. Wie lang müssen die anrechenbaren Fahrtunterbrechungen (in min) nach der 1/6-Regelung insgesamt sein?",
+"o": [
+"55,8 min",
+"67,5 min",
+"69,0 min",
+"90,0 min",
+"105,0 min"
+],
+"a": 2,
+"t": "Z",
+"x": "S2016",
+"e": "405 min ÷ 6 = 67,5 min."
+},
+{
+"f": "PuD",
+"n": 25,
+"q": "Eine Reisegruppe mit 48 Personen beabsichtigt, mit einem Bus eine Urlaubsreise zu unternehmen. Der Bus kann eine Masse von 6 t zuladen. Wie viel Gepäck (in kg) darf jeder Fahrgast mitführen, wenn jeder Fahrgast im Durchschnitt 78 kg wiegt? Das Gewicht des Fahrers ist nicht zu berücksichtigen.",
+"o": [
+"23 kg",
+"37 kg",
+"45 kg",
+"47 kg",
+"60 kg"
+],
+"a": 4,
+"t": "K",
+"x": "S2016",
+"e": "6000 kg ÷ 48 = 125 kg; 125 − 78 = 47 kg."
+},
+{
+"f": "WiSo",
+"n": 1,
+"q": "Sie haben die Abschlussprüfung bestanden und erhalten den Entwurf eines Arbeitsvertrags. Welche Regelung verstößt gegen geltendes Recht?",
+"o": [
+"Bei Krankheit ist der Arbeitgeber unverzüglich zu informieren.",
+"Die Probezeit beträgt 6 Monate.",
+"Dieser Vertrag ist unbefristet.",
+"Die Wochenarbeitszeit beträgt 40 Stunden.",
+"Der Jahresurlaub beträgt 20 Werktage."
+],
+"a": 5,
+"t": "A",
+"x": "S2016",
+"e": "Gesetzlicher Mindesturlaub: 24 Werktage."
+},
+{
+"f": "WiSo",
+"n": 2,
+"q": "Welche Aussage über den Arbeitsvertrag ist richtig?",
+"o": [
+"Änderungen wesentlicher Bedingungen des Arbeitsvertrags kann der Arbeitgeber nur durch eine Änderungskündigung erreichen.",
+"Ein Arbeitsvertrag muss von der Agentur für Arbeit bestätigt werden.",
+"Arbeitsbedingungen werden in den Betriebsvereinbarungen und nicht im Arbeitsvertrag geregelt.",
+"Eine einseitige Änderung der Bedingungen des Arbeitsvertrags durch den Arbeitnehmer ist jederzeit möglich.",
+"Der Arbeitsvertrag wird erst nach Ablauf der Probezeit gültig."
+],
+"a": 1,
+"t": "A",
+"x": "S2016"
+},
+{
+"f": "WiSo",
+"n": 3,
+"q": "Welche Aussage entspricht dem Bundesurlaubsgesetz (BUrlG)?",
+"o": [
+"Während des Urlaubs erhält der Arbeitnehmer kein Arbeitsentgelt.",
+"Der Arbeitgeber zahlt während des Urlaubs nur das Urlaubsgeld.",
+"Die Agentur für Arbeit zahlt während des Urlaubs Entgeltersatz in voller Höhe.",
+"Der Arbeitgeber zahlt während des Urlaubs das Arbeitsentgelt weiter.",
+"Die Rentenversicherung zahlt während des Urlaubs 60 Prozent des Nettoentgelts."
+],
+"a": 4,
+"t": "A",
+"x": "S2016"
+},
+{
+"f": "WiSo",
+"n": 4,
+"q": "Der Nominallohn eines Arbeitnehmers wächst um 4,0 Prozent. Gleichzeitig steigen die Preise um 2,0 Prozent. Wie wirkt sich dies auf den Reallohn aus?",
+"o": [
+"Der Reallohn sinkt um 2,0 Prozent.",
+"Reallohn und Nominallohn sind gleich.",
+"Der Reallohn steigt um 2,0 Prozent.",
+"Der Reallohn steigt um 4,0 Prozent.",
+"Der Reallohn steigt um 6,0 Prozent."
+],
+"a": 3,
+"t": "K",
+"x": "S2016",
+"e": "4 % − 2 % ≈ +2 %."
+},
+{
+"f": "WiSo",
+"n": 5,
+"q": "In welchem Fall handelt es sich um eine Maßnahme der beruflichen Fortbildung?",
+"o": [
+"Fahrsicherheitstraining für Auszubildende",
+"Lehrgang für technische Produktdesigner/-innen zu Normänderungen",
+"CAD-Lehrgang für Auszubildende in einer überbetrieblichen Ausbildungsstätte",
+"Seminar für neu gewählte Betriebsräte",
+"Englischkurs zum Erwerb des mittleren Bildungsabschlusses"
+],
+"a": 2,
+"t": "A",
+"x": "S2016"
+},
+{
+"f": "WiSo",
+"n": 6,
+"q": "Einem Arbeitnehmer wird betriebsbedingt gekündigt. Welche Bedingung muss der Arbeitgeber nach dem Kündigungsschutzgesetz (KSchG) erfüllen?",
+"o": [
+"Er muss eine Sozialauswahl vornehmen.",
+"Er muss dem Arbeitnehmer vorher einen Aufhebungsvertrag anbieten.",
+"Er muss die Zustimmung der Gewerkschaft einholen.",
+"Er muss in jedem Fall den Arbeitnehmer vorher abmahnen.",
+"Er muss in jedem Fall eine Abfindung zahlen."
+],
+"a": 1,
+"t": "A",
+"x": "S2016",
+"e": "§ 1 Abs. 3 KSchG."
+},
+{
+"f": "WiSo",
+"n": 7,
+"q": "Ein Betrieb hat 280 Mitarbeiter. Die Geschäftsführung plant die Einführung von Bandarbeit (Betriebsänderung). Mit wem muss sich die Geschäftsführung beraten?",
+"o": [
+"Mit der Industrie- und Handelskammer",
+"Mit dem Arbeitgeberverband",
+"Mit den Gewerkschaften",
+"Mit dem gewählten Betriebsrat",
+"Mit dem Bundesministerium für Arbeit und Soziales"
+],
+"a": 4,
+"t": "A",
+"x": "S2016",
+"e": "§ 111 BetrVG."
+},
+{
+"f": "WiSo",
+"n": 8,
+"q": "Welcher der genannten Arbeitnehmer kann in die Jugend- und Auszubildendenvertretung (JAV) gewählt werden?",
+"o": [
+"Betriebsratsmitglied, 21 Jahre alt",
+"Ungelernter Arbeitnehmer, 29 Jahre",
+"Auszubildender, 19 Jahre alt",
+"Facharbeiter, 28 Jahre alt",
+"Praktikantin, 17 Jahre alt"
+],
+"a": 3,
+"t": "A",
+"x": "S2016",
+"e": "Wählbar: unter 25 Jahre und kein Betriebsratsmitglied (§ 61 BetrVG)."
+},
+{
+"f": "WiSo",
+"n": 9,
+"q": "Ein Arbeitnehmer geht während der Arbeitszeit zur Sprechstunde des Betriebsrats. Welche Aussage dazu ist richtig?",
+"o": [
+"Der Arbeitnehmer muss die versäumte Zeit nacharbeiten.",
+"Der Arbeitnehmer riskiert eine Abmahnung.",
+"Der Arbeitnehmer riskiert die fristlose Kündigung.",
+"Der Arbeitnehmer darf nur gehen, wenn der Arbeitgeber einverstanden ist.",
+"Der Arbeitnehmer erhält auch für diese Zeit das volle Arbeitsentgelt."
+],
+"a": 5,
+"t": "A",
+"x": "S2016",
+"e": "§ 39 Abs. 3 BetrVG."
+},
+{
+"f": "WiSo",
+"n": 10,
+"q": "Der Europass soll das Leben und Arbeiten in Europa erleichtern. Welches Dokument ist ein Baustein des Europasses?",
+"o": [
+"Europäischer Führerschein",
+"Europass Sprachendokument",
+"Europäischer Sozialversicherungsausweis",
+"Europäische Lohnsteuerkarte",
+"Europäischer Reisepass"
+],
+"a": 2,
+"t": "W",
+"x": "S2016"
+},
+{
+"f": "WiSo",
+"n": 11,
+"q": "Welche Aussage zur gesetzlichen Pflegeversicherung ist richtig?",
+"o": [
+"Die Leistungen sind abhängig von der Pflegestufe.",
+"Der Arbeitgeber zahlt 100 Prozent der Beiträge.",
+"Der Arbeitnehmer zahlt 100 Prozent der Beiträge.",
+"Die Agentur für Arbeit ist Träger der Pflegeversicherung.",
+"Alle Arbeitnehmer sind freiwillig versichert."
+],
+"a": 1,
+"t": "V",
+"x": "S2016",
+"e": "Seit 2017 heißen die Pflegestufen „Pflegegrade“."
+},
+{
+"f": "WiSo",
+"n": 12,
+"q": "Herr Müller hat Werkzeugmechaniker gelernt und wird nach der bestandenen Abschlussprüfung sofort arbeitslos. Hat er Anspruch auf Arbeitslosengeld (ALG) I?",
+"o": [
+"Nein, da Auszubildende keine Beiträge zur gesetzlichen Arbeitslosenversicherung zahlen",
+"Nein, da er noch keine Beiträge als Facharbeiter gezahlt hat",
+"Nein, da er weniger als vier Jahre beschäftigt war",
+"Nein, da es in diesem Beruf noch offene Stellen gibt",
+"Ja, da er die Anwartschaftszeit erfüllt hat"
+],
+"a": 5,
+"t": "V",
+"x": "S2016",
+"e": "Auch die Ausbildung ist versicherungspflichtig."
+},
+{
+"f": "WiSo",
+"n": 13,
+"q": "Welche Aussage über die Leistungspflicht der Berufsgenossenschaft ist richtig?",
+"o": [
+"Die Leistungspflicht ist auf sechs Wochen begrenzt.",
+"Die Leistungspflicht ist auf ein Jahr begrenzt.",
+"Die Leistungspflicht besteht so lange, wie die Voraussetzungen für Leistungen gegeben sind.",
+"Die Leistungspflicht besteht nur während der Krankenhausbehandlung.",
+"Die Leistungspflicht besteht nur, solange Aussicht auf Wiederherstellung der Erwerbsfähigkeit besteht."
+],
+"a": 3,
+"t": "V",
+"x": "S2016"
+},
+{
+"f": "WiSo",
+"n": 14,
+"q": "Bei welcher Steuer erhöht sich der Steuerbetrag für den Verbraucher automatisch mit jeder Preissteigerung?",
+"o": [
+"Bei der Mehrwertsteuer",
+"Bei der Gewerbesteuer",
+"Bei der Lohnsteuer",
+"Bei der Einkommensteuer",
+"Bei der Erbschaftsteuer"
+],
+"a": 1,
+"t": "V",
+"x": "S2016"
+},
+{
+"f": "WiSo",
+"n": 15,
+"q": "Welche Aussage über das Sparbuch ist richtig?",
+"o": [
+"Ein Sparbuch wird erst ab einem Guthaben von 1000 EUR ausgestellt.",
+"Der Zinssatz liegt immer über der Inflationsrate.",
+"Es dient dem bargeldlosen Zahlungsverkehr.",
+"Sparbücher können an der Börse gehandelt werden.",
+"Die Geldanlage ist risikoarm."
+],
+"a": 5,
+"t": "W",
+"x": "S2016"
+},
+{
+"f": "WiSo",
+"n": 16,
+"q": "Welche der folgenden Behauptungen über die GmbH ist falsch?",
+"o": [
+"Die GmbH ist eine Kapitalgesellschaft.",
+"Die GmbH ist eine juristische Person.",
+"Die GmbH muss in das Handelsregister eingetragen werden.",
+"Die Gesellschafter der GmbH haften auch mit ihrem Privatvermögen.",
+"Das Stammkapital der GmbH muss mindestens 25000 EUR betragen."
+],
+"a": 4,
+"t": "W",
+"x": "S2016"
+},
+{
+"f": "WiSo",
+"n": 17,
+"q": "Wodurch unterscheiden sich die Rechtsformen der Unternehmen?",
+"o": [
+"Durch die Pflicht, einen Betriebsrat einzurichten",
+"Durch die Fertigungsart der Produkte",
+"Durch die unterschiedlichen Haftungsregelungen",
+"Durch die Wahl des Standorts",
+"Durch die Anzahl der Beschäftigten"
+],
+"a": 3,
+"t": "W",
+"x": "S2016"
+},
+{
+"f": "WiSo",
+"n": 18,
+"q": "Ein Verbraucher hat ein TV-Gerät auf Raten gekauft. Zehn Tage nach dem Kauf will er den Ratenkreditvertrag auflösen. Welches Recht nimmt er damit in Anspruch?",
+"o": [
+"Recht auf Minderung",
+"Recht auf Gewährleistung",
+"Recht auf Schadenersatz",
+"Recht auf Umtausch",
+"Recht auf Widerruf"
+],
+"a": 5,
+"t": "W",
+"x": "S2016",
+"e": "Verbraucherdarlehen: 14 Tage Widerrufsrecht."
+},
+{
+"f": "WiSo",
+"n": 19,
+"q": "Der 16-jährige Schüler Hans F. kauft einen Laptop im Wert von 1800 EUR. Welche Aussage über diesen Kaufvertrag ist richtig?",
+"o": [
+"Der Kaufvertrag ist rechtsgültig.",
+"Der Kaufvertrag ist nur bei Zustimmung des gesetzlichen Vertreters gültig.",
+"Der Kaufvertrag ist nichtig.",
+"Der Kaufvertrag ruht, bis Hans F. volljährig ist.",
+"Der Kaufvertrag muss schriftlich abgeschlossen werden."
+],
+"a": 2,
+"t": "W",
+"x": "S2016",
+"e": "Beschränkte Geschäftsfähigkeit: schwebend unwirksam bis zur Genehmigung."
+},
+{
+"f": "WiSo",
+"n": 20,
+"q": "Welches Rechtsgeschäft muss ein Notar beurkunden?",
+"o": [
+"Abschluss eines Arbeitsvertrags",
+"Abschluss eines Mietvertrags",
+"Aufsetzen eines eigenhändigen Testaments",
+"Kauf eines Grundstücks",
+"Abschluss eines Berufsausbildungsvertrags"
+],
+"a": 4,
+"t": "W",
+"x": "S2016",
+"e": "§ 311b BGB."
+},
+{
+"f": "WiSo",
+"n": 21,
+"q": "Welche Aussage zum Thema Bedürfnisse ist richtig?",
+"o": [
+"Werbung kann die Bedürfnisse des Menschen nicht beeinflussen.",
+"Bedürfnisse werden nur durch Sachgüter befriedigt.",
+"Eine Urlaubsreise ist ein Existenzbedürfnis.",
+"Nahrung ist für alle Menschen ein Existenzbedürfnis.",
+"Landesverteidigung ist ein Individualbedürfnis."
+],
+"a": 4,
+"t": "W",
+"x": "S2016"
+},
+{
+"f": "WiSo",
+"n": 22,
+"q": "Zahlreiche Betriebe werden nach dem Franchise-System geführt. Welche Aufgabe übernimmt der Franchise-Geber im Rahmen dieses Systems?",
+"o": [
+"Zahlung der Gewerbesteuer",
+"Anmeldung des Betriebs",
+"Einstellung des Personals",
+"Anmeldung der Beschäftigten bei der gesetzlichen Unfallversicherung",
+"Ausarbeitung der Marketingstrategie"
+],
+"a": 5,
+"t": "W",
+"x": "S2016"
+},
+{
+"f": "WiSo",
+"n": 23,
+"q": "Ein Existenzgründer muss verschiedene Fragen klären. Welche der fünf Fragen gehört dazu?",
+"o": [
+"Welche Krankenkasse sollen die Mitarbeiter wählen?",
+"Wo soll der Sitz des Unternehmens sein?",
+"In welcher Kammer soll das Unternehmen Mitglied werden?",
+"Soll das Unternehmen in den Deutschen Gewerkschaftsbund (DGB) eintreten?",
+"Welche Steuern sollen bezahlt werden?"
+],
+"a": 2,
+"t": "W",
+"x": "S2016"
+},
+{
+"f": "WiSo",
+"n": 24,
+"q": "Existenzgründer entscheiden sich häufig dafür, benötigte Anlagen zu leasen, statt zu kaufen. Welchen Vorteil haben sie davon?",
+"o": [
+"Sie müssen nicht sofort den gesamten Kaufpreis der Anlage aufbringen.",
+"Sie werden mit der ersten Leasingrate Eigentümer der Anlage.",
+"Der Leasinggeber trägt das gesamte Risiko, wenn mit der Anlage nicht produziert werden kann.",
+"Sie können die Anlage am Ende der Vertragslaufzeit zum Neuwert erwerben.",
+"Die Anlage wird auf das Mindestgründungskapital angerechnet."
+],
+"a": 1,
+"t": "W",
+"x": "S2016"
+},
+{
+"f": "WiSo",
+"n": 25,
+"q": "Welches Merkmal kennzeichnet das Modell der freien Marktwirtschaft?",
+"o": [
+"Staatliche Investitionslenkung",
+"Eingeschränkter Wettbewerb",
+"Staatliche Bedarfsdeckung",
+"Angebot und Nachfrage regeln den Preis",
+"Gemeineigentum an Produktionsmitteln"
+],
+"a": 4,
+"t": "W",
+"x": "S2016"
+}
+],
+"C": []
+}

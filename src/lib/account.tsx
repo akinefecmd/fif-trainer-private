@@ -12,6 +12,7 @@ export interface Account {
   role: 'azubi' | 'ausbilder';
   lehrjahr: number;
   showName: boolean;
+  profilePicture?: string;
   groupName: string;
 }
 
@@ -61,8 +62,9 @@ interface Ctx {
   loaded: boolean;
   lastSync: number | null;
   syncError: string | null;
-  join: (p: { server: string; name: string; groupCode: string; trainerCode?: string; lehrjahr: number; showName: boolean }) => Promise<void>;
-  update: (p: Partial<Pick<Account, 'name' | 'lehrjahr' | 'showName'>>) => Promise<void>;
+  join: (p: { server: string; name: string; groupCode: string; azubiPassword?: string; personalPassword?: string; testPassword?: string; trainerPassword?: string; trainerCode?: string; lehrjahr: number; showName: boolean }) => Promise<void>;
+  login: (p: { server: string; name: string; groupCode: string; password: string }) => Promise<void>;
+  update: (p: Partial<Pick<Account, 'name' | 'lehrjahr' | 'showName' | 'profilePicture'>>) => Promise<void>;
   logout: (deleteOnServer: boolean) => Promise<void>;
   syncNow: () => Promise<void>;
 }
@@ -118,7 +120,18 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     async (p) => {
       const server = normServer(p.server);
       const r = await call<{ token: string; user: Omit<Account, 'server' | 'token' | 'groupName'>; groupName: string }>(server, '/api/join', {
-        body: { name: p.name, groupCode: p.groupCode, trainerCode: p.trainerCode, lehrjahr: p.lehrjahr, showName: p.showName },
+        body: { name: p.name, groupCode: p.groupCode, azubiPassword: p.azubiPassword, personalPassword: p.personalPassword, trainerPassword: p.trainerPassword, trainerCode: p.trainerCode, lehrjahr: p.lehrjahr, showName: p.showName },
+      });
+      persist({ server, token: r.token, groupName: r.groupName, ...r.user });
+    },
+    [persist],
+  );
+
+  const login: Ctx['login'] = useCallback(
+    async (p) => {
+      const server = normServer(p.server);
+      const r = await call<{ token: string; user: Omit<Account, 'server' | 'token' | 'groupName'>; groupName: string }>(server, '/api/login', {
+        body: { name: p.name, groupCode: p.groupCode, password: p.password },
       });
       persist({ server, token: r.token, groupName: r.groupName, ...r.user });
     },
@@ -142,7 +155,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     [account, persist],
   );
 
-  const value = useMemo(() => ({ account, loaded, lastSync, syncError, join, update, logout, syncNow }), [account, loaded, lastSync, syncError, join, update, logout, syncNow]);
+  const value = useMemo(() => ({ account, loaded, lastSync, syncError, join, login, update, logout, syncNow }), [account, loaded, lastSync, syncError, join, login, update, logout, syncNow]);
   return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>;
 }
 

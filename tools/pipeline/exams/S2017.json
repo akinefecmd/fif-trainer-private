@@ -1,0 +1,1251 @@
+{
+"Q": [
+{
+"f": "PuB",
+"n": 1,
+"q": "Welche Aussage zum Betriebsleiter ist richtig?",
+"o": [
+"Bestellt vom Verkehrsministerium",
+"Bestellt vom Aufgabenträger",
+"Bestellt von der Genehmigungsbehörde",
+"Er wird vom Verkehrsunternehmen bestellt.",
+"Bestellt von der technischen Aufsichtsbehörde"
+],
+"a": 4,
+"t": "R",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 2,
+"q": "Bei welcher Verkehrsform ist eine Bestätigung über arbeitsfreie Tage mitzuführen?",
+"o": [
+"Freistellungsverkehr",
+"Mietomnibusverkehr",
+"Linienverkehr bis 50 km Linienlänge",
+"Schienenersatzverkehr",
+"Einsatzwagen im Liniennahverkehr"
+],
+"a": 2,
+"t": "Z",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 3,
+"q": "Was wird durch das Personenbeförderungsgesetz (PBefG) geregelt?",
+"o": [
+"Die entgeltliche oder geschäftsmäßige Beförderung von Personen mit Straßenbahnen, Obussen und Kraftfahrzeugen",
+"… mit allen öffentlichen Verkehrsmitteln",
+"… mit Taxis, Mietomnibussen und Linienschiffen",
+"Die unentgeltliche oder geschäftsmäßige Beförderung …",
+"… mit Kraftfahrzeugen über 7,5 t zGG"
+],
+"a": 1,
+"t": "R",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 4,
+"q": "Welche Aussage zu Zahlungsmitteln ist im Einklang mit der BefBedV richtig?",
+"o": [
+"Fahrpersonal muss Fremdwährungen annehmen",
+"Beträge unter 50 EUR müssen gewechselt werden",
+"Fahrgeld soll abgezählt bereitgehalten werden; Beträge über 5 EUR muss das Fahrpersonal nicht wechseln.",
+"Fahrgast hat Recht auf bargeldlose Zahlung",
+"Beträge bis 100 EUR müssen angenommen werden"
+],
+"a": 3,
+"t": "T",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 5,
+"q": "Wer erlässt die allgemeinen Beförderungsbedingungen (BefBedV)?",
+"o": [
+"Das Bundesministerium für Verkehr",
+"Die Genehmigungsbehörde",
+"Die Unternehmensleitung",
+"Der Fahrgastverband",
+"Das örtliche Kundenzentrum"
+],
+"a": 1,
+"t": "T",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 6,
+"q": "Wie lang ist die maximal zulässige tägliche Arbeitszeit gemäß Arbeitszeitgesetz?",
+"o": [
+"8 h zuzüglich Pausen",
+"8,25 h",
+"9 h abzüglich Pausen",
+"9 h",
+"10 Stunden"
+],
+"a": 5,
+"e": "Regulär 8 h, verlängerbar auf 10 h, wenn im Ausgleichszeitraum der Schnitt von 8 h eingehalten wird.",
+"t": "Z",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 7,
+"q": "Sie erkennen an der Haltestelle einen blinden Fahrgast. Welches Verhalten ist richtig?",
+"o": [
+"Normal anfahren",
+"Nach Stillstand per Lautsprecher über Liniennummer und Fahrziel informieren",
+"Nach dem Einsteigen bitten, sich hinzusetzen",
+"Kräftig läuten/hupen",
+"Nur die vordere Tür freigeben"
+],
+"a": 2,
+"t": "S",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 8,
+"q": "Welcher Aspekt ist für Dienstleistungen im ÖPNV charakteristisch?",
+"o": [
+"Immer standardisiert",
+"Nach Erbringung veränderbar",
+"Fünf-Fehler-Prinzip",
+"Vier-Augen-Prinzip",
+"Leistung und Konsum fallen zeitgleich zusammen."
+],
+"a": 5,
+"t": "S",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 9,
+"q": "Zielanzeige „Katzenberg“. Ein Fahrgast fragt, ob Sie Richtung Katzenberg fahren. Wie verhalten Sie sich?",
+"o": [
+"Fragen, ob er nicht lesen kann",
+"Sagen, er solle sich überraschen lassen",
+"Bei gut lesbarer Anzeige nicht antworten",
+"Fragen, wohin er möchte, und Auskunft geben",
+"Wortlos auf die Anzeige zeigen"
+],
+"a": 4,
+"t": "S",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 10,
+"q": "Welche Situation stellt eine Gefährdung im Straßenverkehr dar?",
+"o": [
+"Abblendlicht am Tag",
+"Rückwärtsfahren mit Sicherungsposten",
+"Fahren mit falscher Beschilderung",
+"Dauerhaft eingeschaltete Innenbeleuchtung",
+"Abbiegen ohne Anzeigen der Fahrtrichtungsänderung"
+],
+"a": 5,
+"t": "U",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 11,
+"q": "Warum sind Juli und August für eine repräsentative Fahrgastbefragung ungeeignet?",
+"o": [
+"Keine Werktage mit Berufsverkehr",
+"Mehr als 30 Tage",
+"Befragungen nur am Jahresende sinnvoll",
+"Die Ergebnisse wären in den Sommerferien nicht repräsentativ.",
+"Zu viele Regentage"
+],
+"a": 4,
+"t": "S",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 12,
+"q": "Welche Institution bündelt die Interessen der deutschen Verkehrsunternehmen im ÖPNV?",
+"o": [
+"Gesellschaft der Versorger",
+"Verein der Verkehrsunternehmen",
+"Verband der Versehrten",
+"Verband Deutscher Verkehrsunternehmen (VDV)",
+"Verein der deutschen Verkehrsbetriebe"
+],
+"a": 4,
+"t": "R",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 13,
+"q": "Ein 14-jähriger Schüler hat bei der Kontrolle seine Monatskarte vergessen. Wie verhalten Sie sich korrekt?",
+"o": [
+"Einmal durchlassen, beim nächsten Mal Polizei",
+"Fahrt zum halben Preis anbieten",
+"Erhöhtes Beförderungsentgelt sofort bar einfordern",
+"Erziehungsberechtigte über die Leitstelle informieren",
+"Personalien aufnehmen; die Monatskarte muss später vorgelegt werden"
+],
+"a": 5,
+"t": "T",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 14,
+"q": "Mit welcher Unterlage können Sie einem Fahrgast eine Verbindungsauskunft erstellen?",
+"o": [
+"Nahverkehrsplan",
+"Umlaufplan",
+"Personaleinsatzplan",
+"Fahrzeugdispositionsplan",
+"Liniennetzplan"
+],
+"a": 5,
+"t": "S",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 15,
+"q": "Aus welchem Grund wird ein Einheitstarif eingesetzt?",
+"o": [
+"Tarifgerechtigkeit",
+"Tarifhoheit",
+"Tarifpraktikabilität",
+"Tarifwirksamkeit",
+"Tarifergiebigkeit"
+],
+"a": 3,
+"e": "Ein Preis für alles = einfach verständlich und einfach zu verkaufen.",
+"t": "T",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 16,
+"q": "In welcher Norm ist die Dienstleistungsqualität im ÖPNV festgelegt?",
+"o": [
+"DIN EN 13816",
+"DIN ISO 9001",
+"VO (EG) 561/2006",
+"VO (EG) 1370/2007",
+"AETR-Abkommen"
+],
+"a": 1,
+"t": "L",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 17,
+"q": "Was gehört zu den anfallenden Kosten in einem Verkehrsunternehmen?",
+"o": [
+"Fahrgelder der Kunden",
+"Die freiwilligen Sozialleistungen für das Fahrpersonal",
+"Erhöhtes Beförderungsentgelt",
+"Kostenträger im Unternehmen",
+"Polizeieinsätze bei Unfällen"
+],
+"a": 2,
+"t": "K",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 18,
+"q": "Welche Angabe ist bei der reinen Preiskalkulation von Sonderverkehren zu berücksichtigen?",
+"o": [
+"Aktueller Mehrwertsteuersatz",
+"Fahrzeugverfügbarkeit",
+"Ölwechselintervall",
+"Laufleistungskosten pro km",
+"Fahrerverfügbarkeit"
+],
+"a": 4,
+"t": "K",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 19,
+"q": "Welche Kosten werden im Controlling zur Ermittlung der Gesamtkosten pro Fahrzeug und Jahr herangezogen?",
+"o": [
+"Die fixen und variablen Kosten",
+"Fixe Kosten und Gewerbesteuer",
+"Variable und kalkulatorische Kosten",
+"Selbstkosten und kalkulatorische Kosten",
+"Nur kalkulatorische Kosten"
+],
+"a": 1,
+"t": "K",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 20,
+"q": "Wie wirkt sich die Kurvengeschwindigkeit auf die Fliehkraft aus?",
+"o": [
+"Doppelt",
+"Dreifach",
+"Doppelte Geschwindigkeit → vierfache Fliehkraft",
+"Fünffach",
+"Gleichbleibend"
+],
+"a": 3,
+"e": "Fliehkraft wächst mit dem Quadrat der Geschwindigkeit.",
+"t": "B",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 21,
+"q": "Wozu sind Sie verpflichtet, wenn Sie an einem Unfall mit Personenschaden beteiligt sind?",
+"o": [
+"Anhalten, absichern, Personalien – Hilfe nur mit gültigem Erste-Hilfe-Kurs",
+"Anhalten, Unfallstelle absichern, Meldung absetzen, Verletzten helfen und Personalien angeben",
+"Zentrale informieren reicht",
+"Anhalten, absichern, Personalien, Zentrale informieren",
+"Angaben zur Schuldfrage machen"
+],
+"a": 2,
+"t": "U",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 22,
+"q": "Ein KOM-Fahrer ist bei starkem Schneefall im Linienverkehr unterwegs. Welche Aussage ist richtig?",
+"o": [
+"Verspätungen auf schneefreien Abschnitten aufholen",
+"Über 0 °C muss die Fahrweise nicht angepasst werden",
+"Haltestellen wie gewohnt anfahren",
+"Der Fahrer entscheidet selbst, ob und wie die Fahrt fortgesetzt wird.",
+"Die Leitstelle entscheidet, ob weitergefahren wird"
+],
+"a": 4,
+"t": "U",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 23,
+"q": "Wann dürfen Sie einen KOM mit defekter Reversiereinrichtung fahren?",
+"o": [
+"Mit Fahrgästen bis zur Endhaltestelle",
+"Im öffentlichen Straßenverkehr nur ohne Personenbeförderung",
+"Mit Warnblinkanlage",
+"Bei Überfüllung",
+"Bei geringem Fahrgastaufkommen"
+],
+"a": 2,
+"t": "B",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 24,
+"q": "Personalfaktor 1,25, jährlicher Fahrerlohn 41.000 EUR. Welcher Wert ist für die Lohnkosten anzusetzen?",
+"o": [
+"32.800 EUR",
+"39.000 EUR",
+"51.250 EUR",
+"64.062 EUR",
+"71.000 EUR"
+],
+"a": 3,
+"e": "41.000 × 1,25 = 51.250 EUR.",
+"t": "K",
+"x": "S2017"
+},
+{
+"f": "PuB",
+"n": 25,
+"q": "Auf einer Karte sind zwei Orte 3,5 cm voneinander entfernt, real 87,5 km. Welchen Maßstab hat die Karte?",
+"o": [
+"1 : 100.000",
+"1 : 250.000",
+"1 : 500.000",
+"1 : 1.000.000",
+"1 : 2.500.000"
+],
+"a": 5,
+"e": "87,5 km = 8.750.000 cm : 3,5 = 2.500.000.",
+"t": "K",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 1,
+"q": "Welche Messmethode nach DIN EN 13816 liefert objektive Ergebnisse zur Pünktlichkeit?",
+"o": [
+"Direct Performance Measures (DPM)",
+"Linear Performance Measures (LPM)",
+"Mystery Shopping Surveys (MSS)",
+"Direct Low Performance (DLP)",
+"Customer Shopping Surveys (CSS)"
+],
+"a": 1,
+"t": "L",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 2,
+"q": "Wonach richten sich Art und Größe des einzusetzenden Fahrzeugs?",
+"o": [
+"Personalbedarf und Dienstplan",
+"Fahrgastaufkommen und Streckenverlauf",
+"Straßenbreite und Witterung",
+"Steigungen und Fahrerqualifikation",
+"Netzlänge und Personalreserve"
+],
+"a": 2,
+"t": "F",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 3,
+"q": "Aus welchem Plan errechnet sich der Personalbedarf für den Fahrdienst?",
+"o": [
+"Nahverkehrsplan",
+"Angebotsplan",
+"Fahrplan",
+"Umlaufplan",
+"Dienstplan"
+],
+"a": 5,
+"t": "F",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 4,
+"q": "Worauf basieren die Parameter für die Dienstbildung bei getakteten Linienverkehren in Großstädten?",
+"o": [
+"Sie werden vom ITCS erzeugt",
+"Sie stehen in der Dienstanweisung",
+"Nur auf Betriebsratsbeschlüssen",
+"Sie sind in Tarifverträgen und Sozialvorschriften festgelegt.",
+"Nur in EG-Verordnungen"
+],
+"a": 4,
+"t": "F",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 5,
+"q": "Woran erkennen Sie in tabellarischen Fahrplänen Kreuzungspunkte von Linienfahrzeugen an gleichen Haltestellen?",
+"o": [
+"Am symmetrischen Taktmuster",
+"Umlaufverknüpfung nicht sichtbar",
+"Gar nicht erkennbar",
+"An den zeitgleichen Abfahrtszeiten",
+"Nur bei Verstärkerfahrten"
+],
+"a": 4,
+"t": "F",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 6,
+"q": "Welche Zeit hat KEINE Auswirkung auf die Reisegeschwindigkeit im Linienverkehr?",
+"o": [
+"Haltestellenaufenthaltszeit",
+"Anschlusssicherungszeit",
+"Wartezeit an Signalanlagen",
+"Zeit für Fahrscheinverkauf",
+"Wendezeit"
+],
+"a": 5,
+"e": "Die Wendezeit liegt außerhalb der Fahrt von Anfangs- zu Endhaltestelle.",
+"t": "F",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 7,
+"q": "Wen müssen Sie bei der Erstellung von Dienstplänen in einem mitbestimmten Unternehmen in jedem Fall aktiv beteiligen?",
+"o": [
+"Gewerbeaufsichtsamt",
+"Gewerkschaft",
+"Genehmigungsbehörde",
+"Betriebsrat des Unternehmens",
+"Gesamtes Fahrpersonal"
+],
+"a": 4,
+"t": "F",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 8,
+"q": "Wie ermitteln Sie für eine neue Omnibuslinie die Abfahrtszeiten entlang des Linienverlaufs?",
+"o": [
+"Alle 1–2 Minuten eine Haltestelle",
+"Basis sind die durchschnittliche Reisegeschwindigkeit und die Länge der Teilstrecken.",
+"Nur Haltestellenaufenthaltszeiten hochrechnen",
+"Zulässige Höchstgeschwindigkeit beachten",
+"Routenplaner nutzen"
+],
+"a": 2,
+"t": "F",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 9,
+"q": "Wer muss Fahrplänen und deren Änderung zustimmen (§ 40 PBefG)?",
+"o": [
+"Die Genehmigungsbehörde",
+"Der Landtag",
+"Der Aufgabenträger",
+"Die Gemeindeverwaltung",
+"Der Betriebsrat/Personalrat"
+],
+"a": 1,
+"t": "R",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 10,
+"q": "Gelegenheitsverkehr mit digitalem Kontrollgerät: Wann müssen Sie einen Ausdruck erstellen?",
+"o": [
+"Bei defekter Fahrerkarte, um mit Werkstattkarte weiterzufahren",
+"Bei Schichtende, wenn morgen analog gefahren wird",
+"Bei Schichtbeginn nach analogem Vortag",
+"Bei defekter oder verlorener Fahrerkarte, um einen handschriftlichen Eintrag zu machen",
+"Nur am Schichtende bei defekter Karte"
+],
+"a": 4,
+"t": "Z",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 11,
+"q": "Welche Faktoren beeinflussen die Nettoarbeitszeit eines Arbeitnehmers?",
+"o": [
+"Tarifvertrag, Krankheit, Weiterbildung",
+"Wochenfeiertage, Schichtlänge, Umlauf",
+"Turnusplan, Jahreszeit, BetrVG",
+"PBefG, ArbZG, Tarifvertrag",
+"FPersV, Weiterbildung, Turnusplan"
+],
+"a": 1,
+"t": "F",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 12,
+"q": "Aus welchem Plan sind Ihre dienstfreien Tage ersichtlich?",
+"o": [
+"Ferienplan",
+"Jahresfahrplan",
+"Stellenplan",
+"Turnusplan",
+"Kursplan"
+],
+"a": 4,
+"t": "F",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 13,
+"q": "Was ist KEIN Merkmal des Linienverkehrs?",
+"o": [
+"Regelmäßigkeit",
+"Mindestens zwei Haltestellen",
+"Stehende Fahrgäste",
+"Streckenbindung",
+"Sauberkeit"
+],
+"a": 5,
+"t": "R",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 14,
+"q": "In welche Vorschriften ist Fahrgästen im ÖPNV-Linienverkehr auf Verlangen Einsicht zu gewähren?",
+"o": [
+"Dienstzeit und Dienstlängen des Fahrers",
+"Ruhe- und Wendezeiten",
+"Beförderungsentgelt und Anschlüsse",
+"Beförderungsentgelt und Beförderungsbedingungen",
+"Ausrüstung und Beschaffenheit des Fahrzeugs"
+],
+"a": 4,
+"t": "R",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 15,
+"q": "Was versteht man unter der „Hüllkurve“ bei Schienenfahrzeugen?",
+"o": [
+"Den maximalen Platzbedarf, den ein Fahrzeug in jeder Situation einer Kurvenfahrt benötigt",
+"Umriss bzw. Flächeninhalt des Fahrzeugs",
+"Wagenkastenausschlag durch Überhang",
+"Maximaler Drehgestellwinkel",
+"Übergangsbogen"
+],
+"a": 1,
+"t": "N",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 16,
+"q": "Welche Bremse ist die Betriebsbremse eines elektrisch betriebenen Schienenfahrzeugs?",
+"o": [
+"Schienenbremse",
+"Trommelbremse",
+"Federspeicherbremse",
+"Scheibenbremse",
+"Generatorische (elektrische) Bremse"
+],
+"a": 5,
+"t": "N",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 17,
+"q": "Mit welchen durchschnittlichen Reisegeschwindigkeiten bewegen sich Straßenbahnen?",
+"o": [
+"3–4 m/s",
+"5–6 m/s",
+"8–10 m/s",
+"18–22 m/s",
+"32–36 m/s"
+],
+"a": 2,
+"e": "5–6 m/s ≈ 18–22 km/h.",
+"t": "N",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 18,
+"q": "Welches Vorkommnis muss der Unternehmer der Genehmigungsbehörde unverzüglich mitteilen?",
+"o": [
+"Jede neue Krankmeldung",
+"Jede Art von Betriebsunfall",
+"Alle sicherheitsrelevanten Vorkommnisse",
+"Alle Unfälle, bei denen ein Mensch schwer verletzt wurde",
+"Krankmeldungen wegen ansteckend kranker Kinder"
+],
+"a": 4,
+"t": "R",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 19,
+"q": "Welche für den Fahrgast sichtbaren Funktionen werden über das ITCS gesteuert?",
+"o": [
+"Fahrzeitabweichungen, Funk, Standort",
+"Infotainment, Linienverlauf, Fahrer-Ansagen",
+"DFI-Anzeigen, Haltestellenanzeige/-ansage im Fahrzeug, Linien- und Zielanzeigen",
+"Notruf, Überfallruf, GPS, Besetzungsgrad",
+"Fahrzeitkontrollen, Entwerter, Umleitungen"
+],
+"a": 3,
+"t": "L",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 20,
+"q": "Was sind Bahnübergänge im Sinne der BOStrab?",
+"o": [
+"Gekennzeichnete Kreuzungen in der Innenstadt",
+"Bahnübergänge in Straßenlage mit Vorrang des Straßenverkehrs",
+"Durch Andreaskreuze gekennzeichnete höhengleiche Kreuzungen von Straßenbahnen auf unabhängigem Bahnkörper mit Straßen, Wegen oder Plätzen",
+"Kreuzungen nur auf straßenbündigem Bahnkörper",
+"Durch Schranken gekennzeichnete Kreuzungen auf besonderem Bahnkörper"
+],
+"a": 3,
+"t": "N",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 21,
+"q": "Mit welcher Einrichtung auf Betriebshöfen kann die Fahrzeugdisposition der Werkstätten verbessert werden?",
+"o": [
+"Elektronische Waschanlage",
+"Elektronisches Schrankensystem",
+"Dezentrale Abstellplatzdetektoren",
+"Elektronische Spurführung",
+"Betriebshofmanagementsystem (BMS)"
+],
+"a": 5,
+"t": "L",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 22,
+"q": "Richtige Übersetzung: „Which ticket should I buy?“",
+"o": [
+"Welcher Fahrschein ist noch gültig?",
+"Welchen Fahrschein sollte ich kaufen?",
+"Ein gültiges Ticket habe ich nicht dabei.",
+"Welchen dieser Fahrscheine kann man nutzen?",
+"Fahren Sie auch an einem Kino vorbei?"
+],
+"a": 2,
+"t": "S",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 23,
+"q": "Welche Strecke legt ein KOM in 10 min 20 s bei 72 km/h zurück?",
+"o": [
+"1,2 km",
+"12,0 km",
+"12,4 km",
+"14,0 km",
+"17,1 km"
+],
+"a": 3,
+"e": "72 km/h = 20 m/s × 620 s = 12.400 m.",
+"t": "K",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 24,
+"q": "Strecke 1040 km, Diesel 1,55 EUR/L, Verbrauch 30 L/100 km. Kraftstoffkosten?",
+"o": [
+"46,50 EUR",
+"156,00 EUR",
+"312,00 EUR",
+"483,60 EUR",
+"806,00 EUR"
+],
+"a": 4,
+"e": "1040 × 0,30 = 312 L × 1,55 = 483,60 EUR.",
+"t": "K",
+"x": "S2017"
+},
+{
+"f": "PuD",
+"n": 25,
+"q": "Wie viele Personen mit Gepäck dürfen maximal in einem KOM mit 17 t zGM und 12 t Leergewicht befördert werden?",
+"o": [
+"49 Pers. à 75 kg + 10 kg Gepäck",
+"50 Pers. à 70 kg + 20 kg",
+"50 Pers. à 75 kg + 20 kg",
+"50 Personen à 75 kg + 25 kg Gepäck",
+"51 Pers. à 80 kg + 20 kg"
+],
+"a": 4,
+"e": "Zuladung 5 t = 5000 kg. 50 × (75 + 25) = 5000 kg – genau ausgeschöpft.",
+"t": "K",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 1,
+"q": "Welche gesetzliche Bestimmung zur Probezeit gilt für den Arbeitsvertrag?",
+"o": [
+"Täglich eine Stunde mehr unentgeltlich",
+"Während der Probezeit kann mit einer Frist von zwei Wochen gekündigt werden.",
+"Nur 50 % Entgelt",
+"Beliebige Verlängerung",
+"Keine Sozialversicherungsbeiträge"
+],
+"a": 2,
+"t": "A",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 2,
+"q": "Austritt nach dreimonatiger Probezeit zum 31. März; vereinbart sind 28 Urlaubstage. Anspruch nach BUrlG?",
+"o": [
+"Nein, für die Probezeit nicht",
+"Nein, unter sechs Monaten",
+"Ja, die Hälfte",
+"Ja, 7 Tage Urlaub",
+"Ja, 8 Tage"
+],
+"a": 4,
+"e": "28 : 12 × 3 = 7 Tage.",
+"t": "A",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 3,
+"q": "Im Arbeitsvertrag ist Zeitlohn vereinbart. Welche Erklärung ist richtig?",
+"o": [
+"Anderer Ausdruck für Gehalt",
+"Nach Stückzahl",
+"Entgelt aus Stundenlohn und Arbeitszeit",
+"Unterstützung der Arbeitsagentur",
+"Entgelt für befristete Aushilfstätigkeit"
+],
+"a": 3,
+"t": "A",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 4,
+"q": "Innerhalb welcher Frist kann eine Kündigungsschutzklage eingereicht werden?",
+"o": [
+"Am selben Tag",
+"Drei Tage",
+"Eine Woche",
+"Innerhalb von drei Wochen",
+"Einen Monat"
+],
+"a": 4,
+"t": "A",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 5,
+"q": "Ein Arbeitnehmer erhält nicht das vereinbarte Entgelt. Welches Gericht ist zuständig?",
+"o": [
+"Finanzgericht",
+"Amtsgericht",
+"Sozialgericht",
+"Verwaltungsgericht",
+"Arbeitsgericht"
+],
+"a": 5,
+"t": "A",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 6,
+"q": "Welches Argument führen Arbeitgeber bei Tarifverhandlungen an?",
+"o": [
+"Höhere Löhne gefährden Arbeitsplätze, weil die Produktion im Inland teurer wird.",
+"Höhere Löhne nötig wegen steigender Preise",
+"Höhere Löhne stärken die Nachfrage",
+"Mehr Steuereinnahmen für den Staat",
+"Bessere Exportchancen"
+],
+"a": 1,
+"t": "A",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 7,
+"q": "Einige ausgewählte, wichtige Unternehmen werden bestreikt. Wie heißt diese Maßnahme?",
+"o": [
+"Schwerpunktstreik",
+"Generalstreik",
+"Spontaner Streik",
+"Warnstreik",
+"Sympathiestreik"
+],
+"a": 1,
+"t": "A",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 8,
+"q": "Ein Arbeitgeber plant eine gründliche Modernisierung der Produktion. Welche Pflicht hat er gegenüber dem Betriebsrat?",
+"o": [
+"Zustimmung aller Arbeitnehmer einholen",
+"Betriebsvereinbarung abschließen",
+"Den Betriebsrat rechtzeitig unterrichten und mit ihm beraten",
+"Nur bei einstimmigem BR-Beschluss",
+"Ohne Information durchführen"
+],
+"a": 3,
+"t": "A",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 9,
+"q": "In welchem Fall handelt es sich um berufliche Fortbildung?",
+"o": [
+"Fahrsicherheitstraining für Azubis",
+"Lehrgang zu Normänderungen für technische Produktdesigner",
+"CAD-Lehrgang für Azubis in der ÜBA",
+"Seminar für neue Betriebsräte",
+"Englischkurs zum mittleren Bildungsabschluss"
+],
+"a": 2,
+"t": "A",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 10,
+"q": "Sie suchen eine Stelle in Frankreich. Welche Aussage ist richtig?",
+"o": [
+"Abhängig vom Nachweis französischer Sprachkenntnisse",
+"Ab Beschäftigungsbeginn gilt die Gleichbehandlung mit französischen Arbeitnehmern.",
+"Es gilt das Arbeitsrecht des Herkunftslands",
+"Europass ist Bedingung",
+"Nur über EU-Förderprogramm"
+],
+"a": 2,
+"t": "A",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 11,
+"q": "Nach einem Arbeitsunfall: monatelange Krankenhausbehandlung, alter Beruf nicht mehr möglich. Welche Leistungen übernimmt die Berufsgenossenschaft?",
+"o": [
+"Nur die ersten sechs Wochen Krankenhaus",
+"Nur die Krankenhausbehandlung",
+"Krankenhausbehandlung sowie Rehabilitations- und Umschulungsmaßnahmen",
+"Nur Reha und Umschulung",
+"Nur bei Rückkehr in den alten Beruf"
+],
+"a": 3,
+"t": "V",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 12,
+"q": "Ein Freund hat die Abschlussprüfung bestanden und wird danach arbeitslos. Hat er Anspruch auf ALG I?",
+"o": [
+"Nein, noch keine Beiträge als Facharbeiter",
+"Ja, grundsätzlich bei jeder Arbeitslosigkeit",
+"Nein, es gibt offene Stellen",
+"Nein, weniger als 5 Jahre versichert",
+"Ja, er erfüllt die Anwartschaftszeit."
+],
+"a": 5,
+"e": "Anwartschaft: mind. 12 Monate versicherungspflichtig in den letzten 30 Monaten – die Ausbildung zählt dazu.",
+"t": "V",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 13,
+"q": "Wie werden die gesetzliche Renten- und Krankenversicherung hauptsächlich finanziert?",
+"o": [
+"Durch den Staat",
+"Durch die Versicherten",
+"Durch die Arbeitgeber",
+"Durch Gewerkschaften und Arbeitgeberverbände",
+"Durch Arbeitnehmer und Arbeitgeber"
+],
+"a": 5,
+"t": "V",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 14,
+"q": "Ein Facharbeiter legt 50.000 EUR auf einem Sparbuch an. Welchen Nachteil hat das?",
+"o": [
+"Nicht abgesichert",
+"Verringerung durch Besteuerung",
+"Bei Insolvenz verloren",
+"Die Ersparnisse können durch Inflation an Kaufkraft verlieren.",
+"Drei Jahre Kündigungsfrist"
+],
+"a": 4,
+"t": "W",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 15,
+"q": "Welche Möglichkeit hat die Bundesrepublik, um sich Einnahmen zu verschaffen?",
+"o": [
+"Vermögen enteignen",
+"Geld drucken",
+"Überschüsse aus Lebensversicherungen verwenden",
+"Kassenleistungen kürzen",
+"Steuern erheben"
+],
+"a": 5,
+"t": "V",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 16,
+"q": "Warum führt ein Unternehmen mit Bewerbern für eine Meisterstelle eine Potenzialanalyse durch?",
+"o": [
+"Betriebsklima verbessern",
+"Wirtschaftlichkeit prüfen",
+"Unternehmen neu strukturieren",
+"Der Bewerber soll zeigen, dass er die nötigen Fähigkeiten für die Stelle besitzt.",
+"Fertigung optimieren"
+],
+"a": 4,
+"t": "A",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 17,
+"q": "Angebots- und Nachfragekurve schneiden sich. Welche Aussage über den Schnittpunkt ist richtig?",
+"o": [
+"Nachfrage > Angebot",
+"Angebot > Nachfrage",
+"Angebot und Nachfrage sind ausgeglichen.",
+"Preis und Menge sind gleich",
+"Je mehr Nachfrage, desto höher der Preis"
+],
+"a": 3,
+"e": "Schnittpunkt = Gleichgewichtspreis und -menge.",
+"t": "W",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 18,
+"q": "Das Nettoentgelt steigt um 3,0 %, die Inflation beträgt 2,0 %. Auswirkung auf den Reallohn?",
+"o": [
+"Sinkt um 1,0 %",
+"Bleibt gleich",
+"Steigt um 1,0 %",
+"Steigt um 3,0 %",
+"Steigt um 5,0 %"
+],
+"a": 3,
+"e": "Reallohn ≈ Lohnsteigerung − Inflation = 3 % − 2 % = 1 %.",
+"t": "W",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 19,
+"q": "In welchem Fall ist die Person Besitzer und Eigentümer zugleich?",
+"o": [
+"Azubi leiht eine DVD",
+"Landwirt pachtet ein Grundstück",
+"Firma least Pkws",
+"Ein Unternehmer kauft für seinen Betrieb eine neue Maschine.",
+"Firma mietet eine Halle"
+],
+"a": 4,
+"e": "Besitz = tatsächliche Herrschaft, Eigentum = rechtliche Herrschaft. Beim Kauf hat man beides.",
+"t": "W",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 20,
+"q": "Um welche Art von Kaufvertrag handelt es sich bei Einkäufen im Internet?",
+"o": [
+"Dienstvertrag",
+"Fernabsatzvertrag",
+"Darlehensvertrag",
+"Werkvertrag",
+"Haustürgeschäft"
+],
+"a": 2,
+"t": "W",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 21,
+"q": "Wie heißt der Zinssatz, in dem sämtliche Kreditkosten eingerechnet sind?",
+"o": [
+"Nominalzins",
+"Monatlicher Sollzins",
+"Effektiver Jahreszins",
+"Habenzins",
+"Kapitalmarktzins"
+],
+"a": 3,
+"t": "W",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 22,
+"q": "Die Firma AllPrint ist eine GmbH. Zu welcher Gruppe gehört sie?",
+"o": [
+"Stille Gesellschaften",
+"Einzelunternehmungen",
+"Personengesellschaften",
+"Genossenschaften",
+"Kapitalgesellschaften"
+],
+"a": 5,
+"t": "W",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 23,
+"q": "Welcher Faktor beeinflusst die Entscheidung für eine Rechtsform?",
+"o": [
+"Gewinnverteilung",
+"IHK-Mitgliedschaft",
+"Qualifikation der Arbeitnehmer",
+"Produktionsverfahren",
+"Zusammensetzung des Betriebsrats"
+],
+"a": 1,
+"t": "W",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 24,
+"q": "Was gehört bei einer Existenzgründung NICHT zum Eigenkapital?",
+"o": [
+"Eigenleistung",
+"Erbschaft",
+"Sparguthaben",
+"Überziehungskredit",
+"Schenkung der Eltern"
+],
+"a": 4,
+"e": "Ein Kredit ist Fremdkapital.",
+"t": "W",
+"x": "S2017"
+},
+{
+"f": "WiSo",
+"n": 25,
+"q": "Welches Merkmal entspricht der Wirtschaftsordnung der Bundesrepublik Deutschland?",
+"o": [
+"Staatliche Preisfestsetzung",
+"Zentrale Planung und Lenkung",
+"Freier Wettbewerb",
+"Staatliche Korrektur der Einkommensverteilung",
+"Staatseigentum an allen Produktionsmitteln"
+],
+"a": 3,
+"t": "W",
+"x": "S2017"
+}
+],
+"C": [
+{
+"f": "PuB",
+"x": "S2017",
+"u": "U1",
+"t": "Z",
+"q": "Linie 1 unter 50 km, Linie 2 mit 58 km: Welche Rechtsgrundlagen für Lenk- und Ruhezeiten gelten, und wo liegen die Unterschiede?",
+"a": "Linie 1 (≤ 50 km): Fahrpersonalverordnung (FPersV) in Anlehnung an VO 561/2006 → Pausen aufteilbar (1×30, 2×20, 3×15 min) oder 1/6-Regel möglich.\nLinie 2 (> 50 km): VO (EG) 561/2006 → mindestens 45 min Fahrtunterbrechung nach 4,5 h, keine 1/6-Regel."
+},
+{
+"f": "PuB",
+"x": "S2017",
+"u": "U5",
+"t": "K",
+"q": "Neues Fahrzeug für 367.600 EUR, Nutzungsdauer 8 Jahre linear. Was ist Abschreibung, wie hoch ist die jährliche Rate?",
+"a": "Abschreibung = rechnerische Erfassung des Werteverzehrs (Verschleiß, Abnutzung).\n367.600 : 8 = 45.950 EUR pro Jahr."
+},
+{
+"f": "PuB",
+"x": "S2017",
+"u": "U7",
+"t": "U",
+"q": "Party endet um 23 Uhr mit 1,1 ‰. Abbau 0,1 ‰ pro Stunde, beginnt nach 1 Stunde. Wann darfst du frühestens wieder fahren?",
+"a": "1,1 : 0,1 = 11 h + 1 h Verzögerung = 12 h\n23 Uhr + 12 h = 11 Uhr am Folgetag (0,0 ‰)."
+},
+{
+"f": "PuB",
+"x": "S2017",
+"u": "U9",
+"t": "B",
+"q": "Was ist ein „Kasseler Sonderbord“ und was spricht dafür?",
+"a": "Ein spezieller, abgerundeter Haltestellen-Bordstein.\nVorteile: geringer Spalt zwischen Bus und Bord, führt den Bus heran, schont die Reifen, weitgehend barrierefrei."
+},
+{
+"f": "PuB",
+"x": "S2017",
+"u": "U12",
+"t": "F",
+"q": "Erkläre Anschlusssicherungszeit, Umlaufzeit und Vorbereitungszeit.",
+"a": "Anschlusssicherungszeit: vorgegebene Zeit an einer Umsteigehaltestelle, um Anschlüsse zu erreichen.\nUmlaufzeit: Zeit für einen vollen Umlauf (hin und zurück inkl. Wendezeiten).\nVorbereitungszeit: vom Dienstbeginn bis zur Ausfahrt aus dem Betriebshof (inkl. Wagenprüfung)."
+},
+{
+"f": "PuD",
+"x": "S2017",
+"u": "U1",
+"t": "F",
+"q": "Welche Aufgaben hat die Wendezeit – und was gehört NICHT dazu?",
+"a": "Aufgaben: Verspätungsausgleich, persönliche Bedürfnisse des Fahrers, Fahrzeug für die Rückfahrt vorbereiten, Innenraumkontrolle (Fundsachen), Anschlusssicherung.\nNicht dazu: Leerfahrten, betriebliche Wendefahrten, Fahrzeugwechsel."
+},
+{
+"f": "PuD",
+"x": "S2017",
+"u": "U2",
+"t": "F",
+"q": "Welche bezahlten Zeiten sind neben den Dienstplanstunden bei der Personalbedarfsbemessung zu berücksichtigen?",
+"a": "Krankheit/Kur, Urlaub/Bildungsurlaub, Schulungen, Betriebsratstätigkeit, Vor- und Nachbereitungszeiten, Einzahlzeiten, Dienstunterricht, Betriebsversammlung, Wegezeiten im Dienst."
+},
+{
+"f": "PuD",
+"x": "S2017",
+"u": "U5",
+"t": "N",
+"q": "Eingleisiger Baustellenabschnitt 500 m, max. 10 km/h, zwei Linien im 10-min-Takt in beiden Richtungen. Hält der Fahrplan?",
+"a": "500 m bei 10 km/h = 3 min = 180 s pro Durchfahrt.\n4 Fahrten in 10 min → je Fahrt nur 2,5 min = 150 s verfügbar.\n180 s > 150 s → der 10-min-Takt kann nicht gehalten werden."
+},
+{
+"f": "PuD",
+"x": "S2017",
+"u": "U7",
+"t": "Z",
+"q": "1/6-Regel: 12 Fahrten à 30 min Lenkzeit, 11 Wendezeiten à 10 min. Anwendbar?",
+"a": "Lenkzeit 360 min : 6 = 60 min nötig.\nVorhanden: 110 min Unterbrechung → 110 : 360 = 0,306 > 0,167\n→ Die 1/6-Regel ist anwendbar."
+},
+{
+"f": "PuD",
+"x": "S2017",
+"u": "U10",
+"t": "B",
+"q": "Bustypen und ihre maximale Länge?",
+"a": "Standardlinienbus 13,50 m · Großraumbus (3 Achsen) 15,00 m · Gelenkbus 18,75 m · Doppelgelenkbus 25,00 m · Personenanhängerzug 18,75–25,00 m · Doppeldecker 13,50 m"
+},
+{
+"f": "PuD",
+"x": "S2017",
+"u": "U11",
+"t": "N",
+"q": "Zugsicherung (§ 22 BOStrab): Welche Unfälle verhindert sie? Woraus besteht eine Fahrstraße?",
+"a": "Verhindert Frontalzusammenstöße, Auffahrunfälle und Flankenfahrten.\nFahrstraße: Startsignal, Zielpunkt, Fahrweg dazwischen, Durchrutschweg, Flankenschutz.\nD-Weg verkürzen: Geschwindigkeit vor dem Zielsignal begrenzen und überwachen."
+},
+{
+"f": "PuD",
+"x": "S2017",
+"u": "U14",
+"t": "N",
+"q": "Neue Stadtbahntrasse: 5 Maßnahmen für eine möglichst hohe Reisegeschwindigkeit?",
+"a": "• Vorrangschaltung an Ampeln\n• Günstige Lage der Haltestellen\n• Kurze Haltestellenaufenthalte (viele Türen)\n• Eigener Bahnkörper\n• Große Radien, hohe Entwurfsgeschwindigkeit\n• Leistungsstarke Fahrzeuge"
+},
+{
+"f": "WiSo",
+"x": "S2017",
+"u": "U1",
+"t": "A",
+"q": "Ausbildungs- vs. Arbeitsvertrag: Probezeit und Kündigung?",
+"a": "Probezeit: Ausbildung 1–4 Monate; Arbeitsvertrag max. 6 Monate.\nKündigung in der Probezeit: schriftlich, ohne Grund; Ausbildung ohne Frist, Arbeitsvertrag 2 Wochen.\nNach der Probezeit (Arbeitsvertrag): 4 Wochen zum 15. oder zum Monatsende."
+}
+]
+}

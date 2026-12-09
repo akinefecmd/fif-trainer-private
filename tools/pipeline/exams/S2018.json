@@ -1,0 +1,1258 @@
+{
+"Q": [
+{
+"f": "PuB",
+"n": 1,
+"q": "Einem Fahrgast wurde in der Bahn das Handy gestohlen. Er will die Videoaufzeichnungen sehen. Was bieten Sie an?",
+"o": [
+"Video sofort im Fahrzeug zeigen",
+"An den Datenschutzbeauftragten verweisen",
+"Eine Woche warten, bis das Video beim Betriebsrat ist",
+"Video auf seinen USB-Stick kopieren",
+"Zur Klärung an die örtliche Polizei verweisen"
+],
+"a": 5,
+"e": "Videoaufzeichnungen werden nur an Ermittlungsbehörden herausgegeben (Datenschutz).",
+"t": "S",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 2,
+"q": "Nach dem BKrFQG müssen KOM-Fahrer sich weiterbilden (Schlüsselzahl 95). Welche Aussage ist richtig?",
+"o": [
+"Jährlich 7 h",
+"Alle 3 Jahre 35 h",
+"Alle 5 Jahre 45 h",
+"Alle 5 Jahre 35 h",
+"Fachkräfte im Fahrbetrieb brauchen keine Weiterbildung"
+],
+"a": 4,
+"t": "R",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 3,
+"q": "Welches ist die wichtigste rechtliche Grundlage für den Straßenbahnbetrieb?",
+"o": [
+"Straßenverkehrsordnung",
+"Verordnung zum Schallschutz von Schienenfahrzeugen",
+"Straßenverkehrszulassungsordnung",
+"Verordnung über den Bau und Betrieb der Straßenbahnen (BOStrab)",
+"BOKraft"
+],
+"a": 4,
+"t": "R",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 4,
+"q": "Welche Aussage zu Dienstanweisungen ist richtig?",
+"o": [
+"Normsetzung durch die Exekutive",
+"Dienstanweisungen und Bekanntmachungen sind dasselbe",
+"Dienstanweisungen regeln einen sicheren und ordnungsgemäßen Betrieb.",
+"Sammlung verbindlicher Rechtsnormen",
+"Gelten nur 3 Monate"
+],
+"a": 3,
+"t": "R",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 5,
+"q": "Was ist die Basis für die Erbringung von Verkehrsleistungen durch die Verkehrsunternehmen?",
+"o": [
+"VO (EG) Nr. 561/2006",
+"Der Fahrplan",
+"Der Nahverkehrsplan",
+"Der Liniennetzplan",
+"Das Gemeindeverkehrsfinanzierungsgesetz"
+],
+"a": 3,
+"t": "R",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 6,
+"q": "Richtige Übersetzung: „How far do you want to go?“",
+"o": [
+"Wie fahre ich am besten zum Zoo?",
+"Bis wohin muss ich denn laufen?",
+"Wie weit ist es zur nächsten Toilette?",
+"Bis wohin wollen Sie fahren?",
+"Der ÖPNV hat hier ein hohes Niveau."
+],
+"a": 4,
+"t": "S",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 7,
+"q": "Sie fahren eine Haltestelle an und erkennen einen blinden Fahrgast. Welches Verhalten ist kundenorientiert?",
+"o": [
+"Normal anfahren, er fährt ja nicht zum ersten Mal",
+"Nach Stillstand über Liniennummer und Fahrziel informieren",
+"Nach dem Einsteigen per Lautsprecher bitten, sich zu setzen",
+"Kräftig läuten/hupen",
+"Nur die vordere Tür freigeben"
+],
+"a": 2,
+"t": "S",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 8,
+"q": "Was ist KEIN Bestandteil der Kommunikationspolitik eines Verkehrsunternehmens?",
+"o": [
+"Veränderung des Unternehmenslogos",
+"Verkauf von Werbeflächen auf Bussen an Privatunternehmen",
+"Eigene Facebook-Seite",
+"Betriebsbesichtigungen für Schulklassen",
+"Eigene Artikel in der Lokalpresse"
+],
+"a": 2,
+"e": "Der Verkauf von Werbeflächen ist eine Einnahmequelle, keine Kommunikation über das eigene Unternehmen.",
+"t": "L",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 10,
+"q": "Welche Maßnahme dient bei der Betriebsführung der Einnahmensicherung?",
+"o": [
+"Verhandlungen über Ausgleichszahlungen",
+"Beantragung einer Preiserhöhung",
+"Einführung eines neuen Tarifsystems",
+"Fahrscheinautomaten statt Fahrerverkauf",
+"Fahrausweisprüfungen"
+],
+"a": 5,
+"t": "T",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 11,
+"q": "Welche Aufgabe haben Grenzzeichen bei Straßen- und Stadtbahnen?",
+"o": [
+"Übergang Sichtfahrbereich → Zugsicherungsbereich",
+"Markiert die Grenze, bis zu der ein Gleis mit einem Schienenfahrzeug besetzt werden darf",
+"Kennzeichnet Überhang bei Kurvenfahrten",
+"Zeigt seitlichen Platzbedarf auf straßenbündigem Bahnkörper",
+"Grenze zwischen Schienen-ÖPNV und anderen Verkehrsträgern"
+],
+"a": 2,
+"t": "N",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 12,
+"q": "Tarifbestimmung: „Die Wertmarken zur Monatskarte sind bis zum ersten Werktag des Folgemonats gültig.“ Kalender: 31.3. Do · 1.4. Fr (Karfreitag, Feiertag) · 2.4. Sa · 3.4. So (Ostersonntag) · 4.4. Mo (Ostermontag, Feiertag) · 5.4. Di. Wie lange gilt die März-Wertmarke?",
+"o": [
+"Bis 31. März",
+"Bis 01. April",
+"Bis 03. April",
+"Bis 04. April",
+"Bis 05. April"
+],
+"a": 5,
+"e": "Laut IHK-Lösung ist der Dienstag (5.4.) der erste Werktag nach den Osterfeiertagen.",
+"t": "T",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 13,
+"q": "Für ein Konzert werden Kombitickets (Eintritt + Fahrgeld) verkauft. Wie wird der Fahrkostenanteil berechnet?",
+"o": [
+"Anhand der tatsächlich mit dem ÖPNV Angereisten",
+"Anhand der Aufrufe der Konzertseite",
+"Als vertraglich vereinbarter Festpreis je ausgestellter Konzertkarte",
+"Anhand freiwilliger Angaben der Besucher",
+"Anhand der Erfahrungen der Vorjahre"
+],
+"a": 3,
+"t": "T",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 14,
+"q": "„Der Kindertarif findet bis zur Vollendung des 15. Lebensjahrs Anwendung.“ Ab wann gilt der Erwachsenentarif?",
+"o": [
+"Ab dem Tag vor dem 14. Geburtstag",
+"Ab dem 14. Geburtstag",
+"Ab dem Tag vor dem 15. Geburtstag",
+"Ab dem 15. Geburtstag",
+"Ab dem Tag vor dem 16. Geburtstag"
+],
+"a": 4,
+"e": "IHK-Lösung: Ab dem 15. Geburtstag wird der Erwachsenentarif angewendet.",
+"t": "T",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 15,
+"q": "Welcher Kostengruppe sind die Kosten für Abnutzung und Tausch von Reifen zugeordnet?",
+"o": [
+"Variable Kosten",
+"Fixe Kosten",
+"Abschreibungen für Anlagegüter",
+"Werbekosten",
+"Personalkosten"
+],
+"a": 1,
+"e": "Reifenverschleiß hängt von der Fahrleistung ab → variabel.",
+"t": "K",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 16,
+"q": "Welcher Mehrwertsteuersatz gilt für Fahrten mit dem ÖPNV?",
+"o": [
+"19 %",
+"16 %",
+"9 %",
+"7 %",
+"4 %"
+],
+"a": 4,
+"e": "Ermäßigter Satz für den Nahverkehr. Ändert sich der Steuersatz, gilt der aktuelle Wert.",
+"t": "T",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 17,
+"q": "Welche Aussage zur linearen Abschreibung ist richtig?",
+"o": [
+"Betrag wird jedes Jahr kleiner",
+"Wird erst im Jahr nach der Anschaffung abgezogen",
+"364.000 EUR / 10 Jahre = 34.600 EUR pro Jahr",
+"Je niedriger die Anschaffungskosten, desto niedriger der Abschreibungsbetrag bei gleicher Dauer",
+"Quotient aus Anschaffungsbetrag und Restlaufzeit"
+],
+"a": 4,
+"e": "364.000 : 10 wären 36.400 EUR, nicht 34.600.",
+"t": "K",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 18,
+"q": "Welche Aussage zu den Personalkosten in einem Verkehrsunternehmen ist richtig?",
+"o": [
+"Sie sind vernachlässigbar",
+"Sie können planmäßig abgeschrieben werden",
+"Sie müssen in der Kalkulation berücksichtigt werden.",
+"Sie werden als betriebsfremder Aufwand erfasst",
+"Sie umfassen Fahrerlohn und kalkulatorischen Unternehmerlohn"
+],
+"a": 3,
+"t": "K",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 19,
+"q": "Ein Mitarbeiter fährt mit seinem Pkw zum Dienst (je 45 min hin und zurück). Um wie viel verringert sich seine Tageslenkzeit?",
+"o": [
+"Um 90 Minuten",
+"Um 45 Minuten",
+"Um 45 Minuten, wenn der Weg > 50 km ist",
+"Gar nicht, wenn der Weg < 50 km ist",
+"Gar nicht"
+],
+"a": 5,
+"e": "Der private Arbeitsweg mit dem eigenen Pkw ist keine Lenkzeit im Sinne der Sozialvorschriften.",
+"t": "Z",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 20,
+"q": "Wie wirkt sich die Kurvengeschwindigkeit auf die Fliehkraft aus?",
+"o": [
+"Doppelte Geschwindigkeit → doppelte Fliehkraft",
+"… dreifache",
+"… vierfache Fliehkraft",
+"… fünffache",
+"… gleichbleibende"
+],
+"a": 3,
+"e": "Fliehkraft ~ v². 2² = 4.",
+"t": "B",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 21,
+"q": "Sie fahren vom Fahrbahnrand in den Verkehr ein. A bremst, um Sie einzulassen, B fährt auf A auf. Welche Aussage ist richtig?",
+"o": [
+"Sie sind in jedem Fall Unfallverursacher.",
+"Sie sind Beteiligter.",
+"Sie sind nur Zeuge.",
+"Ohne Verletzte können Sie weiterfahren.",
+"Sie können weiterfahren, da Sie nicht schuld sind."
+],
+"a": 2,
+"e": "Beteiligter ist jeder, dessen Verhalten zum Unfall beigetragen haben kann (§ 142 StGB) – Sie müssen bleiben.",
+"t": "U",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 22,
+"q": "Bei der Abfahrtskontrolle ist Diesel ausgelaufen. Warum müssen Sie ihn sofort aufwischen?",
+"o": [
+"Verätzungsgefahr",
+"Allgemeine Sauberkeitspflicht",
+"Vergiftungsgefahr",
+"Umweltgefährdung",
+"Erstickungsgefahr"
+],
+"a": 4,
+"t": "U",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 23,
+"q": "Vorderachsreifen: Tragfähigkeit 2 × 3000 kg. Erlaubt ist eine Überschreitung um 15 %. Achslast bei voller Ausschöpfung?",
+"o": [
+"6,90 t",
+"6,15 t",
+"6,00 t",
+"3,15 t",
+"3,00 t"
+],
+"a": 1,
+"e": "6000 kg × 1,15 = 6900 kg = 6,90 t.",
+"t": "B",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 24,
+"q": "Wendezeit: 14:27 Ankunft · 14:28 Fundsachenkontrolle · 14:30 Fahrgastberatung mit Raucherpause · 14:34 Nachtrag „Standlicht defekt“ · 14:36 Fahrzeug abfahrbereit machen · 14:37 Abfahrt. Wie lang ist Ihre Pausenzeit?",
+"o": [
+"10 min",
+"9 min",
+"7 min",
+"3 min",
+"0 min"
+],
+"a": 5,
+"e": "Alle Zeiten sind mit Tätigkeiten belegt – auch die Fahrgastberatung. Eine echte Pause liegt nicht vor.",
+"t": "F",
+"x": "S2018"
+},
+{
+"f": "PuB",
+"n": 25,
+"q": "Preise: Einzelticket Erw. 3,00 / Kind 1,50 EUR · 4er-Ticket Erw. 10,80 / Kind 5,20 EUR · Tagesticket bis 5 Personen 19,00 EUR. Günstigster Tarif für 2 Erwachsene + 2 Kinder, hin und zurück am selben Tag?",
+"o": [
+"Ein Tagesticket",
+"2 Einzeltickets Erw. + 2 Einzeltickets Kind",
+"Ein 4er-Ticket Erw. + ein 4er-Ticket Kind",
+"Zwei 4er Erw. + zwei 4er Kind",
+"4 Einzel Erw. + 4 Einzel Kind"
+],
+"a": 3,
+"e": "4 Fahrten Erw. = 10,80 + 4 Fahrten Kind = 5,20 → 16,00 EUR (Einzel: 18,00 EUR, Tagesticket: 19,00 EUR).",
+"t": "T",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 1,
+"q": "Was regelt der Dienstplan im ÖPNV für Fahrdienstmitarbeiter?",
+"o": [
+"Die Aufgaben einer Arbeitswoche inkl. freier Tage und Urlaub",
+"Linien und Kurse aller Bahnen und Busse eines Tages",
+"Er legt Arbeitszeit (Dienstbeginn, Dienstende, Pause), Einsatzort, Linie und Kurs für das Fahrpersonal fest.",
+"Er ersetzt die Regelungen des Arbeitszeitgesetzes",
+"Dienstlängen, Linien, Fahrzeuge sowie Krankentage und Überstunden"
+],
+"a": 3,
+"t": "F",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 2,
+"q": "Aus welchen Teilen setzt sich die Beförderungszeit zusammen?",
+"o": [
+"Anschlusssicherungszeit plus Fahrtzeit",
+"Fahrtzeit plus Reisezeit",
+"Umlaufzeit plus Wendezeiten",
+"Fahrtzeit plus Wendezeit",
+"Fahrzeugabfertigungszeit plus Reisezeit"
+],
+"a": 1,
+"t": "F",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 3,
+"q": "Die 1/6-Regelung soll eingehalten werden. Auf welcher Linie liegt KEIN Verstoß vor?",
+"o": [
+"Linie 1: Lenkzeit 7,8 h, 78 min anrechenbare Wendezeiten",
+"Linie 2: 8,3 h, 79 min",
+"Linie 3: 6,5 h, 62 min",
+"Linie 4: 5,6 h, 55 min",
+"Linie 5: 7,1 h, 70 min"
+],
+"a": 1,
+"e": "Linie 1: 468 min : 6 = 78 min ✓. Linie 2: 83 > 79, Linie 3: 65 > 62, Linie 4: 56 > 55, Linie 5: 71 > 70.",
+"t": "Z",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 5,
+"q": "Was ist in der Regel NICHT Bestandteil eines Nahverkehrsplans?",
+"o": [
+"Dienstpläne",
+"Fahrtenangebot im Bedienungsgebiet",
+"Einzusetzende Verkehrsmittel",
+"Aussagen zur Finanzierung",
+"Bestandsanalyse"
+],
+"a": 1,
+"t": "F",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 6,
+"q": "Welche Aussage zum Fahrplanwirkungsgrad ist richtig?",
+"o": [
+"Wendezeit zu Fahrzeit",
+"Vorbereitungszeit zu Lenkzeit",
+"Verhältnis von Fahrzeit zu Umlaufzeit",
+"Umlaufzeit zu Dienstzeit",
+"Lenkzeit zu Beförderungszeit"
+],
+"a": 3,
+"t": "F",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 7,
+"q": "Welche Information muss laut PBefG NICHT in einen Fahrplan aufgenommen werden?",
+"o": [
+"Linienführung",
+"Ausgangs- und Endpunkt der Linie",
+"Anschlüsse zu anderen Linien",
+"Haltestellen",
+"Fahrzeiten"
+],
+"a": 3,
+"t": "F",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 8,
+"q": "Welche Funktion kennzeichnet einen Fahrplan?",
+"o": [
+"Weg-Geschwindigkeits-Darstellung",
+"Strecke-Fahrpersonal-Darstellung",
+"Weg-Zeit-Darstellung",
+"Geschwindigkeits-Zeit-Darstellung",
+"Streckenlängen-Darstellung"
+],
+"a": 3,
+"t": "F",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 10,
+"q": "Durch eine geänderte Linienführung sinken die Ein- und Ausfahrzeiten bei der Straßenbahn um 5 min. Was ist richtig?",
+"o": [
+"Dienstzeit sinkt und Dienstplanwirkungsgrad sinkt",
+"Dienstzeit sinkt, DPW bleibt gleich",
+"Die Dienstzeit sinkt und der Dienstplanwirkungsgrad steigt.",
+"Umlaufzeit steigt, DPW sinkt",
+"Umlaufzeit und DPW bleiben gleich"
+],
+"a": 3,
+"e": "Weniger unproduktive Zeit bei gleicher Fahrzeit → höherer Wirkungsgrad.",
+"t": "F",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 12,
+"q": "Fahrer mit Berechtigung für Bahn und Bus werden verkehrsträgerübergreifend eingesetzt. Was ist beim Personaleinsatz zu beachten?",
+"o": [
+"Nur die Wünsche des Personals",
+"VO (EU) 165/2014 + tarifliche Wochenarbeitszeit",
+"Tagesruhezeit max. an drei Tagen auf 9 h kürzen",
+"VO 561/2006 + VO 165/2014 erweitern die Lenkzeit",
+"Die Fahrpersonalverordnung in Verbindung mit VO (EG) 561/2006 und das Arbeitszeitgesetz"
+],
+"a": 5,
+"t": "Z",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 13,
+"q": "Was versteht man bei der Dienstbildung unter Füllzeit?",
+"o": [
+"Verbindung von Lenk- und Ruhezeiten",
+"Die bezahlte Zeit zwischen zwei Dienstteilen",
+"Die unbezahlte Zeit zwischen zwei Dienstteilen",
+"Übergang zur Tagesruhezeit",
+"Für die 1/6-Regel nicht anwendbare Fahrtunterbrechung"
+],
+"a": 2,
+"t": "F",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 14,
+"q": "Was beeinflusst den Personalwirkungsgrad NICHT?",
+"o": [
+"Urlaub",
+"Krankenstand",
+"Betriebsversammlung",
+"Wochenarbeitszeit",
+"Kur"
+],
+"a": 4,
+"t": "F",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 15,
+"q": "Welche Merkmale definieren die Nutzlast eines Fahrzeugs?",
+"o": [
+"Gewicht, das die Anhängerkupplung aufnehmen kann",
+"Aufnahmevolumen des Fahrzeugs",
+"Summe aus Gesamtgewicht und Leergewicht",
+"Höchstlast, die das betriebsfertige Fahrzeug aufnehmen kann, ohne zulässige Achslasten und Gesamtgewicht zu überschreiten",
+"Differenz der Aufbauten vom Leergewicht"
+],
+"a": 4,
+"t": "B",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 16,
+"q": "Wie wird die Bremsverzögerung berechnet?",
+"o": [
+"Geschwindigkeitsabnahme : Bremsweg",
+"Geschwindigkeitsabnahme : Bremszeit",
+"Bremsweg : Bremszeit",
+"Geschwindigkeitsabnahme : Bremskraft",
+"Bremskraft : Fahrzeuggewicht"
+],
+"a": 2,
+"e": "a = Δv / Δt (in m/s²).",
+"t": "N",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 17,
+"q": "Die BOStrab schreibt turnusmäßige Instandhaltung für Schienenfahrzeuge vor. Welche Grenzen gelten?",
+"o": [
+"Alle 2 Jahre oder 100.000 km",
+"Alle 4 Jahre oder 250.000 km",
+"Alle 6 Jahre oder 350.000 km",
+"Alle 8 Jahre oder 500.000 km",
+"Alle 10 Jahre oder 1.000.000 km"
+],
+"a": 4,
+"t": "N",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 18,
+"q": "Der DFI-Anzeiger zeigt: Linie 1 kommt in 3 Minuten. Wie errechnet sich diese Zeit?",
+"o": [
+"Aus dem Aushangfahrplan",
+"Aus der geplanten Fahrzeit von der aktuellen Position bis zur Haltestelle",
+"Aus der Ableitung der aktuellen Geschwindigkeit",
+"Aus empirischen Fahrzeitmessungen",
+"Aus dem Mittel der letzten 3 Fahrzeiten"
+],
+"a": 2,
+"t": "L",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 19,
+"q": "Was bedeutet bei Schienenfahrzeugen „ATC“?",
+"o": [
+"Allgemeine Tarif-Commission",
+"Automobil und Technik Club",
+"Automatic-Train-Cooperation",
+"Automatic-Train-Control",
+"Atomic-Train-Control"
+],
+"a": 4,
+"t": "N",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 21,
+"q": "DIN EN 13816 nennt als Messmethode Direct Performance Measures (DPM). Welche Statistik wird damit erzeugt?",
+"o": [
+"Häufigkeitsverteilung der Fahrten",
+"Unfallstatistik",
+"Umsteigestatistik",
+"Pünktlichkeitsstatistik",
+"Beförderungsstatistik"
+],
+"a": 4,
+"t": "L",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 22,
+"q": "Funkgespräche, Videoaufzeichnungen und Unfalldatenspeicher können ausgelesen werden. Wo werden die Kriterien für den Umgang mit diesen Daten festgelegt?",
+"o": [
+"Dienstanweisung",
+"Arbeitssicherheitsanweisung",
+"Arbeitsanweisung",
+"Betriebsvereinbarung",
+"Bekanntmachung"
+],
+"a": 4,
+"e": "Technische Überwachung der Beschäftigten ist mitbestimmungspflichtig → Betriebsvereinbarung.",
+"t": "L",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 23,
+"q": "Wie wirkt sich die Erhöhung der Wochenarbeitszeit von 38,5 auf 39,0 Stunden auf die Jahresproduktivität eines Fahrers aus?",
+"o": [
+"Keine Auswirkungen",
+"Fällt um 1,3 %",
+"Fällt um 0,5 %",
+"Steigt um 0,5 %",
+"Steigt um 1,3 %"
+],
+"a": 5,
+"e": "0,5 h : 38,5 h ≈ 1,3 % mehr.",
+"t": "F",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 24,
+"q": "Das Geschäftsjahr hat 365 Tage. Welche Aussage ist richtig?",
+"o": [
+"35,0 h/Woche → 1830 h/Jahr",
+"38,5 h/Woche → 2003 h/Jahr",
+"38,0 h/Woche → 1985 h/Jahr",
+"40,0 h/Woche → 2086 h/Jahr",
+"42,0 h/Woche → 2180 h/Jahr"
+],
+"a": 4,
+"e": "365 : 7 = 52,14 Wochen × 40 h = 2085,7 ≈ 2086 h.",
+"t": "F",
+"x": "S2018"
+},
+{
+"f": "PuD",
+"n": 25,
+"q": "Tank: 800 L Diesel. Pro Liter Diesel sind 4,5 % AdBlue nötig. Der zylindrische AdBlue-Behälter hat 700 cm² Grundfläche. Mindesthöhe?",
+"o": [
+"48,31 cm",
+"50,73 cm",
+"51,43 cm",
+"52,98 cm",
+"54,17 cm"
+],
+"a": 3,
+"e": "800 L × 0,045 = 36 L = 36.000 cm³ : 700 cm² = 51,43 cm.",
+"t": "B",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 1,
+"q": "Welche Vereinbarung im Arbeitsvertrag entspricht dem Bundesurlaubsgesetz?",
+"o": [
+"Der kalenderjährliche Urlaub beträgt 24 Werktage.",
+"Der Zeitpunkt richtet sich allein nach dem Betrieb",
+"Resturlaub bis 31. Januar des Folgejahrs",
+"Krankheit im Urlaub wird angerechnet",
+"Für die Urlaubszeit wird kein Entgelt gezahlt"
+],
+"a": 1,
+"e": "Gesetzlicher Mindesturlaub: 24 Werktage (Mo–Sa). Übertrag bis 31. März, Krankheit wird nicht angerechnet.",
+"t": "A",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 2,
+"q": "Welche Pflicht ergibt sich für eine Arbeitnehmerin aus dem Arbeitsverhältnis?",
+"o": [
+"Keinerlei bezahlte Nebentätigkeit",
+"Schichtarbeit auch ohne Vereinbarung",
+"Bei einer Nebentätigkeit darf sie ihrem Arbeitgeber keine Konkurrenz machen.",
+"Auf Wunsch einer Gewerkschaft beitreten",
+"Keine politische Betätigung in der Freizeit"
+],
+"a": 3,
+"t": "A",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 3,
+"q": "Neues Arbeitsverhältnis ab 01.10.; der vorige Arbeitgeber hat bereits den gesamten Jahresurlaub gewährt. Wie viele Urlaubstage muss der neue Arbeitgeber gewähren?",
+"o": [
+"0 Werktage",
+"3 Werktage",
+"4 Werktage",
+"5 Werktage",
+"6 Werktage"
+],
+"a": 1,
+"e": "Kein Doppelanspruch: Bereits gewährter Urlaub wird angerechnet (§ 6 BUrlG).",
+"t": "A",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 4,
+"q": "Ein Arbeitnehmer ist länger als sechs Monate beschäftigt und erhält eine ordentliche Kündigung. Wann ist sie unwirksam?",
+"o": [
+"Begründung mit mangelnder Leistung",
+"Gegen den Willen des Arbeitnehmers",
+"Der Betriebsrat wurde zuvor nicht angehört.",
+"Mit bezahlter Freistellung verbunden",
+"Unternehmen in schwieriger Lage"
+],
+"a": 3,
+"t": "A",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 5,
+"q": "Wie lange besteht nach dem Mutterschutzgesetz das Beschäftigungsverbot vor und nach der Entbindung insgesamt?",
+"o": [
+"4 Wochen",
+"6 Wochen",
+"14 Wochen",
+"6 Monate",
+"9 Monate"
+],
+"a": 3,
+"e": "6 Wochen vor + 8 Wochen nach der Geburt = 14 Wochen.",
+"t": "A",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 6,
+"q": "Welcher Begriff bezeichnet eine Arbeitnehmerorganisation?",
+"o": [
+"IG Metall",
+"IHK",
+"BDI",
+"Berufsgenossenschaft",
+"DIHK"
+],
+"a": 1,
+"t": "A",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 7,
+"q": "Welche Folge hat die Mitgliedschaft in einer Gewerkschaft?",
+"o": [
+"Beitrag zahlt zur Hälfte der Arbeitgeber",
+"Berechtigt zur Teilnahme an gewerkschaftlichen Bildungsmaßnahmen",
+"Pflicht zur Teilnahme an Aussperrungen",
+"Schutz vor Arbeitslosigkeit",
+"Übertarifliches Entgelt"
+],
+"a": 2,
+"t": "A",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 8,
+"q": "In welchem Fall kann der Betriebsrat mitbestimmen?",
+"o": [
+"Verwendung des Gewinns",
+"Anzahl der Ausbildungsplätze",
+"Erweiterung der Produktion",
+"Schließung der Kantine",
+"Kündigung eines leitenden Angestellten"
+],
+"a": 4,
+"e": "Sozialeinrichtungen wie die Kantine unterliegen der Mitbestimmung (§ 87 BetrVG).",
+"t": "A",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 9,
+"q": "Welcher Fall gehört zur beruflichen Fortbildung im Sinne des BBiG?",
+"o": [
+"Berufsfachschule nach dem Realschulabschluss",
+"Nach der Ausbildung Fernlehrgang „Technisches Englisch“",
+"Nähkurs an der VHS",
+"Studium nach dem Abitur",
+"Lehrgang als Azubi in der überbetrieblichen Ausbildungsstätte"
+],
+"a": 2,
+"t": "A",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 10,
+"q": "Der Europass besteht aus fünf Bausteinen. Welcher gehört NICHT dazu?",
+"o": [
+"Lebenslauf",
+"Zeugniserläuterungen",
+"Sozialversicherungsnachweis",
+"Sprachenpass",
+"Mobilitätsnachweis"
+],
+"a": 3,
+"t": "A",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 11,
+"q": "Welches Ziel hat das Netz der sozialen Sicherung in Deutschland?",
+"o": [
+"Ausgleich unterschiedlicher Einkommen",
+"Schutz vor allen Lebensrisiken",
+"Sicherstellung einer menschenwürdigen Existenz bei persönlicher oder beruflicher Notlage",
+"Ersatz individueller Vorsorge",
+"Humanisierung der Erwerbsverhältnisse"
+],
+"a": 3,
+"t": "V",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 12,
+"q": "Welche Aussage trifft für die gesetzliche Sozialversicherung zu?",
+"o": [
+"Beitragshöhe und Leistungen frei wählbar",
+"Leistungen richten sich nach dem Alter",
+"Deckt alle Lebensrisiken ab",
+"Die Leistungen sind gesetzlich geregelt.",
+"Ohne Inanspruchnahme gibt es den Beitrag zurück"
+],
+"a": 4,
+"t": "V",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 13,
+"q": "Ein Arbeitsloser bezieht ALG I. Was gilt für die gesetzliche Krankenversicherung?",
+"o": [
+"Er muss sich privat versichern",
+"Der Ex-Arbeitgeber zahlt drei Wochen weiter",
+"Automatisch Mitglied einer BKK",
+"Die Bundesagentur für Arbeit zahlt die Beiträge.",
+"Die Mitgliedschaft erlischt"
+],
+"a": 4,
+"t": "V",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 14,
+"q": "Sie legen Geld zur Altersvorsorge auf einem Sparbuch an. Welche Aussage trifft zu?",
+"o": [
+"Ersparnisse sind nicht abgesichert",
+"Zinseinkünfte sind sozialversicherungspflichtig",
+"Bei Insolvenz der Bank ist alles weg",
+"Die Ersparnisse können durch Inflation an Wert verlieren.",
+"Banken sind nicht einbruchssicher"
+],
+"a": 4,
+"t": "V",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 15,
+"q": "Welche Aussage über Steuern in Deutschland ist richtig?",
+"o": [
+"Direkte Mitentscheidung über die Verwendung",
+"Alle Abzüge vom Brutto sind Steuern",
+"Steuern werden ohne unmittelbare Gegenleistung zwangsweise erhoben.",
+"Gesamtes Aufkommen prozentual Bund/Länder",
+"Alle Steuern sind Bundeseinnahmen"
+],
+"a": 3,
+"t": "V",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 16,
+"q": "Was ist richtig über öffentlich betriebene Theater und Schwimmbäder?",
+"o": [
+"Sie müssen Gewinne erzielen",
+"Gewinne fließen in die Bundeskasse",
+"Verluste werden aus den öffentlichen Haushalten der Städte und Gemeinden gedeckt.",
+"Sie arbeiten kostendeckend",
+"Sie machen keine Werbung"
+],
+"a": 3,
+"t": "W",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 17,
+"q": "Durch welche Maßnahme kann die Arbeitsproduktivität erhöht werden?",
+"o": [
+"Mehr Belegschaftsmitglieder",
+"Mehr Überstunden",
+"Rationalisierung der Fertigung",
+"Abschaffung der Schichtarbeit",
+"Senkung der Materialkosten"
+],
+"a": 3,
+"t": "W",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 18,
+"q": "Welche Aussage über die Vertragsfreiheit ist richtig?",
+"o": [
+"Jeder Vertrag ist wirksam",
+"Nur für voll Geschäftsfähige",
+"Verträge können im Rahmen der Gesetze nach freiem Willen gestaltet werden.",
+"Jeder Vertrag ist formfrei",
+"Alle Menschen können rechtswirksam Verträge schließen"
+],
+"a": 3,
+"t": "W",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 19,
+"q": "Ein Kunde holt bestellte Ware nicht rechtzeitig ab. Welche Vertragsstörung liegt vor?",
+"o": [
+"Schlechtleistung",
+"Zahlungsverzug",
+"Lieferungsverzug",
+"Annahmeverzug",
+"Schuldnerverzug"
+],
+"a": 4,
+"t": "W",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 20,
+"q": "In welchem Fall besteht ein Widerrufsrecht innerhalb von 14 Tagen?",
+"o": [
+"Gebrauchtwagenkauf beim Händler",
+"Mobilfunkvertrag im Telefonshop",
+"Ratenkreditvertrag für ein TV-Gerät",
+"Monatskarte für den ÖPNV",
+"Computerspiel gefällt nach dem Spielen nicht mehr"
+],
+"a": 3,
+"e": "Verbraucherdarlehensverträge (Ratenkredit) haben ein gesetzliches Widerrufsrecht.",
+"t": "W",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 21,
+"q": "Azubi Paul (18) schließt einen Handyvertrag ab. Wo kann der Händler Infos über seine Kreditwürdigkeit erhalten?",
+"o": [
+"Agentur für Arbeit",
+"IHK",
+"Berufsgenossenschaft",
+"Schufa",
+"Kreditinstitut"
+],
+"a": 4,
+"t": "W",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 22,
+"q": "Sie gründen einen Pizza-Lieferservice. Wonach richtet sich die Wahl der Rechtsform?",
+"o": [
+"Rechtsform der Konkurrenz",
+"Angestrebter Jahresgewinn",
+"Umfang der Haftung",
+"Einwohnerzahl",
+"Branche"
+],
+"a": 3,
+"t": "W",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 23,
+"q": "Zu welcher Gruppe gehört die GmbH?",
+"o": [
+"Stille Gesellschaften",
+"Einzelunternehmungen",
+"Personengesellschaften",
+"Genossenschaften",
+"Kapitalgesellschaften"
+],
+"a": 5,
+"t": "W",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 24,
+"q": "In welchem Unternehmen wirkt sich eine Lohnerhöhung am stärksten auf die Produktionskosten aus?",
+"o": [
+"Erdölraffinerie",
+"Bauunternehmen",
+"Zementfabrik",
+"Autohersteller mit Serienfertigung",
+"Chemisches Großunternehmen"
+],
+"a": 2,
+"e": "Bau ist besonders lohnintensiv (wenig Automatisierung).",
+"t": "W",
+"x": "S2018"
+},
+{
+"f": "WiSo",
+"n": 25,
+"q": "Welches Merkmal trifft für die soziale Marktwirtschaft zu?",
+"o": [
+"Staatliche Lohnfestsetzung",
+"Staatliche Produktionsplanung",
+"Kollektives Eigentum an Produktionsmitteln",
+"Privateigentum an den Produktionsmitteln",
+"Vollbeschäftigungsgarantie"
+],
+"a": 4,
+"t": "W",
+"x": "S2018"
+}
+],
+"C": [
+{
+"f": "PuB",
+"x": "S2018",
+"u": "U1",
+"t": "S",
+"q": "Wie verhältst du dich als Kundenberater kundenorientiert?",
+"a": "Freundlich und hilfsbereit, verbindliche Auskünfte ohne Fachjargon, sachkundig antworten, Verständnis zeigen, Ärger nicht anmerken lassen, sachlich bleiben, deeskalieren, Umgangsregeln beachten."
+},
+{
+"f": "PuB",
+"x": "S2018",
+"u": "U2",
+"t": "F",
+"q": "Erkläre die Linienformen Durchmesser-, Tangential-, Radial-, Ring- und Zubringerlinie.",
+"a": "Durchmesserlinie: führt durch das Stadtzentrum hindurch.\nTangentiallinie: berührt das Zentrum nur am Rand.\nRadiallinie: vom Zentrum zum Stadtrand.\nRinglinie: umschließt das Zentrum.\nZubringerlinie: verbindet Stadtrand/Dörfer mit den Hauptlinien."
+},
+{
+"f": "PuB",
+"x": "S2018",
+"u": "U3",
+"t": "T",
+"q": "Vorteile eines Handy-Tickets für das Unternehmen und für den Fahrgast?",
+"a": "Unternehmen: geringere Vertriebskosten, weniger Bargeld, weniger Vandalismus an Automaten, neue Kundengruppen, Marktanalyse.\nFahrgast: einfacher Zugang, kein Kleingeldproblem, spontaner Kauf jederzeit, ggf. Bestpreis."
+},
+{
+"f": "PuB",
+"x": "S2018",
+"u": "U4",
+"t": "K",
+"q": "Schule: Fahrt über 420 km, Budget 450 EUR. Dein km-Satz: 1,20 EUR. Durchführen?",
+"a": "450 EUR : 420 km = 1,07 EUR/km < 1,20 EUR/km → nicht kostendeckend.\nNur sinnvoll, wenn man den Kunden gewinnen will."
+},
+{
+"f": "PuB",
+"x": "S2018",
+"u": "U5",
+"t": "Z",
+"q": "Mietomnibus zu einer Tagung: 280 km einfach, Ø 70 km/h, Tagung 10–14 Uhr, Fahrer arbeitet vor Ort. Zeiten? Wie viele Fahrer?",
+"a": "Lenkzeit 280 : 70 = 4 h je Richtung.\nAbfahrt 6:00 Uhr, Bereitschaft 10–14 Uhr, Rückkehr 18:00 Uhr.\n2 Fahrer nötig: 45 min Pause nach 4,5 h Lenkzeit, Arbeitszeit max. 10 h (ArbZG) – mit einem Fahrer nicht machbar."
+},
+{
+"f": "PuB",
+"x": "S2018",
+"u": "U7",
+"t": "B",
+"q": "Nenne 2 Situationen, in denen Überholen mit dem KOM nach StVO unzulässig ist.",
+"a": "• Bei unklarer Verkehrslage\n• Wo es durch Verkehrszeichen verboten ist\n• Fahrzeuge über 7,5 t bei Sichtweite unter 50 m (Nebel, Schnee, Regen)"
+},
+{
+"f": "PuB",
+"x": "S2018",
+"u": "U8",
+"t": "B",
+"q": "Vor- und Nachteile von Buslinien gegenüber Straßenbahnlinien?",
+"a": "Vorteile Bus: flexible Netzgestaltung, flexibel bei Störungen, schnelle Flächenerschließung, auch für schwache Verkehrsströme, variable Fahrzeuggröße, geringere Investitions- und Betriebskosten.\nNachteile: geringere Leistungsfähigkeit, weniger Komfort, kein Schienenbonus, steht im Stau mit dem MIV, Abgase, mehr Personal bei mehr Kapazität."
+},
+{
+"f": "PuB",
+"x": "S2018",
+"u": "U9",
+"t": "K",
+"q": "Unterschied fixe und variable Kosten (Bus) mit je 2 Beispielen?",
+"a": "Fixe Kosten fallen auch ohne Leistung an: Kfz-Steuer, Zeitabschreibung, Miete, Zinsen.\nVariable Kosten entstehen nur bei Leistung: Kraftstoff, Verschleiß (Reifen, Bremsen), fahrleistungsabhängige Fahrerkosten."
+},
+{
+"f": "PuB",
+"x": "S2018",
+"u": "U10",
+"t": "U",
+"q": "Leitstelle: „Notruf! Ein Fahrgast ist im KOM zusammengebrochen!“ – 5 Sofortmaßnahmen?",
+"a": "• Standort und Richtung abfragen\n• Rückfrage: „Habe ich Sie richtig verstanden?“\n• Rettungswagen mit Notarzt alarmieren\n• Fahrer: Erste Hilfe leisten/organisieren, vor Ort bleiben, Stelle sichern, Fahrgäste informieren\n• Kontakt halten, Rückmeldung geben, dass Hilfe kommt"
+},
+{
+"f": "PuB",
+"x": "S2018",
+"u": "U12",
+"t": "N",
+"q": "Was bedeuten die BOStrab-Signale So 1 und So 2?",
+"a": "So 1: Beginn einer Strecke mit Zugsicherung.\nSo 2: Ende einer Strecke mit Zugsicherung (Tafel mit rotem Querstrich)."
+},
+{
+"f": "PuB",
+"x": "S2018",
+"u": "U14",
+"t": "N",
+"q": "Straßenbahn entgleist mit Fahrgästen auf eingleisiger Strecke. 5 Sofortmaßnahmen?",
+"a": "• Stromabnehmer senken, Fahrzeug abrüsten\n• Gegen Wegrollen sichern\n• Leitstelle informieren und Weisungen befolgen\n• Verletzte? Hilfe anfordern, Erste Hilfe\n• Fahrgäste informieren und beruhigen\n• Zeugen sichern, ggf. Verkehr anhalten"
+},
+{
+"f": "PuD",
+"x": "S2018",
+"u": "U1",
+"t": "Z",
+"q": "Lenk-, Ruhe- und Arbeitszeiten: Fülle die Werte aus (VO 561/2006 / ArbZG).",
+"a": "Tägliche Lenkzeit: 9 h (2× pro Woche 10 h)\nWöchentlich max.: 56 h\nDoppelwoche: 90 h\nFahrtunterbrechung spätestens nach 4,5 h\nTagesruhezeit min.: 9 h (reduziert; regulär 11 h)\nRegelmäßige Wochenruhezeit: 45 h\nArbeitszeit täglich max. 10 h, wöchentlich max. 60 h"
+},
+{
+"f": "PuD",
+"x": "S2018",
+"u": "U2",
+"t": "F",
+"q": "Nenne 5 Argumente für 10 % Fahrzeugreserve.",
+"a": "• Wagentausch bei Störungen\n• Wartung und Reparatur\n• Zusätzliche Leistungsspitzen\n• Sonderwagen und Verstärker\n• Unterschiedliche Fahrzeugausstattung (z. B. Rollstuhlplätze)\n• Schulungs- und Ausbildungsfahrten"
+},
+{
+"f": "PuD",
+"x": "S2018",
+"u": "U3",
+"t": "T",
+"q": "Einführung „kontrollierter Vordereinstieg“: Maßnahmen vorher und danach?",
+"a": "Vorher: Fahrgastzählung, Fahrgastwechselzeiten prüfen und Fahrpläne anpassen, Info-Kampagne und Pressearbeit, Fahrpersonal schulen, Türsteuerung umrüsten, Servicepersonal einplanen.\nDanach: Servicepersonal einsetzen, Abläufe beobachten, Verspätungen auswerten, Beschwerden aufnehmen, Flyer verteilen, Fahrpersonal unterstützen."
+},
+{
+"f": "PuD",
+"x": "S2018",
+"u": "U5",
+"t": "F",
+"q": "Fahrzeugbedarf: Linie 1 Umlauf 210 min, Takt 30 min; Linie 2: 120/15; Linie 3: 80/10. Plus 8 % Reserve?",
+"a": "L1: 210 : 30 = 7 · L2: 120 : 15 = 8 · L3: 80 : 10 = 8\nSumme 23 Fahrzeuge × 1,08 = 24,84 → 25 Fahrzeuge\nFormel: Fahrzeugbedarf = Umlaufzeit : Taktzeit"
+},
+{
+"f": "PuD",
+"x": "S2018",
+"u": "U6",
+"t": "L",
+"q": "ITCS: Welche Infos übermittelt es permanent – und über welche Wege?",
+"a": "Infos: laufende Standorterfassung aller Fahrzeuge, Soll-Ist-Abgleich (Fahrplanlage), Anschlusssicherung.\nWege: Datenfunk, GPS, Ortsbaken."
+},
+{
+"f": "PuD",
+"x": "S2018",
+"u": "U10",
+"t": "F",
+"q": "Was ist die Lastrichtung?",
+"a": "Die Richtung einer Linie, in der durch ständig zusteigende und kaum aussteigende Fahrgäste das Fahrzeug stark ausgelastet ist – z. B. Radiallinie stadteinwärts im Berufsverkehr."
+},
+{
+"f": "PuD",
+"x": "S2018",
+"u": "U11",
+"t": "N",
+"q": "Je 3 Merkmale: Straßenbahn, Stadtbahn, U-Bahn.",
+"a": "Straßenbahn: im öffentlichen Straßenraum, fährt auf Sicht, max. 70 km/h, max. 2,65 m breit und 75 m lang.\nStadtbahn: Mischsystem aus straßenabhängigen und -unabhängigen Abschnitten, auf Sicht und mit Zugsicherung, auch über 70 km/h.\nU-Bahn: völlig unabhängig vom Straßenraum, nur mit Zugsicherung, über 70 km/h möglich."
+},
+{
+"f": "PuD",
+"x": "S2018",
+"u": "U14",
+"t": "N",
+"q": "Vor- und Nachteile von Straßenbahn-Haltestellen am Fahrbahnrand?",
+"a": "Vorteile: Fahrgäste außerhalb der Fahrbahn, Autos können nicht vorbei, Bahn fährt als Pulkführer ab, besser barrierefrei, günstiger, auch für Busse und SEV nutzbar.\nNachteile: durch Kfz blockiert, Anrainerkonflikte, Radfahrer-Gefahr, Winterdienst-Zuständigkeit, Gleisverschwenkung (Stürze, Verschleiß, schlechtere Fahrdynamik)."
+},
+{
+"f": "WiSo",
+"x": "S2018",
+"u": "U2",
+"t": "A",
+"q": "BUrlG: 24 Werktage, Tarifvertrag: 30 Tage. Anspruch eines gewerkschaftlich organisierten Arbeitnehmers?",
+"a": "30 Tage – es gilt die günstigere Regelung (Günstigkeitsprinzip, Tarifvertrag)."
+},
+{
+"f": "WiSo",
+"x": "S2018",
+"u": "U3",
+"t": "A",
+"q": "Welche Personengruppen genießen besonderen Kündigungsschutz?",
+"a": "Auszubildende (nach der Probezeit), Betriebsrats-/JAV-Mitglieder, Schwangere und Mütter, Schwerbehinderte, Beschäftigte in Elternzeit, Wahlvorstände."
+},
+{
+"f": "WiSo",
+"x": "S2018",
+"u": "U4",
+"t": "A",
+"q": "Betrieb nicht tarifgebunden, Arbeitnehmerin in der Gewerkschaft. Anspruch auf Tariflohn?",
+"a": "Nein – der Tariflohn gilt nur, wenn beide Seiten tarifgebunden sind (AN in der Gewerkschaft und AG im Arbeitgeberverband) oder der Tarifvertrag allgemeinverbindlich ist."
+}
+]
+}
