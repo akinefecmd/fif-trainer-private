@@ -7,6 +7,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Card, IconBubble, Muted, ProgressBar, Ring, Row, Screen, SectionTitle, Title, type IconName } from '../../components/ui';
 import { CARDS, FAECHER, QUESTIONS } from '../../data';
 import { useAccount } from '../../lib/account';
+import { computeBadges } from '../../lib/badges';
+import { useNews } from '../../lib/news';
+import { STATUS, weekKey, type Report } from '../../lib/reports';
+import { useRemote } from '../../lib/remote';
 import { dayKey, isMastered, streakDays, useProgress } from '../../lib/progress';
 import { dueLabel, useTests } from '../../lib/tests';
 import { dueCards, wrongQuestions } from '../../lib/select';
@@ -59,6 +63,7 @@ export default function Home() {
 
   return (
     <Screen header={header}>
+      <NewsBanner />
       <TestsBanner />
       <Card>
         <Row style={{ gap: 18 }}>
@@ -110,6 +115,8 @@ export default function Home() {
         <QuickTile icon="stopwatch" color={t.accent} title="Prüfung" sub="simulieren" onPress={() => router.push('/pruefung')} />
       </View>
 
+      <ExtrasRow />
+
       <SectionTitle>Deine Fächer</SectionTitle>
       {perFach.map(({ f, total, mastered, seen }) => (
         <Card key={f} onPress={() => router.push({ pathname: '/quiz', params: { mode: 'smart', f, n: '10' } })}>
@@ -129,6 +136,49 @@ export default function Home() {
         </Card>
       ))}
     </Screen>
+  );
+}
+
+/** Neueste ungelesene Nachricht vom Ausbilder */
+function NewsBanner() {
+  const t = useTheme();
+  const { account } = useAccount();
+  const { unread } = useNews();
+  if (!account || account.role !== 'azubi' || !unread.length) return null;
+  const n = unread[0];
+  return (
+    <Card onPress={() => router.push('/nachrichten')} style={{ borderColor: n.important ? t.accent : '#2F6FED', borderWidth: 1.5 }}>
+      <Row>
+        <IconBubble icon={n.important ? 'alert-circle' : 'megaphone'} color={n.important ? t.accent : '#2F6FED'} />
+        <View style={{ flex: 1 }}>
+          <Title size={16}>{unread.length === 1 ? 'Neue Nachricht' : `${unread.length} neue Nachrichten`}</Title>
+          <Muted style={{ fontSize: 13 }} >
+            {n.title}
+          </Muted>
+        </View>
+        <Ionicons name="chevron-forward" size={20} color={t.text} />
+      </Row>
+    </Card>
+  );
+}
+
+/** Berichtsheft, Erfolge und Suche als kleine Kacheln */
+function ExtrasRow() {
+  const { state } = useProgress();
+  const { account } = useAccount();
+  const azubi = account?.role === 'azubi';
+  const { data } = useRemote<{ reports: Report[] }>(azubi ? '/api/reports' : null);
+  const badges = useMemo(() => computeBadges(state), [state]);
+  const won = badges.filter((b) => b.done).length;
+  const cur = data?.reports.find((r) => r.week === weekKey());
+  const back = data?.reports.filter((r) => r.status === 'zurueck').length ?? 0;
+  const heftSub = !azubi ? 'Lerngruppe nötig' : back ? `${back} zurückgegeben` : cur ? STATUS[cur.status].label : 'Woche eintragen';
+  return (
+    <View style={{ flexDirection: 'row', gap: 12 }}>
+      <QuickTile icon="book" color="#E8780C" title="Berichtsheft" sub={heftSub} onPress={() => router.push('/berichtsheft')} />
+      <QuickTile icon="medal" color="#F2A900" title="Erfolge" sub={`${won}/${badges.length}`} onPress={() => router.push('/statistik')} />
+      <QuickTile icon="search" color="#2F6FED" title="Suche" sub="alle Fragen" onPress={() => router.push('/suche')} />
+    </View>
   );
 }
 

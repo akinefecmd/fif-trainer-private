@@ -31,3 +31,12 @@ export const EXAMS = content.exams as string[];
 export const FAECHER: Fach[] = ['PuB', 'PuD', 'WiSo'];
 
 export const QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
+
+/** Eigene Fragen der Ausbilder (vom Server). Zählen nicht zur IHK-Prüfungsreife. */
+export const EXTRA: Question[] = [];
+
+export function setExtraQuestions(qs: Question[]) {
+  for (const q of EXTRA) delete QUESTION_BY_ID[q.id];
+  EXTRA.splice(0, EXTRA.length, ...qs);
+  for (const q of qs) QUESTION_BY_ID[q.id] = q;
+}

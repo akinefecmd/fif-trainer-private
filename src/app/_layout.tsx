@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AccountProvider } from '../lib/account';
+import { CustomQuestionsProvider } from '../lib/custom';
 import { ProgressProvider } from '../lib/progress';
 import { useTheme } from '../lib/theme';
 
@@ -11,6 +12,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ProgressProvider>
         <AccountProvider>
+          <CustomQuestionsProvider>
           <StatusBar style={t.dark ? 'light' : 'dark'} />
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }}>
             <Stack.Screen name="(tabs)" />
@@ -19,7 +21,12 @@ export default function RootLayout() {
             <Stack.Screen name="ausbilder" />
             <Stack.Screen name="tests" />
             <Stack.Screen name="test-neu" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="nachrichten" />
+            <Stack.Screen name="berichtsheft" />
+            <Stack.Screen name="fragen" />
+            <Stack.Screen name="suche" />
           </Stack>
+          </CustomQuestionsProvider>
         </AccountProvider>
       </ProgressProvider>
     </SafeAreaProvider>

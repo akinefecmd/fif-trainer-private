@@ -78,6 +78,9 @@ export const THEMEN: Record<string, { name: string; icon: string; lj: 1 | 2 | 3 
 export const LEHRJAHRE = [1, 2, 3] as const;
 
 export function examLabel(x: string): string {
+  if (x === 'EIGEN') return 'Eigene Frage';
+  if (x === 'TEST') return 'Test';
+  if (x === 'MIX') return 'Zufallsprüfung';
   const y = Number(x.slice(1));
   return x[0] === 'S' ? `Sommer ${y}` : `Winter ${y}/${String(y + 1).slice(2)}`;
 }

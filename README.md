@@ -12,9 +12,15 @@ sowie 13 Themen.
 - **Üben:** sortierbar nach **Thema**, **Fach** oder **Lehrjahr** (plus nach Prüfung) – mit sofortigem Feedback und Erklärung
 - **Prüfung:** echte Prüfungen unter Prüfungsbedingungen, Timer, Auswertung mit IHK-Note und „bestanden/nicht bestanden“
 - **Karteikarten:** zum Umdrehen, Wiederholung nach Lernkartei-System (1, 3, 7, 14, 30 Tage)
-- **Statistik:** Trefferquote, letzte 7 Tage, Schwächen je Thema, Tagesziel einstellen
+- **Statistik & Erfolge:** Trefferquote, letzte 7 Tage, Schwächen je Thema, Tagesziel, 17 Abzeichen (Serien, Meilensteine, Prüfungen)
+- **Suche:** Volltextsuche über alle Fragen (Frage, Antworten, Erklärung, Thema)
+- **Digitales Berichtsheft:** Wochennachweis (Abteilung, Stunden, Tätigkeiten, Unterweisungen, Berufsschule) –
+  Azubi reicht ein, Ausbilder zeichnet ab oder gibt mit Anmerkung zurück; abgezeichnete Wochen als PDF
+- **Nachrichten:** Ankündigungen vom Ausbilder an alle, ein Lehrjahr oder einzelne Azubis (auch „wichtig“)
+- **Eigene Fragen:** Ausbilder erstellen Fragen aus dem eigenen Betrieb – zum Üben und für Tests
 - **Rangliste:** Prüfungsreife in % (wie bei Fahrschul-Apps), Notenspiegel (Note 1–6 nach IHK-Schlüssel) und Wochen-Ranking der Lerngruppe
-- **Ausbilder-Dashboard:** Lernstand, Aktivität, Prüfungssimulationen und Schwachstellen aller Azubis
+- **Ausbilder-Dashboard:** Lernstand, Aktivität, Prüfungssimulationen und Schwachstellen aller Azubis;
+  Azubis verwalten (Lehrjahr ändern, deaktivieren, entfernen), **Lernstands-Zertifikat als PDF**, **Export als CSV** (Excel)
 - **Tests:** Ausbilder stellen Tests zusammen (nach Lehrjahr, Fach, Thema) und schicken sie an alle, ein Lehrjahr
   oder einzelne Azubis – mit Abgabefrist. Azubis sehen offene Tests auf der Startseite, das Ergebnis geht automatisch zurück
 - Hell- und Dunkelmodus, Fortschritt wird lokal auf dem Gerät gespeichert (offline nutzbar)
@@ -70,6 +76,21 @@ unbedingt **HTTPS** davorschalten (z. B. Caddy oder nginx), sonst gehen Daten un
 Wenn die Web-App gebaut ist (`npm run build:web`), liefert der Server sie gleich mit aus – dann reicht
 für Ausbilder am PC ein Browser: `http://<server>:8787/ausbilder`.
 
+**Datenschutz:** Jeder Azubi kann unter *Rangliste → Konto* alle über ihn gespeicherten Daten als Datei
+herunterladen (Auskunft) und sein Konto samt Berichtsheft löschen. Ausbilder können Konten deaktivieren
+(keine Anmeldung, nicht in der Rangliste, Daten bleiben) oder ganz entfernen.
+Für den Echtbetrieb: Server in Deutschland/EU betreiben, HTTPS, regelmäßige Backups von `server/data/`,
+Datenschutzerklärung und Abstimmung mit Datenschutzbeauftragtem bzw. Betriebsrat.
+Das elektronische Berichtsheft muss im Ausbildungsvertrag als Form vereinbart sein – vorher mit der IHK klären.
+
+## Bewusst (noch) nicht enthalten
+- **Push-Benachrichtigungen** – brauchen eine fertig gebaute App (EAS) und einen Push-Dienst; bis dahin
+  erscheinen Tests und Nachrichten als Hinweis auf der Startseite.
+- **Datei-Upload bei Abgaben, Videos** – würde Speicher, Backups und Datenschutz deutlich aufwendiger machen.
+- **KI-Funktionen** – Daten würden an externe Anbieter gehen; Fragen aus den IHK-Prüfungen per KI umzuschreiben
+  ist urheberrechtlich heikel.
+- **Mehrere Betriebe / Super-Admin** – ein Server pro Lerngruppe reicht für den Anfang.
+
 ## Als APK bauen (Android)
 Zum Ausprobieren reicht **Expo Go** (siehe oben). Für eine echte APK, die man ohne Expo Go installiert:
 ```bash
@@ -88,10 +109,12 @@ Ohne Cloud geht es lokal mit Android Studio: `npx expo prebuild -p android` und 
 2. `npm run data` ausführen → erzeugt `src/data/content.json`.
 
 ## Projektstruktur
-- `src/app/` – Bildschirme (Expo Router): Tabs `index`, `ueben`, `pruefung`, `rangliste`, `statistik`; `quiz`, `karten`, `karten-lernen`, `ausbilder`, `tests`, `test-neu`
+- `src/app/` – Bildschirme (Expo Router): Tabs `index`, `ueben`, `pruefung`, `rangliste`, `statistik`; `quiz`, `karten`,
+  `karten-lernen`, `ausbilder`, `tests`, `test-neu`, `nachrichten`, `berichtsheft`, `fragen`, `suche`
 - `src/components/ui.tsx` – Design-Bausteine (Karten, Buttons, Ringe, Balken)
-- `src/lib/` – Farben/Theme, Fortschritt (AsyncStorage), Fragenauswahl
-- `server/index.mjs` – Gruppen-Server für Rangliste, Dashboard und Tests
+- `src/lib/` – Farben/Theme, Fortschritt (AsyncStorage), Fragenauswahl, Konto/Server, Erfolge (`badges.ts`),
+  Berichtsheft (`reports.ts`), eigene Fragen (`custom.tsx`), Drucken/PDF/Export (`share.ts`)
+- `server/index.mjs` – Gruppen-Server: Rangliste, Dashboard, Tests, Nachrichten, Berichtsheft, eigene Fragen, Export
 - `content/exams/` – Quelldaten der Prüfungen
 
 ## Wichtig: Urheberrecht

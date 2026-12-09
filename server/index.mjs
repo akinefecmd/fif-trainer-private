@@ -37,6 +37,9 @@ if (process.env.TRAINER_CODE) cfg.trainerCode = process.env.TRAINER_CODE;
 const DB_FILE = join(DATA, 'db.json');
 let db = existsSync(DB_FILE) ? JSON.parse(readFileSync(DB_FILE, 'utf8')) : { users: {} };
 db.tests = db.tests ?? {};
+db.news = db.news ?? [];
+db.reports = db.reports ?? {}; // { [userId]: { [woche 'YYYY-Www']: Eintrag } }
+db.questions = db.questions ?? {}; // eigene Fragen der Ausbilder
 let saveTimer = null;
 function save() {
   clearTimeout(saveTimer);
@@ -67,6 +70,40 @@ function num(v, min = 0, max = 1e9) {
 function str(v, max = 60) {
   return String(v ?? '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, max);
 }
+/** Wie str, erlaubt aber Zeilenumbrüche (für längere Texte). */
+function text(v, max = 4000) {
+  return String(v ?? '').replace(/\r/g, '').replace(/[\u0000-\u0009\u000b-\u001f]/g, '').trim().slice(0, max);
+}
+const QID = /^([SW]\d{4}-(PuB|PuD|WiSo)-\d+|C-[a-f0-9]{8})$/;
+const WEEK = /^\d{4}-W\d{2}$/;
+const azubis = () => Object.values(db.users).filter((u) => u.role === 'azubi');
+/** Ziel-Logik für Tests und Nachrichten: einzelne Azubis, ein Lehrjahr oder alle (nur aktive Konten). */
+function isTarget(target, u) {
+  if (u.role !== 'azubi' || u.inactive) return false;
+  return target.ids.length ? target.ids.includes(u.id) : !target.lehrjahr || target.lehrjahr === u.lehrjahr;
+}
+function cleanTarget(t) {
+  const ids = (Array.isArray(t?.ids) ? t.ids : []).map((x) => str(x, 20)).filter((x) => db.users[x]?.role === 'azubi');
+  return { lehrjahr: num(t?.lehrjahr, 0, 3), ids };
+}
+function removeUser(id) {
+  delete db.users[id];
+  delete db.reports[id];
+  for (const tst of Object.values(db.tests)) delete tst.results[id];
+}
+function reportSummary(id) {
+  const r = Object.values(db.reports[id] ?? {});
+  return {
+    signed: r.filter((x) => x.status === 'abgezeichnet').length,
+    pending: r.filter((x) => x.status === 'eingereicht').length,
+    returned: r.filter((x) => x.status === 'zurueck').length,
+    last: r.map((x) => x.week).sort().pop() ?? null,
+  };
+}
+const csvCell = (v) => {
+  const s = String(v ?? '');
+  return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+};
 
 /** Übernimmt nur bekannte Felder aus den gesendeten Statistiken. */
 function cleanStats(s = {}) {
@@ -138,11 +175,11 @@ function limited(ip) {
   return t.length > 20;
 }
 
-async function api(req, res, path) {
+async function api(req, res, path, query) {
   if (req.method === 'OPTIONS') return send(res, 204, {});
 
   if (path === '/api/info' && req.method === 'GET') {
-    return send(res, 200, { ok: true, groupName: cfg.groupName, members: Object.values(db.users).filter((u) => u.role === 'azubi').length });
+    return send(res, 200, { ok: true, groupName: cfg.groupName, members: azubis().length });
   }
 
   if (path === '/api/join' && req.method === 'POST') {
@@ -165,6 +202,19 @@ async function api(req, res, path) {
 
   const me = auth(req);
   if (!me) return send(res, 401, { error: 'Nicht angemeldet.' });
+  const trainer = me.role === 'ausbilder';
+  const onlyTrainer = () => send(res, 403, { error: 'Nur für Ausbilder.' });
+
+  // Auskunft nach Art. 15 DSGVO: alle eigenen Daten als JSON
+  if (path === '/api/me/export' && req.method === 'GET') {
+    const { token, ...user } = me;
+    return send(res, 200, {
+      exportiert: new Date().toISOString(),
+      user,
+      testErgebnisse: Object.values(db.tests).filter((t) => t.results[me.id]).map((t) => ({ test: t.title, ...t.results[me.id] })),
+      berichtsheft: Object.values(db.reports[me.id] ?? {}),
+    });
+  }
 
   if (path === '/api/me' && req.method === 'POST') {
     const b = await readBody(req);
@@ -175,11 +225,11 @@ async function api(req, res, path) {
     return send(res, 200, { user: { id: me.id, name: me.name, role: me.role, lehrjahr: me.lehrjahr, showName: me.showName } });
   }
   if (path === '/api/me' && req.method === 'DELETE') {
-    delete db.users[me.id];
-    for (const tst of Object.values(db.tests)) delete tst.results[me.id];
+    removeUser(me.id);
     save();
     return send(res, 200, { ok: true });
   }
+  if (me.inactive) return send(res, 403, { error: 'Dein Konto wurde vom Ausbilder deaktiviert.' });
 
   if (path === '/api/sync' && req.method === 'POST') {
     const b = await readBody(req);
@@ -192,24 +242,22 @@ async function api(req, res, path) {
   }
 
   // ---------- Tests vom Ausbilder ----------
-  const assigned = (tst, u) =>
-    tst.target.ids.length ? tst.target.ids.includes(u.id) : !tst.target.lehrjahr || tst.target.lehrjahr === u.lehrjahr;
+  const assigned = (tst, u) => isTarget(tst.target, u);
 
   if (path === '/api/tests' && req.method === 'POST') {
     if (me.role !== 'ausbilder') return send(res, 403, { error: 'Nur für Ausbilder.' });
     const b = await readBody(req);
     const title = str(b.title, 80);
-    const qids = (Array.isArray(b.qids) ? b.qids : []).map((x) => str(x, 30)).filter((x) => /^[SW]\d{4}-(PuB|PuD|WiSo)-\d+$/.test(x)).slice(0, 100);
+    const qids = (Array.isArray(b.qids) ? b.qids : []).map((x) => str(x, 30)).filter((x) => QID.test(x)).slice(0, 100);
     if (title.length < 2) return send(res, 400, { error: 'Bitte einen Titel eingeben.' });
     if (!qids.length) return send(res, 400, { error: 'Der Test enthält keine Fragen.' });
-    const ids = (Array.isArray(b.target?.ids) ? b.target.ids : []).map((x) => str(x, 20)).filter((x) => db.users[x]?.role === 'azubi');
     const id = randomBytes(5).toString('hex');
     db.tests[id] = {
       id, title, qids, created: Date.now(), by: me.name,
       due: b.due ? num(b.due, Date.now() - DAY, Date.now() + 365 * DAY) : null,
       note: str(b.note, 300),
       meta: { f: str(b.meta?.f, 6), t: str(b.meta?.t, 2), lj: num(b.meta?.lj, 0, 3) },
-      target: { lehrjahr: num(b.target?.lehrjahr, 0, 3), ids },
+      target: cleanTarget(b.target),
       results: {},
     };
     save();
@@ -219,11 +267,10 @@ async function api(req, res, path) {
   if (path === '/api/tests' && req.method === 'GET') {
     const list = Object.values(db.tests).sort((a, b) => b.created - a.created);
     if (me.role === 'ausbilder') {
-      const azubis = Object.values(db.users).filter((u) => u.role === 'azubi');
       return send(res, 200, {
         tests: list.map((tst) => ({
           ...tst,
-          assignees: azubis.filter((u) => assigned(tst, u)).map((u) => ({ id: u.id, name: u.name, lehrjahr: u.lehrjahr, result: tst.results[u.id] ?? null })),
+          assignees: azubis().filter((u) => assigned(tst, u)).map((u) => ({ id: u.id, name: u.name, lehrjahr: u.lehrjahr, result: tst.results[u.id] ?? null })),
         })),
       });
     }
@@ -254,25 +301,160 @@ async function api(req, res, path) {
     }
   }
 
+  // ---------- Nachrichten / Ankündigungen ----------
+  if (path === '/api/news' && req.method === 'GET') {
+    const list = db.news.filter((n) => trainer || isTarget(n.target, me)).sort((a, b) => b.ts - a.ts).slice(0, 100);
+    return send(res, 200, { news: trainer ? list : list.map(({ target, ...n }) => n) });
+  }
+  if (path === '/api/news' && req.method === 'POST') {
+    if (!trainer) return onlyTrainer();
+    const b = await readBody(req);
+    const title = str(b.title, 100);
+    if (title.length < 2) return send(res, 400, { error: 'Bitte einen Betreff eingeben.' });
+    const n = { id: randomBytes(5).toString('hex'), ts: Date.now(), by: me.name, title, text: text(b.text, 3000), important: !!b.important, target: cleanTarget(b.target) };
+    db.news.push(n);
+    db.news = db.news.slice(-300);
+    save();
+    return send(res, 200, { ok: true, id: n.id });
+  }
+  const nm = path.match(/^\/api\/news\/([a-f0-9]+)$/);
+  if (nm && req.method === 'DELETE') {
+    if (!trainer) return onlyTrainer();
+    db.news = db.news.filter((n) => n.id !== nm[1]);
+    save();
+    return send(res, 200, { ok: true });
+  }
+
+  // ---------- Eigene Fragen der Ausbilder ----------
+  if (path === '/api/questions' && req.method === 'GET') {
+    return send(res, 200, { questions: Object.values(db.questions).sort((a, b) => a.ts - b.ts) });
+  }
+  if (path === '/api/questions' && req.method === 'POST') {
+    if (!trainer) return onlyTrainer();
+    const b = await readBody(req);
+    const q = text(b.q, 1000);
+    const o = (Array.isArray(b.o) ? b.o : []).map((x) => text(x, 300)).filter(Boolean).slice(0, 6);
+    const a = num(b.a, 0, 5);
+    if (q.length < 5) return send(res, 400, { error: 'Bitte die Frage eingeben.' });
+    if (o.length < 2) return send(res, 400, { error: 'Mindestens zwei Antworten eingeben.' });
+    if (a >= o.length) return send(res, 400, { error: 'Bitte die richtige Antwort markieren.' });
+    if (!FAECHER.includes(b.f)) return send(res, 400, { error: 'Bitte ein Fach wählen.' });
+    if (!/^[A-Z]$/.test(String(b.t))) return send(res, 400, { error: 'Bitte ein Thema wählen.' });
+    if (Object.keys(db.questions).length >= 3000) return send(res, 400, { error: 'Maximal 3000 eigene Fragen.' });
+    const id = 'C-' + randomBytes(4).toString('hex');
+    const n = Object.keys(db.questions).length + 1;
+    db.questions[id] = { id, f: b.f, n, q, o, a, t: String(b.t), x: 'EIGEN', e: text(b.e, 1500) || undefined, by: me.name, ts: Date.now() };
+    save();
+    return send(res, 200, { ok: true, question: db.questions[id] });
+  }
+  const qm = path.match(/^\/api\/questions\/(C-[a-f0-9]{8})$/);
+  if (qm && req.method === 'DELETE') {
+    if (!trainer) return onlyTrainer();
+    delete db.questions[qm[1]];
+    save();
+    return send(res, 200, { ok: true });
+  }
+
+  // ---------- Digitales Berichtsheft ----------
+  if (path === '/api/reports' && req.method === 'GET') {
+    if (!trainer) return send(res, 200, { reports: Object.values(db.reports[me.id] ?? {}).sort((a, b) => b.week.localeCompare(a.week)) });
+    const uid = str(query.get('user'), 20);
+    if (uid) {
+      const u = db.users[uid];
+      if (!u || u.role !== 'azubi') return send(res, 404, { error: 'Azubi nicht gefunden.' });
+      return send(res, 200, { user: { id: u.id, name: u.name, lehrjahr: u.lehrjahr }, reports: Object.values(db.reports[uid] ?? {}).sort((a, b) => b.week.localeCompare(a.week)) });
+    }
+    return send(res, 200, {
+      azubis: azubis().map((u) => ({ id: u.id, name: u.name, lehrjahr: u.lehrjahr, inactive: !!u.inactive, ...reportSummary(u.id) })).sort((a, b) => b.pending - a.pending || a.name.localeCompare(b.name)),
+    });
+  }
+  const rm = path.match(/^\/api\/reports\/(\d{4}-W\d{2})(\/review)?$/);
+  if (rm && req.method === 'POST') {
+    const week = rm[1];
+    const b = await readBody(req);
+    if (!rm[2]) {
+      if (trainer) return send(res, 403, { error: 'Das Berichtsheft schreibt der Azubi.' });
+      const mine = (db.reports[me.id] = db.reports[me.id] ?? {});
+      const old = mine[week];
+      if (old && (old.status === 'abgezeichnet' || old.status === 'eingereicht')) return send(res, 409, { error: old.status === 'abgezeichnet' ? 'Diese Woche ist schon abgezeichnet.' : 'Diese Woche liegt beim Ausbilder zur Prüfung.' });
+      mine[week] = {
+        week, abteilung: str(b.abteilung, 80), betrieb: text(b.betrieb), unterweisung: text(b.unterweisung), schule: text(b.schule),
+        stunden: num(b.stunden, 0, 80), status: b.submit ? 'eingereicht' : 'entwurf', comment: old?.comment ?? '', updated: Date.now(),
+        submitted: b.submit ? Date.now() : null, signedBy: null, signedTs: null,
+      };
+      save();
+      return send(res, 200, { ok: true, report: mine[week] });
+    }
+    if (!trainer) return onlyTrainer();
+    const uid = str(b.user, 20);
+    const r = db.reports[uid]?.[week];
+    if (!r) return send(res, 404, { error: 'Eintrag nicht gefunden.' });
+    if (b.action === 'sign') Object.assign(r, { status: 'abgezeichnet', signedBy: me.name, signedTs: Date.now(), comment: text(b.comment, 1000) });
+    else if (b.action === 'return') Object.assign(r, { status: 'zurueck', comment: text(b.comment, 1000) || 'Bitte überarbeiten.', signedBy: null, signedTs: null });
+    else return send(res, 400, { error: 'Unbekannte Aktion.' });
+    save();
+    return send(res, 200, { ok: true, report: r });
+  }
+
+  // ---------- Azubis verwalten ----------
+  const um = path.match(/^\/api\/users\/([a-z0-9]+)$/);
+  if (um) {
+    if (!trainer) return onlyTrainer();
+    const u = db.users[um[1]];
+    if (!u || u.role !== 'azubi') return send(res, 404, { error: 'Azubi nicht gefunden.' });
+    if (req.method === 'POST') {
+      const b = await readBody(req);
+      if (b.lehrjahr !== undefined) u.lehrjahr = num(b.lehrjahr, 1, 3) || u.lehrjahr;
+      if (b.inactive !== undefined) u.inactive = !!b.inactive;
+      save();
+      return send(res, 200, { ok: true });
+    }
+    if (req.method === 'DELETE') {
+      removeUser(u.id);
+      save();
+      return send(res, 200, { ok: true });
+    }
+  }
+
+  // ---------- Export (CSV für Excel) ----------
+  if (path === '/api/export' && req.method === 'GET') {
+    if (!trainer) return onlyTrainer();
+    const tests = Object.values(db.tests).sort((a, b) => a.created - b.created);
+    const head = ['Name', 'Lehrjahr', 'Status', 'Note (Prüfungsreife)', 'Prüfungsreife %', 'PuB %', 'PuD %', 'WiSo %', 'Fragen gesehen', 'Antworten gesamt', 'Trefferquote %', 'Fragen diese Woche', 'Lernserie (Tage)', 'Zuletzt aktiv', 'Berichtsheft abgezeichnet', 'Berichtsheft offen', ...tests.map((t) => 'Test: ' + t.title)];
+    const rows = azubis().sort((a, b) => a.lehrjahr - b.lehrjahr || a.name.localeCompare(b.name)).map((u) => {
+      const s = u.stats ?? cleanStats();
+      const rep = reportSummary(u.id);
+      return [
+        u.name, u.lehrjahr, u.inactive ? 'deaktiviert' : 'aktiv', u.stats ? tierOf(s.readiness) : '', Math.round(s.readiness * 10) / 10,
+        Math.round(s.perFach.PuB), Math.round(s.perFach.PuD), Math.round(s.perFach.WiSo), s.seen, s.answered,
+        s.answered ? Math.round((s.correct / s.answered) * 100) : '', s.week, s.streak,
+        u.lastSync ? new Date(u.lastSync).toLocaleDateString('de-DE') : 'nie', rep.signed, rep.pending,
+        ...tests.map((t) => (t.results[u.id] ? `${t.results[u.id].r}/${t.results[u.id].n}` : isTarget(t.target, u) ? 'offen' : '')),
+      ];
+    });
+    const csv = '\ufeff' + [head, ...rows].map((r) => r.map(csvCell).join(';')).join('\r\n');
+    return send(res, 200, { filename: `fif-lernstand-${new Date().toISOString().slice(0, 10)}.csv`, csv });
+  }
+
   if (path === '/api/leaderboard' && req.method === 'GET') {
-    const list = Object.values(db.users).filter((u) => u.role === 'azubi' && u.stats).map(publicUser);
+    const list = azubis().filter((u) => u.stats && !u.inactive).map(publicUser);
     for (const p of list) if (p.id === me.id) p.me = true;
     return send(res, 200, { groupName: cfg.groupName, list });
   }
 
   if (path === '/api/dashboard' && req.method === 'GET') {
     if (me.role !== 'ausbilder') return send(res, 403, { error: 'Nur für Ausbilder.' });
-    const azubis = Object.values(db.users).filter((u) => u.role === 'azubi').map((u) => {
+    const list = azubis().map((u) => {
       const s = u.stats ?? cleanStats();
-      return { ...publicUser(u), name: u.name, created: u.created, synced: !!u.stats, seen: s.seen, total: s.total, answered: s.answered, correct: s.correct, days: s.days, themes: s.themes, exams: s.exams };
+      return { ...publicUser(u), name: u.name, created: u.created, inactive: !!u.inactive, synced: !!u.stats, seen: s.seen, total: s.total, answered: s.answered, correct: s.correct, days: s.days, themes: s.themes, exams: s.exams, reports: reportSummary(u.id) };
     });
     const themes = {};
-    for (const a of azubis) for (const [k, v] of Object.entries(a.themes)) {
+    for (const a of list.filter((x) => !x.inactive)) for (const [k, v] of Object.entries(a.themes)) {
       themes[k] = themes[k] ?? { n: 0, ok: 0 };
       themes[k].n += v.n;
       themes[k].ok += v.ok;
     }
-    return send(res, 200, { groupName: cfg.groupName, groupCode: cfg.groupCode, azubis, themes, now: Date.now() });
+    return send(res, 200, { groupName: cfg.groupName, groupCode: cfg.groupCode, azubis: list, themes, now: Date.now() });
   }
 
   return send(res, 404, { error: 'Unbekannt.' });
@@ -328,6 +510,40 @@ function seedDemo() {
     id: 'demo', title: 'Lenk-, Ruhe- & Arbeitszeiten', qids, created: Date.now() - 2 * DAY, by: 'Ausbildungsleitung', due: Date.now() + 3 * DAY,
     note: 'Wiederholung vor der Zwischenprüfung', meta: { f: '', t: 'Z', lj: 2 }, target: { lehrjahr: 0, ids: [] }, results,
   };
+  db.news.push(
+    { id: 'demo1', ts: Date.now() - 3 * DAY, by: 'Ausbildungsleitung', title: 'Willkommen im FiF Trainer 👋', text: 'Bitte lernt jeden Tag mindestens 20 Fragen. Die Rangliste aktualisiert sich automatisch.', important: false, target: { lehrjahr: 0, ids: [] } },
+    { id: 'demo2', ts: Date.now() - 2 * 3600000, by: 'Ausbildungsleitung', title: 'Zwischenprüfung am 18. März', text: 'Anmeldung bis Ende Februar. Schaut euch besonders „Lenk-, Ruhe- & Arbeitszeiten“ an – dazu gibt es einen Test.', important: true, target: { lehrjahr: 2, ids: [] } },
+  );
+  const wk = (off) => {
+    const d = new Date(Date.now() - off * 7 * DAY);
+    const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    const y = t.getUTCFullYear();
+    const w = Math.ceil(((t - Date.UTC(y, 0, 1)) / DAY + 1) / 7);
+    return `${y}-W${String(w).padStart(2, '0')}`;
+  };
+  for (const [i, uid] of ['demo0', 'demo1', 'demo4'].entries()) {
+    db.reports[uid] = {};
+    for (let off = 1; off <= 3; off++) {
+      const week = wk(off);
+      const status = off === 1 ? (i === 2 ? 'zurueck' : 'eingereicht') : 'abgezeichnet';
+      db.reports[uid][week] = {
+        week, abteilung: ['Leitstelle', 'Kundencenter', 'Betriebshof'][off - 1], stunden: 38.5,
+        betrieb: '- Fahrgastinformation bei Störungen unterstützt\n- Dienstpläne für die Woche geprüft\n- Fundsachen erfasst und weitergeleitet',
+        unterweisung: off === 2 ? 'Unterweisung Arbeitssicherheit (Betriebshof)' : '',
+        schule: 'LF 5: Fahrpläne erstellen · WiSo: Sozialversicherung',
+        status, comment: status === 'zurueck' ? 'Bitte die Tätigkeiten am Mittwoch genauer beschreiben.' : '',
+        updated: Date.now() - off * 7 * DAY, submitted: Date.now() - off * 7 * DAY,
+        signedBy: status === 'abgezeichnet' ? 'Ausbildungsleitung' : null, signedTs: status === 'abgezeichnet' ? Date.now() - (off - 1) * 7 * DAY : null,
+      };
+    }
+  }
+  db.questions['C-00000001'] = { id: 'C-00000001', f: 'PuB', n: 1, t: 'S', x: 'EIGEN', ts: Date.now() - DAY, by: 'Ausbildungsleitung',
+    q: 'Ein Fahrgast hat seinen Rucksack im Bus vergessen. Wohin wird er im Betrieb zuerst weitergeleitet?', o: ['Direkt zur Polizei', 'Ins betriebliche Fundbüro', 'Er bleibt beim Fahrer bis Dienstende', 'In die Leitstelle zur Vernichtung'], a: 1,
+    e: 'Fundsachen werden bei uns zentral im Fundbüro erfasst. Erst nach Ablauf der Frist gehen sie an das städtische Fundamt.' };
+  db.questions['C-00000002'] = { id: 'C-00000002', f: 'PuD', n: 2, t: 'Z', x: 'EIGEN', ts: Date.now() - DAY, by: 'Ausbildungsleitung',
+    q: 'Wie lange muss die Fahrtunterbrechung nach 4,5 Stunden Lenkzeit mindestens sein (ohne Aufteilung)?', o: ['15 Minuten', '30 Minuten', '45 Minuten', '60 Minuten'], a: 2 };
   save();
 }
 if (process.argv.includes('--demo')) seedDemo();
@@ -335,7 +551,7 @@ if (process.argv.includes('--demo')) seedDemo();
 createServer(async (req, res) => {
   const path = (req.url ?? '/').split('?')[0];
   try {
-    if (path.startsWith('/api/')) return await api(req, res, path);
+    if (path.startsWith('/api/')) return await api(req, res, path, new URL(req.url ?? '/', 'http://x').searchParams);
     return serveStatic(req, res, path);
   } catch (e) {
     return send(res, 400, { error: String(e.message ?? e) });

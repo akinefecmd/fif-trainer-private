@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Card, Chip, IconBubble, Muted, PageTitle, ProgressBar, Row, Screen, SectionTitle, Title, type IconName } from '../../components/ui';
 import { EXAMS, FAECHER, type Fach } from '../../data';
+import { useCustomQuestions } from '../../lib/custom';
 import { useProgress, type QStat } from '../../lib/progress';
 import { filterQuestions, type Filter } from '../../lib/select';
 import { FACH, LEHRJAHRE, THEMEN, examLabel, useTheme } from '../../lib/theme';
@@ -37,6 +38,7 @@ export default function Ueben() {
   const [fach, setFach] = useState<string>('');
   const [count, setCount] = useState('10');
   const [sortBy, setSortBy] = useState<SortBy>('thema');
+  const { questions: custom } = useCustomQuestions();
 
   const start = (params: Record<string, string>, withFach = true) =>
     router.push({ pathname: '/quiz', params: { mode: 'custom', n: count === 'alle' ? '9999' : count, ...(withFach && fach ? { f: fach } : {}), ...params } });
@@ -47,6 +49,27 @@ export default function Ueben() {
   return (
     <Screen>
       <PageTitle title="Üben" subtitle="Aufgaben nach Thema, Fach oder Lehrjahr – mit Lösung und Erklärung." />
+
+      <Pressable
+        onPress={() => router.push('/suche')}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: t.card, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 13, borderWidth: 1, borderColor: t.border }}
+      >
+        <Ionicons name="search" size={18} color={t.muted} />
+        <Text style={{ color: t.muted, fontSize: 15 }}>Fragen durchsuchen …</Text>
+      </Pressable>
+
+      {custom.length ? (
+        <Card onPress={() => router.push('/fragen')} style={{ padding: 14 }}>
+          <Row>
+            <IconBubble icon="create" color="#8B5CF6" />
+            <View style={{ flex: 1 }}>
+              <Title size={16}>Fragen vom Ausbilder</Title>
+              <Muted style={{ fontSize: 13 }}>{custom.length} eigene Fragen aus eurem Betrieb</Muted>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={t.muted} />
+          </Row>
+        </Card>
+      ) : null}
 
       <SectionTitle>Sortieren nach</SectionTitle>
       <View style={{ flexDirection: 'row', backgroundColor: t.cardAlt, borderRadius: 14, padding: 4 }}>

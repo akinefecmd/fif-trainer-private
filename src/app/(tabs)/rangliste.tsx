@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, Card, Chip, Muted, PageTitle, ProgressBar, Ring, Row, SectionTitle, Title } from '../../components/ui';
 import { FAECHER } from '../../data';
 import { agoLabel, call, defaultServer, useAccount } from '../../lib/account';
+import { saveText } from '../../lib/share';
 import { useProgress } from '../../lib/progress';
 import { computeReadiness, noteExact, pct, TIER_ORDER, TIERS, tierOf } from '../../lib/readiness';
 import { TierBadge, TierList, type Entry } from '../../components/rank';
@@ -245,6 +246,16 @@ function Board() {
             <Switch value={account.showName} onValueChange={(v) => update({ showName: v }).then(load).catch(() => {})} trackColor={{ true: t.primary2 }} />
           </Row>
         ) : null}
+        <Button
+          title="Meine gespeicherten Daten herunterladen"
+          icon="download-outline"
+          variant="ghost"
+          onPress={() =>
+            call<object>(account.server, '/api/me/export', { token: account.token })
+              .then((d) => saveText('fif-meine-daten.json', JSON.stringify(d, null, 2), 'application/json'))
+              .catch(() => {})
+          }
+        />
         <Button
           title={confirmOut ? 'Konto auf dem Server löschen? Nochmal tippen' : 'Gruppe verlassen'}
           icon="log-out-outline"

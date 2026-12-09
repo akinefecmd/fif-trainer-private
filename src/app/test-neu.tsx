@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, Card, Chip, Muted, Row, SectionTitle } from '../components/ui';
-import { FAECHER } from '../data';
+import { Button, Card, Chip, Input, Muted, Row, SectionTitle } from '../components/ui';
+import { EXTRA, FAECHER } from '../data';
+import { useCustomQuestions } from '../lib/custom';
 import { call, useAccount } from '../lib/account';
 import { filterQuestions, shuffle } from '../lib/select';
 import { FACH, LEHRJAHRE, THEMEN, useTheme } from '../lib/theme';
@@ -30,6 +31,8 @@ export default function TestNeu() {
   const [lj, setLj] = useState('');
   const [fach, setFach] = useState('');
   const [thema, setThema] = useState('');
+  const [src, setSrc] = useState<'ihk' | 'eigen' | 'beide'>('ihk');
+  const { questions: custom } = useCustomQuestions();
   const [count, setCount] = useState(20);
   const [title, setTitle] = useState('');
   const [note, setNote] = useState('');
@@ -56,7 +59,11 @@ export default function TestNeu() {
     if (thema && !themen.includes(thema)) setThema('');
   }, [themen, thema]);
 
-  const pool = useMemo(() => filterQuestions({ f: fach || undefined, t: thema || undefined, lj: lj || undefined }), [fach, thema, lj]);
+  const pool = useMemo(() => {
+    const ihk = src === 'eigen' ? [] : filterQuestions({ f: fach || undefined, t: thema || undefined, lj: lj || undefined });
+    const own = src === 'ihk' ? [] : EXTRA.filter((q) => (!fach || q.f === fach) && (!thema || q.t === thema) && (!lj || String(THEMEN[q.t]?.lj) === lj));
+    return [...ihk, ...own];
+  }, [fach, thema, lj, src, custom]); // eslint-disable-line react-hooks/exhaustive-deps
   const n = Math.min(count, pool.length);
 
   const autoTitle = [thema ? THEMEN[thema].name : fach ? FACH[fach as keyof typeof FACH].short : 'Gemischter Test', lj ? `${lj}. LJ` : ''].filter(Boolean).join(' · ');
@@ -98,6 +105,16 @@ export default function TestNeu() {
 
       <SectionTitle>1 · Fragen auswählen</SectionTitle>
       <Card style={{ gap: 12 }}>
+        {custom.length ? (
+          <>
+            <Muted style={{ fontSize: 13, fontWeight: '700' }}>Quelle</Muted>
+            <Row style={{ gap: 8, flexWrap: 'wrap' }}>
+              <Chip label="IHK-Prüfungen" active={src === 'ihk'} onPress={() => setSrc('ihk')} />
+              <Chip label={`Eigene Fragen (${custom.length})`} active={src === 'eigen'} onPress={() => setSrc('eigen')} />
+              <Chip label="Beides" active={src === 'beide'} onPress={() => setSrc('beide')} />
+            </Row>
+          </>
+        ) : null}
         <Muted style={{ fontSize: 13, fontWeight: '700' }}>Lehrjahr</Muted>
         <Row style={{ gap: 8, flexWrap: 'wrap' }}>
           <Chip label="Alle" active={!lj} onPress={() => setLj('')} />
@@ -179,18 +196,5 @@ export default function TestNeu() {
         disabled={busy || !n || (to === 'einzeln' && !picked.length)}
       />
     </ScrollView>
-  );
-}
-
-function Input({ value, onChange, placeholder }: { value: string; onChange: (s: string) => void; placeholder?: string }) {
-  const t = useTheme();
-  return (
-    <TextInput
-      value={value}
-      onChangeText={onChange}
-      placeholder={placeholder}
-      placeholderTextColor={t.muted}
-      style={{ backgroundColor: t.cardAlt, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, color: t.text, borderWidth: 1, borderColor: t.border }}
-    />
   );
 }

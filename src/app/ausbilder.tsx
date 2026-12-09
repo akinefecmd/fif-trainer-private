@@ -4,9 +4,11 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TierBadge, TierList, type Entry } from '../components/rank';
-import { Card, Chip, Muted, ProgressBar, Row, SectionTitle, Title } from '../components/ui';
+import { Button, Card, Chip, Muted, ProgressBar, Row, SectionTitle, Title } from '../components/ui';
 import { FAECHER, type Fach } from '../data';
 import { agoLabel, call, useAccount } from '../lib/account';
+import { dateLabel, errText } from '../lib/remote';
+import { docHtml, esc, printHtml, saveText } from '../lib/share';
 import { dayKey } from '../lib/progress';
 import { noteExact, pct, TIERS } from '../lib/readiness';
 import { examLabel, FACH, ihkNote, THEMEN, useTheme } from '../lib/theme';
@@ -21,6 +23,8 @@ interface Azubi extends Entry {
   days: Record<string, number>;
   themes: Record<string, { n: number; ok: number }>;
   exams: { ts: number; x: string; f: string; n: number; r: number }[];
+  inactive: boolean;
+  reports: { signed: number; pending: number; returned: number; last: string | null };
 }
 interface Dash {
   groupName: string;
@@ -45,6 +49,7 @@ export default function Ausbilder() {
   const [lj, setLj] = useState<number>(0);
   const [open, setOpen] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [exportMsg, setExportMsg] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     if (!account) return;
@@ -64,7 +69,10 @@ export default function Ausbilder() {
   const view = useMemo(() => {
     if (!data) return null;
     const now = data.now;
-    const all = data.azubis.filter((a) => !lj || a.lehrjahr === lj);
+    const inLj = data.azubis.filter((a) => !lj || a.lehrjahr === lj);
+    const all = inLj.filter((a) => !a.inactive);
+    const deactivated = inLj.filter((a) => a.inactive);
+    const pendingReports = all.reduce((s, a) => s + (a.reports?.pending ?? 0), 0);
     const active = all.filter((a) => a.synced);
     const avg = active.length ? active.reduce((s, a) => s + a.readiness, 0) / active.length : 0;
     const ready = active.filter((a) => a.readiness >= 50).length;
@@ -86,8 +94,20 @@ export default function Ausbilder() {
       themes[k].ok += v.ok;
     }
     const themeList = Object.entries(themes).filter(([, v]) => v.n > 0).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n);
-    return { all, active, avg, ready, act7, weekSum, inactive, perFach, list, themeList, now };
+    return { all, active, avg, ready, act7, weekSum, inactive, perFach, list, themeList, now, deactivated, pendingReports };
   }, [data, sort, lj]);
+
+  const exportCsv = async () => {
+    if (!account) return;
+    setExportMsg(null);
+    try {
+      const r = await call<{ filename: string; csv: string }>(account.server, '/api/export', { token: account.token });
+      await saveText(r.filename, r.csv, 'text/csv');
+      setExportMsg(`${r.filename} erstellt.`);
+    } catch (e) {
+      setExportMsg(errText(e));
+    }
+  };
 
   if (account?.role !== 'ausbilder') {
     return (
@@ -144,16 +164,22 @@ export default function Ausbilder() {
             <Kpi wide={wide} icon="flash" color={t.accent} value={`${view.weekSum}`} label="Fragen diese Woche" />
           </View>
 
-          <Card onPress={() => router.push('/tests')} style={{ backgroundColor: t.primary, borderColor: t.primary }}>
-            <Row>
-              <Ionicons name="paper-plane" size={26} color="#fff" />
-              <View style={{ flex: 1 }}>
-                <Text style={{ color: '#fff', fontSize: 17, fontWeight: '800' }}>Tests</Text>
-                <Text style={{ color: '#ffffffcc', fontSize: 13 }}>Test nach Fach, Thema und Lehrjahr zusammenstellen, verschicken und Ergebnisse ansehen</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={22} color="#fff" />
-            </Row>
-          </Card>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+            <Action wide={wide} icon="paper-plane" color={t.primary2} title="Tests" sub="erstellen & auswerten" onPress={() => router.push('/tests')} />
+            <Action wide={wide} icon="megaphone" color="#2F6FED" title="Nachrichten" sub="an Azubis schreiben" onPress={() => router.push('/nachrichten')} />
+            <Action
+              wide={wide}
+              icon="book"
+              color="#E8780C"
+              title="Berichtshefte"
+              sub={view.pendingReports ? `${view.pendingReports} zum Abzeichnen` : 'alles abgezeichnet'}
+              badge={view.pendingReports}
+              onPress={() => router.push('/berichtsheft')}
+            />
+            <Action wide={wide} icon="create" color="#8B5CF6" title="Eigene Fragen" sub="Fragen erstellen" onPress={() => router.push('/fragen')} />
+            <Action wide={wide} icon="download" color="#64748B" title="Export" sub="Lernstand als CSV (Excel)" onPress={exportCsv} />
+          </View>
+          {exportMsg ? <Muted style={{ fontSize: 13 }}>{exportMsg}</Muted> : null}
 
           {view.inactive.length ? (
             <Card style={{ backgroundColor: t.accentSoft, borderColor: t.accentSoft }}>
@@ -187,8 +213,16 @@ export default function Ausbilder() {
                 Azubis
               </SectionTitle>
               {view.list.map((a) => (
-                <AzubiRow key={a.id} a={a} now={view.now} open={open === a.id} onPress={() => setOpen(open === a.id ? null : a.id)} />
+                <AzubiRow key={a.id} a={a} now={view.now} open={open === a.id} onPress={() => setOpen(open === a.id ? null : a.id)} onChanged={load} />
               ))}
+              {view.deactivated.length ? (
+                <>
+                  <SectionTitle>Deaktiviert ({view.deactivated.length})</SectionTitle>
+                  {view.deactivated.map((a) => (
+                    <AzubiRow key={a.id} a={a} now={view.now} open={open === a.id} onPress={() => setOpen(open === a.id ? null : a.id)} onChanged={load} />
+                  ))}
+                </>
+              ) : null}
               {!view.list.length ? <Muted>Noch keine Azubis. Gebt ihnen den Gruppencode oben rechts.</Muted> : null}
             </View>
 
@@ -248,7 +282,27 @@ function Kpi({ icon, color, value, label, wide }: { icon: React.ComponentProps<t
   );
 }
 
-function AzubiRow({ a, now, open, onPress }: { a: Azubi; now: number; open: boolean; onPress: () => void }) {
+function Action({ icon, color, title, sub, onPress, wide, badge }: { icon: React.ComponentProps<typeof Ionicons>['name']; color: string; title: string; sub: string; onPress: () => void; wide: boolean; badge?: number }) {
+  const t = useTheme();
+  return (
+    <Card onPress={onPress} style={{ flexGrow: 1, flexBasis: wide ? 180 : '45%', padding: 14, gap: 6 }}>
+      <Row style={{ justifyContent: 'space-between' }}>
+        <View style={{ width: 38, height: 38, borderRadius: 12, backgroundColor: color + '22', alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name={icon} size={20} color={color} />
+        </View>
+        {badge ? (
+          <View style={{ backgroundColor: '#E8780C', borderRadius: 999, minWidth: 24, height: 24, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 7 }}>
+            <Text style={{ color: '#fff', fontWeight: '800', fontSize: 12 }}>{badge}</Text>
+          </View>
+        ) : null}
+      </Row>
+      <Text style={{ color: t.text, fontSize: 15, fontWeight: '800' }}>{title}</Text>
+      <Muted style={{ fontSize: 12 }}>{sub}</Muted>
+    </Card>
+  );
+}
+
+function AzubiRow({ a, now, open, onPress, onChanged }: { a: Azubi; now: number; open: boolean; onPress: () => void; onChanged: () => void }) {
   const t = useTheme();
   const inactive = !a.synced || now - a.lastActive >= 7 * DAY;
   const last14 = Array.from({ length: 14 }, (_, i) => {
@@ -259,13 +313,13 @@ function AzubiRow({ a, now, open, onPress }: { a: Azubi; now: number; open: bool
   const weak = Object.entries(a.themes).filter(([, v]) => v.n >= 3).sort((x, y) => x[1].ok / x[1].n - y[1].ok / y[1].n).slice(0, 3);
   const quote = a.answered ? Math.round((a.correct / a.answered) * 100) : 0;
   return (
-    <Card onPress={onPress} style={{ padding: 14, gap: 10 }}>
+    <Card onPress={onPress} style={{ padding: 14, gap: 10, opacity: a.inactive ? 0.6 : 1 }}>
       <Row>
         <TierBadge tier={a.tier} size={38} />
         <View style={{ flex: 1, gap: 4 }}>
           <Row style={{ justifyContent: 'space-between' }}>
             <Text style={{ color: t.text, fontSize: 15, fontWeight: '700', flex: 1 }} numberOfLines={1}>
-              {a.name} <Text style={{ color: t.muted, fontWeight: '500', fontSize: 12 }}>· {a.lehrjahr}. LJ</Text>
+              {a.name} <Text style={{ color: t.muted, fontWeight: '500', fontSize: 12 }}>· {a.lehrjahr}. LJ{a.inactive ? ' · deaktiviert' : ''}</Text>
             </Text>
             <Text style={{ color: t.text, fontSize: 16, fontWeight: '800' }}>
               Note {noteExact(a.readiness).toFixed(1).replace('.', ',')} <Text style={{ color: t.muted, fontSize: 12, fontWeight: '600' }}>{pct(a.readiness)}</Text>
@@ -329,6 +383,7 @@ function AzubiRow({ a, now, open, onPress }: { a: Azubi; now: number; open: bool
               <Muted style={{ fontSize: 13 }}>Noch keine Prüfung simuliert.</Muted>
             )}
           </View>
+          <Manage a={a} onChanged={onChanged} />
         </View>
       ) : null}
     </Card>
@@ -343,4 +398,91 @@ function Mini({ value, label }: { value: string; label: string }) {
       <Muted style={{ fontSize: 11 }}>{label}</Muted>
     </View>
   );
+}
+
+/** Verwaltung eines Azubis: Lehrjahr, Berichtsheft, Zertifikat, deaktivieren, entfernen */
+function Manage({ a, onChanged }: { a: Azubi; onChanged: () => void }) {
+  const t = useTheme();
+  const { account } = useAccount();
+  const [confirm, setConfirm] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const api = async (method: 'POST' | 'DELETE', body?: object) => {
+    if (!account) return;
+    setErr(null);
+    try {
+      await call(account.server, `/api/users/${a.id}`, { token: account.token, method, body });
+      onChanged();
+    } catch (e) {
+      setErr(errText(e));
+    }
+  };
+  return (
+    <View style={{ gap: 10, borderTopWidth: 1, borderTopColor: t.border, paddingTop: 12 }}>
+      <Muted style={{ fontSize: 12, fontWeight: '700' }}>Verwalten</Muted>
+      <Row style={{ gap: 8, flexWrap: 'wrap' }}>
+        <Muted style={{ fontSize: 13 }}>Lehrjahr:</Muted>
+        {[1, 2, 3].map((j) => (
+          <Chip key={j} label={`${j}.`} active={a.lehrjahr === j} onPress={() => a.lehrjahr !== j && api('POST', { lehrjahr: j })} />
+        ))}
+      </Row>
+      <Row style={{ gap: 8, flexWrap: 'wrap' }}>
+        <Button title="Berichtsheft" icon="book-outline" variant="secondary" style={{ paddingVertical: 10 }} onPress={() => router.push({ pathname: '/berichtsheft', params: { user: a.id } })} />
+        <Button title="Lernstand-Zertifikat" icon="ribbon-outline" variant="secondary" style={{ paddingVertical: 10 }} onPress={() => printCertificate(a, account?.name ?? '')} />
+        <Button
+          title={a.inactive ? 'Wieder aktivieren' : 'Deaktivieren'}
+          icon={a.inactive ? 'play-outline' : 'pause-outline'}
+          variant="secondary"
+          style={{ paddingVertical: 10 }}
+          onPress={() => api('POST', { inactive: !a.inactive })}
+        />
+        <Button
+          title={confirm ? 'Endgültig löschen? Nochmal tippen' : 'Entfernen'}
+          icon="trash-outline"
+          variant="ghost"
+          style={{ paddingVertical: 10 }}
+          onPress={() => (confirm ? api('DELETE') : setConfirm(true))}
+        />
+      </Row>
+      <Muted style={{ fontSize: 11 }}>Deaktiviert: kann sich nicht mehr anmelden, erscheint nicht in der Rangliste, Daten bleiben erhalten. Entfernen löscht alle Daten (auch Berichtsheft).</Muted>
+      {err ? <Text style={{ color: t.error, fontSize: 13 }}>{err}</Text> : null}
+    </View>
+  );
+}
+
+function printCertificate(a: Azubi, trainer: string) {
+  const note = noteExact(a.readiness).toFixed(1).replace('.', ',');
+  const passed = a.exams.filter((e) => e.n && e.r / e.n >= 0.5);
+  const rows = [...a.exams]
+    .reverse()
+    .slice(0, 10)
+    .map((e) => {
+      const p = e.n ? Math.round((e.r / e.n) * 100) : 0;
+      const fname = (FACH as Record<string, { short: string }>)[e.f]?.short ?? 'Gemischt';
+      return `<tr><td>${dateLabel(e.ts)}</td><td>${esc(examLabel(e.x))} · ${esc(fname)}</td><td>${e.r}/${e.n}</td><td>${p} %</td><td>${ihkNote(p).note}</td></tr>`;
+    })
+    .join('');
+  const body = `
+  <div class="box">
+    <div class="muted">FiF Trainer · Fachkraft im Fahrbetrieb</div>
+    <h1 style="font-size:28pt;margin-top:10px">Lernstandsbescheinigung</h1>
+    <p style="font-size:13pt;margin:18px 0 4px">Hiermit wird bescheinigt, dass</p>
+    <p style="font-size:20pt;font-weight:800;margin:0">${esc(a.name)}</p>
+    <p class="muted" style="margin:4px 0 18px">${a.lehrjahr}. Ausbildungsjahr</p>
+    <p>zum ${dateLabel(Date.now())} folgenden Lernstand in der Vorbereitung auf die IHK-Abschlussprüfung erreicht hat:</p>
+    <table style="margin:14px 0"><tr>
+      <td style="border:0"><div class="big">${note}</div><div class="muted">Note nach IHK-Schlüssel</div></td>
+      <td style="border:0"><div class="big">${Math.round(a.readiness)} %</div><div class="muted">Prüfungsreife</div></td>
+      <td style="border:0"><div class="big">${passed.length}</div><div class="muted">bestandene Prüfungssimulationen</div></td>
+    </tr></table>
+    <h2>Fächer</h2>
+    <table><tr><th>Fach</th><th>Prüfungsreife</th></tr>
+      ${FAECHER.map((f) => `<tr><td>${esc(FACH[f].name)}</td><td>${Math.round(a.perFach[f] ?? 0)} %</td></tr>`).join('')}
+    </table>
+    <h2>Lernaktivität</h2>
+    <p>${a.answered} beantwortete Fragen · ${a.seen} von ${a.total || 1476} Prüfungsfragen bearbeitet · Trefferquote ${a.answered ? Math.round((a.correct / a.answered) * 100) : 0} %</p>
+    ${rows ? `<h2>Prüfungssimulationen</h2><table><tr><th>Datum</th><th>Prüfung</th><th>Punkte</th><th>%</th><th>Note</th></tr>${rows}</table>` : ''}
+    <div class="sig"><div>Ort, Datum</div><div>${esc(trainer)} (Ausbilder/in)</div></div>
+    <p class="muted" style="font-size:8pt;margin-top:24px">Interne Bescheinigung über den Lernstand in der Lern-App. Ersetzt kein IHK-Prüfungszeugnis. Prüfungsreife = Anteil sicher gelernter Fragen aus früheren IHK-Abschlussprüfungen.</p>
+  </div>`;
+  printHtml(docHtml(`Lernstandsbescheinigung ${a.name}`, body)).catch(() => {});
 }

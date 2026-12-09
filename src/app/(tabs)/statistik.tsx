@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Alert, Platform, Pressable, Text, View } from 'react-native';
 import { Button, Card, Muted, PageTitle, ProgressBar, Row, Screen, SectionTitle, Title } from '../../components/ui';
 import { FAECHER, QUESTIONS } from '../../data';
+import { computeBadges, type Badge } from '../../lib/badges';
 import { dayKey, isMastered, streakDays, useProgress } from '../../lib/progress';
 import { FACH, THEMEN, useTheme } from '../../lib/theme';
 
@@ -75,6 +76,8 @@ export default function Statistik() {
         <Kpi value={`${quote} %`} label="Trefferquote" />
         <Kpi value={`${s.mast}`} label="sicher gelernt" />
       </View>
+
+      <Erfolge />
 
       <SectionTitle>Letzte 7 Tage</SectionTitle>
       <Card>
@@ -171,6 +174,53 @@ export default function Statistik() {
         {QUESTIONS.length} Fragen aus IHK-Abschlussprüfungen · nur für den internen Gebrauch
       </Muted>
     </Screen>
+  );
+}
+
+function Erfolge() {
+  const { state } = useProgress();
+  const [all, setAll] = useState(false);
+  const badges = useMemo(() => computeBadges(state), [state]);
+  const won = badges.filter((b) => b.done);
+  // erreichte zuerst, danach die, die am nächsten dran sind
+  const sorted = [...badges].sort((a, b) => Number(b.done) - Number(a.done) || b.progress - a.progress);
+  const shown = all ? sorted : sorted.slice(0, 6);
+  return (
+    <>
+      <SectionTitle
+        right={
+          <Pressable onPress={() => setAll(!all)}>
+            <Text style={{ color: '#13896F', fontWeight: '700' }}>{all ? 'weniger' : `alle ${badges.length}`}</Text>
+          </Pressable>
+        }
+      >
+        Erfolge · {won.length}/{badges.length}
+      </SectionTitle>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+        {shown.map((b) => (
+          <BadgeTile key={b.id} b={b} />
+        ))}
+      </View>
+    </>
+  );
+}
+
+function BadgeTile({ b }: { b: Badge }) {
+  const t = useTheme();
+  return (
+    <Card style={{ flexBasis: '30%', flexGrow: 1, padding: 12, gap: 4, alignItems: 'center', opacity: b.done ? 1 : 0.75, backgroundColor: b.done ? t.accentSoft : t.card, borderColor: b.done ? t.accent : t.border }}>
+      <Text style={{ fontSize: 30, opacity: b.done ? 1 : 0.35 }}>{b.emoji}</Text>
+      <Text style={{ color: t.text, fontWeight: '800', fontSize: 13, textAlign: 'center' }}>{b.title}</Text>
+      <Muted style={{ fontSize: 11, textAlign: 'center' }}>{b.desc}</Muted>
+      {b.done ? (
+        <Text style={{ color: t.primary2, fontSize: 11, fontWeight: '700' }}>✓ geschafft</Text>
+      ) : (
+        <View style={{ width: '100%', gap: 2, marginTop: 2 }}>
+          <ProgressBar value={b.progress} height={5} color={t.accent} />
+          <Muted style={{ fontSize: 10, textAlign: 'center' }}>{b.status}</Muted>
+        </View>
+      )}
+    </Card>
   );
 }
 

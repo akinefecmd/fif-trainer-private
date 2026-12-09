@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { router } from 'expo-router';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 import { useTheme } from '../lib/theme';
@@ -207,4 +208,77 @@ export function Muted({ children, style }: { children: React.ReactNode; style?: 
 export function Title({ children, size = 17, style }: { children: React.ReactNode; size?: number; style?: object }) {
   const t = useTheme();
   return <Text style={[{ color: t.text, fontSize: size, fontWeight: '700' }, style]}>{children}</Text>;
+}
+
+export function Input({
+  value,
+  onChange,
+  placeholder,
+  multiline,
+  lines = 4,
+  editable = true,
+}: {
+  value: string;
+  onChange: (s: string) => void;
+  placeholder?: string;
+  multiline?: boolean;
+  lines?: number;
+  editable?: boolean;
+}) {
+  const t = useTheme();
+  return (
+    <TextInput
+      value={value}
+      onChangeText={onChange}
+      placeholder={placeholder}
+      placeholderTextColor={t.muted}
+      multiline={multiline}
+      editable={editable}
+      style={{
+        backgroundColor: t.cardAlt,
+        borderRadius: 14,
+        paddingHorizontal: 14,
+        paddingVertical: 12,
+        fontSize: 16,
+        color: t.text,
+        borderWidth: 1,
+        borderColor: t.border,
+        opacity: editable ? 1 : 0.7,
+        ...(multiline ? { minHeight: lines * 22 + 24, textAlignVertical: 'top' as const } : {}),
+      }}
+    />
+  );
+}
+
+/** Kopfzeile mit Zurück-Knopf für Unterseiten. */
+export function BackHeader({ title, subtitle, close, right }: { title: string; subtitle?: string; close?: boolean; right?: React.ReactNode }) {
+  const t = useTheme();
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Pressable onPress={back} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
+        <Ionicons name={close ? 'close' : 'chevron-back'} size={22} color={t.text} />
+      </Pressable>
+      <View style={{ flex: 1 }}>
+        <Text style={{ color: t.text, fontSize: 24, fontWeight: '800' }}>{title}</Text>
+        {subtitle ? <Text style={{ color: t.muted, fontSize: 14 }}>{subtitle}</Text> : null}
+      </View>
+      {right}
+    </View>
+  );
+}
+
+/** Scroll-Container für Unterseiten (zentriert, auf dem PC begrenzte Breite). */
+export function Page({ children, width = 820 }: { children: React.ReactNode; width?: number }) {
+  const t = useTheme();
+  const insets = useSafeAreaInsets();
+  return (
+    <ScrollView
+      style={{ flex: 1, backgroundColor: t.bg }}
+      contentContainerStyle={{ padding: 18, paddingTop: insets.top + 14, gap: 12, paddingBottom: 48 + insets.bottom, maxWidth: width, width: '100%', alignSelf: 'center' }}
+      keyboardShouldPersistTaps="handled"
+    >
+      {children}
+    </ScrollView>
+  );
 }
