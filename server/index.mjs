@@ -38,7 +38,10 @@ if (!cfg) {
   };
   writeFileSync(CFG_FILE, JSON.stringify(cfg, null, 2));
 }
-if (process.env.GROUP_NAME) cfg.groupName = process.env.GROUP_NAME;
+if (process.env.GROUP_NAME) {
+  const rawName = String(process.env.GROUP_NAME).trim();
+  cfg.groupName = rawName.replace(/(.{2,})\1$/u, '$1');
+}
 if (process.env.GROUP_CODE) cfg.groupCode = process.env.GROUP_CODE;
 if (process.env.TRAINER_CODE) cfg.trainerCode = process.env.TRAINER_CODE;
 if (process.env.AZUBI_PASSWORD) cfg.azubiPassword = process.env.AZUBI_PASSWORD;
