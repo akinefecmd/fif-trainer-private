@@ -35,8 +35,9 @@ export function TierList({ list, onPress }: { list: Entry[]; onPress?: (e: Entry
         return (
           <View key={tier} style={{ flexDirection: 'row', borderTopWidth: i ? 1 : 0, borderTopColor: t.border, minHeight: 64 }}>
             <View style={{ width: 74, backgroundColor: TIERS[tier].color, alignItems: 'center', justifyContent: 'center', paddingVertical: 8 }}>
-              <Text style={{ color: '#fff', fontSize: 26, fontWeight: '900' }}>{tier}</Text>
-              <Text style={{ color: '#ffffffdd', fontSize: 9, fontWeight: '700', textAlign: 'center' }}>{TIERS[tier].min ? `ab ${TIERS[tier].min} %` : 'unter 25 %'}</Text>
+              <Text style={{ color: '#ffffffdd', fontSize: 9, fontWeight: '800' }}>NOTE</Text>
+              <Text style={{ color: '#fff', fontSize: 26, fontWeight: '900', lineHeight: 30 }}>{tier}</Text>
+              <Text style={{ color: '#ffffffdd', fontSize: 9, fontWeight: '700', textAlign: 'center' }}>{TIERS[tier].min ? `ab ${TIERS[tier].min} %` : 'unter 30 %'}</Text>
             </View>
             <View style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 6, padding: 8, alignItems: 'center' }}>
               {people.length ? (

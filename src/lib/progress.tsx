@@ -16,7 +16,7 @@ export interface CStat {
 
 export interface Session {
   ts: number;
-  mode: 'smart' | 'custom' | 'wrong' | 'exam';
+  mode: 'smart' | 'custom' | 'wrong' | 'exam' | 'test';
   n: number;
   r: number;
   secs: number;

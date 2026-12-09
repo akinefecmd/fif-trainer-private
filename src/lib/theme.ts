@@ -55,21 +55,27 @@ export const FACH: Record<Fach, { name: string; short: string; color: string; ic
   WiSo: { name: 'Wirtschafts- & Sozialkunde', short: 'WiSo', color: '#E89B0C', icon: 'briefcase' },
 };
 
-export const THEMEN: Record<string, { name: string; icon: string }> = {
-  R: { name: 'Recht & Vorschriften', icon: '⚖️' },
-  Z: { name: 'Lenk-, Ruhe- & Arbeitszeiten', icon: '⏱️' },
-  F: { name: 'Fahrplan, Umlauf & Dienstplan', icon: '🗓️' },
-  K: { name: 'Rechnen & Kalkulation', icon: '🧮' },
-  T: { name: 'Tarif & Vertrieb', icon: '🎫' },
-  S: { name: 'Kundenservice & Kommunikation', icon: '💬' },
-  B: { name: 'Technik Bus', icon: '🚌' },
-  N: { name: 'Technik Bahn', icon: '🚊' },
-  U: { name: 'Sicherheit, Unfall & Gesundheit', icon: '🚑' },
-  L: { name: 'Betrieb & Leitstelle', icon: '📡' },
-  A: { name: 'Arbeits- & Ausbildungsrecht', icon: '📄' },
-  V: { name: 'Sozialversicherung & Steuern', icon: '🏛️' },
-  W: { name: 'Wirtschaft & Verträge', icon: '💶' },
+/**
+ * lj = Ausbildungsjahr, in dem das Thema laut Ausbildungsrahmenplan hauptsächlich dran ist
+ * (Orientierung – bei Bedarf hier anpassen, die App übernimmt es überall).
+ */
+export const THEMEN: Record<string, { name: string; icon: string; lj: 1 | 2 | 3 }> = {
+  S: { name: 'Kundenservice & Kommunikation', icon: '💬', lj: 1 },
+  U: { name: 'Sicherheit, Unfall & Gesundheit', icon: '🚑', lj: 1 },
+  A: { name: 'Arbeits- & Ausbildungsrecht', icon: '📄', lj: 1 },
+  B: { name: 'Technik Bus', icon: '🚌', lj: 1 },
+  N: { name: 'Technik Bahn', icon: '🚊', lj: 1 },
+  R: { name: 'Recht & Vorschriften', icon: '⚖️', lj: 2 },
+  T: { name: 'Tarif & Vertrieb', icon: '🎫', lj: 2 },
+  Z: { name: 'Lenk-, Ruhe- & Arbeitszeiten', icon: '⏱️', lj: 2 },
+  V: { name: 'Sozialversicherung & Steuern', icon: '🏛️', lj: 2 },
+  L: { name: 'Betrieb & Leitstelle', icon: '📡', lj: 2 },
+  F: { name: 'Fahrplan, Umlauf & Dienstplan', icon: '🗓️', lj: 3 },
+  K: { name: 'Rechnen & Kalkulation', icon: '🧮', lj: 3 },
+  W: { name: 'Wirtschaft & Verträge', icon: '💶', lj: 3 },
 };
+
+export const LEHRJAHRE = [1, 2, 3] as const;
 
 export function examLabel(x: string): string {
   const y = Number(x.slice(1));

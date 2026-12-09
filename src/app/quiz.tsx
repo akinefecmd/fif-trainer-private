@@ -6,11 +6,13 @@ import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, Card, Muted, ProgressBar, Ring, Row, Title } from '../components/ui';
 import { QUESTIONS, QUESTION_BY_ID, type Question } from '../data';
+import { call, useAccount } from '../lib/account';
 import { useProgress, type Session } from '../lib/progress';
 import { filterQuestions, pickSmart, shuffle, wrongQuestions } from '../lib/select';
 import { FACH, THEMEN, examLabel, ihkNote, useTheme } from '../lib/theme';
 
-type Params = { mode?: string; f?: string; t?: string; x?: string; n?: string; ordered?: string; ids?: string };
+type Params = { mode?: string; f?: string; t?: string; x?: string; n?: string; ordered?: string; ids?: string; lj?: string; testId?: string; title?: string };
+type SendState = 'idle' | 'sending' | 'sent' | 'error';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
@@ -21,7 +23,7 @@ function haptic(ok: boolean) {
 
 function buildList(p: Params, stats: ReturnType<typeof useProgress>['state']['q']): Question[] {
   const n = Number(p.n ?? 10) || 10;
-  const flt = { f: p.f || undefined, t: p.t || undefined, x: p.x && p.x !== 'mix' ? p.x : undefined };
+  const flt = { f: p.f || undefined, t: p.t || undefined, x: p.x && p.x !== 'mix' ? p.x : undefined, lj: p.lj || undefined };
   const byNumber = (a: Question, b: Question) => a.f.localeCompare(b.f) || a.n - b.n;
   switch (p.mode) {
     case 'smart':
@@ -29,6 +31,7 @@ function buildList(p: Params, stats: ReturnType<typeof useProgress>['state']['q'
     case 'wrong':
       return shuffle(wrongQuestions(stats)).slice(0, p.n ? n : 9999);
     case 'ids':
+    case 'test':
       return (p.ids ?? '').split(',').map((id) => QUESTION_BY_ID[id]).filter(Boolean);
     case 'exam':
       if (p.x === 'mix') return shuffle(QUESTIONS).slice(0, n);
@@ -45,7 +48,10 @@ export default function Quiz() {
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<Params>();
   const { state, answer, addSession } = useProgress();
-  const exam = params.mode === 'exam';
+  const { account } = useAccount();
+  const isTest = params.mode === 'test' && !!params.testId;
+  const exam = params.mode === 'exam' || isTest;
+  const [sendState, setSendState] = useState<SendState>('idle');
 
   const [list] = useState(() => buildList(params, state.q));
   const [idx, setIdx] = useState(0);
@@ -96,8 +102,17 @@ export default function Quiz() {
     const finalSecs = Math.floor((Date.now() - start.current) / 1000);
     const r = list.filter((qq, i) => answers[i] === qq.a).length;
     if (exam) list.forEach((qq, i) => answer(qq.id, answers[i] === qq.a));
-    const mode: Session['mode'] = exam ? 'exam' : params.mode === 'smart' ? 'smart' : params.mode === 'wrong' ? 'wrong' : 'custom';
-    addSession({ ts: Date.now(), mode, n: list.length, r, secs: finalSecs, x: params.x, f: params.f });
+    const mode: Session['mode'] = isTest ? 'test' : exam ? 'exam' : params.mode === 'smart' ? 'smart' : params.mode === 'wrong' ? 'wrong' : 'custom';
+    addSession({ ts: Date.now(), mode, n: list.length, r, secs: finalSecs, x: isTest ? 'TEST' : params.x, f: params.f });
+    if (isTest && account) {
+      setSendState('sending');
+      call(account.server, `/api/tests/${params.testId}/result`, {
+        token: account.token,
+        body: { r, secs: finalSecs, wrong: list.filter((qq, i) => answers[i] !== qq.a).map((qq) => qq.id) },
+      })
+        .then(() => setSendState('sent'))
+        .catch(() => setSendState('error'));
+    }
     setSecs(finalSecs);
     setDone(true);
   };
@@ -109,7 +124,7 @@ export default function Quiz() {
     } else finish();
   };
 
-  if (done) return <Result list={list} answers={answers} secs={secs} exam={exam} params={params} onClose={close} />;
+  if (done) return <Result list={list} answers={answers} secs={secs} exam={exam} params={params} onClose={close} sendState={isTest ? sendState : undefined} />;
 
   const answeredCount = answers.filter((a) => a !== null).length;
   const fach = FACH[q.f];
@@ -246,6 +261,7 @@ function Result({
   exam,
   params,
   onClose,
+  sendState,
 }: {
   list: Question[];
   answers: (number | null)[];
@@ -253,6 +269,7 @@ function Result({
   exam: boolean;
   params: Params;
   onClose: () => void;
+  sendState?: SendState;
 }) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
@@ -285,6 +302,28 @@ function Result({
           </View>
         ) : null}
       </Card>
+
+      {sendState ? (
+        <Card style={{ backgroundColor: sendState === 'error' ? t.errorSoft : t.primarySoft, borderColor: 'transparent' }}>
+          <Row>
+            <Ionicons
+              name={sendState === 'sent' ? 'checkmark-circle' : sendState === 'error' ? 'alert-circle' : 'cloud-upload'}
+              size={24}
+              color={sendState === 'error' ? t.error : t.primary2}
+            />
+            <View style={{ flex: 1 }}>
+              <Title size={15}>{params.title ?? 'Test'}</Title>
+              <Muted style={{ fontSize: 13 }}>
+                {sendState === 'sent'
+                  ? 'Ergebnis wurde an deinen Ausbilder gesendet.'
+                  : sendState === 'error'
+                    ? 'Senden fehlgeschlagen – Server nicht erreichbar. Bitte später den Test erneut öffnen.'
+                    : 'Ergebnis wird gesendet …'}
+              </Muted>
+            </View>
+          </Row>
+        </Card>
+      ) : null}
 
       {wrong.length ? (
         <Button

@@ -1,5 +1,6 @@
 import { CARDS, QUESTIONS, type Card, type Question } from '../data';
 import type { CStat, QStat } from './progress';
+import { THEMEN } from './theme';
 
 export function shuffle<T>(arr: T[]): T[] {
   const a = arr.slice();
@@ -14,11 +15,17 @@ export interface Filter {
   f?: string;
   t?: string;
   x?: string;
+  /** Lehrjahr '1' | '2' | '3' */
+  lj?: string;
 }
 
 export function filterQuestions(flt: Filter): Question[] {
   return QUESTIONS.filter(
-    (q) => (!flt.f || q.f === flt.f) && (!flt.t || q.t === flt.t) && (!flt.x || q.x === flt.x),
+    (q) =>
+      (!flt.f || q.f === flt.f) &&
+      (!flt.t || q.t === flt.t) &&
+      (!flt.x || q.x === flt.x) &&
+      (!flt.lj || String(THEMEN[q.t]?.lj) === flt.lj),
   );
 }
 

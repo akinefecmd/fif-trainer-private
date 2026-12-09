@@ -9,12 +9,14 @@ sowie 13 Themen.
 ## Funktionen
 - **Start:** Tagesziel-Ring, Lernserie 🔥, „Weiterlernen“ (10 Fragen, ausgewählt nach dem, was du noch nicht kannst),
   Fortschritt je Fach
-- **Üben:** nach Fach, Thema oder Prüfung – mit sofortigem Feedback und Erklärung
+- **Üben:** sortierbar nach **Thema**, **Fach** oder **Lehrjahr** (plus nach Prüfung) – mit sofortigem Feedback und Erklärung
 - **Prüfung:** echte Prüfungen unter Prüfungsbedingungen, Timer, Auswertung mit IHK-Note und „bestanden/nicht bestanden“
 - **Karteikarten:** zum Umdrehen, Wiederholung nach Lernkartei-System (1, 3, 7, 14, 30 Tage)
 - **Statistik:** Trefferquote, letzte 7 Tage, Schwächen je Thema, Tagesziel einstellen
-- **Rangliste:** Prüfungsreife in % (wie bei Fahrschul-Apps), Tierlist S/A/B/C/D/E und Wochen-Ranking der Lerngruppe
+- **Rangliste:** Prüfungsreife in % (wie bei Fahrschul-Apps), Notenspiegel (Note 1–6 nach IHK-Schlüssel) und Wochen-Ranking der Lerngruppe
 - **Ausbilder-Dashboard:** Lernstand, Aktivität, Prüfungssimulationen und Schwachstellen aller Azubis
+- **Tests:** Ausbilder stellen Tests zusammen (nach Lehrjahr, Fach, Thema) und schicken sie an alle, ein Lehrjahr
+  oder einzelne Azubis – mit Abgabefrist. Azubis sehen offene Tests auf der Startseite, das Ergebnis geht automatisch zurück
 - Hell- und Dunkelmodus, Fortschritt wird lokal auf dem Gerät gespeichert (offline nutzbar)
 
 ## Starten
@@ -50,7 +52,17 @@ Azubis können ihren Namen in der Rangliste ausblenden („Anonym“) – Ausbil
 
 **Prüfungsreife:** Jede der 1476 Fragen zählt: sicher gelernt (2× hintereinander richtig) = 100 %,
 zuletzt richtig = 60 %, falsch/nie gesehen = 0 %. Mittelwert je Fach, Gesamtwert = Mittel der drei Fächer.
-Tiers: **S** ≥ 90 % (prüfungsreif) · **A** ≥ 80 · **B** ≥ 65 · **C** ≥ 50 · **D** ≥ 25 · **E** darunter.
+Noten nach IHK-Schlüssel: **1** ≥ 92 % · **2** ≥ 81 · **3** ≥ 67 · **4** ≥ 50 (bestanden) · **5** ≥ 30 · **6** darunter.
+Zusätzlich wird eine Kommanote (z. B. 2,4) angezeigt.
+
+**Tests verschicken:** Im Dashboard auf **Tests** → *Neuen Test erstellen*. Fragen nach Lehrjahr, Fach und Thema
+filtern, Anzahl wählen (10–30, zufällig aus dem Pool), Empfänger und Frist festlegen. Jeder Azubi hat **einen**
+Versuch; der Ausbilder sieht pro Test Abgaben, Punkte, Note und die am häufigsten falsch beantworteten Fragen.
+Tests mit „alle“ oder einem Lehrjahr gelten auch für Azubis, die später beitreten.
+
+**Lehrjahr-Zuordnung:** Die Prüfungen sind nicht nach Lehrjahren gegliedert. Die App ordnet jedes Thema einem
+Lehrjahr zu (zur Orientierung, angelehnt an den Ausbildungsrahmenplan). Ändern lässt sich das in
+`src/lib/theme.ts` (Feld `lj` bei `THEMEN`).
 
 **Wo läuft der Server?** Zum Testen auf einem PC im selben WLAN. Für den Alltag auf einem Rechner,
 den alle erreichen (Server im Betrieb, Raspberry Pi, kleiner Cloud-Server). Läuft er übers Internet,
@@ -76,10 +88,10 @@ Ohne Cloud geht es lokal mit Android Studio: `npx expo prebuild -p android` und 
 2. `npm run data` ausführen → erzeugt `src/data/content.json`.
 
 ## Projektstruktur
-- `src/app/` – Bildschirme (Expo Router): Tabs `index`, `ueben`, `pruefung`, `rangliste`, `statistik`; `quiz`, `karten`, `karten-lernen`, `ausbilder`
+- `src/app/` – Bildschirme (Expo Router): Tabs `index`, `ueben`, `pruefung`, `rangliste`, `statistik`; `quiz`, `karten`, `karten-lernen`, `ausbilder`, `tests`, `test-neu`
 - `src/components/ui.tsx` – Design-Bausteine (Karten, Buttons, Ringe, Balken)
 - `src/lib/` – Farben/Theme, Fortschritt (AsyncStorage), Fragenauswahl
-- `server/index.mjs` – Gruppen-Server für Rangliste und Dashboard
+- `server/index.mjs` – Gruppen-Server für Rangliste, Dashboard und Tests
 - `content/exams/` – Quelldaten der Prüfungen
 
 ## Wichtig: Urheberrecht

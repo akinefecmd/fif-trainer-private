@@ -7,7 +7,7 @@ import { Button, Card, Chip, Muted, PageTitle, ProgressBar, Ring, Row, SectionTi
 import { FAECHER } from '../../data';
 import { agoLabel, call, defaultServer, useAccount } from '../../lib/account';
 import { useProgress } from '../../lib/progress';
-import { computeReadiness, pct, TIER_ORDER, TIERS, tierOf } from '../../lib/readiness';
+import { computeReadiness, noteExact, pct, TIER_ORDER, TIERS, tierOf } from '../../lib/readiness';
 import { TierBadge, TierList, type Entry } from '../../components/rank';
 import { FACH, useTheme } from '../../lib/theme';
 
@@ -188,14 +188,14 @@ function Board() {
               <Text style={{ color: t.text, fontSize: 22, fontWeight: '800' }}>{pct(mine.readiness)}</Text>
             </Ring>
             <View style={{ flex: 1, gap: 4 }}>
-              <Muted style={{ fontSize: 12, fontWeight: '700' }}>DEINE PRÜFUNGSREIFE</Muted>
+              <Muted style={{ fontSize: 12, fontWeight: '700' }}>WENN HEUTE PRÜFUNG WÄRE</Muted>
               <Row style={{ gap: 8 }}>
                 <TierBadge tier={tier} size={30} />
-                <Title size={18}>{TIERS[tier].label}</Title>
+                <Title size={18}>Note {noteExact(mine.readiness).toFixed(1).replace('.', ',')}</Title>
               </Row>
               <Muted style={{ fontSize: 13 }}>
                 {myRank ? `Platz ${myRank} von ${sorted.length}` : 'Wird gleich übertragen …'}
-                {tier !== 'S' ? ` · noch ${Math.ceil(TIERS[TIER_ORDER[TIER_ORDER.indexOf(tier) - 1]].min - mine.readiness)} % bis ${TIER_ORDER[TIER_ORDER.indexOf(tier) - 1]}` : ''}
+                {tier !== '1' ? ` · noch ${Math.ceil(TIERS[TIER_ORDER[TIER_ORDER.indexOf(tier) - 1]].min - mine.readiness)} % bis Note ${TIER_ORDER[TIER_ORDER.indexOf(tier) - 1]}` : ' · Bestnote!'}
               </Muted>
             </View>
           </Row>
@@ -208,12 +208,12 @@ function Board() {
               <ProgressBar value={mine.perFach[f] / 100} color={FACH[f].color} height={6} />
             </View>
           ))}
-          <Muted style={{ fontSize: 11 }}>Sicher gelernt = 2× hintereinander richtig. Ab 90 % giltst du als prüfungsreif.</Muted>
+          <Muted style={{ fontSize: 11 }}>Note nach IHK-Schlüssel: 1 ab 92 %, 2 ab 81 %, 3 ab 67 %, 4 ab 50 % (bestanden), 5 ab 30 %. Eine Frage zählt voll, wenn du sie 2× hintereinander richtig hattest.</Muted>
         </Card>
       )}
 
       <Row style={{ gap: 8 }}>
-        <Chip label="🏅 Tierlist" active={view === 'tier'} onPress={() => setView('tier')} />
+        <Chip label="🎓 Notenspiegel" active={view === 'tier'} onPress={() => setView('tier')} />
         <Chip label="🔥 Diese Woche" active={view === 'week'} onPress={() => setView('week')} />
       </Row>
 

@@ -36,6 +36,7 @@ if (process.env.TRAINER_CODE) cfg.trainerCode = process.env.TRAINER_CODE;
 // ---------- Datenbank (JSON-Datei) ----------
 const DB_FILE = join(DATA, 'db.json');
 let db = existsSync(DB_FILE) ? JSON.parse(readFileSync(DB_FILE, 'utf8')) : { users: {} };
+db.tests = db.tests ?? {};
 let saveTimer = null;
 function save() {
   clearTimeout(saveTimer);
@@ -50,12 +51,13 @@ const FAECHER = ['PuB', 'PuD', 'WiSo'];
 const DAY = 86400000;
 
 export function tierOf(p) {
-  if (p >= 90) return 'S';
-  if (p >= 80) return 'A';
-  if (p >= 65) return 'B';
-  if (p >= 50) return 'C';
-  if (p >= 25) return 'D';
-  return 'E';
+  // IHK-Notenschlüssel
+  if (p >= 92) return '1';
+  if (p >= 81) return '2';
+  if (p >= 67) return '3';
+  if (p >= 50) return '4';
+  if (p >= 30) return '5';
+  return '6';
 }
 
 function num(v, min = 0, max = 1e9) {
@@ -75,7 +77,7 @@ function cleanStats(s = {}) {
   const themes = {};
   for (const [k, v] of Object.entries(s.themes ?? {}).slice(0, 20)) if (/^[A-Z]$/.test(k)) themes[k] = { n: num(v?.n), ok: num(v?.ok) };
   const exams = (Array.isArray(s.exams) ? s.exams : []).slice(-20).map((e) => ({
-    ts: num(e?.ts), x: str(e?.x, 8), f: str(e?.f, 6), n: num(e?.n, 0, 200), r: num(e?.r, 0, 200),
+    ts: num(e?.ts, 0, 1e13), x: str(e?.x, 8), f: str(e?.f, 6), n: num(e?.n, 0, 200), r: num(e?.r, 0, 200),
   }));
   return {
     readiness: num(s.readiness, 0, 100),
@@ -174,6 +176,7 @@ async function api(req, res, path) {
   }
   if (path === '/api/me' && req.method === 'DELETE') {
     delete db.users[me.id];
+    for (const tst of Object.values(db.tests)) delete tst.results[me.id];
     save();
     return send(res, 200, { ok: true });
   }
@@ -186,6 +189,69 @@ async function api(req, res, path) {
       save();
     }
     return send(res, 200, { ok: true });
+  }
+
+  // ---------- Tests vom Ausbilder ----------
+  const assigned = (tst, u) =>
+    tst.target.ids.length ? tst.target.ids.includes(u.id) : !tst.target.lehrjahr || tst.target.lehrjahr === u.lehrjahr;
+
+  if (path === '/api/tests' && req.method === 'POST') {
+    if (me.role !== 'ausbilder') return send(res, 403, { error: 'Nur für Ausbilder.' });
+    const b = await readBody(req);
+    const title = str(b.title, 80);
+    const qids = (Array.isArray(b.qids) ? b.qids : []).map((x) => str(x, 30)).filter((x) => /^[SW]\d{4}-(PuB|PuD|WiSo)-\d+$/.test(x)).slice(0, 100);
+    if (title.length < 2) return send(res, 400, { error: 'Bitte einen Titel eingeben.' });
+    if (!qids.length) return send(res, 400, { error: 'Der Test enthält keine Fragen.' });
+    const ids = (Array.isArray(b.target?.ids) ? b.target.ids : []).map((x) => str(x, 20)).filter((x) => db.users[x]?.role === 'azubi');
+    const id = randomBytes(5).toString('hex');
+    db.tests[id] = {
+      id, title, qids, created: Date.now(), by: me.name,
+      due: b.due ? num(b.due, Date.now() - DAY, Date.now() + 365 * DAY) : null,
+      note: str(b.note, 300),
+      meta: { f: str(b.meta?.f, 6), t: str(b.meta?.t, 2), lj: num(b.meta?.lj, 0, 3) },
+      target: { lehrjahr: num(b.target?.lehrjahr, 0, 3), ids },
+      results: {},
+    };
+    save();
+    return send(res, 200, { ok: true, id });
+  }
+
+  if (path === '/api/tests' && req.method === 'GET') {
+    const list = Object.values(db.tests).sort((a, b) => b.created - a.created);
+    if (me.role === 'ausbilder') {
+      const azubis = Object.values(db.users).filter((u) => u.role === 'azubi');
+      return send(res, 200, {
+        tests: list.map((tst) => ({
+          ...tst,
+          assignees: azubis.filter((u) => assigned(tst, u)).map((u) => ({ id: u.id, name: u.name, lehrjahr: u.lehrjahr, result: tst.results[u.id] ?? null })),
+        })),
+      });
+    }
+    return send(res, 200, {
+      tests: list.filter((tst) => assigned(tst, me)).map(({ results, target, ...tst }) => ({ ...tst, result: results[me.id] ?? null })),
+    });
+  }
+
+  const tm = path.match(/^\/api\/tests\/([a-f0-9]+)(\/result)?$/);
+  if (tm) {
+    const tst = db.tests[tm[1]];
+    if (!tst) return send(res, 404, { error: 'Test nicht gefunden.' });
+    if (tm[2] && req.method === 'POST') {
+      if (!assigned(tst, me)) return send(res, 403, { error: 'Dieser Test ist nicht für dich.' });
+      if (tst.results[me.id]) return send(res, 200, { ok: true, already: true, result: tst.results[me.id] });
+      const b = await readBody(req);
+      const n = tst.qids.length;
+      const r = num(b.r, 0, n);
+      tst.results[me.id] = { ts: Date.now(), r, n, secs: num(b.secs, 0, 86400), wrong: (Array.isArray(b.wrong) ? b.wrong : []).map((x) => str(x, 30)).filter((x) => tst.qids.includes(x)) };
+      save();
+      return send(res, 200, { ok: true, result: tst.results[me.id] });
+    }
+    if (!tm[2] && req.method === 'DELETE') {
+      if (me.role !== 'ausbilder') return send(res, 403, { error: 'Nur für Ausbilder.' });
+      delete db.tests[tm[1]];
+      save();
+      return send(res, 200, { ok: true });
+    }
   }
 
   if (path === '/api/leaderboard' && req.method === 'GET') {
@@ -251,6 +317,17 @@ function seedDemo() {
       stats: cleanStats({ readiness, perFach, seen: Math.round(1476 * base / 100), total: 1476, mastered: Math.round(1476 * base / 130), answered: 300 + base * 25, correct: Math.round((300 + base * 25) * (0.45 + base / 250)), week, streak: i === 11 ? 0 : 1 + ((i * 3) % 12), days, themes, exams }),
     };
   });
+  // Beispieltest mit Ergebnissen
+  const qids = ['W2018-PuD-1', 'W2018-PuD-3', 'W2018-PuD-4', 'W2018-PuB-5', 'W2018-PuB-6', 'W2017-PuD-8', 'S2016-PuB-8', 'S2016-PuB-12', 'S2016-PuD-24', 'W2016-PuD-1'];
+  const results = {};
+  for (let i = 0; i < 9; i++) {
+    const r = Math.max(2, 10 - Math.floor(i * 0.9));
+    results['demo' + i] = { ts: Date.now() - i * 3600000, r, n: 10, secs: 400 + i * 30, wrong: qids.slice(0, 10 - r) };
+  }
+  db.tests.demo = {
+    id: 'demo', title: 'Lenk-, Ruhe- & Arbeitszeiten', qids, created: Date.now() - 2 * DAY, by: 'Ausbildungsleitung', due: Date.now() + 3 * DAY,
+    note: 'Wiederholung vor der Zwischenprüfung', meta: { f: '', t: 'Z', lj: 2 }, target: { lehrjahr: 0, ids: [] }, results,
+  };
   save();
 }
 if (process.argv.includes('--demo')) seedDemo();

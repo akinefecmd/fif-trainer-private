@@ -8,7 +8,7 @@ import { Card, Chip, Muted, ProgressBar, Row, SectionTitle, Title } from '../com
 import { FAECHER, type Fach } from '../data';
 import { agoLabel, call, useAccount } from '../lib/account';
 import { dayKey } from '../lib/progress';
-import { pct, TIERS } from '../lib/readiness';
+import { noteExact, pct, TIERS } from '../lib/readiness';
 import { examLabel, FACH, ihkNote, THEMEN, useTheme } from '../lib/theme';
 
 interface Azubi extends Entry {
@@ -67,7 +67,7 @@ export default function Ausbilder() {
     const all = data.azubis.filter((a) => !lj || a.lehrjahr === lj);
     const active = all.filter((a) => a.synced);
     const avg = active.length ? active.reduce((s, a) => s + a.readiness, 0) / active.length : 0;
-    const ready = active.filter((a) => a.readiness >= 90).length;
+    const ready = active.filter((a) => a.readiness >= 50).length;
     const act7 = all.filter((a) => a.synced && now - a.lastActive < 7 * DAY).length;
     const weekSum = active.reduce((s, a) => s + a.week, 0);
     const inactive = all.filter((a) => !a.synced || now - a.lastActive >= 7 * DAY);
@@ -138,11 +138,22 @@ export default function Ausbilder() {
 
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
             <Kpi wide={wide} icon="people" color={t.primary2} value={`${view.all.length}`} label="Azubis" />
-            <Kpi wide={wide} icon="ribbon" color={TIERS.S.color} value={`${Math.round(view.avg)} %`} label="Ø Prüfungsreife" />
-            <Kpi wide={wide} icon="trophy" color={TIERS.A.color} value={`${view.ready}`} label="prüfungsreif (≥ 90 %)" />
+            <Kpi wide={wide} icon="ribbon" color={TIERS['1'].color} value={view.active.length ? noteExact(view.avg).toFixed(1).replace('.', ',') : '–'} label={`Ø Note (${Math.round(view.avg)} %)`} />
+            <Kpi wide={wide} icon="trophy" color={TIERS['2'].color} value={`${view.ready}/${view.active.length}`} label="würden bestehen (Note 1–4)" />
             <Kpi wide={wide} icon="pulse" color="#2F6FED" value={`${view.act7}/${view.all.length}`} label="aktiv (7 Tage)" />
             <Kpi wide={wide} icon="flash" color={t.accent} value={`${view.weekSum}`} label="Fragen diese Woche" />
           </View>
+
+          <Card onPress={() => router.push('/tests')} style={{ backgroundColor: t.primary, borderColor: t.primary }}>
+            <Row>
+              <Ionicons name="paper-plane" size={26} color="#fff" />
+              <View style={{ flex: 1 }}>
+                <Text style={{ color: '#fff', fontSize: 17, fontWeight: '800' }}>Tests</Text>
+                <Text style={{ color: '#ffffffcc', fontSize: 13 }}>Test nach Fach, Thema und Lehrjahr zusammenstellen, verschicken und Ergebnisse ansehen</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={22} color="#fff" />
+            </Row>
+          </Card>
 
           {view.inactive.length ? (
             <Card style={{ backgroundColor: t.accentSoft, borderColor: t.accentSoft }}>
@@ -182,7 +193,7 @@ export default function Ausbilder() {
             </View>
 
             <View style={{ flex: wide ? 1 : undefined, width: wide ? undefined : '100%', gap: 14 }}>
-              <SectionTitle>Tierlist</SectionTitle>
+              <SectionTitle>Notenspiegel</SectionTitle>
               <TierList list={view.active} onPress={(e) => setOpen(e.id)} />
 
               <SectionTitle>Gruppe nach Fächern</SectionTitle>
@@ -216,7 +227,7 @@ export default function Ausbilder() {
                 {!view.themeList.length ? <Muted>Noch keine Daten.</Muted> : null}
               </Card>
               <Muted style={{ fontSize: 11 }}>
-                Prüfungsreife = Anteil sicher gelernter Fragen (2× richtig in Folge = 100 %, zuletzt richtig = 60 %) über alle {view.active[0]?.total || 1476} Fragen, Mittelwert der drei Prüfungsfächer.
+                Note = „wenn heute Prüfung wäre“: Anteil sicher gelernter Fragen (2× richtig in Folge = 100 %, zuletzt richtig = 60 %) über alle {view.active[0]?.total || 1476} Fragen, Mittel der drei Fächer, umgerechnet mit dem IHK-Notenschlüssel.
               </Muted>
             </View>
           </View>
@@ -256,7 +267,9 @@ function AzubiRow({ a, now, open, onPress }: { a: Azubi; now: number; open: bool
             <Text style={{ color: t.text, fontSize: 15, fontWeight: '700', flex: 1 }} numberOfLines={1}>
               {a.name} <Text style={{ color: t.muted, fontWeight: '500', fontSize: 12 }}>· {a.lehrjahr}. LJ</Text>
             </Text>
-            <Text style={{ color: t.text, fontSize: 16, fontWeight: '800' }}>{pct(a.readiness)}</Text>
+            <Text style={{ color: t.text, fontSize: 16, fontWeight: '800' }}>
+              Note {noteExact(a.readiness).toFixed(1).replace('.', ',')} <Text style={{ color: t.muted, fontSize: 12, fontWeight: '600' }}>{pct(a.readiness)}</Text>
+            </Text>
           </Row>
           <ProgressBar value={a.readiness / 100} color={TIERS[a.tier].color} height={6} />
           <Row style={{ justifyContent: 'space-between' }}>

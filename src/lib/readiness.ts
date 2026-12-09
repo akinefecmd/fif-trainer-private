@@ -72,20 +72,33 @@ export function syncPayload(state: ProgressState) {
   return { ...r, themes, days, exams };
 }
 
-export type Tier = 'S' | 'A' | 'B' | 'C' | 'D' | 'E';
+/** Ranking nach IHK-Notenschlüssel (100-Punkte-Schlüssel) */
+export type Tier = '1' | '2' | '3' | '4' | '5' | '6';
 
 export const TIERS: Record<Tier, { min: number; label: string; color: string; emoji: string }> = {
-  S: { min: 90, label: 'Prüfungsreif', color: '#F2A900', emoji: '🏆' },
-  A: { min: 80, label: 'Fast bereit', color: '#13896F', emoji: '🚀' },
-  B: { min: 65, label: 'Auf gutem Weg', color: '#2F6FED', emoji: '📈' },
-  C: { min: 50, label: 'Grundlagen sitzen', color: '#8B5CF6', emoji: '🧩' },
-  D: { min: 25, label: 'Am Lernen', color: '#E8780C', emoji: '📚' },
-  E: { min: 0, label: 'Einsteiger', color: '#94A3B8', emoji: '🌱' },
+  '1': { min: 92, label: 'sehr gut', color: '#F2A900', emoji: '🏆' },
+  '2': { min: 81, label: 'gut', color: '#13896F', emoji: '🚀' },
+  '3': { min: 67, label: 'befriedigend', color: '#2F6FED', emoji: '📈' },
+  '4': { min: 50, label: 'ausreichend', color: '#8B5CF6', emoji: '🧩' },
+  '5': { min: 30, label: 'mangelhaft', color: '#E8780C', emoji: '📚' },
+  '6': { min: 0, label: 'ungenügend', color: '#94A3B8', emoji: '🌱' },
 };
-export const TIER_ORDER: Tier[] = ['S', 'A', 'B', 'C', 'D', 'E'];
+export const TIER_ORDER: Tier[] = ['1', '2', '3', '4', '5', '6'];
 
 export function tierOf(p: number): Tier {
-  return TIER_ORDER.find((t) => p >= TIERS[t].min) ?? 'E';
+  return TIER_ORDER.find((t) => p >= TIERS[t].min) ?? '6';
+}
+
+/** Note als Kommazahl (z. B. 2,4) – stufenlos zwischen den Notengrenzen */
+export function noteExact(p: number): number {
+  const bounds = [100, 92, 81, 67, 50, 30, 0];
+  for (let i = 1; i < bounds.length; i++) {
+    if (p >= bounds[i]) {
+      const frac = (bounds[i - 1] - p) / (bounds[i - 1] - bounds[i]);
+      return Math.min(6, Math.round((i - 0.5 + frac) * 10) / 10);
+    }
+  }
+  return 6;
 }
 
 /** 0,4 % bei kleinen Werten, sonst ganze Prozent */

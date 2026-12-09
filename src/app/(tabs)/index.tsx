@@ -6,7 +6,9 @@ import { Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Card, IconBubble, Muted, ProgressBar, Ring, Row, Screen, SectionTitle, Title, type IconName } from '../../components/ui';
 import { CARDS, FAECHER, QUESTIONS } from '../../data';
+import { useAccount } from '../../lib/account';
 import { dayKey, isMastered, streakDays, useProgress } from '../../lib/progress';
+import { dueLabel, useTests } from '../../lib/tests';
 import { dueCards, wrongQuestions } from '../../lib/select';
 import { FACH, useTheme } from '../../lib/theme';
 
@@ -57,6 +59,7 @@ export default function Home() {
 
   return (
     <Screen header={header}>
+      <TestsBanner />
       <Card>
         <Row style={{ gap: 18 }}>
           <Ring value={today / state.goal} size={92} stroke={10} color={today >= state.goal ? t.accent : t.primary2}>
@@ -126,6 +129,49 @@ export default function Home() {
         </Card>
       ))}
     </Screen>
+  );
+}
+
+/** Offene Tests vom Ausbilder – nur sichtbar, wenn man einer Lerngruppe beigetreten ist */
+function TestsBanner() {
+  const t = useTheme();
+  const { account } = useAccount();
+  const { tests } = useTests();
+  if (!account) return null;
+  if (account.role === 'ausbilder') {
+    return (
+      <Card onPress={() => router.push('/tests')} style={{ backgroundColor: t.accentSoft, borderColor: t.accentSoft }}>
+        <Row>
+          <IconBubble icon="paper-plane" color={t.accent} />
+          <View style={{ flex: 1 }}>
+            <Title size={16}>Tests an Azubis schicken</Title>
+            <Muted style={{ fontSize: 13 }}>{tests ? `${tests.length} verschickt` : 'Tests erstellen und auswerten'}</Muted>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={t.muted} />
+        </Row>
+      </Card>
+    );
+  }
+  const open = (tests ?? []).filter((x) => !x.result);
+  if (!open.length) return null;
+  const next = [...open].sort((a, b) => (a.due ?? Infinity) - (b.due ?? Infinity))[0];
+  const due = dueLabel(next.due);
+  return (
+    <Card onPress={() => router.push('/tests')} style={{ backgroundColor: t.accentSoft, borderColor: t.accent, borderWidth: 1.5 }}>
+      <Row>
+        <IconBubble icon="document-text" color={t.accent} />
+        <View style={{ flex: 1 }}>
+          <Title size={16}>
+            {open.length === 1 ? 'Neuer Test vom Ausbilder' : `${open.length} offene Tests vom Ausbilder`}
+          </Title>
+          <Muted style={{ fontSize: 13 }}>
+            {next.title}
+            {due ? ` · ${due.text}` : ''}
+          </Muted>
+        </View>
+        <Ionicons name="chevron-forward" size={20} color={t.text} />
+      </Row>
+    </Card>
   );
 }
 
