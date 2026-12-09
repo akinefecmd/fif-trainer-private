@@ -1,0 +1,1296 @@
+{
+"Q": [
+{
+"f": "PuB",
+"n": 1,
+"q": "In welcher Rechtsvorschrift sind die Voraussetzungen für die Erteilung des Führerscheins Klasse DE enthalten?",
+"o": [
+"Straßenverkehrszulassungsordnung (StVZO)",
+"Personenbeförderungsgesetz (PBefG)",
+"BOKraft",
+"Fahrerlaubnisverordnung (FeV)",
+"Straßenverkehrsordnung (StVO)"
+],
+"a": 4,
+"e": "Alles rund um Fahrerlaubnisklassen regelt die Fahrerlaubnisverordnung (FeV).",
+"t": "R",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 2,
+"q": "Welches Gesetz ermächtigt die BOKraft und die BOStrab, bestimmte Sachverhalte zu regeln?",
+"o": [
+"Bürgerliches Gesetzbuch (BGB)",
+"Personenbeförderungsgesetz (PBefG)",
+"Straßenverkehrsgesetz (StVG)",
+"Straßenverkehrszulassungsordnung (StVZO)",
+"Nahverkehrsplanungsgesetz (NVPlG)"
+],
+"a": 2,
+"e": "BOKraft und BOStrab sind Verordnungen auf Grundlage des PBefG.",
+"t": "R",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 3,
+"q": "Welcher der genannten Personenbeförderungsfälle erlaubt während der Fahrt stehende Fahrgäste?",
+"o": [
+"Überführung eines Linien-KOM von einer Linie auf eine andere",
+"Beförderung von Schulkindern zu einem von den Lehrern gewählten Klassenfahrtziel",
+"Fernlinienfahrten mit einem Reisebus",
+"Fahrten im Linienverkehr",
+"Fahrten mit KOM, in denen keine Sicherheitsgurte verbaut sind"
+],
+"a": 4,
+"e": "Stehplätze sind im (Nah-)Linienverkehr zulässig, nicht im Gelegenheits- oder Fernlinienverkehr.",
+"t": "R",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 4,
+"q": "Welche Information muss ein Fahrausweis enthalten?",
+"o": [
+"Die Tarifmerkmale der Ausstiegshaltestelle",
+"Das vorgeschriebene Verkehrsmittel",
+"Die Angabe des Fahrpreises",
+"Ein Echtheitszertifikat und Kopierschutz",
+"Den angewandten Umsatzsteuersatz"
+],
+"a": 3,
+"t": "T",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 5,
+"q": "Die Zulassung von KOM ist Sache der Kfz-Zulassungsbehörden. Wer übernimmt diese Aufgabe für Straßenbahnen?",
+"o": [
+"Die Eisenbahndirektion des Bezirks",
+"Die von der Landesregierung bestimmte technische Aufsichtsbehörde",
+"Das kommunal zuständige Bauamt",
+"Das Verkehrsunternehmen, das die Straßenbahnen einsetzt",
+"Die regionale Kraftfahrzeugzulassungsbehörde"
+],
+"a": 2,
+"e": "Für Straßenbahnen ist die Technische Aufsichtsbehörde (TAB) nach BOStrab zuständig.",
+"t": "R",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 6,
+"q": "Sie arbeiten als Fachkraft im Fahrbetrieb und zusätzlich als Reiseleiter bei einem privaten Omnibusunternehmen. Zählt die Tätigkeit als Reiseleiter zur Arbeitszeit?",
+"o": [
+"Ja, aber nur ohne Pause beim Tätigkeitswechsel",
+"Ja, immer",
+"Nein, wenn die Tätigkeit zwei Stunden nicht überschreitet",
+"Nein, weil Sie sie nebenberuflich leisten",
+"Nein, weil Reiseleitung nichts mit Fahrbetrieb zu tun hat"
+],
+"a": 2,
+"e": "Arbeitszeiten bei mehreren Arbeitgebern werden zusammengerechnet.",
+"t": "Z",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 7,
+"q": "Eine Frau fragt, ob sie den Kinderwagen im Linienbus mitnehmen darf. Welche Auskunft geben Sie?",
+"o": [
+"Kinderwagen können immer eingeladen werden.",
+"Nur an bestimmten Haltestellen ein- und ausladen.",
+"Kinderwagen dürfen mit, wenn die Multifunktionsfläche ausreichend frei ist.",
+"So viele, wie der Bus in den Gängen aufnehmen kann.",
+"Wenn kein Platz ist, müssen andere Fahrgäste aussteigen."
+],
+"a": 3,
+"t": "T",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 8,
+"q": "Wie signalisieren Sie einem Kunden, dass Sie ihn als Gesprächspartner ernst nehmen?",
+"o": [
+"Ich wiederhole jeden Satz des Kunden.",
+"Ich wende mich ihm zu, sodass er sieht, dass ich offen bin.",
+"Ich sage, er soll sich kurz fassen, da ich weiterfahren möchte.",
+"Ich wähle eine hektische Stimmlage, damit er meinen Stress merkt.",
+"Ich wechsle schnell das Thema, um Unsicherheit zu überspielen."
+],
+"a": 2,
+"t": "S",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 9,
+"q": "Freitagabend finden Sie im Fahrzeug einen Schlüsselbund. Beim nächsten Umlauf fragt ein Kunde danach und kann ihn genau beschreiben. Wie verhalten Sie sich richtig?",
+"o": [
+"Kunden ans Fundbüro verweisen (nächster Werktag)",
+"Rückgabe, wenn man Schlüssel und Kunden mit dem Handy fotografiert",
+"Kunde muss die Schlüsselnummer von drei Schlüsseln nennen",
+"Sofortige Rückgabe ist zulässig; Empfang schriftlich bestätigen lassen",
+"Das Ordnungsamt hinzurufen"
+],
+"a": 4,
+"t": "S",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 11,
+"q": "Welche Aussage über Verkehrsverbünde ist richtig?",
+"o": [
+"Verkehrsverbünde erteilen die Genehmigungen zum Linienverkehr.",
+"Gemeinsamer Tarif und garantierter Anspruch auf Anschlusssicherung.",
+"Zusammenschluss von Verkehrsunternehmen oder Gebietskörperschaften zur gemeinsamen Durchführung des ÖPNV.",
+"Fahrplaninfo und Vermarktung macht das größte Verkehrsunternehmen.",
+"Verkehrsverbünde erstellen den Nahverkehrsplan."
+],
+"a": 3,
+"t": "T",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 12,
+"q": "Für eine neue ÖPNV-Buslinie sollen Haltestellen festgelegt werden. Was müssen Sie berücksichtigen?",
+"o": [
+"Nur Nahverkehrsplan-Vorgaben zu Linienlänge und Haltestellenabstand",
+"Linienlänge und Haltestellen aller Fernverkehrs-Buslinien",
+"Haltestellen anderer ÖPNV-Linien und Fernbuslinien",
+"Vorgaben des Nahverkehrsplans und vorhandene Haltestellen aller anderen ÖPNV-Linien",
+"Die Linie muss zeitgleich in den Nahverkehrsplan nachgetragen werden"
+],
+"a": 4,
+"t": "F",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 13,
+"q": "Jahreskarte 2850 EUR oder Monats-Abo 250 EUR. Warum entscheiden sich viele trotzdem für das Monats-Abo?",
+"o": [
+"Das Monats-Abo ist im Jahr 150 EUR günstiger.",
+"Das Monats-Abo wird nur für 11 Monate berechnet.",
+"Das Monats-Abo ist innerhalb des Jahres kündbar.",
+"Das Monats-Abo gilt 52,14 Wochen, die Jahreskarte 52.",
+"Das Monats-Abo kann im Urlaub ausgesetzt werden."
+],
+"a": 3,
+"e": "12 × 250 = 3000 EUR, also teurer als die Jahreskarte – der Vorteil ist die Flexibilität (kündbar).",
+"t": "T",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 14,
+"q": "Bei welcher Verkehrsart bestimmen die Fahrgäste das Ziel ihres Omnibusses?",
+"o": [
+"Ferienziel-Reiseverkehr",
+"Ausflugsfahrten",
+"Linienverkehr",
+"Mietomnibusverkehr",
+"Sonderformen des Linienverkehrs"
+],
+"a": 4,
+"e": "Beim Mietomnibus bestimmt der Mieter Zweck, Ziel und Ablauf.",
+"t": "R",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 15,
+"q": "Das Fahrplanauskunftssystem zeigt für eine Verbindung im Verkehrsverbund einen ICE. Der Kunde will keinen Zuschlag zahlen. Worauf achten Sie?",
+"o": [
+"Eingabe korrigieren und auf Nahverkehrszüge beschränken",
+"DB-Servicenummer anrufen",
+"Nichts – das System hat es ja ermittelt",
+"Kunde muss im Fernverkehr ohne Zuschlag im Gang stehen",
+"Distanz ausrechnen und per Umsatzsteuerkorrektur senken"
+],
+"a": 1,
+"t": "T",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 16,
+"q": "Ein Kunde wünscht nach dem Fahrausweiskauf eine Quittung für die Reisekostenabrechnung. Welche Aussage trifft zu?",
+"o": [
+"Adresse notieren, Verwaltung schickt Quittung",
+"Wer auf Quittung beharrt, verliert den Beförderungsanspruch",
+"Ersatzweise Restgeldquittung geben",
+"Der Fahrausweis dient als Quittung.",
+"Handschriftlich bestätigen und USt herausrechnen"
+],
+"a": 4,
+"t": "T",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 17,
+"q": "Viele ÖPNV-Unternehmen arbeiten mit einem Qualitätsmanagementsystem. Welche Aussage ist richtig?",
+"o": [
+"Gilt nur für den Werkstattbereich",
+"Qualität wird nur von Mitarbeitern, Maschinen und Werkstoffen bestimmt",
+"Nur in Betrieben mit Serienfertigung",
+"Nur sinnvoll, wenn der Kunde es verlangt",
+"Wird auf wesentliche betriebliche Prozesse angewandt"
+],
+"a": 5,
+"t": "L",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 18,
+"q": "Fahrerlöhne sind Kostenbestandteil der Kalkulation. Wie werden sie behandelt?",
+"o": [
+"Es werden immer die Nettolöhne angesetzt.",
+"Weihnachts-/Urlaubsgeld wird nicht berücksichtigt.",
+"Die Steuerklassen der Fahrer müssen bekannt sein.",
+"Die Arbeitgeberanteile zur Sozialversicherung sind mit aufzunehmen.",
+"Fahrerlöhne können nicht angesetzt werden."
+],
+"a": 4,
+"t": "K",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 20,
+"q": "Welche Farben haben Kreuz und Hintergrund auf dem Verbandskasten?",
+"o": [
+"Grünes Kreuz auf weißem Grund",
+"Rotes Kreuz auf weißem Grund",
+"Weißes Kreuz auf grünem Grund",
+"Weißes Kreuz auf rotem Grund",
+"Schwarzes Kreuz auf grünem Grund"
+],
+"a": 3,
+"e": "Rettungszeichen (Erste Hilfe) sind grün mit weißem Symbol.",
+"t": "U",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 21,
+"q": "Zur betrieblichen Gesundheitsarbeit gehört Suchtprävention. Welches Vorgehen ist FALSCH?",
+"o": [
+"Verantwortlichkeiten abstimmen",
+"Vorbeugende Maßnahmen festlegen",
+"Betroffene erst ansprechen, wenn alle Mitarbeiter das Problem kennen",
+"Betroffene strukturiert ansprechen",
+"Hilfe, Beratung und Unterstützung anbieten"
+],
+"a": 3,
+"t": "U",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 22,
+"q": "Welche Sitzplätze müssen in einem neuen Reisebus (100-km/h-Zulassung) mit Sicherheitsgurten ausgestattet sein?",
+"o": [
+"Nur die Fahrgastsitzplätze",
+"Nur die Frontsitzplätze",
+"Nur die mittlere Sitzreihe",
+"Nur der Fahrersitzplatz",
+"Alle Sitzplätze"
+],
+"a": 5,
+"t": "B",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 23,
+"q": "Köln–Paris einfach 520 km, Diesel 1,55 EUR/L, Verbrauch 30 L/100 km. Kraftstoffkosten für Hin- und Rückfahrt?",
+"o": [
+"806,00 EUR",
+"483,60 EUR",
+"312,00 EUR",
+"241,80 EUR",
+"156,00 EUR"
+],
+"a": 2,
+"e": "1040 km × 0,30 L/km = 312 L; 312 L × 1,55 EUR = 483,60 EUR.",
+"t": "K",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 24,
+"q": "Eine Reise wurde mit 12.500 EUR angeboten und auf 11.500 EUR gesenkt. Wie groß ist der Preisnachlass in %?",
+"o": [
+"0,8 %",
+"0,9 %",
+"4,3 %",
+"8,0 %",
+"8,7 %"
+],
+"a": 4,
+"e": "IHK-Lösung: 1.000 EUR von 12.500 EUR = 8,0 % (Nachlass bezogen auf den ursprünglichen Angebotspreis).",
+"t": "K",
+"x": "S2019"
+},
+{
+"f": "PuB",
+"n": 25,
+"q": "Bus: Anschaffung 360.000 EUR, Nutzungsdauer 8 Jahre, lineare Abschreibung. Buchwert am Ende des 5. Jahres?",
+"o": [
+"45.000 EUR",
+"90.000 EUR",
+"135.000 EUR",
+"180.000 EUR",
+"225.000 EUR"
+],
+"a": 3,
+"e": "360.000 : 8 = 45.000 EUR/Jahr. Nach 5 Jahren: 360.000 − 225.000 = 135.000 EUR.",
+"t": "K",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 1,
+"q": "Welche Zeiten sind in einem Dienstplan enthalten?",
+"o": [
+"Arbeitsbeginn und -ende, Gesamtwochenarbeitszeit",
+"Arbeitsbeginn und -ende, Ablösepunkte, Ruhezeiten",
+"Arbeitsbeginn und -ende, Pausen- und Arbeitszeiten",
+"Dienstbeginn und -ende, Wochenruhezeiten und Verkürzungen",
+"Arbeitszeiten, Zuschläge, Dienstende"
+],
+"a": 3,
+"t": "F",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 2,
+"q": "Welche Zeit ist die produktivste Zeit für das Verkehrsunternehmen?",
+"o": [
+"Haltestellenaufenthaltszeit",
+"Anschlusssicherungszeit",
+"Umlaufzeit",
+"Wendezeit",
+"Beförderungszeit"
+],
+"a": 5,
+"e": "In der Beförderungszeit werden Fahrgäste befördert – nur dann entsteht die eigentliche Leistung.",
+"t": "F",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 3,
+"q": "Sie verringern sechs Frühdienste um je 5 min und verlängern zwei Spätdienste um je 15 min. Welche Aussage ist richtig?",
+"o": [
+"Der Dienstschnitt erhöht sich um 5 min.",
+"Die VO (EU) 561/2006 muss nicht berücksichtigt werden.",
+"Der Betriebsleiter muss die Aufsichtsbehörde informieren.",
+"Der Dienstschnitt bleibt unverändert.",
+"Der Betriebsrat muss nicht beteiligt werden."
+],
+"a": 4,
+"e": "6 × (−5 min) + 2 × 15 min = 0 min → Dienstschnitt unverändert.",
+"t": "F",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 4,
+"q": "Welche Aussage zum Begriff Fahrplan ist richtig?",
+"o": [
+"Er dient zur Festlegung der Ablösezeiten.",
+"Er dient zur Festlegung der Pausenzeiten.",
+"Er enthält die Anzahl der zugeordneten Fahrzeuge.",
+"Er enthält zeitlich geordnet alle Fahrten eines Verkehrsnetzes.",
+"Er enthält alle festgelegten Routen eines Verkehrsnetzes."
+],
+"a": 4,
+"t": "F",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 5,
+"q": "Welche Abfolge zum Erstellen von Fahrplänen ist richtig?",
+"o": [
+"Erst Fahrpläne, dann Nahverkehrsplan",
+"Der Aufgabenträger erstellt Fahrpläne und erteilt sie als Auftrag",
+"Der Nahverkehrsplan beschreibt das Liniennetz; die Fahrpläne werden daraus abgeleitet.",
+"Erst Dienstpläne, dann Fahrpläne",
+"Wagenumlaufpläne sind die Grundlage jedes Fahrplans"
+],
+"a": 3,
+"e": "Reihenfolge: Nahverkehrsplan → Fahrplan → Umlaufplan → Dienstplan.",
+"t": "F",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 6,
+"q": "Fahrplan- und Dienstplanwirkungsgrade werden optimiert. Woran erkennt man die höhere Wirtschaftlichkeit?",
+"o": [
+"Verhältnis FPW : DPW muss 5:1 betragen",
+"Das Produkt aus Fahrplan- und Dienstplanwirkungsgrad muss ansteigen.",
+"Beide Wirkungsgrade müssen absinken",
+"Das Produkt muss größer als 1 sein",
+"Die Summe muss konstant sein"
+],
+"a": 2,
+"t": "F",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 8,
+"q": "Nebel – Sie fahren als Straßenbahnfahrer auf Sicht. Wie verhalten Sie sich?",
+"o": [
+"Geschwindigkeit so wählen, dass der Zug innerhalb der halben Sichtweite angehalten werden kann",
+"Sicht und Geschwindigkeit hängen nicht zusammen",
+"Anhalten innerhalb der Sichtweite mit Gefahrenbremsung",
+"Nur halbe Höchstgeschwindigkeit",
+"Grundsätzlich nur 20 km/h"
+],
+"a": 1,
+"t": "N",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 9,
+"q": "Welchen Punkt einer wirtschaftlichen Fahrweise eines KOM kann der Fahrer beeinflussen?",
+"o": [
+"Einhaltung der optimalen Gesamtmasse",
+"Ausnutzung des Beschleunigungsvermögens des Fahrzeugs",
+"Generelle Ausnutzung des maximalen Bremsverhaltens",
+"Überwachung der optimalen Motortemperatur",
+"Erreichen des günstigsten Reifenluftdrucks"
+],
+"a": 2,
+"t": "B",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 10,
+"q": "Ausflugsfahrt mit Reisebus (25 Sitzplätze): 22 Erwachsene + 6 Kinder. Der Vorstand sagt: „Die Kinder können zusammenrücken.“ Dürfen Sie fahren?",
+"o": [
+"Ja, weil Ausflugsfahrt",
+"Ja, zwei Kinder dürfen sich einen Sitzplatz teilen",
+"Ja, inklusive Stehplätze",
+"Nein, für Kinder muss eine Rückhalteeinrichtung mitgeführt werden",
+"Nein, bei Ausflugsfahrten nur so viele Fahrgäste wie Sitzplätze"
+],
+"a": 5,
+"e": "28 Personen > 25 Sitzplätze. Im Gelegenheitsverkehr gibt es keine Stehplätze.",
+"t": "R",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 11,
+"q": "Sonderlinienverkehr: hin über 15 Haltestellen, zurück ohne Halt über eine Schnellstraße (halbe Fahrzeit). Welche Aussage ist richtig?",
+"o": [
+"Planung immer mit der Durchschnittsgeschwindigkeit des Netzes",
+"Schnellstraßen dürfen nicht befahren werden",
+"Es werden weniger Fahrzeuge benötigt.",
+"Die Kosten steigen wegen Fahrzeugmehrbedarf",
+"Hin- und Rückweg müssen gemäß PBefG gleich sein"
+],
+"a": 3,
+"e": "Kürzere Umlaufzeit → weniger Fahrzeuge.",
+"t": "F",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 12,
+"q": "Welche Zuglänge ist im öffentlichen Verkehrsraum gemäß BOStrab maximal zulässig?",
+"o": [
+"45 m",
+"65 m",
+"75 m",
+"85 m",
+"95 m"
+],
+"a": 3,
+"t": "N",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 13,
+"q": "Was bezeichnet man als Hüllkurve?",
+"o": [
+"Eine Kurve im Straßenverlauf mit engem Radius",
+"Eine Tunnelkurve, bei der der Tunnel die „Hülle“ bildet",
+"Den maximalen Platzbedarf, den ein Fahrzeug in jeder Situation bei einer Kurvenfahrt benötigt",
+"Platzbedarf nach rechts, links, oben und unten",
+"Eine Kurve, die die Bahn mit anderen Verkehrsteilnehmern teilt"
+],
+"a": 3,
+"t": "N",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 14,
+"q": "Welche Antwort trifft auf ein Jakobsdrehgestell zu?",
+"o": [
+"Immer in der Mitte des Wagenkastens",
+"Es hat nur einen Motor.",
+"Es besitzt keinerlei Bremsen.",
+"Es nimmt zwei Segmente des Wagenkastens auf.",
+"Es ist ein Triebdrehgestell."
+],
+"a": 4,
+"t": "N",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 16,
+"q": "Was soll durch ergonomische Arbeitsplätze primär erreicht werden?",
+"o": [
+"Abbau von Arbeitsplätzen",
+"Erhöhung des Gewinns",
+"Senkung der Produktionskosten",
+"Verringerung der körperlichen und gesundheitlichen Belastungen",
+"Verringerung der Wochenarbeitszeit"
+],
+"a": 4,
+"t": "U",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 17,
+"q": "Was versteht man unter der Anpassungszeit (Adaptionszeit) des Auges?",
+"o": [
+"Zeit zum Öffnen beim Wachwerden",
+"Zeit, in der die Lider die Sicht beeinträchtigen",
+"Gewöhnung an die Sehhilfe",
+"Zeit, die das Auge braucht, um sich auf Helligkeitsunterschiede einzustellen",
+"Zeit, um Geschwindigkeiten richtig einzuschätzen"
+],
+"a": 4,
+"t": "U",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 18,
+"q": "Welche Möglichkeiten hat der Fahrer, über das ITCS mit der Leitstelle in Verbindung zu treten?",
+"o": [
+"Telefon, Handy, E-Mail",
+"Kodierte Meldung, Notruf 110, Datenfunk",
+"Notruf/Unfallruf, Funkruf, Überfallruf",
+"Notruf 112, Messenger, Sprachsteuerung",
+"Notruf, Datenfunk, Werkstattfunk"
+],
+"a": 3,
+"t": "L",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 19,
+"q": "Welche für den Fahrgast sichtbaren Funktionen werden über ein ITCS gesteuert?",
+"o": [
+"Fahrzeitabweichungen, Funkverbindung, Standortbestimmung",
+"Infotainment, Linienverlauf, Ansagen durch den Fahrer",
+"Haltestellenanzeige und -ansage im Fahrzeug, Linien- und Zielanzeigen",
+"Notruf, Überfallruf, GPS-Ortung, Besetzungsgrad",
+"Fahrzeitkontrollen, Entwerterkontrolle, Umleitungen"
+],
+"a": 3,
+"t": "L",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 20,
+"q": "Wozu dient der Soll-Ist-Vergleich im ITCS-Terminal?",
+"o": [
+"Steuert den Vorlauf der Entwerter",
+"Zeigt die Ankunftszeit an der Endhaltestelle",
+"Dient dem Fahrer zur Orientierung über die Fahrplanlage",
+"Steuert die Anfahrbeschleunigung",
+"Zeigt die Aufenthaltsdauer an der nächsten Haltestelle"
+],
+"a": 3,
+"t": "L",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 21,
+"q": "Welche Einrichtungen in KOM oder Straßenbahn dienen ausschließlich der Sicherheit der Fahrgäste?",
+"o": [
+"Dashcam mit Sprachaufzeichnung, Multifunktionsfläche",
+"Fahrgast-WLAN, Notruf",
+"Fahrgastfernsehen, Linienverlaufanzeige",
+"Videoaufzeichnung, Sprechanlage",
+"Fahrerkabine, Sicherheitsgurt"
+],
+"a": 4,
+"t": "U",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 22,
+"q": "Wann ist im Fernlinienverkehr der Ticketverkauf für eine Fahrt zwischen zwei Haltestellen unzulässig?",
+"o": [
+"Wenn dazwischen SPNV mit Reisezeit bis zu 1 h betrieben wird",
+"… bis zu 1,5 h",
+"… bis zu 2 h",
+"… bis zu 2,5 h",
+"… bis zu 3 h"
+],
+"a": 1,
+"e": "PBefG § 42a: Fernbus nicht zwischen Haltestellen mit < 50 km Abstand oder wenn SPNV ≤ 1 Stunde braucht.",
+"t": "R",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 23,
+"q": "Reine Fahrzeit 5 h, Gesamtarbeitszeit 8 h. Wie groß ist der Nutzungsgrad?",
+"o": [
+"45,2 %",
+"55,1 %",
+"59,3 %",
+"62,5 %",
+"70,8 %"
+],
+"a": 4,
+"e": "5 h : 8 h = 0,625 = 62,5 %.",
+"t": "F",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 24,
+"q": "Wie viel Zeit wird für 579 km bei einer Durchschnittsgeschwindigkeit von 64,45 km/h benötigt?",
+"o": [
+"8 h 55 min",
+"8 h 59 min",
+"9 h 01 min",
+"9 h 14 min",
+"9 h 23 min"
+],
+"a": 2,
+"e": "579 : 64,45 = 8,98 h → 0,98 × 60 ≈ 59 min.",
+"t": "K",
+"x": "S2019"
+},
+{
+"f": "PuD",
+"n": 25,
+"q": "Auf 500 m Schienenstrecke wird die Höchstgeschwindigkeit von 30 km/h auf 10 km/h reduziert. Um wie viele Minuten verändert sich die Fahrzeit (ohne Beschleunigung/Verzögerung)?",
+"o": [
+"1 min",
+"2 min",
+"3 min",
+"4 min",
+"8 min"
+],
+"a": 2,
+"e": "0,5 km bei 30 km/h = 1 min; bei 10 km/h = 3 min → +2 min.",
+"t": "K",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 1,
+"q": "Die Schweigepflicht ist eine Pflicht in Ausbildungs- und Arbeitsverhältnissen. In welchem Fall wird dagegen verstoßen?",
+"o": [
+"Arbeitnehmer informiert den Betriebsrat über Unfallrisiken",
+"Arbeitgeber gibt Eltern eines minderjährigen Azubis Auskunft",
+"Azubi erzählt Freunden von der neuen Firmen-Website",
+"Personalabteilung übermittelt angefragte Daten ans Finanzamt",
+"Arbeitnehmer erzählt Freunden von einem Produkt, das sein Betrieb gerade erprobt"
+],
+"a": 5,
+"t": "A",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 2,
+"q": "Welche Vergütungsart beteiligt Mitarbeiter am Erfolg des Unternehmens?",
+"o": [
+"Festgehalt",
+"Akkordlohn",
+"Gewinnbeteiligung",
+"Leistungslohn",
+"Zeitlohn"
+],
+"a": 3,
+"t": "A",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 3,
+"q": "Ein Arbeitnehmer scheidet nach drei Monaten aus. Vereinbart waren 24 Werktage Urlaub. Welchen Anspruch hat er nach BUrlG?",
+"o": [
+"Keinen",
+"Unbezahlten Urlaub",
+"Die Hälfte des Jahresurlaubs",
+"Sechs Werktage",
+"Drei Werktage"
+],
+"a": 4,
+"e": "Teilurlaub: 1/12 pro vollem Monat → 24 : 12 × 3 = 6 Werktage.",
+"t": "A",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 4,
+"q": "Welche Aussage trifft auf das Urlaubsentgelt zu?",
+"o": [
+"Freiwillige Leistung des Arbeitgebers",
+"Nur für unbefristet Beschäftigte",
+"Die gesetzlich vorgeschriebene Lohnfortzahlung während des Urlaubs",
+"Urlaubsentgelt und Urlaubsgeld sind dasselbe",
+"Nur in tarifgebundenen Unternehmen"
+],
+"a": 3,
+"e": "Urlaubsentgelt = Lohnfortzahlung im Urlaub (Pflicht). Urlaubsgeld = zusätzliche, meist tarifliche/freiwillige Leistung.",
+"t": "A",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 5,
+"q": "Welche Voraussetzung muss ein Arbeitnehmer erfüllen, um Rechte aus dem Kündigungsschutzgesetz geltend zu machen?",
+"o": [
+"Gewerkschaftsmitglied sein",
+"55. Lebensjahr vollendet",
+"Dem Betriebsrat angehören",
+"Länger als 6 Monate dem Betrieb angehören",
+"Mindestens 25 Jahre alt"
+],
+"a": 4,
+"t": "A",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 6,
+"q": "Welche Folge hat die Mitgliedschaft in einer Gewerkschaft für einen Arbeitnehmer?",
+"o": [
+"Beitrag wird von der Lohnsteuer abgezogen",
+"Kostenloser Arbeitsrechtsschutz",
+"Pflicht zur Teilnahme an Aussperrungen",
+"Schutz vor Arbeitslosigkeit",
+"Sichert auf jeden Fall den Tariflohn"
+],
+"a": 2,
+"t": "A",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 7,
+"q": "Für welche Betriebe gelten die Regelungen des BetrVG zur Betriebsratswahl?",
+"o": [
+"Alle inländischen Betriebe",
+"Betriebe im EU-Ausland in deutschem Eigentum",
+"Kleinbetriebe mit weniger als fünf Wahlberechtigten",
+"Betriebe mit mindestens fünf wahlberechtigten Arbeitnehmern, davon mindestens drei wählbar",
+"Verwaltungen der Länder und Gemeinden"
+],
+"a": 4,
+"t": "A",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 8,
+"q": "Der Betriebsrat ist mit einer Maßnahme des Arbeitgebers nicht einverstanden. Welche Maßnahme ist UNZULÄSSIG?",
+"o": [
+"JAV über den Konflikt informieren",
+"Sich von der Gewerkschaft beraten lassen",
+"Das Arbeitsgericht einschalten",
+"Einen Warnstreik organisieren",
+"Den Arbeitgeber in eine Betriebsratssitzung einladen"
+],
+"a": 4,
+"e": "Der Betriebsrat darf keine Arbeitskämpfe führen (Friedenspflicht).",
+"t": "A",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 9,
+"q": "Was ist die Europäische Sozialcharta?",
+"o": [
+"Abkommen über militärische Zusammenarbeit",
+"Liste der EU-Staaten",
+"Ein vom Europarat beschlossenes Abkommen, das soziale Grundrechte garantiert",
+"Liste der EU-Beitrittskandidaten",
+"Gesetz zur Kontrolle der Rechte und Pflichten der EU-Bürger"
+],
+"a": 3,
+"t": "A",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 10,
+"q": "Welchen Zweck verfolgt die Förderung von Umschulungsmaßnahmen hauptsächlich?",
+"o": [
+"Verhinderung von Kurzarbeit",
+"Erhöhung der Einkommen",
+"Verbesserung der Arbeitsbedingungen",
+"Verhinderung von Arbeitslosigkeit",
+"Erweiterung der Kenntnisse im erlernten Beruf"
+],
+"a": 4,
+"t": "A",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 11,
+"q": "Welche Aussage zur Mitgliedschaft in der gesetzlichen Krankenversicherung trifft zu?",
+"o": [
+"Der Arbeitgeber entscheidet über die Kasse",
+"Der Rentenversicherungsträger entscheidet",
+"Jede Versichertengruppe ist einer Kasse zugeordnet",
+"Alle werden einer Betriebskrankenkasse zugewiesen",
+"Alle Versicherungspflichtigen können ihre Krankenkasse selbst wählen"
+],
+"a": 5,
+"t": "V",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 12,
+"q": "Wer finanziert die Leistungen der gesetzlichen Rentenversicherung insgesamt?",
+"o": [
+"Arbeitgeber, Arbeitnehmer und der Bund",
+"Nur die Arbeitnehmer",
+"Je 50 % Bund und Arbeitgeber",
+"Je 50 % Bund und Arbeitnehmer",
+"Nur die Arbeitgeber"
+],
+"a": 1,
+"t": "V",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 13,
+"q": "Wer legt den Beitragssatz für die Rentenversicherung fest?",
+"o": [
+"Der Bundeswirtschaftsminister",
+"Die Tarifpartner",
+"Der Bundespräsident",
+"Der Bundestag",
+"Arbeitgeber mit Betriebsrat"
+],
+"a": 4,
+"t": "V",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 14,
+"q": "Welche Aussage über Steuern in Deutschland ist richtig?",
+"o": [
+"Steuerpflichtige entscheiden direkt über die Verwendung mit",
+"Steuern sind alle Abgaben, Gebühren und Beiträge",
+"Steuern werden ohne unmittelbare Gegenleistung zwangsweise erhoben.",
+"Das gesamte Steueraufkommen wird prozentual zwischen Bund und Ländern aufgeteilt",
+"Alle Steuern sind Einnahmen des Bundes"
+],
+"a": 3,
+"t": "V",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 15,
+"q": "Bei welcher Steuer erhöht sich der Steuerbetrag für den Verbraucher automatisch mit jeder Preissteigerung?",
+"o": [
+"Mehrwertsteuer",
+"Gewerbesteuer",
+"Lohnsteuer",
+"Einkommensteuer",
+"Erbschaftsteuer"
+],
+"a": 1,
+"e": "Die Mehrwertsteuer ist ein Prozentsatz vom Preis – steigt der Preis, steigt die Steuer.",
+"t": "V",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 16,
+"q": "Welche Entwicklung kann die Wirtschaftlichkeit eines Unternehmens des produzierenden Gewerbes verbessern?",
+"o": [
+"Umsatzrückgang",
+"Steigende Rohstoffpreise",
+"Steuererhöhungen",
+"Sinkende Energiepreise",
+"Tariferhöhungen"
+],
+"a": 4,
+"t": "W",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 17,
+"q": "Die Produktion wird rationalisiert. Was soll damit erreicht werden?",
+"o": [
+"Senkung der Kapitalkosten",
+"Aufstockung des Personals",
+"Steigerung der Arbeitsbelastung",
+"Steigerung der Arbeitsproduktivität",
+"Verringerung der Rentabilität"
+],
+"a": 4,
+"t": "W",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 18,
+"q": "Der Makler will einen Nachweis, dass Sie nicht überschuldet sind. Wo bekommen Sie das Dokument?",
+"o": [
+"Agentur für Arbeit",
+"IHK",
+"Berufsgenossenschaft",
+"Schufa",
+"Kreditinstitut"
+],
+"a": 4,
+"t": "W",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 19,
+"q": "Wie heißt der Zinssatz, in dem sämtliche Kosten eines Kredits eingerechnet sind?",
+"o": [
+"Nominalzins",
+"Monatlicher Sollzins",
+"Effektiver Jahreszins",
+"Habenzins",
+"Kapitalmarktzins"
+],
+"a": 3,
+"t": "W",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 20,
+"q": "In welchem Fall sind die beiden Partner eines Kaufvertrags genannt?",
+"o": [
+"Arbeitgeber und Arbeitnehmer",
+"Mieter und Vermieter",
+"Auszubildender und Ausbilder",
+"Käufer und Verkäufer",
+"Kreditnehmer und Kreditgeber"
+],
+"a": 4,
+"t": "W",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 21,
+"q": "Um welche besondere Art von Kaufvertrag handelt es sich bei Einkäufen im Internet?",
+"o": [
+"Dienstvertrag",
+"Fernabsatzvertrag",
+"Darlehensvertrag",
+"Werkvertrag",
+"Haustürgeschäft"
+],
+"a": 2,
+"t": "W",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 22,
+"q": "Bei welcher Firma handelt es sich um eine Personengesellschaft?",
+"o": [
+"Werkzeugbau Hans Müller e. Kfm.",
+"B. Hintz UG (haftungsbeschränkt)",
+"W. Schultz GmbH",
+"Maschinenwerke AG",
+"Walter, Niemüller und Fink OHG"
+],
+"a": 5,
+"e": "OHG und KG sind Personengesellschaften; GmbH, UG und AG sind Kapitalgesellschaften; e. Kfm. ist ein Einzelunternehmen.",
+"t": "W",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 23,
+"q": "Sie wollen eine GmbH gründen. Welches Kriterium ist für die Wahl dieser Rechtsform entscheidend?",
+"o": [
+"Mindestgründungskapital",
+"IHK-/HWK-Mitgliedschaft",
+"Höhe der Umsatzsteuer",
+"Höchstzahl an Beschäftigten",
+"Branche"
+],
+"a": 1,
+"t": "W",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 24,
+"q": "Existenzgründer leasen Anlagen oft statt sie zu kaufen. Welchen Vorteil haben sie davon?",
+"o": [
+"Sie müssen nicht sofort den gesamten Kaufpreis aufbringen.",
+"Sie werden mit der ersten Rate Eigentümer",
+"Der Leasinggeber trägt das gesamte Risiko",
+"Kauf am Ende zum Neuwert",
+"Anrechnung aufs Mindestgründungskapital"
+],
+"a": 1,
+"t": "W",
+"x": "S2019"
+},
+{
+"f": "WiSo",
+"n": 25,
+"q": "Viele Textilunternehmen lassen in Asien produzieren. Welcher Standortfaktor ist ein Hauptgrund?",
+"o": [
+"Niedrige Löhne",
+"Gute Infrastruktur",
+"Modernes Verkehrssystem",
+"Besseres Gesundheitssystem",
+"Gutes Schulsystem"
+],
+"a": 1,
+"t": "W",
+"x": "S2019"
+}
+],
+"C": [
+{
+"f": "PuB",
+"x": "S2019",
+"u": "U1",
+"t": "S",
+"q": "Ein stark sehbehinderter Fahrgast hat Bedenken, den ÖPNV zu nutzen. Nenne 5 Einrichtungen/Angebote, auf die du verweisen kannst.",
+"a": "• Blindenleitstreifen/taktile Leitelemente an Haltestellen\n• Braille-Schrift an Automaten und Halteknöpfen\n• Laute, deutliche Durchsagen; Außenansagen durch den Fahrer\n• Blindenhunde fahren kostenlos mit\n• Fahrgasttrainings für Menschen mit Behinderung\n• Ausgewiesene Sitzplätze\n• Geschultes Personal hilft\n• Blindeninformationssystem (BLIS)"
+},
+{
+"f": "PuB",
+"x": "S2019",
+"u": "U2",
+"t": "S",
+"q": "Wie kann ein Verkehrsunternehmen Kinder und Jugendliche früh als Kunden binden? (5 Vorschläge)",
+"a": "• Attraktiver Schülerverkehr\n• Verkehrserziehung in Schulen/Kitas\n• Kindgerechte Werbeartikel (Malbücher, Spiele)\n• Kinderfahrscheine zum Nulltarif\n• Rücksicht auf Kinder (Geduld, kein hartes Bremsen)\n• Günstige Tarife (Schülerticket auch in den Ferien)\n• Kombitickets bei Konzerten/Freizeitbädern"
+},
+{
+"f": "PuB",
+"x": "S2019",
+"u": "U3",
+"t": "S",
+"q": "Wie heißt die Verteilung der Wege auf Fußgänger, Rad, ÖPNV und Pkw – und was sagt sie aus?",
+"a": "Modal Split.\nEr zeigt die Aufteilung der Verkehrsnachfrage auf die verschiedenen Verkehrsmittel (Anteile ÖPNV vs. Individualverkehr) – z. B. zum Vergleich verschiedener Städte."
+},
+{
+"f": "PuB",
+"x": "S2019",
+"u": "U4",
+"t": "S",
+"q": "Nenne Zielgruppen nach den Merkmalen Alter, Grund der Fahrt und Häufigkeit der Nutzung.",
+"a": "Alter: Kleinkinder, Kinder, Jugendliche, Erwachsene, Senioren\nGrund: Berufstätige, Azubis, Schüler, Patienten, Touristen\nHäufigkeit: Stammkunden, Abo-Kunden, Gelegenheitsfahrer, Spontankunden"
+},
+{
+"f": "PuB",
+"x": "S2019",
+"u": "U5",
+"t": "L",
+"q": "Nenne 5 Argumente, warum sich Umweltschutz in der Unternehmenspolitik lohnt.",
+"a": "• Besseres Image\n• Neue Produkte (z. B. Umweltcards)\n• Kostensenkung durch Ressourceneinsparung\n• Staatliche Auflagen erfüllen, Strafen vermeiden\n• Bessere Absatzchancen\n• Kommunale Klimaziele erreichen\n• Weniger Feinstaub und Stickoxide\n• Fördermittel abrufen, Vorbildfunktion"
+},
+{
+"f": "PuB",
+"x": "S2019",
+"u": "U6",
+"t": "Z",
+"q": "Reisebus: Fahrer ist schon 2 h gefahren, Ø 90 km/h. Rasthof 1 nach 180 km, 2 nach 200 km, 3 nach 230 km. Welchen erreicht er maximal vor der Pause?",
+"a": "Restlenkzeit: 4,5 h − 2 h = 2,5 h\ns = v × t = 90 km/h × 2,5 h = 225 km\n→ Rasthof 2 (200 km). Rasthof 3 (230 km) ist zu weit."
+},
+{
+"f": "PuB",
+"x": "S2019",
+"u": "U7",
+"t": "K",
+"q": "Klassenfahrt, einfache Strecke 117,3 km. Fixkosten 233,15 EUR/Tag, km-Satz 0,67 EUR, 15 % Gewinn, 19 % USt. Angebotspreis?",
+"a": "117,3 km × 2 × 0,67 = 157,18 EUR\n+ Fixkosten 233,15 = 390,33 EUR\n+ 15 % Gewinn 58,55 = 448,88 EUR netto\n+ 19 % USt 85,29 = 534,17 EUR Angebotspreis"
+},
+{
+"f": "PuB",
+"x": "S2019",
+"u": "U8",
+"t": "T",
+"q": "Fahrgast mit gefülltem Benzinkanister: Auf welcher Grundlage verweigerst du die Beförderung? Welche Gegenstände sind noch ausgeschlossen?",
+"a": "Grundlage: Allgemeine (ggf. besondere) Beförderungsbedingungen / Beförderungsvertrag.\nAusgeschlossen: explosive und leicht entzündliche, übelriechende und ätzende Stoffe; ungeschützte gefährliche Gegenstände; Gegenstände, die über die Wagenumgrenzung hinausragen."
+},
+{
+"f": "PuB",
+"x": "S2019",
+"u": "U9",
+"t": "B",
+"q": "Prüfplaketten am KOM: Prüfart, Platzierung und Prüfabstände?",
+"a": "HU-Plakette: hinteres Kennzeichen, alle 12 Monate.\nSP (Sicherheitsprüfung): 1. SP 6 Monate nach der 1. HU, 2. SP 6 Monate nach der 2. HU, ab der 3. HU alle 3 Monate."
+},
+{
+"f": "PuB",
+"x": "S2019",
+"u": "U12",
+"t": "N",
+"q": "Was ist ein Streckentrenner?",
+"a": "Eine elektrotechnische Komponente in der Fahrleitung, die das Netz in Speiseabschnitte unterteilt.\nVerhalten: je nach Betrieb mit oder ohne Fahrstrom passieren, aber nie mit dem Bügel unter einem stromlosen Streckentrenner zum Stehen kommen."
+},
+{
+"f": "PuB",
+"x": "S2019",
+"u": "U13",
+"t": "N",
+"q": "Erkläre „Fahren auf Sicht“ und „Fahren im Raumabstand“ mit den geltenden Vorschriften.",
+"a": "Auf Sicht: im Straßenverkehr bzw. auf besonderem Bahnkörper; der Fahrer muss so fahren, dass er jederzeit mit Betriebsbremsung anhalten kann. Es gelten StVO, BOStrab, DFStrab, RiLSA.\nRaumabstand: unabhängiger Bahnkörper, Blockabschnitte mit Signalen und Stellwerk; der nächste Zug bekommt erst frei, wenn der Block geräumt ist. Es gelten BOStrab, DFStrab (keine StVO)."
+},
+{
+"f": "PuB",
+"x": "S2019",
+"u": "U14",
+"t": "N",
+"q": "Vor- und Nachteile beim Einsatz alter Hochflur-Reservefahrzeuge?",
+"a": "Vorteile: günstige Reserve, meist abgeschrieben, bekannte Technik, Nachhaltigkeit, Nostalgie/Stadtbild.\nNachteile: nicht barrierefrei, hohe Einstiege/Stufen, weniger Türen, Ersatzteilprobleme, hoher Instandhaltungsaufwand, Schulung des Personals, Gefahr des Überbremsens (kein Gleitschutz)."
+},
+{
+"f": "PuD",
+"x": "S2019",
+"u": "U1",
+"t": "R",
+"q": "Definiere Linienverkehr und Gelegenheitsverkehr.",
+"a": "Linienverkehr: Verkehr zwischen mindestens zwei Haltestellen mit Regelmäßigkeit, festem Fahrplan, fester Strecke und Ein-/Ausstieg an festen Haltestellen.\nGelegenheitsverkehr: Beförderung, die die Voraussetzungen des Linienverkehrs nicht erfüllt – Ausflugsfahrten, Ferienziel-Reisen, Mietomnibus, Taxi und Mietwagen."
+},
+{
+"f": "PuD",
+"x": "S2019",
+"u": "U2",
+"t": "R",
+"q": "Fernbuslinie – besteht Beförderungspflicht? a) Fahrer 24 h vorher krank b) Fahrgast zahlt nicht c) Blitzeis d) 15er-Gruppe, nur 10 Plätze frei e) 5 Koffer",
+"a": "a) Ja – der Unternehmer muss für Ersatz sorgen\nb) Nein – kein Beförderungsvertrag\nc) Nein – höhere Gewalt\nd) Nein – im Fernbus nur Sitzplätze\ne) Ja – widerspricht nicht den Beförderungsbedingungen"
+},
+{
+"f": "PuD",
+"x": "S2019",
+"u": "U3",
+"t": "F",
+"q": "Nenne die Zeitabschnitte eines Umlaufs (Hinweg bis zurück).",
+"a": "Beförderungszeit Hinweg → Wendezeit am Endpunkt → Beförderungszeit Rückweg → Wendezeit am Startpunkt = Umlaufzeit"
+},
+{
+"f": "PuD",
+"x": "S2019",
+"u": "U4",
+"t": "F",
+"q": "Fahrplanangebot +123 h/Woche, FPW 93 %, DPW 91 %. Wie viele bezahlte Arbeitsstunden mehr pro Jahr?",
+"a": "Umlaufstunden: 123 h : 0,93 = 132,26 h\nArbeitsstunden: 132,26 h : 0,91 = 145,34 h/Woche\nWochen/Jahr: 365 : 7 = 52,14\n145,34 × 52,14 ≈ 7578 h/Jahr"
+},
+{
+"f": "PuD",
+"x": "S2019",
+"u": "U6",
+"t": "L",
+"q": "Nenne 5 Kriterien, nach denen Fahrzeuge im Betriebshofmanagementsystem (BMS) abgestellt werden.",
+"a": "• Rangierfahrten vermeiden\n• Reinigung organisieren\n• Reihenfolge der Ausfahrzeiten\n• Zustand der Fahrzeuge\n• Größe der Fahrzeuge\n• Wartung und Instandhaltung\n• Typengerechter Einsatz"
+},
+{
+"f": "PuD",
+"x": "S2019",
+"u": "U7",
+"t": "F",
+"q": "160 Fahrzeuge, 144 in der Spitze. Wie kann man den Spitzenbedarf senken – im Betrieb und in der Werkstatt?",
+"a": "Betrieb: Umläufe optimieren, Takt ausdünnen, Kapazität anpassen, variable Takte, Takt in Lastrichtung konzentrieren, Kurzwender, Linienwechsler, Nutzergruppen steuern (z. B. Senioren-Abo ab 10 Uhr).\nWerkstatt: Schichtplan anpassen, Wartungsintervalle anpassen, BMS einführen, Reparaturen bündeln.\nVorteile: weniger Kapital- und Wartungskosten, weniger Stellfläche, besserer Kostendeckungsgrad."
+},
+{
+"f": "PuD",
+"x": "S2019",
+"u": "U8",
+"t": "F",
+"q": "Gelenkbuslinie A–B–V im 30-min-Takt (A–B 36 min, B–V 15 min, Wende V 10 min, A 3 min). Standardbus A–B verdichtet auf 15 min. Fahrzeugbedarf?",
+"a": "Gelenkbus: 51 + 10 + 51 + 3 = 115 min → aufrunden auf 120 min : 30 = 4 Gelenkbusse\nStandardbus: 36 + 3 + 36 + 3 = 78 min → 90 min : 30 = 3 Standardbusse"
+},
+{
+"f": "PuD",
+"x": "S2019",
+"u": "U9",
+"t": "B",
+"q": "Vor- und Nachteile von Buszügen (Bus mit Personenanhänger)?",
+"a": "Vorteile: ca. 30 % mehr Kapazität, Anhänger nach Bedarf an- und abkuppeln, flexibel, wirtschaftlich (Solobus in den Ferien), Alternative zur Tram.\nNachteile: Schulungsaufwand (Unterweisung alle 6 Monate), höhere Wartungs- und Beschaffungskosten, keine Sichtkontrolle der Fahrausweise im Anhänger.\nBeachten: Schleppkurve, Haltestellenlänge, Werkstatt."
+},
+{
+"f": "PuD",
+"x": "S2019",
+"u": "U11",
+"t": "L",
+"q": "Welche Einrichtungen sind am IBIS (Bordinformationssystem) angebunden, und was wirkt nach außen?",
+"a": "Im Fahrzeug: Fahrgastzählung, Fahrgastinformation, Linienverlaufsanzeige, automatische Haltestellenansagen, Störungsmeldungen, Beschilderung, Entwerter, Verkaufsautomaten.\nNach außen: Weichensteuerung, Standortmeldung, Funk, Signalsteuerung (LSA), Fahrzeugstörungen, codierte Kurzmeldungen, Fahrzeugidentifikation."
+},
+{
+"f": "PuD",
+"x": "S2019",
+"u": "U13",
+"t": "N",
+"q": "Erkläre den Sinuslauf bei Schienenfahrzeugen.",
+"a": "Konische Räder sitzen starr auf einer Achse. Läuft der Radsatz außermittig, rollt das Rad mit dem größeren Laufkreis einen längeren Weg – der Radsatz lenkt zur Mitte zurück und schießt etwas darüber hinaus. So entsteht eine leichte Schlingerbewegung: der Sinuslauf."
+},
+{
+"f": "PuD",
+"x": "S2019",
+"u": "U14",
+"t": "N",
+"q": "Merkmale einer U-Bahn im Unterschied zur Stadtbahn? Beispielstädte?",
+"a": "U-Bahn: völlig geschlossenes System, keine Berührung mit anderem Verkehr, immer Zugsicherung (§ 22 BOStrab), hohe Geschwindigkeit, Fahrzeugmaße nur durch die Anlagen begrenzt.\nU-Bahn: Berlin, Hamburg, München, Nürnberg\nStadtbahn: Stuttgart, Köln, Hannover, Frankfurt, Bochum"
+},
+{
+"f": "WiSo",
+"x": "S2019",
+"u": "U2",
+"t": "W",
+"q": "Welche Angaben muss ein Ratenkreditvertrag enthalten? (4)",
+"a": "Anzahl der Raten, effektiver Jahreszins, Barzahlungspreis, Teilzahlungspreis, Belehrung über das Widerrufsrecht, Datum und Unterschrift beider Vertragspartner."
+},
+{
+"f": "WiSo",
+"x": "S2019",
+"u": "U4",
+"t": "V",
+"q": "Einkommensteuererklärung: Für welchen Zeitraum? Was sind Werbungskosten?",
+"a": "Für ein Kalenderjahr.\nWerbungskosten = Kosten durch das Arbeitsverhältnis: Bewerbungs- und Fahrtkosten, Arbeitskleidung, Arbeitsmittel, Fachbücher, Gewerkschaftsbeiträge."
+}
+]
+}

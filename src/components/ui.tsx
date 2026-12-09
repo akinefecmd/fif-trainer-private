@@ -1,0 +1,210 @@
+import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Circle } from 'react-native-svg';
+import { useTheme } from '../lib/theme';
+
+export type IconName = React.ComponentProps<typeof Ionicons>['name'];
+
+export function Screen({ children, header }: { children: React.ReactNode; header?: React.ReactNode }) {
+  const t = useTheme();
+  const insets = useSafeAreaInsets();
+  return (
+    <ScrollView
+      style={{ flex: 1, backgroundColor: t.bg }}
+      contentContainerStyle={{ paddingBottom: 32 + insets.bottom }}
+      showsVerticalScrollIndicator={false}
+    >
+      {header}
+      <View style={{ paddingHorizontal: 18, gap: 14, marginTop: header ? -28 : insets.top + 16 }}>{children}</View>
+    </ScrollView>
+  );
+}
+
+export function PageTitle({ title, subtitle }: { title: string; subtitle?: string }) {
+  const t = useTheme();
+  return (
+    <View style={{ marginBottom: 4 }}>
+      <Text style={{ fontSize: 30, fontWeight: '800', color: t.text, letterSpacing: -0.5 }}>{title}</Text>
+      {subtitle ? <Text style={{ fontSize: 15, color: t.muted, marginTop: 4 }}>{subtitle}</Text> : null}
+    </View>
+  );
+}
+
+export function Card({ children, style, onPress }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void }) {
+  const t = useTheme();
+  const base: ViewStyle = {
+    backgroundColor: t.card,
+    borderRadius: 22,
+    padding: 18,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: t.border,
+    ...Platform.select({
+      ios: { shadowColor: '#000', shadowOpacity: t.dark ? 0.3 : 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
+      android: { elevation: 2 },
+      default: { boxShadow: `0 6px 18px ${t.shadow}` } as ViewStyle,
+    }),
+  };
+  if (!onPress) return <View style={[base, style]}>{children}</View>;
+  return (
+    <Pressable onPress={onPress} style={({ pressed }) => [base, style, pressed && { transform: [{ scale: 0.98 }], opacity: 0.92 }]}>
+      {children}
+    </Pressable>
+  );
+}
+
+export function SectionTitle({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
+  const t = useTheme();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 }}>
+      <Text style={{ fontSize: 13, fontWeight: '700', color: t.muted, textTransform: 'uppercase', letterSpacing: 1 }}>{children}</Text>
+      {right}
+    </View>
+  );
+}
+
+export function Button({
+  title,
+  onPress,
+  icon,
+  variant = 'primary',
+  disabled,
+  style,
+}: {
+  title: string;
+  onPress: () => void;
+  icon?: IconName;
+  variant?: 'primary' | 'secondary' | 'accent' | 'ghost';
+  disabled?: boolean;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const t = useTheme();
+  const bg = { primary: t.primary, secondary: t.cardAlt, accent: t.accent, ghost: 'transparent' }[variant];
+  const fg = { primary: '#fff', secondary: t.text, accent: '#2A1F00', ghost: t.primary }[variant];
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      style={({ pressed }) => [
+        {
+          backgroundColor: bg,
+          borderRadius: 16,
+          paddingVertical: 15,
+          paddingHorizontal: 18,
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 8,
+          opacity: disabled ? 0.45 : pressed ? 0.85 : 1,
+          transform: [{ scale: pressed ? 0.98 : 1 }],
+        },
+        style,
+      ]}
+    >
+      {icon ? <Ionicons name={icon} size={19} color={fg} /> : null}
+      <Text style={{ color: fg, fontSize: 16, fontWeight: '700' }}>{title}</Text>
+    </Pressable>
+  );
+}
+
+export function ProgressBar({ value, color, height = 8, track }: { value: number; color?: string; height?: number; track?: string }) {
+  const t = useTheme();
+  const v = Math.max(0, Math.min(1, value || 0));
+  return (
+    <View style={{ height, borderRadius: height, backgroundColor: track ?? t.cardAlt, overflow: 'hidden' }}>
+      <View style={{ width: `${v * 100}%`, height: '100%', borderRadius: height, backgroundColor: color ?? t.primary }} />
+    </View>
+  );
+}
+
+export function Ring({
+  value,
+  size = 84,
+  stroke = 9,
+  color,
+  track,
+  children,
+}: {
+  value: number;
+  size?: number;
+  stroke?: number;
+  color?: string;
+  track?: string;
+  children?: React.ReactNode;
+}) {
+  const t = useTheme();
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const v = Math.max(0, Math.min(1, value || 0));
+  return (
+    <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+      <Svg width={size} height={size} style={{ position: 'absolute', transform: [{ rotate: '-90deg' }] }}>
+        <Circle cx={size / 2} cy={size / 2} r={r} stroke={track ?? t.cardAlt} strokeWidth={stroke} fill="none" />
+        <Circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          stroke={color ?? t.primary}
+          strokeWidth={stroke}
+          fill="none"
+          strokeLinecap="round"
+          strokeDasharray={`${c} ${c}`}
+          strokeDashoffset={c * (1 - v)}
+        />
+      </Svg>
+      {children}
+    </View>
+  );
+}
+
+export function Chip({ label, active, onPress, color }: { label: string; active?: boolean; onPress: () => void; color?: string }) {
+  const t = useTheme();
+  const c = color ?? t.primary;
+  return (
+    <Pressable
+      onPress={onPress}
+      style={{
+        paddingHorizontal: 14,
+        paddingVertical: 9,
+        borderRadius: 999,
+        backgroundColor: active ? c : t.card,
+        borderWidth: 1,
+        borderColor: active ? c : t.border,
+      }}
+    >
+      <Text style={{ color: active ? '#fff' : t.text, fontWeight: '600', fontSize: 14 }}>{label}</Text>
+    </Pressable>
+  );
+}
+
+export function IconBubble({ icon, color, size = 44 }: { icon: IconName; color: string; size?: number }) {
+  return (
+    <View
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 3,
+        backgroundColor: color + '22',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <Ionicons name={icon} size={size * 0.5} color={color} />
+    </View>
+  );
+}
+
+export function Row({ children, style }: { children: React.ReactNode; style?: StyleProp<ViewStyle> }) {
+  return <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 12 }, style]}>{children}</View>;
+}
+
+export function Muted({ children, style }: { children: React.ReactNode; style?: object }) {
+  const t = useTheme();
+  return <Text style={[{ color: t.muted, fontSize: 14 }, style]}>{children}</Text>;
+}
+
+export function Title({ children, size = 17, style }: { children: React.ReactNode; size?: number; style?: object }) {
+  const t = useTheme();
+  return <Text style={[{ color: t.text, fontSize: size, fontWeight: '700' }, style]}>{children}</Text>;
+}

@@ -1,0 +1,142 @@
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
+import React, { useMemo } from 'react';
+import { Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Card, IconBubble, Muted, ProgressBar, Ring, Row, Screen, SectionTitle, Title, type IconName } from '../../components/ui';
+import { CARDS, FAECHER, QUESTIONS } from '../../data';
+import { dayKey, isMastered, streakDays, useProgress } from '../../lib/progress';
+import { dueCards, wrongQuestions } from '../../lib/select';
+import { FACH, useTheme } from '../../lib/theme';
+
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 11) return 'Guten Morgen';
+  if (h < 18) return 'Hallo';
+  return 'Guten Abend';
+}
+
+export default function Home() {
+  const t = useTheme();
+  const insets = useSafeAreaInsets();
+  const { state } = useProgress();
+  const today = state.days[dayKey()] ?? 0;
+  const streak = streakDays(state.days);
+  const wrong = useMemo(() => wrongQuestions(state.q).length, [state.q]);
+  const due = useMemo(() => dueCards(state.c).length, [state.c]);
+
+  const perFach = useMemo(
+    () =>
+      FAECHER.map((f) => {
+        const qs = QUESTIONS.filter((q) => q.f === f);
+        const mastered = qs.filter((q) => isMastered(state.q[q.id])).length;
+        const seen = qs.filter((q) => state.q[q.id]).length;
+        return { f, total: qs.length, mastered, seen };
+      }),
+    [state.q],
+  );
+  const masteredAll = perFach.reduce((s, x) => s + x.mastered, 0);
+
+  const header = (
+    <LinearGradient colors={t.heroGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ paddingTop: insets.top + 18, paddingHorizontal: 20, paddingBottom: 52, borderBottomLeftRadius: 32, borderBottomRightRadius: 32 }}>
+      <Row style={{ justifyContent: 'space-between' }}>
+        <View style={{ flex: 1 }}>
+          <Text style={{ color: '#CFEDE4', fontSize: 15, fontWeight: '600' }}>{greeting()} 👋</Text>
+          <Text style={{ color: '#fff', fontSize: 28, fontWeight: '800', marginTop: 2, letterSpacing: -0.5 }}>FiF Trainer</Text>
+          <Text style={{ color: '#CFEDE4', fontSize: 14, marginTop: 4 }}>Fachkraft im Fahrbetrieb · IHK-Abschlussprüfung</Text>
+        </View>
+        <View style={{ backgroundColor: 'rgba(255,255,255,0.16)', borderRadius: 18, paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center' }}>
+          <Text style={{ fontSize: 22 }}>🔥</Text>
+          <Text style={{ color: '#fff', fontWeight: '800', fontSize: 16 }}>{streak}</Text>
+          <Text style={{ color: '#CFEDE4', fontSize: 11 }}>{streak === 1 ? 'Tag' : 'Tage'}</Text>
+        </View>
+      </Row>
+    </LinearGradient>
+  );
+
+  return (
+    <Screen header={header}>
+      <Card>
+        <Row style={{ gap: 18 }}>
+          <Ring value={today / state.goal} size={92} stroke={10} color={today >= state.goal ? t.accent : t.primary2}>
+            <Text style={{ fontSize: 22, fontWeight: '800', color: t.text }}>{today}</Text>
+            <Text style={{ fontSize: 11, color: t.muted }}>von {state.goal}</Text>
+          </Ring>
+          <View style={{ flex: 1 }}>
+            <Title>{today >= state.goal ? 'Tagesziel geschafft! 🎉' : 'Dein Tagesziel'}</Title>
+            <Muted style={{ marginTop: 4 }}>
+              {today >= state.goal ? 'Stark! Jede weitere Frage festigt dein Wissen.' : `Noch ${state.goal - today} Fragen bis zum Ziel.`}
+            </Muted>
+            <Muted style={{ marginTop: 8, fontSize: 13 }}>
+              {masteredAll} von {QUESTIONS.length} Fragen sicher
+            </Muted>
+          </View>
+        </Row>
+      </Card>
+
+      <Card onPress={() => router.push({ pathname: '/quiz', params: { mode: 'smart', n: '10' } })} style={{ backgroundColor: t.primary, borderColor: t.primary }}>
+        <Row>
+          <View style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name="flash" size={28} color={t.accent} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={{ color: '#fff', fontSize: 18, fontWeight: '800' }}>Weiterlernen</Text>
+            <Text style={{ color: '#CFEDE4', fontSize: 14, marginTop: 2 }}>10 Fragen – passend für dich ausgewählt</Text>
+          </View>
+          <Ionicons name="arrow-forward-circle" size={34} color="#fff" />
+        </Row>
+      </Card>
+
+      <View style={{ flexDirection: 'row', gap: 12 }}>
+        <QuickTile
+          icon="refresh"
+          color={t.error}
+          title="Fehler"
+          sub={wrong ? `${wrong} wiederholen` : 'keine offen'}
+          disabled={!wrong}
+          onPress={() => router.push({ pathname: '/quiz', params: { mode: 'wrong' } })}
+        />
+        <QuickTile
+          icon="albums"
+          color="#8B5CF6"
+          title="Karten"
+          sub={due ? `${due} fällig` : `${CARDS.length} Karten`}
+          onPress={() => router.push({ pathname: '/karten-lernen', params: {} })}
+        />
+        <QuickTile icon="stopwatch" color={t.accent} title="Prüfung" sub="simulieren" onPress={() => router.push('/pruefung')} />
+      </View>
+
+      <SectionTitle>Deine Fächer</SectionTitle>
+      {perFach.map(({ f, total, mastered, seen }) => (
+        <Card key={f} onPress={() => router.push({ pathname: '/quiz', params: { mode: 'smart', f, n: '10' } })}>
+          <Row>
+            <IconBubble icon={FACH[f].icon as IconName} color={FACH[f].color} />
+            <View style={{ flex: 1 }}>
+              <Title size={16}>{FACH[f].short}</Title>
+              <Muted style={{ fontSize: 13, marginTop: 2 }}>
+                {total} Fragen · {seen} bearbeitet
+              </Muted>
+            </View>
+            <Text style={{ color: FACH[f].color, fontWeight: '800', fontSize: 16 }}>{Math.round((mastered / total) * 100)} %</Text>
+          </Row>
+          <View style={{ marginTop: 14 }}>
+            <ProgressBar value={mastered / total} color={FACH[f].color} />
+          </View>
+        </Card>
+      ))}
+    </Screen>
+  );
+}
+
+function QuickTile({ icon, color, title, sub, onPress, disabled }: { icon: IconName; color: string; title: string; sub: string; onPress: () => void; disabled?: boolean }) {
+  return (
+    <Card onPress={disabled ? undefined : onPress} style={{ flex: 1, padding: 14, opacity: disabled ? 0.6 : 1 }}>
+      <IconBubble icon={icon} color={color} size={40} />
+      <Title size={15} style={{ marginTop: 10 }}>
+        {title}
+      </Title>
+      <Muted style={{ fontSize: 12, marginTop: 2 }}>{sub}</Muted>
+    </Card>
+  );
+}

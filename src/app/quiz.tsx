@@ -1,0 +1,338 @@
+import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
+import { router, useLocalSearchParams } from 'expo-router';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Button, Card, Muted, ProgressBar, Ring, Row, Title } from '../components/ui';
+import { QUESTIONS, QUESTION_BY_ID, type Question } from '../data';
+import { useProgress, type Session } from '../lib/progress';
+import { filterQuestions, pickSmart, shuffle, wrongQuestions } from '../lib/select';
+import { FACH, THEMEN, examLabel, ihkNote, useTheme } from '../lib/theme';
+
+type Params = { mode?: string; f?: string; t?: string; x?: string; n?: string; ordered?: string; ids?: string };
+
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+function haptic(ok: boolean) {
+  if (Platform.OS === 'web') return;
+  Haptics.notificationAsync(ok ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error).catch(() => {});
+}
+
+function buildList(p: Params, stats: ReturnType<typeof useProgress>['state']['q']): Question[] {
+  const n = Number(p.n ?? 10) || 10;
+  const flt = { f: p.f || undefined, t: p.t || undefined, x: p.x && p.x !== 'mix' ? p.x : undefined };
+  const byNumber = (a: Question, b: Question) => a.f.localeCompare(b.f) || a.n - b.n;
+  switch (p.mode) {
+    case 'smart':
+      return pickSmart(stats, n, flt);
+    case 'wrong':
+      return shuffle(wrongQuestions(stats)).slice(0, p.n ? n : 9999);
+    case 'ids':
+      return (p.ids ?? '').split(',').map((id) => QUESTION_BY_ID[id]).filter(Boolean);
+    case 'exam':
+      if (p.x === 'mix') return shuffle(QUESTIONS).slice(0, n);
+      return filterQuestions(flt).sort(byNumber).slice(0, n);
+    default: {
+      const qs = filterQuestions(flt);
+      return (p.ordered ? qs.sort(byNumber) : shuffle(qs)).slice(0, n);
+    }
+  }
+}
+
+export default function Quiz() {
+  const t = useTheme();
+  const insets = useSafeAreaInsets();
+  const params = useLocalSearchParams<Params>();
+  const { state, answer, addSession } = useProgress();
+  const exam = params.mode === 'exam';
+
+  const [list] = useState(() => buildList(params, state.q));
+  const [idx, setIdx] = useState(0);
+  const [answers, setAnswers] = useState<(number | null)[]>(() => list.map(() => null));
+  const [done, setDone] = useState(false);
+  const [secs, setSecs] = useState(0);
+  const start = useRef(Date.now());
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+
+  useEffect(() => {
+    if (done) return;
+    const i = setInterval(() => setSecs(Math.floor((Date.now() - start.current) / 1000)), 1000);
+    return () => clearInterval(i);
+  }, [done]);
+
+  const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
+
+  if (!list.length) {
+    return (
+      <View style={{ flex: 1, backgroundColor: t.bg, alignItems: 'center', justifyContent: 'center', padding: 30, gap: 16 }}>
+        <Text style={{ fontSize: 48 }}>🎉</Text>
+        <Title size={20}>Keine Fragen offen</Title>
+        <Muted style={{ textAlign: 'center' }}>Hier gibt es gerade nichts zu wiederholen. Super!</Muted>
+        <Button title="Zurück" onPress={close} />
+      </View>
+    );
+  }
+
+  const q = list[idx];
+  const chosen = answers[idx];
+  const revealed = !exam && chosen !== null;
+
+  const choose = (i: number) => {
+    if (revealed) return;
+    const next = answers.slice();
+    next[idx] = i;
+    setAnswers(next);
+    if (!exam) {
+      const ok = i === q.a;
+      answer(q.id, ok);
+      haptic(ok);
+    } else if (Platform.OS !== 'web') {
+      Haptics.selectionAsync().catch(() => {});
+    }
+  };
+
+  const finish = () => {
+    const finalSecs = Math.floor((Date.now() - start.current) / 1000);
+    const r = list.filter((qq, i) => answers[i] === qq.a).length;
+    if (exam) list.forEach((qq, i) => answer(qq.id, answers[i] === qq.a));
+    const mode: Session['mode'] = exam ? 'exam' : params.mode === 'smart' ? 'smart' : params.mode === 'wrong' ? 'wrong' : 'custom';
+    addSession({ ts: Date.now(), mode, n: list.length, r, secs: finalSecs, x: params.x, f: params.f });
+    setSecs(finalSecs);
+    setDone(true);
+  };
+
+  const next = () => {
+    if (idx < list.length - 1) {
+      setIdx(idx + 1);
+      scroll.current?.scrollTo({ y: 0, animated: false });
+    } else finish();
+  };
+
+  if (done) return <Result list={list} answers={answers} secs={secs} exam={exam} params={params} onClose={close} />;
+
+  const answeredCount = answers.filter((a) => a !== null).length;
+  const fach = FACH[q.f];
+
+  return (
+    <View style={{ flex: 1, backgroundColor: t.bg, paddingTop: insets.top + 8 }}>
+      {/* Kopf */}
+      <View style={{ paddingHorizontal: 18, gap: 12, paddingBottom: 8 }}>
+        <Row style={{ justifyContent: 'space-between' }}>
+          <Pressable onPress={close} hitSlop={12} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name="close" size={22} color={t.text} />
+          </Pressable>
+          <Text style={{ color: t.text, fontWeight: '700', fontSize: 15 }}>
+            {idx + 1} / {list.length}
+          </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: t.card, paddingHorizontal: 10, height: 40, borderRadius: 20 }}>
+            <Ionicons name="time-outline" size={16} color={t.muted} />
+            <Text style={{ color: t.muted, fontVariant: ['tabular-nums'], fontWeight: '600' }}>
+              {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, '0')}
+            </Text>
+          </View>
+        </Row>
+        <ProgressBar value={(exam ? answeredCount : idx + (revealed ? 1 : 0)) / list.length} color={fach.color} />
+      </View>
+
+      <ScrollView ref={scroll} contentContainerStyle={{ padding: 18, paddingBottom: 140, gap: 14 }} showsVerticalScrollIndicator={false}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+          <Tag label={fach.short} color={fach.color} />
+          <Tag label={`${THEMEN[q.t]?.icon ?? ''} ${THEMEN[q.t]?.name ?? ''}`} color={t.muted} />
+          <Tag label={`${examLabel(q.x)} · Nr. ${q.n}`} color={t.muted} />
+        </View>
+
+        <Text style={{ color: t.text, fontSize: 20, fontWeight: '700', lineHeight: 28 }}>{q.q}</Text>
+
+        <View style={{ gap: 10, marginTop: 4 }}>
+          {q.o.map((opt, i) => {
+            let bg = t.card;
+            let border = t.border;
+            let badgeBg = t.cardAlt;
+            let badgeFg = t.text;
+            let icon: React.ComponentProps<typeof Ionicons>['name'] | null = null;
+            if (revealed && i === q.a) {
+              bg = t.successSoft;
+              border = t.success;
+              badgeBg = t.success;
+              badgeFg = '#fff';
+              icon = 'checkmark-circle';
+            } else if (revealed && i === chosen) {
+              bg = t.errorSoft;
+              border = t.error;
+              badgeBg = t.error;
+              badgeFg = '#fff';
+              icon = 'close-circle';
+            } else if (exam && i === chosen) {
+              bg = t.primarySoft;
+              border = t.primary2;
+              badgeBg = t.primary2;
+              badgeFg = '#fff';
+            }
+            return (
+              <Pressable
+                key={i}
+                onPress={() => choose(i)}
+                style={({ pressed }) => ({
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 12,
+                  padding: 14,
+                  borderRadius: 18,
+                  borderWidth: 2,
+                  borderColor: border,
+                  backgroundColor: bg,
+                  opacity: revealed && i !== q.a && i !== chosen ? 0.55 : 1,
+                  transform: [{ scale: pressed && !revealed ? 0.985 : 1 }],
+                })}
+              >
+                <View style={{ width: 34, height: 34, borderRadius: 11, backgroundColor: badgeBg, alignItems: 'center', justifyContent: 'center' }}>
+                  <Text style={{ color: badgeFg, fontWeight: '800' }}>{LETTERS[i]}</Text>
+                </View>
+                <Text style={{ flex: 1, color: t.text, fontSize: 16, lineHeight: 22 }}>{opt}</Text>
+                {icon ? <Ionicons name={icon} size={24} color={i === q.a ? t.success : t.error} /> : null}
+              </Pressable>
+            );
+          })}
+        </View>
+
+        {revealed ? (
+          <Card style={{ backgroundColor: chosen === q.a ? t.successSoft : t.errorSoft, borderColor: 'transparent' }}>
+            <Row style={{ alignItems: 'flex-start' }}>
+              <Text style={{ fontSize: 26 }}>{chosen === q.a ? '✅' : '💡'}</Text>
+              <View style={{ flex: 1 }}>
+                <Title size={16}>{chosen === q.a ? 'Richtig!' : `Richtig ist ${LETTERS[q.a]}`}</Title>
+                {chosen !== q.a ? <Muted style={{ color: t.text, marginTop: 4 }}>{q.o[q.a]}</Muted> : null}
+                {q.e ? <Muted style={{ marginTop: 8, lineHeight: 20 }}>{q.e}</Muted> : null}
+              </View>
+            </Row>
+          </Card>
+        ) : null}
+      </ScrollView>
+
+      {/* Fußleiste */}
+      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: 18, paddingBottom: insets.bottom + 14, backgroundColor: t.bg, borderTopWidth: 1, borderTopColor: t.border, flexDirection: 'row', gap: 10 }}>
+        {exam ? (
+          <>
+            <Button title="" icon="chevron-back" variant="secondary" disabled={idx === 0} onPress={() => setIdx(idx - 1)} style={{ width: 56 }} />
+            <Button
+              title={idx === list.length - 1 ? `Abgeben (${answeredCount}/${list.length})` : 'Weiter'}
+              icon={idx === list.length - 1 ? 'flag' : undefined}
+              variant={idx === list.length - 1 ? 'accent' : 'primary'}
+              onPress={next}
+              style={{ flex: 1 }}
+            />
+          </>
+        ) : (
+          <Button title={idx === list.length - 1 ? 'Auswertung' : 'Weiter'} icon={idx === list.length - 1 ? 'trophy' : 'arrow-forward'} disabled={!revealed} onPress={next} style={{ flex: 1 }} />
+        )}
+      </View>
+    </View>
+  );
+}
+
+function Tag({ label, color }: { label: string; color: string }) {
+  return (
+    <View style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: color + '1F' }}>
+      <Text style={{ color, fontSize: 12, fontWeight: '700' }}>{label}</Text>
+    </View>
+  );
+}
+
+function Result({
+  list,
+  answers,
+  secs,
+  exam,
+  params,
+  onClose,
+}: {
+  list: Question[];
+  answers: (number | null)[];
+  secs: number;
+  exam: boolean;
+  params: Params;
+  onClose: () => void;
+}) {
+  const t = useTheme();
+  const insets = useSafeAreaInsets();
+  const wrong = useMemo(() => list.map((q, i) => ({ q, a: answers[i] })).filter((x) => x.a !== x.q.a), [list, answers]);
+  const r = list.length - wrong.length;
+  const p = Math.round((r / list.length) * 100);
+  const note = ihkNote(p);
+  const color = p >= 81 ? t.success : p >= 50 ? t.accent : t.error;
+  const msg = p >= 92 ? 'Hervorragend! 🏆' : p >= 81 ? 'Sehr stark! 💪' : p >= 67 ? 'Gut gemacht! 👍' : p >= 50 ? 'Bestanden – weiter so! 🙂' : 'Dranbleiben – das wird! 📚';
+
+  return (
+    <ScrollView style={{ flex: 1, backgroundColor: t.bg }} contentContainerStyle={{ padding: 18, paddingTop: insets.top + 24, paddingBottom: insets.bottom + 30, gap: 14 }}>
+      <Card style={{ alignItems: 'center', gap: 10, paddingVertical: 28 }}>
+        <Ring value={p / 100} size={150} stroke={14} color={color}>
+          <Text style={{ fontSize: 38, fontWeight: '800', color: t.text }}>{p}%</Text>
+          <Muted style={{ fontSize: 13 }}>
+            {r} von {list.length}
+          </Muted>
+        </Ring>
+        <Title size={22} style={{ marginTop: 8 }}>
+          {msg}
+        </Title>
+        <Row style={{ gap: 18, marginTop: 4 }}>
+          {exam ? <Stat label="IHK-Note" value={`${note.note} (${note.label})`} /> : null}
+          <Stat label="Zeit" value={`${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')} min`} />
+        </Row>
+        {exam ? (
+          <View style={{ backgroundColor: p >= 50 ? t.successSoft : t.errorSoft, paddingHorizontal: 14, paddingVertical: 6, borderRadius: 999, marginTop: 6 }}>
+            <Text style={{ color: p >= 50 ? t.success : t.error, fontWeight: '800' }}>{p >= 50 ? 'BESTANDEN' : 'NICHT BESTANDEN'}</Text>
+          </View>
+        ) : null}
+      </Card>
+
+      {wrong.length ? (
+        <Button
+          title={`${wrong.length} Fehler nochmal üben`}
+          icon="refresh"
+          variant="accent"
+          onPress={() => router.replace({ pathname: '/quiz', params: { mode: 'ids', ids: wrong.map((w) => w.q.id).join(',') } })}
+        />
+      ) : null}
+      {params.mode === 'smart' ? (
+        <Button title="Nächste 10 Fragen" icon="flash" onPress={() => router.replace({ pathname: '/quiz', params: { ...params, k: String(Date.now()) } })} />
+      ) : null}
+      <Button title="Fertig" variant="secondary" onPress={onClose} />
+
+      {wrong.length ? <Title style={{ marginTop: 10 }}>Das solltest du dir nochmal ansehen</Title> : null}
+      {wrong.map(({ q, a }) => (
+        <Card key={q.id}>
+          <Muted style={{ fontSize: 12, marginBottom: 6 }}>
+            {FACH[q.f].short} · {examLabel(q.x)} · Nr. {q.n}
+          </Muted>
+          <Title size={15} style={{ lineHeight: 21 }}>
+            {q.q}
+          </Title>
+          {a !== null && a !== undefined ? (
+            <Row style={{ marginTop: 10, alignItems: 'flex-start', gap: 8 }}>
+              <Ionicons name="close-circle" size={18} color={t.error} />
+              <Muted style={{ flex: 1 }}>{q.o[a]}</Muted>
+            </Row>
+          ) : (
+            <Muted style={{ marginTop: 10 }}>Nicht beantwortet</Muted>
+          )}
+          <Row style={{ marginTop: 6, alignItems: 'flex-start', gap: 8 }}>
+            <Ionicons name="checkmark-circle" size={18} color={t.success} />
+            <Text style={{ flex: 1, color: t.text, fontWeight: '600' }}>{q.o[q.a]}</Text>
+          </Row>
+          {q.e ? <Muted style={{ marginTop: 8, fontSize: 13 }}>💡 {q.e}</Muted> : null}
+        </Card>
+      ))}
+    </ScrollView>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  const t = useTheme();
+  return (
+    <View style={{ alignItems: 'center' }}>
+      <Muted style={{ fontSize: 12 }}>{label}</Muted>
+      <Text style={{ color: t.text, fontWeight: '700', fontSize: 15 }}>{value}</Text>
+    </View>
+  );
+}

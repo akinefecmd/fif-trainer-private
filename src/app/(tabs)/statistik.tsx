@@ -1,0 +1,185 @@
+import React, { useMemo, useState } from 'react';
+import { Alert, Platform, Pressable, Text, View } from 'react-native';
+import { Button, Card, Muted, PageTitle, ProgressBar, Row, Screen, SectionTitle, Title } from '../../components/ui';
+import { FAECHER, QUESTIONS } from '../../data';
+import { dayKey, isMastered, streakDays, useProgress } from '../../lib/progress';
+import { FACH, THEMEN, useTheme } from '../../lib/theme';
+
+const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const GOALS = [10, 20, 30, 50];
+
+export default function Statistik() {
+  const t = useTheme();
+  const { state, setGoal, reset } = useProgress();
+  const [confirm, setConfirm] = useState(false);
+
+  const s = useMemo(() => {
+    let seen = 0, ok = 0, ans = 0, right = 0, mast = 0;
+    const th: Record<string, { n: number; ok: number }> = {};
+    const fa: Record<string, { n: number; ok: number }> = {};
+    for (const q of QUESTIONS) {
+      const st = state.q[q.id];
+      if (!st) continue;
+      seen++;
+      ans += st.r + st.w;
+      right += st.r;
+      if (st.last === 1) ok++;
+      if (isMastered(st)) mast++;
+      th[q.t] = th[q.t] ?? { n: 0, ok: 0 };
+      th[q.t].n++;
+      if (st.last === 1) th[q.t].ok++;
+      fa[q.f] = fa[q.f] ?? { n: 0, ok: 0 };
+      fa[q.f].n++;
+      if (st.last === 1) fa[q.f].ok++;
+    }
+    return { seen, ok, ans, right, mast, th, fa };
+  }, [state.q]);
+
+  const week = useMemo(() => {
+    const out: { label: string; n: number; today: boolean }[] = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      out.push({ label: WD[d.getDay()], n: state.days[dayKey(d)] ?? 0, today: i === 0 });
+    }
+    return out;
+  }, [state.days]);
+  const maxW = Math.max(state.goal, ...week.map((w) => w.n));
+  const quote = s.ans ? Math.round((s.right / s.ans) * 100) : 0;
+
+  const weak = Object.entries(s.th)
+    .filter(([, v]) => v.n >= 3)
+    .sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n)
+    .slice(0, 3);
+
+  const doReset = () => {
+    if (Platform.OS === 'web') {
+      if (confirm) {
+        reset();
+        setConfirm(false);
+      } else setConfirm(true);
+      return;
+    }
+    Alert.alert('Fortschritt löschen?', 'Alle Antworten, Karteikarten und Lerntage werden zurückgesetzt.', [
+      { text: 'Abbrechen', style: 'cancel' },
+      { text: 'Löschen', style: 'destructive', onPress: reset },
+    ]);
+  };
+
+  return (
+    <Screen>
+      <PageTitle title="Statistik" subtitle="So weit bist du schon gekommen." />
+
+      <View style={{ flexDirection: 'row', gap: 12 }}>
+        <Kpi value={`${streakDays(state.days)} 🔥`} label="Tage in Folge" />
+        <Kpi value={`${quote} %`} label="Trefferquote" />
+        <Kpi value={`${s.mast}`} label="sicher gelernt" />
+      </View>
+
+      <SectionTitle>Letzte 7 Tage</SectionTitle>
+      <Card>
+        <View style={{ flexDirection: 'row', alignItems: 'flex-end', height: 130, gap: 10 }}>
+          {week.map((w, i) => (
+            <View key={i} style={{ flex: 1, alignItems: 'center', gap: 6 }}>
+              <Text style={{ color: t.muted, fontSize: 11, fontWeight: '600' }}>{w.n || ''}</Text>
+              <View
+                style={{
+                  width: '100%',
+                  height: Math.max(6, (w.n / maxW) * 90),
+                  borderRadius: 8,
+                  backgroundColor: w.n >= state.goal ? t.accent : w.n ? t.primary2 : t.cardAlt,
+                }}
+              />
+              <Text style={{ color: w.today ? t.text : t.muted, fontSize: 12, fontWeight: w.today ? '800' : '500' }}>{w.label}</Text>
+            </View>
+          ))}
+        </View>
+        <Muted style={{ fontSize: 12, marginTop: 10 }}>Gelb = Tagesziel erreicht</Muted>
+      </Card>
+
+      <SectionTitle>Fächer</SectionTitle>
+      <Card style={{ gap: 16 }}>
+        {FAECHER.map((f) => {
+          const total = QUESTIONS.filter((q) => q.f === f).length;
+          const v = s.fa[f];
+          return (
+            <View key={f} style={{ gap: 6 }}>
+              <Row style={{ justifyContent: 'space-between' }}>
+                <Title size={15}>{FACH[f].short}</Title>
+                <Muted style={{ fontSize: 13 }}>
+                  {v ? `${v.n}/${total} · ${Math.round((v.ok / v.n) * 100)} % richtig` : 'noch nicht geübt'}
+                </Muted>
+              </Row>
+              <ProgressBar value={v ? v.n / total : 0} color={FACH[f].color} />
+            </View>
+          );
+        })}
+      </Card>
+
+      {weak.length ? (
+        <>
+          <SectionTitle>Hier lohnt sich Üben</SectionTitle>
+          {weak.map(([k, v]) => (
+            <Card key={k} style={{ paddingVertical: 14 }}>
+              <Row>
+                <Text style={{ fontSize: 24 }}>{THEMEN[k].icon}</Text>
+                <View style={{ flex: 1 }}>
+                  <Title size={15}>{THEMEN[k].name}</Title>
+                  <Muted style={{ fontSize: 13 }}>{Math.round((v.ok / v.n) * 100)} % richtig</Muted>
+                </View>
+              </Row>
+            </Card>
+          ))}
+        </>
+      ) : null}
+
+      <SectionTitle>Themen</SectionTitle>
+      <Card style={{ gap: 12 }}>
+        {Object.keys(THEMEN).map((k) => {
+          const v = s.th[k];
+          return (
+            <View key={k} style={{ gap: 5 }}>
+              <Row style={{ justifyContent: 'space-between' }}>
+                <Text style={{ color: t.text, fontSize: 14, flex: 1 }}>
+                  {THEMEN[k].icon} {THEMEN[k].name}
+                </Text>
+                <Muted style={{ fontSize: 12 }}>{v ? `${Math.round((v.ok / v.n) * 100)} %` : '–'}</Muted>
+              </Row>
+              <ProgressBar value={v ? v.ok / v.n : 0} height={6} color={v && v.ok / v.n < 0.5 ? t.error : t.primary2} />
+            </View>
+          );
+        })}
+      </Card>
+
+      <SectionTitle>Einstellungen</SectionTitle>
+      <Card style={{ gap: 12 }}>
+        <Title size={15}>Tagesziel (Fragen pro Tag)</Title>
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          {GOALS.map((g) => (
+            <Pressable
+              key={g}
+              onPress={() => setGoal(g)}
+              style={{ flex: 1, paddingVertical: 10, borderRadius: 12, alignItems: 'center', backgroundColor: state.goal === g ? t.primary : t.cardAlt }}
+            >
+              <Text style={{ color: state.goal === g ? '#fff' : t.text, fontWeight: '700' }}>{g}</Text>
+            </Pressable>
+          ))}
+        </View>
+        <Button title={confirm ? 'Wirklich alles löschen? Nochmal tippen' : 'Fortschritt zurücksetzen'} icon="trash-outline" variant="ghost" onPress={doReset} style={{ marginTop: 4 }} />
+      </Card>
+      <Muted style={{ textAlign: 'center', fontSize: 12 }}>
+        {QUESTIONS.length} Fragen aus IHK-Abschlussprüfungen · nur für den internen Gebrauch
+      </Muted>
+    </Screen>
+  );
+}
+
+function Kpi({ value, label }: { value: string; label: string }) {
+  const t = useTheme();
+  return (
+    <Card style={{ flex: 1, padding: 14, alignItems: 'center' }}>
+      <Text style={{ color: t.text, fontSize: 20, fontWeight: '800' }}>{value}</Text>
+      <Muted style={{ fontSize: 11, marginTop: 2, textAlign: 'center' }}>{label}</Muted>
+    </Card>
+  );
+}

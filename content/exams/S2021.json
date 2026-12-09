@@ -1,0 +1,1138 @@
+{
+"Q": [
+{
+"f": "PuB",
+"n": 1,
+"q": "Eine Schulleitung mietet einen Reisebus, um Schüler zu einem Ausflug von Dresden nach Hamburg zu fahren. Welche Genehmigung wird dafür benötigt?",
+"o": [
+"Eine Genehmigung für den Schülerverkehr mit KOM",
+"Eine Genehmigungsurkunde für den Mietomnibusverkehr",
+"Eine EU-Gemeinschaftslizenz für gewerblichen Personenverkehr",
+"Eine fahrzeugbezogene Genehmigung des Schulamts",
+"Für nationalen Gelegenheitsverkehr mit in Deutschland zugelassenen Fahrzeugen keine"
+],
+"a": 2,
+"t": "R",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 2,
+"q": "Wann kommt der Beförderungsvertrag nach den Allgemeinen Beförderungsbedingungen rechtsgültig zustande?",
+"o": [
+"Mit dem Betreten des Fahrzeugs durch den Kunden",
+"Mit der Annahme des Wechselgelds",
+"Mit den Unterschriften von Fahrgast und Unternehmer",
+"Mit dem Eintragen des Namens auf personenbezogenen Fahrausweisen",
+"Mit der amtlichen Bekanntgabe der Beförderungsbedingungen"
+],
+"a": 1,
+"t": "T",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 3,
+"q": "Wer erteilt in Verkehrsunternehmen nach BOStrab die Fahrerlaubnis für Schienenfahrzeuge?",
+"o": [
+"Der Unternehmer",
+"Der Betriebsleiter",
+"Die Fahrerlaubnisbehörde",
+"Die Technische Aufsichtsbehörde",
+"Die Genehmigungsbehörde"
+],
+"a": 2,
+"t": "R",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 4,
+"q": "Der Unternehmer haftet für seine Verrichtungsgehilfen (z. B. Busfahrer). Durch welche angemessene Maßnahme kann er sein Haftungsrisiko verringern?",
+"o": [
+"Auswertung der ITCS-Daten zum Monatsende",
+"Stichprobenartige Fahrerüberwachungen mit Dokumentation",
+"Vollumfassende Überwachung des Personals",
+"Im Schadensfall die Unschuld beteuern",
+"Haftungsausschluss im Arbeitsvertrag"
+],
+"a": 2,
+"t": "R",
+"x": "S2021",
+"e": "§ 831 BGB: Entlastung durch sorgfältige Auswahl und Überwachung."
+},
+{
+"f": "PuB",
+"n": 5,
+"q": "Die StVZO regelt die technischen Voraussetzungen für die Zulassung von KOM. Welche Verordnung regelt das für Straßenbahnen?",
+"o": [
+"Fahrerlaubnisverordnung (FeV)",
+"Vorschriften der DGUV",
+"Dienstanweisung für den Fahrdienst der Straßenbahnen",
+"Verordnung über den Bau und Betrieb der Straßenbahnen (BOStrab)",
+"Straßenbahnverkehrs-Zulassungs-Ordnung"
+],
+"a": 4,
+"t": "R",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 6,
+"q": "Ein Fahrer im Gelegenheitsverkehr wird von der Polizei kontrolliert, seine Fahrerkarte wird ausgelesen. Welche Daten können die Beamten einsehen?",
+"o": [
+"Wochenruhezeit und Einhaltung der 40-h-Woche",
+"Tageslenkzeit und tägliche Ruhezeit",
+"Wochenarbeitszeit und Einhaltung des Tarifvertrags",
+"HU-Termin und Wochenarbeitszeit",
+"Geschwindigkeit und Fahrzeugeinsatz"
+],
+"a": 2,
+"t": "Z",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 7,
+"q": "Welche Maßnahme bei einer Linienoptimierung bewirkt eine Reisezeitreduzierung?",
+"o": [
+"Bau von Hochtrassen für U-Bahnen",
+"Mehr Haltestellen",
+"Einrichtung einer Ringlinie",
+"Anschaffung schnellerer Fahrzeuge",
+"Größere Spurweite bei Straßenbahnen"
+],
+"a": 3,
+"t": "F",
+"x": "S2021",
+"e": "IHK-Lösung: Eine Ringlinie verbindet äußere Stadtteile direkt, ohne Umweg über das Zentrum."
+},
+{
+"f": "PuB",
+"n": 8,
+"q": "Aufgabenträger verlangen in Nahverkehrsplänen eine Mobilitätsgarantie. Welches Ziel hat sie?",
+"o": [
+"Malus-Zahlungen an den Aufgabenträger",
+"Kunden sollen sich auf die Dienstleistung ÖPNV verlassen können.",
+"Einnahmensicherung für das Taxigewerbe",
+"Sicherstellung jeder Mobilitätskette durch Anschlüsse",
+"Uneingeschränkte Beförderungsgarantie für mobilitätseingeschränkte Personen"
+],
+"a": 2,
+"t": "S",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 9,
+"q": "Welche Aussage zum Umgang mit Fundsachen ist richtig?",
+"o": [
+"Fundsachen sind unverzüglich dem Betriebspersonal zu übergeben.",
+"Fundsachen müssen neun Monate im Fundbüro bleiben.",
+"Das Fahrpersonal darf Fundsachen nicht zurückgeben.",
+"Fundsachen dürfen erst nach 12 Monaten versteigert werden.",
+"Dem Fahrpersonal steht 15 % Finderlohn zu."
+],
+"a": 1,
+"t": "L",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 10,
+"q": "Während der Fahrt ist der KOM-Fahrer für die Sicherheit verantwortlich. In welchem Fall muss er die Fahrt unterbrechen?",
+"o": [
+"Wenn Fahrgäste eigenmächtig die Türen öffnen",
+"Wenn sich Fahrgäste laut unterhalten",
+"Wenn Fahrgäste nach Umsteigemöglichkeiten fragen",
+"Wenn Fahrgäste den Sitzplatz wechseln",
+"Wenn sich zwei Fahrgäste verbal streiten"
+],
+"a": 1,
+"t": "U",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 11,
+"q": "Ein 14-jähriger Schüler sagt Ihnen beim Prüfdienst, dass er seine Monatskarte vergessen hat. Wie verhalten Sie sich korrekt?",
+"o": [
+"Einmalig befördern mit dem Hinweis, im Wiederholungsfall die Polizei zu rufen",
+"Die Fahrt zum halben Preis anbieten",
+"Das erhöhte Beförderungsentgelt sofort bar kassieren",
+"Über die Leitstelle die Eltern informieren",
+"Personalien aufnehmen; die Monatskarte muss später vorgelegt werden"
+],
+"a": 5,
+"t": "T",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 12,
+"q": "In welcher Norm ist die Dienstleistungsqualität im ÖPNV festgelegt?",
+"o": [
+"DIN EN 13816",
+"DIN ISO 9001",
+"VO (EG) Nr. 561/2006",
+"VO (EG) Nr. 1370/2007",
+"AETR-Abkommen"
+],
+"a": 1,
+"t": "S",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 14,
+"q": "Ein Fernbusunternehmen fährt in Deutschland von A über B, C, D und E nach F. Abstände: A–B 42 km, B–C 63 km, C–D 38 km, D–E 64 km, E–F 74 km. Welches Ticket darf nicht angeboten werden?",
+"o": [
+"Von A nach B",
+"Von A nach C",
+"Von B nach E",
+"Von C nach E",
+"Von D nach F"
+],
+"a": 1,
+"t": "R",
+"x": "S2021",
+"e": "Im Fernbusverkehr sind Fahrten unter 50 km nicht erlaubt (§ 42a PBefG)."
+},
+{
+"f": "PuB",
+"n": 15,
+"q": "Ein Verkehrsunternehmen möchte eine vergünstigte Fahrkarte für kinderreiche Familien einführen. Welches Tarifziel verfolgt es damit?",
+"o": [
+"Tarifergiebigkeit",
+"Tarifeinheitlichkeit",
+"Tarifgerechtigkeit",
+"Tarifmachbarkeit",
+"Tariferhöhung"
+],
+"a": 3,
+"t": "T",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 16,
+"q": "Welche Kosten sind in der Preiskalkulation für einen Gelegenheitsverkehr zu berücksichtigen?",
+"o": [
+"Private Berufsunfallversicherung",
+"Beiträge zur Berufsgenossenschaft",
+"Gesetzliche Vorgaben zum externen Rechnungswesen",
+"Private Vorsorgeleistungen der Fahrer",
+"Sparerfreibetrag des Fahrpersonals"
+],
+"a": 2,
+"t": "K",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 17,
+"q": "Welche Kosten werden in der Regel von Mitarbeitern im ÖPNV mit beeinflusst?",
+"o": [
+"Die Steuerlast des Unternehmens",
+"Der tarifliche Stundenlohn",
+"Die Kosten durch Urlaubstage",
+"Die Kosten für den Winterdienst",
+"Die Kosten für den Kraftstoffverbrauch"
+],
+"a": 5,
+"t": "W",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 18,
+"q": "Welche Posten zählen in der Fahrzeugkostenrechnung zu den allgemeinen Verwaltungskosten?",
+"o": [
+"Mieten, Marketing, Abnutzung, Umlaufvermögen",
+"Mieten, Marketing, Telekommunikationskosten",
+"Mieten, Marketing, Unternehmerlohn und -risiko",
+"Mieten, Marketing, Fahrzeugkaufpreis und variable Kosten",
+"Fahrzeugkaufpreis und variable Kosten"
+],
+"a": 2,
+"t": "W",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 19,
+"q": "Zwei Kraftfahrzeuge hatten einen Unfall. In welchem Fall sind Sie am Unfall beteiligt?",
+"o": [
+"Wenn ich ihn beobachtet habe",
+"Wenn ich Polizei oder Rettungsdienst gerufen habe",
+"Wenn ich die Unfallstelle abgesichert habe",
+"Wenn mein Verhalten zum Unfall beigetragen haben kann",
+"Wenn ich Erste Hilfe geleistet habe"
+],
+"a": 4,
+"t": "U",
+"x": "S2021",
+"e": "§ 34 Abs. 2 StVO."
+},
+{
+"f": "PuB",
+"n": 20,
+"q": "Die Brandmeldeanlage eines KOM wurde im Linienbetrieb ausgelöst. Wie verhalten Sie sich richtig?",
+"o": [
+"Zuerst den Fahrgastraum auf die Brandursache prüfen",
+"Durch Blick in die Außenspiegel einen Reifenbrand suchen",
+"Brandmelder im Motorraum prüfen und nur bei starkem Rauch evakuieren, sonst bis zum Endpunkt weiterfahren",
+"Den KOM sofort anhalten, die Fahrgäste evakuieren und dann unter Eigenschutz weitere Maßnahmen einleiten",
+"Sofort die Leitstelle informieren"
+],
+"a": 4,
+"t": "U",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 21,
+"q": "Zu welcher Kategorie gehört ein grünes Schild mit einer laufenden Person an einer Tür und einem Pfeil?",
+"o": [
+"Gebotszeichen",
+"Verbotszeichen",
+"Warnzeichen",
+"Rettungszeichen",
+"Brandschutzzeichen"
+],
+"a": 4,
+"t": "U",
+"x": "S2021",
+"e": "Grüne Zeichen sind Rettungszeichen – hier Notausgang/Rettungsweg."
+},
+{
+"f": "PuB",
+"n": 22,
+"q": "Welche Aufgabe hat ein Sicherheitsbeauftragter?",
+"o": [
+"Er meldet ignorante Mitarbeiter der Berufsgenossenschaft.",
+"Er macht die Mitarbeiter auf Arbeitssicherheitsmaßnahmen aufmerksam.",
+"Er meldet unbelehrbare Vorgesetzte.",
+"Er überwacht die Zutrittsberechtigungen.",
+"Er kontrolliert Spinde und Privat-Pkw."
+],
+"a": 2,
+"t": "U",
+"x": "S2021"
+},
+{
+"f": "PuB",
+"n": 23,
+"q": "Sie stellen eine Rechnung über 2 893,00 EUR brutto und müssen 19 % Umsatzsteuer ausweisen. Welche Aufteilung ist richtig?",
+"o": [
+"2 343,33 EUR + 549,67 EUR",
+"2 431,09 EUR + 461,91 EUR",
+"2 690,49 EUR + 202,51 EUR",
+"2 864,07 EUR + 28,93 EUR",
+"2 868,69 EUR + 24,31 EUR"
+],
+"a": 2,
+"t": "K",
+"x": "S2021",
+"e": "2 893 ÷ 1,19 = 2 431,09 EUR netto; 2 893 − 2 431,09 = 461,91 EUR USt"
+},
+{
+"f": "PuB",
+"n": 24,
+"q": "Ein KOM fährt von Köln nach Paris und zurück. Die einfache Strecke ist 520 km lang, der Verbrauch beträgt 30 l/100 km, der Preis 1,55 EUR/l. Wie hoch sind die Kraftstoffkosten?",
+"o": [
+"100,64 EUR",
+"241,80 EUR",
+"483,60 EUR",
+"806,93 EUR",
+"956,77 EUR"
+],
+"a": 3,
+"t": "K",
+"x": "S2021",
+"e": "1 040 km × 0,30 l = 312 l × 1,55 = 483,60 EUR"
+},
+{
+"f": "PuB",
+"n": 25,
+"q": "Ein Mitarbeiter verdient monatlich 2 250 EUR brutto, dazu kommen tarifliche Nebenleistungen von 1 100 EUR im Jahr. Die Lohnnebenkosten betragen 25 %. Wie hoch sind die jährlichen Lohnkosten des Arbeitgebers?",
+"o": [
+"35 125 EUR",
+"40 200 EUR",
+"42 150 EUR",
+"50 250 EUR",
+"62 127 EUR"
+],
+"a": 1,
+"t": "K",
+"x": "S2021",
+"e": "(2 250 × 12 + 1 100) × 1,25 = 28 100 × 1,25 = 35 125 EUR"
+},
+{
+"f": "PuD",
+"n": 1,
+"q": "Sie begleiten als Reisebusfahrer ein Theaterensemble auf einer zehntägigen Deutschland-Tournee. Nach wie vielen Tagen müssen Sie eine wöchentliche Ruhezeit einlegen und wie lang muss sie mindestens sein?",
+"o": [
+"Nach 5 Tagen, mindestens 24 h",
+"Nach 5 Tagen, mindestens 45 h",
+"Nach 6 Tagen, mindestens 24 h",
+"Nach 6 Tagen, mindestens 45 h",
+"Nach 12 Tagen, mindestens 90 h"
+],
+"a": 3,
+"t": "Z",
+"x": "S2021",
+"e": "Spätestens nach sechs 24-Stunden-Zeiträumen; eine reduzierte Wochenruhe von 24 h ist möglich (mit Ausgleich)."
+},
+{
+"f": "PuD",
+"n": 2,
+"q": "Jeder Mitarbeiter kann wählen, ob er Vor- und Nachbereitungstätigkeiten als Zeitgutschrift oder als monatliche Pauschale erhält. Welche Auswirkung hat diese Wahl auf den Personalbedarf?",
+"o": [
+"Keine",
+"Es können nur noch Teilzeitkräfte eingestellt werden.",
+"Die Mitarbeiterzahl sinkt, wenn alle die Zeitgutschrift wählen.",
+"Die Produktivität steigt mit den Zeitgutschriften.",
+"Der Personalbedarf steigt, sobald nur ein Mitarbeiter die Zeitgutschrift wählt."
+],
+"a": 5,
+"t": "F",
+"x": "S2021",
+"e": "Jede Zeitgutschrift verringert die verfügbare Arbeitszeit."
+},
+{
+"f": "PuD",
+"n": 3,
+"q": "Wodurch wird das Verhältnis von produktiven und unproduktiven Zeiten im Fahrzeugumlauf ausgedrückt?",
+"o": [
+"Beförderungskapazität",
+"Fahrerwirkungsgrad",
+"Fahrplanwirkungsgrad",
+"Dienstplanwirkungsgrad",
+"Fahrzeugkapazität"
+],
+"a": 3,
+"t": "F",
+"x": "S2021"
+},
+{
+"f": "PuD",
+"n": 4,
+"q": "Sie fahren mit Ihrem Reisebus 100 km/h auf der Autobahn. Wie viele Meter legen Sie ungefähr in einer Sekunde zurück?",
+"o": [
+"10 m",
+"20 m",
+"30 m",
+"40 m",
+"50 m"
+],
+"a": 3,
+"t": "K",
+"x": "S2021",
+"e": "100 ÷ 3,6 = 27,8 m/s ≈ 30 m"
+},
+{
+"f": "PuD",
+"n": 5,
+"q": "Wegen einer Baumaßnahme wird eine zweigleisige Straßenbahnstrecke im Baufeld eingleisig im Zweirichtungsbetrieb befahren. Was ist bei der Fahrplanerstellung zu beachten?",
+"o": [
+"Etwa in der Mitte der Baustelle muss ein Kreuzungspunkt eingeplant werden.",
+"Es sind Durchrutschwege für sich begegnende Bahnen vorzusehen.",
+"Der Fahrplan wird Bestandteil der Betra.",
+"Die Fahrzeit im eingleisigen Abschnitt muss deutlich kürzer als der halbe Taktabstand sein.",
+"Zeitrückhalte sind nicht nötig."
+],
+"a": 4,
+"t": "N",
+"x": "S2021",
+"e": "Sonst können sich die Bahnen beider Richtungen im eingleisigen Abschnitt nicht abwechseln."
+},
+{
+"f": "PuD",
+"n": 6,
+"q": "Wer muss Fahrplänen und deren Änderung zustimmen (§ 40 PBefG)?",
+"o": [
+"Die Genehmigungsbehörde",
+"Der Landtag",
+"Der Aufgabenträger",
+"Die Gemeindeverwaltung",
+"Der Betriebsrat/Personalrat"
+],
+"a": 1,
+"t": "R",
+"x": "S2021"
+},
+{
+"f": "PuD",
+"n": 7,
+"q": "Der durchschnittliche Haltestellenabstand beträgt mehr als 3 km (Linienverkehr bis 50 km). Nach welcher ununterbrochenen Lenkzeit muss spätestens eine Pause eingelegt werden?",
+"o": [
+"Nach 3,5 h",
+"Nach 4 h",
+"Nach 4,5 h",
+"Nach 5 h",
+"Nach 6 h"
+],
+"a": 3,
+"t": "Z",
+"x": "S2021",
+"e": "Bei mehr als 3 km Haltestellenabstand gilt die VO (EG) 561/2006: Unterbrechung nach 4,5 h."
+},
+{
+"f": "PuD",
+"n": 8,
+"q": "Sie verringern bei sechs Frühdiensten die Dienstzeit um je 5 min und verlängern zwei Spätdienste um je 15 min. Welche Aussage ist richtig?",
+"o": [
+"Der Dienstschnitt erhöht sich um 5 min.",
+"Die VO (EG) 561/2006 muss nicht beachtet werden.",
+"Der Betriebsleiter muss eine Meldung an die Aufsichtsbehörde machen.",
+"Der Dienstschnitt bleibt unverändert.",
+"Der Betriebsrat muss nicht beteiligt werden."
+],
+"a": 4,
+"t": "F",
+"x": "S2021",
+"e": "6 × (−5 min) + 2 × 15 min = 0"
+},
+{
+"f": "PuD",
+"n": 9,
+"q": "Was regelt der Dienstplan im ÖPNV für Fahrdienstmitarbeiter?",
+"o": [
+"Die Aufgaben einer Arbeitswoche inklusive aller Anschlusssicherungen",
+"Die Linien und Linienlängen",
+"Die Arbeitszeit (Dienstbeginn, Dienstende und Pause)",
+"Arbeitszeit, Urlaub und Pausen aller Mitarbeiter",
+"Dienstlängen, Linien, Kurse, Fahrzeuge"
+],
+"a": 3,
+"t": "F",
+"x": "S2021"
+},
+{
+"f": "PuD",
+"n": 10,
+"q": "Woraus kann die Verteilung der Dienste zu bestimmten Zeiten in einem Verkehrsbetrieb entnommen werden?",
+"o": [
+"Tangentiallinie",
+"Triangellinie",
+"Transportsperrlinie",
+"Tagesganglinie",
+"Tagessportlinie"
+],
+"a": 4,
+"t": "F",
+"x": "S2021"
+},
+{
+"f": "PuD",
+"n": 11,
+"q": "Was muss ein Fahrplan für den Linienverkehr nicht enthalten?",
+"o": [
+"Die Führung der Linie",
+"Die Abfahrtszeiten",
+"Ausgangs- und Endpunkt",
+"Die Haltestellen",
+"Die Fahrpreise"
+],
+"a": 5,
+"t": "R",
+"x": "S2021"
+},
+{
+"f": "PuD",
+"n": 12,
+"q": "Welche Aussage über Motivation ist richtig?",
+"o": [
+"Sie lässt sich durch Anerkennung nicht steigern.",
+"Sie wird durch zu enge Zeitvorgaben gefördert.",
+"Sie ist der Beweggrund für menschliches Handeln.",
+"Sie entsteht nur durch Geld.",
+"Sie entsteht nur durch Existenzängste."
+],
+"a": 3,
+"t": "S",
+"x": "S2021"
+},
+{
+"f": "PuD",
+"n": 13,
+"q": "Unregelmäßige Lebensweise führt zu Völlegefühl, Übergewicht, Trägheit und Müdigkeit. Welches Verhalten ist im Dienst sinnvoll?",
+"o": [
+"Wenig schlafen, das dämpft den Appetit",
+"Stark gesalzene Knabbereien und wenig trinken",
+"Zuckerhaltige Getränke für den Insulinspiegel",
+"Kalorienarme Snacks und Wasser/Tee",
+"Schnell essen und wenig kauen"
+],
+"a": 4,
+"t": "U",
+"x": "S2021"
+},
+{
+"f": "PuD",
+"n": 14,
+"q": "Wer schätzt die Fahrtüchtigkeit ein?",
+"o": [
+"Der Betriebsarzt",
+"Jeder Verkehrsteilnehmer selbst",
+"Die Berufsgenossenschaft",
+"Der Unternehmer einmal jährlich",
+"Die Krankenkasse"
+],
+"a": 2,
+"t": "U",
+"x": "S2021"
+},
+{
+"f": "PuD",
+"n": 15,
+"q": "Welche Faktoren müssen bei der Arbeitsplatzgestaltung berücksichtigt werden?",
+"o": [
+"Ökologie, Autokratie, Ethnologie, Biologie",
+"Ergonomie, Ökologie, Arbeitssicherheit, Ökonomie",
+"Ergonomie, Geografie, Ökonomie, Umweltschutz",
+"Ökologie, Demokratie, Ökonomie, Ergonomie",
+"Ökonomie, Technologie, Bürokratie, Ökologie"
+],
+"a": 2,
+"t": "U",
+"x": "S2021"
+},
+{
+"f": "PuD",
+"n": 16,
+"q": "Wozu werden Reversiereinrichtungen in Fahrzeuge eingebaut?",
+"o": [
+"Um schnell anhalten zu können",
+"Um den Abstand zum Bordstein besser einzuschätzen",
+"Für die Rekuperation",
+"Um den Retarder zu schonen",
+"Damit Fahrgäste nicht in den Türen eingeklemmt werden"
+],
+"a": 5,
+"t": "B",
+"x": "S2021"
+},
+{
+"f": "PuD",
+"n": 17,
+"q": "Was versteht man bei Schienenfahrzeugen unter dem „Lichtraumprofil“?",
+"o": [
+"Den maximalen Platzbedarf, den ein Fahrzeug in jeder Situation benötigt",
+"Den Umriss des Fahrzeugs (Länge × Breite)",
+"Den Lichtkegel der Innenbeleuchtung",
+"Den maximalen Winkel der Drehgestelle",
+"Die Richtung nach einer Kurve"
+],
+"a": 1,
+"t": "N",
+"x": "S2021"
+},
+{
+"f": "PuD",
+"n": 18,
+"q": "Nahverkehrsbusse verfügen über ASR. Welche Aussage dazu ist richtig?",
+"o": [
+"ASR klimatisiert den Fahrerraum.",
+"ASR unterstützt automatisch das Anfahren auf glattem Untergrund.",
+"ASR ersetzt die Fahrgastzählung.",
+"ASR öffnet in kritischen Situationen die Notausgänge.",
+"ASR unterstützt in Gefahrensituationen das ITCS."
+],
+"a": 2,
+"t": "B",
+"x": "S2021",
+"e": "ASR = Antriebsschlupfregelung."
+},
+{
+"f": "PuD",
+"n": 19,
+"q": "Welche Funktion hat die Sicherheitsfahrschaltung bei Schienenfahrzeugen?",
+"o": [
+"Sie bremst bei Ausfall des Fahrpersonals selbstständig bis zum Stillstand.",
+"Sie hilft beim Erkennen von Fahr- und Weichensignalen.",
+"Sie ermöglicht mehrere Fahrstufen.",
+"Sie überwacht das Fahrprofil.",
+"Sie sichert und legt Fahrtrouten fest."
+],
+"a": 1,
+"t": "N",
+"x": "S2021"
+},
+{
+"f": "PuD",
+"n": 20,
+"q": "Was wird mit dem ITCS hauptsächlich gesteuert?",
+"o": [
+"Kommunikation Fahrzeug–Leitstelle, Fahrgastinformation (DFI), Datenfunk, GPS-Ortung",
+"Mobilfunk, Internet, Dienstzuteilung, DFI, Betriebszustand",
+"Kommunikation Fahrzeug–Leitstelle, LSA-Anforderung, Weichenbeeinflussung, Intranet",
+"Mobilfunk, Fahrplandaten, Dienstzuteilung, WLAN, Wartungsintervalle",
+"Kommunikation Fahrzeug–Leitstelle, LSA-Anforderung, Navigation, Fahrgastfernsehen"
+],
+"a": 1,
+"t": "L",
+"x": "S2021"
+},
+{
+"f": "PuD",
+"n": 21,
+"q": "Wo werden Text-to-Speech-Systeme im ÖPNV eingesetzt?",
+"o": [
+"In Kundencentern für fremdsprachige Kunden",
+"An Haltestellen, um die Anzeigen der Fahrgastinformation (DFI) vorzulesen",
+"In der Werkstatt für Bedienungsanleitungen",
+"Bei der Planung von Strecken an Sehenswürdigkeiten",
+"Zur Optimierung des grafischen Fahrplans"
+],
+"a": 2,
+"t": "L",
+"x": "S2021"
+},
+{
+"f": "PuD",
+"n": 22,
+"q": "Wozu dient der im ITCS-Terminal angezeigte Soll/Ist-Vergleich?",
+"o": [
+"Er steuert den Vorlauf der Entwerter.",
+"Er zeigt die genaue Ankunftszeit an der Endhaltestelle.",
+"Er dient dem Fahrer zur Orientierung über die Fahrplanlage.",
+"Er steuert die Anfahrbeschleunigung.",
+"Er zeigt die Aufenthaltsdauer an der nächsten Haltestelle."
+],
+"a": 3,
+"t": "L",
+"x": "S2021"
+},
+{
+"f": "PuD",
+"n": 23,
+"q": "Es soll die 1/6-Regelung eingehalten werden. Bei welcher Antwort liegt kein Verstoß vor?",
+"o": [
+"Lenkzeit 5,6 h, anrechenbare Wendezeit 55 min",
+"Lenkzeit 6,5 h, anrechenbare Wendezeit 62 min",
+"Lenkzeit 7,1 h, anrechenbare Wendezeit 70 min",
+"Lenkzeit 7,8 h, anrechenbare Wendezeit 78 min",
+"Lenkzeit 8,3 h, anrechenbare Wendezeit 79 min"
+],
+"a": 4,
+"t": "Z",
+"x": "S2021",
+"e": "7,8 h = 468 min; 1/6 = 78 min."
+},
+{
+"f": "PuD",
+"n": 24,
+"q": "Wie lang ist die durchschnittliche Dienstzeit der Dienste 1 bis 6? Dienst 1: 7 h 10 min, Dienst 2: 8,2 h, Dienst 3: 7 h 58 min, Dienst 4: 6,75 h, Dienst 5: 7,24 h, Dienst 6: 8 h 03 min.",
+"o": [
+"7 h 22 min",
+"7 h 27 min",
+"7 h 34 min",
+"7 h 43 min",
+"7 h 48 min"
+],
+"a": 3,
+"t": "K",
+"x": "S2021",
+"e": "2 722,4 min ÷ 6 = 453,7 min ≈ 7 h 34 min"
+},
+{
+"f": "PuD",
+"n": 25,
+"q": "Nach einem Konzert erwarten Sie 2 500 Fahrgäste. Eine Straßenbahn fasst 260 Fahrgäste, darf aber höchstens zu 85 % ausgelastet sein, und jedes Fahrzeug fährt nur einmal. Wie viele Fahrzeuge brauchen Sie?",
+"o": [
+"10 Fahrzeuge",
+"11 Fahrzeuge",
+"12 Fahrzeuge",
+"13 Fahrzeuge",
+"14 Fahrzeuge"
+],
+"a": 3,
+"t": "K",
+"x": "S2021",
+"e": "260 × 0,85 = 221; 2 500 ÷ 221 = 11,3 → 12 Fahrzeuge"
+},
+{
+"f": "WiSo",
+"n": 1,
+"q": "Welche Pflicht ergibt sich für eine Arbeitnehmerin aus dem Arbeitsverhältnis?",
+"o": [
+"Sie darf keine bezahlte Nebentätigkeit ausüben.",
+"Sie muss auch ohne Vereinbarung Schichtarbeit leisten.",
+"Sie darf ihrem Arbeitgeber mit einer Nebentätigkeit keine Konkurrenz machen.",
+"Sie muss auf Wunsch einer Gewerkschaft beitreten.",
+"Sie darf sich in der Freizeit nicht politisch betätigen."
+],
+"a": 3,
+"t": "A",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 2,
+"q": "Welche Aussage über die gesetzlichen Bestimmungen zur Probezeit ist richtig?",
+"o": [
+"Der Arbeitnehmer muss täglich eine Stunde unbezahlt mehr arbeiten.",
+"Der Arbeitgeber kann mit einer Frist von zwei Wochen kündigen.",
+"Der Arbeitnehmer erhält nur 50 % des Entgelts.",
+"Der Arbeitgeber kann die Probezeit beliebig verlängern.",
+"Es müssen keine Sozialversicherungsbeiträge gezahlt werden."
+],
+"a": 2,
+"t": "A",
+"x": "S2021",
+"e": "§ 622 Abs. 3 BGB."
+},
+{
+"f": "WiSo",
+"n": 3,
+"q": "Welche Aussage über den Zeitlohn ist richtig?",
+"o": [
+"„Zeitlohn“ ist ein anderes Wort für „Gehalt“.",
+"Er errechnet sich nach der Stückzahl in einer bestimmten Zeit.",
+"Er ist das Entgelt aus Stundenlohn und Arbeitszeit.",
+"Er wird von der Agentur für Arbeit gezahlt.",
+"Er gilt nur für Arbeitsverhältnisse auf Zeit."
+],
+"a": 3,
+"t": "A",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 4,
+"q": "Sie erhalten den Entwurf eines Arbeitsvertrags für eine Vollzeitstelle. Welche Regelung verstößt gegen geltendes Recht?",
+"o": [
+"Bei Krankheit ist der Arbeitgeber unverzüglich zu informieren.",
+"Die Probezeit beträgt 6 Monate.",
+"Der Vertrag ist unbefristet.",
+"Die Wochenarbeitszeit beträgt 40 Stunden.",
+"Der Jahresurlaub beträgt 20 Werktage."
+],
+"a": 5,
+"t": "A",
+"x": "S2021",
+"e": "Gesetzlicher Mindesturlaub: 24 Werktage (§ 3 BUrlG)."
+},
+{
+"f": "WiSo",
+"n": 5,
+"q": "Ein Arbeitnehmer ist seit sechs Monaten beschäftigt. Wie lang ist die gesetzliche Mindestkündigungsfrist bei ordentlicher Kündigung?",
+"o": [
+"Acht Wochen zu einem beliebigen Zeitpunkt",
+"Sechs Wochen zum Quartalsende",
+"Vier Wochen zum 15. oder zum Ende eines Kalendermonats",
+"Drei Wochen zum Monatsende",
+"Zwei Wochen zu einem beliebigen Zeitpunkt"
+],
+"a": 3,
+"t": "A",
+"x": "S2021",
+"e": "§ 622 Abs. 1 BGB."
+},
+{
+"f": "WiSo",
+"n": 6,
+"q": "Ein Arbeitnehmer scheidet nach drei Monaten aus. Vereinbart waren 24 Werktage Urlaub. Welchen Anspruch hat er nach dem BUrlG?",
+"o": [
+"Keinen",
+"Unbezahlten Urlaub",
+"Die Hälfte des Jahresurlaubs",
+"Sechs Werktage",
+"Drei Werktage"
+],
+"a": 4,
+"t": "A",
+"x": "S2021",
+"e": "24 ÷ 12 × 3 = 6 Werktage"
+},
+{
+"f": "WiSo",
+"n": 7,
+"q": "Wer sind die Tarifvertragsparteien?",
+"o": [
+"Arbeitgeber und alle Arbeitnehmer eines Betriebs",
+"Betriebsräte und Arbeitgeber bzw. Arbeitgebervereinigungen",
+"Gewerkschaften und Arbeitgeberverbände bzw. einzelne Arbeitgeber",
+"Gesamtbelegschaft und Arbeitgebervereinigung",
+"Arbeitgebervereinigungen, Gewerkschaften und Betriebsräte"
+],
+"a": 3,
+"t": "A",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 8,
+"q": "Tarifverhandlungen bleiben ohne Ergebnis. Was passiert dann?",
+"o": [
+"Die Betriebe entscheiden allein über die Vergütung.",
+"Die alten Tarifverträge gelten zunächst weiter.",
+"Der Bundeswirtschaftsminister entscheidet per Los.",
+"Die Tarifparteien sind an den Schlichterspruch gebunden.",
+"Die Agentur für Arbeit wird als Schlichter hinzugezogen."
+],
+"a": 2,
+"t": "A",
+"x": "S2021",
+"e": "Nachwirkung nach § 4 Abs. 5 TVG."
+},
+{
+"f": "WiSo",
+"n": 9,
+"q": "In welchem Fall handelt es sich um eine rechtlich zulässige Arbeitskampfmaßnahme?",
+"o": [
+"Ein Teil der Belegschaft legt die Arbeit nieder, um die Wiedereinstellung eines Kollegen zu erzwingen.",
+"Eine Gewerkschaft streikt für höhere Löhne.",
+"Ein Betriebsrat organisiert einen Streik für höhere Ausbildungsvergütungen.",
+"Eine Gewerkschaft streikt unbefristet für eine Verfassungsänderung.",
+"Die Arbeitgeber reagieren auf einen Schwerpunktstreik mit bundesweiter Aussperrung."
+],
+"a": 2,
+"t": "A",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 10,
+"q": "Was versteht man unter beruflicher Flexibilität?",
+"o": [
+"Durch kollegiales Verhalten das Betriebsklima verbessern",
+"Die Fähigkeit, sich wandelnden Anforderungen am Arbeitsplatz anzupassen",
+"Die Bereitschaft zum Lohnverzicht",
+"Die Bereitschaft, sich körperlich fit zu halten",
+"Die Fähigkeit, Arbeitgeber- und Arbeitnehmerinteressen zugleich zu vertreten"
+],
+"a": 2,
+"t": "A",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 11,
+"q": "Welche Versicherung gehört nicht zu den gesetzlichen Sozialversicherungen?",
+"o": [
+"Pflegeversicherung",
+"Lebensversicherung",
+"Unfallversicherung",
+"Arbeitslosenversicherung",
+"Krankenversicherung"
+],
+"a": 2,
+"t": "V",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 12,
+"q": "Wie wird die gesetzliche Krankenversicherung hauptsächlich finanziert?",
+"o": [
+"Durch den Staat",
+"Durch die Versicherten",
+"Durch die Arbeitgeber",
+"Durch Gewerkschaften und Arbeitgeberverbände",
+"Durch Arbeitnehmer und Arbeitgeber"
+],
+"a": 5,
+"t": "V",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 13,
+"q": "Welche Aussage trifft für die gesetzliche Sozialversicherung zu?",
+"o": [
+"Beitragshöhe und Leistungsumfang sind frei wählbar.",
+"Die Beitragshöhe richtet sich nach dem Alter.",
+"Sie deckt alle Risiken des Lebens ab.",
+"Die Leistungen sind gesetzlich geregelt.",
+"Ohne Inanspruchnahme gibt es den Jahresbeitrag zurück."
+],
+"a": 4,
+"t": "V",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 14,
+"q": "Welches Ziel hat das Netz der sozialen Sicherung in Deutschland?",
+"o": [
+"Ausgleich unterschiedlicher Einkommen",
+"Schutz vor allen Lebensrisiken",
+"Sicherstellung einer menschenwürdigen Existenz bei persönlicher oder beruflicher Notlage",
+"Ersatz der Vorsorge durch staatliche Fürsorge",
+"Humanisierung privatwirtschaftlicher Erwerbsverhältnisse"
+],
+"a": 3,
+"t": "V",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 15,
+"q": "Die gesetzliche Rentenversicherung beruht auf dem Generationenvertrag. Was ist damit gemeint?",
+"o": [
+"Die Erwerbstätigen bezahlen mit ihren Beiträgen die Renten der heutigen Rentner.",
+"Die nicht mehr Erwerbstätigen zahlen später die Rente der heutigen Erwerbstätigen.",
+"Die Erwerbstätigen finanzieren ihre eigene Rente.",
+"Die Erwerbstätigen betreiben Eigenvorsorge.",
+"Die Beiträge werden bis zum Renteneintritt angespart."
+],
+"a": 1,
+"t": "V",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 16,
+"q": "Welche Aussage über erwerbswirtschaftlich betriebene Unternehmungen ist richtig?",
+"o": [
+"Die meisten sind Zuschussbetriebe.",
+"Hauptziel ist das Erwirtschaften eines Gewinns.",
+"Hauptaufgabe ist die Deckung des Gemeinbedarfs an lebensnotwendigen Gütern.",
+"Bei der Preisfestsetzung müssen soziale Gesichtspunkte berücksichtigt werden.",
+"Die meisten gehören Großaktionären."
+],
+"a": 2,
+"t": "W",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 17,
+"q": "In welchem Fall steigt die Rentabilität eines Unternehmens?",
+"o": [
+"Die Wochenarbeitszeit sinkt bei vollem Lohnausgleich.",
+"Die Energie- und Materialkosten sinken.",
+"Maschinen werden teurer.",
+"Wegen Konkurrenz werden die Preise gesenkt.",
+"Nach einem Tarifabschluss steigen die Löhne."
+],
+"a": 2,
+"t": "W",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 18,
+"q": "Durch einen Streik beim Zulieferer ist der Materialfluss gestört. Welche direkte Auswirkung kann das auf die Fertigung haben?",
+"o": [
+"Marktanteilsverlust",
+"Produktionsstillstand",
+"Absatzprobleme",
+"Qualitätsmängel",
+"Preiserhöhung"
+],
+"a": 2,
+"t": "W",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 19,
+"q": "Ein Verbraucher hat ein TV-Gerät auf Raten gekauft und will zehn Tage später den Ratenkreditvertrag auflösen. Welches Recht nimmt er in Anspruch?",
+"o": [
+"Minderung",
+"Gewährleistung",
+"Schadenersatz",
+"Umtausch",
+"Widerruf"
+],
+"a": 5,
+"t": "W",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 20,
+"q": "In welchem Fall wird die Person Besitzer und Eigentümer zugleich?",
+"o": [
+"Eine Auszubildende leiht eine DVD aus.",
+"Ein Landwirt pachtet das Nachbargrundstück.",
+"Ein Unternehmen least Pkw für Mitarbeiter.",
+"Ein Unternehmer kauft für seinen Betrieb eine neue Maschine.",
+"Ein Unternehmen mietet eine Produktionshalle."
+],
+"a": 4,
+"t": "W",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 21,
+"q": "Was ist kein Existenzbedürfnis?",
+"o": [
+"Unterkunft",
+"Essen",
+"Trinken",
+"Auto",
+"Kleidung"
+],
+"a": 4,
+"t": "W",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 22,
+"q": "Gründer müssen sich für eine Rechtsform entscheiden. Welcher Faktor beeinflusst diese Entscheidung?",
+"o": [
+"Haftung",
+"Mitgliedschaft in der IHK",
+"Qualifikation der Arbeitnehmer",
+"Produktionsverfahren",
+"Zusammensetzung des Betriebsrats"
+],
+"a": 1,
+"t": "W",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 23,
+"q": "Warum fördert der Staat Existenzgründungen?",
+"o": [
+"Um die Konjunktur zu dämpfen",
+"Um den Krankenkassen Mitglieder zu verschaffen",
+"Um den Wettbewerb einzuschränken",
+"Um das Vermögen der Arbeitnehmer zu vergrößern",
+"Um neue Arbeitsplätze zu schaffen"
+],
+"a": 5,
+"t": "W",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 24,
+"q": "Ein Tischlermeister übernimmt eine bestehende Tischlerei, die aus Altersgründen verkauft wird. Welchen Vorteil hat das?",
+"o": [
+"Anspruch auf öffentliche Fördermittel in jedem Fall",
+"Keine Gewerbeanmeldung nötig",
+"Keine Sozialversicherungsbeiträge für Mitarbeiter",
+"Das Unternehmen hat bereits Lieferanten und Kunden.",
+"Keine Gewerbesteuer"
+],
+"a": 4,
+"t": "W",
+"x": "S2021"
+},
+{
+"f": "WiSo",
+"n": 25,
+"q": "Ein Großunternehmen ist weltweit mit anderen Unternehmen als Mutter- und Tochtergesellschaften verbunden. Wie heißt dieser Zusammenschluss?",
+"o": [
+"Kartell",
+"Syndikat",
+"Trust",
+"Konzern",
+"Genossenschaft"
+],
+"a": 4,
+"t": "W",
+"x": "S2021"
+}
+],
+"C": []
+}
