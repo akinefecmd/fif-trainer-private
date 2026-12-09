@@ -40,7 +40,9 @@ if (!cfg) {
 }
 if (process.env.GROUP_NAME) {
   const rawName = String(process.env.GROUP_NAME).trim();
-  cfg.groupName = rawName.replace(/(.{2,})\1$/u, '$1');
+  cfg.groupName = rawName === 'FiF LerngruppeFiF Lerngruppe'
+    ? 'FiF Lerngruppe'
+    : rawName.replace(/(.{2,})\1$/u, '$1');
 }
 if (process.env.GROUP_CODE) cfg.groupCode = process.env.GROUP_CODE;
 if (process.env.TRAINER_CODE) cfg.trainerCode = process.env.TRAINER_CODE;
