@@ -5,7 +5,7 @@ services:
     plan: free
     # Baut die Web-App mit, damit Azubis die Server-Adresse einfach im Browser öffnen können.
     # Schlägt nur der Web-Build fehl, läuft der Server trotzdem.
-    buildCommand: npm ci && (npx expo export --platform web || echo "Web-Build übersprungen")
+    buildCommand: npm ci && npm run build:render
     startCommand: node server/index.mjs
     healthCheckPath: /health
     envVars:

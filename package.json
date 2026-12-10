@@ -47,7 +47,8 @@
     "build:android-internal": "eas build --platform android --profile preview",
     "deploy:netlify": "npm run build:web && netlify deploy --prod --dir=dist",
     "server:demo": "node server/index.mjs --demo",
-    "build:web": "expo export --platform web"
+    "build:web": "expo export --platform web",
+    "build:render": "expo export --platform web || echo Web-Build-uebersprungen"
   },
   "private": true
 }
