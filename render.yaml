@@ -13,6 +13,11 @@ services:
         value: 8787
       - key: DATA_DIR
         value: /tmp/fif-trainer-data
+      # Dauerhafte Speicherung (Gratis-Tarif hat keine Festplatte): Werte aus Turso eintragen
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
       - key: GROUP_NAME
         sync: false
       - key: GROUP_CODE

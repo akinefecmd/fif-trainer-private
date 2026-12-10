@@ -1,8 +1,12 @@
 # Render deployment
 
-1. Repository an Render verbinden.
-2. `render.yaml` auswählen.
-3. Persistent Disk `/var/data` bestätigen.
-4. Die generierten Zugangsdaten in Render aufzeichnen.
-5. Die HTTPS-API-URL als `EXPO_PUBLIC_API_URL` in `eas.json` und Netlify setzen.
-6. SQLite-Backups zusätzlich aus dem Persistent Disk exportieren.
+1. Repository an Render verbinden und `render.yaml` auswählen (Gratis-Tarif).
+2. Die generierten Zugangsdaten (GROUP_CODE, AZUBI_PASSWORD, TRAINER_PASSWORD, TEST_PASSWORD) in Render aufzeichnen.
+3. Dauerhafte Daten: Der Gratis-Tarif hat keine Festplatte, `DATA_DIR` (/tmp) wird bei jedem Neustart gelöscht.
+   Deshalb speichert der Server seinen Datenstand zusätzlich in einer kostenlosen Turso-Datenbank:
+   - Auf https://app.turso.tech eine Datenbank anlegen (Region Frankfurt).
+   - Datenbank-URL (`libsql://….turso.io`) als `TURSO_DATABASE_URL` in Render eintragen.
+   - Ein Token der Datenbank (Lesen + Schreiben) als `TURSO_AUTH_TOKEN` in Render eintragen.
+   Beim Start lädt der Server die Daten aus Turso; ist Turso nicht erreichbar, bricht er ab statt leer zu starten.
+   Ohne diese beiden Variablen läuft er wie früher nur lokal.
+4. Die HTTPS-API-URL (`https://fif-trainer-api.onrender.com`) als `EXPO_PUBLIC_API_URL` in `eas.json` und Netlify setzen.
