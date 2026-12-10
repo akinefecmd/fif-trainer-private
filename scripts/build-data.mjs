@@ -8,6 +8,14 @@ const dir = path.join(root, 'content', 'exams');
 const THEMEN = 'RZFKTSBNULAVW';
 const FAECHER = ['PuB', 'PuD', 'WiSo'];
 
+// Automatisch erstellte Erklärungen (KI) für Fragen ohne eigene Erklärung:
+// content/erklaerungen/<Prüfung>.json = { "<Frage-ID>": "Erklärung" }
+const exDir = path.join(root, 'content', 'erklaerungen');
+const generated = {};
+if (fs.existsSync(exDir)) {
+  for (const file of fs.readdirSync(exDir).filter((f) => f.endsWith('.json'))) Object.assign(generated, JSON.parse(fs.readFileSync(path.join(exDir, file), 'utf8')));
+}
+
 const questions = [];
 const cards = [];
 const exams = [];
@@ -22,7 +30,7 @@ for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
     const id = `${q.x}-${q.f}-${q.n}`;
     if (seen.has(id)) throw new Error(`Doppelte Frage ${id}`);
     seen.add(id);
-    questions.push({ id, f: q.f, n: q.n, q: q.q, o: q.o, a: q.a - 1, t: q.t, x: q.x, ...(q.e ? { e: q.e } : {}) });
+    questions.push({ id, f: q.f, n: q.n, q: q.q, o: q.o, a: q.a - 1, t: q.t, x: q.x, ...(q.e ? { e: q.e } : generated[id] ? { e: generated[id], k: 1 } : {}) });
   }
   for (const c of d.C ?? []) {
     let id = `${c.x}-${c.f}-${c.u}`;
@@ -38,4 +46,4 @@ const key = (x) => Number(x.slice(1)) * 10 + (x[0] === 'W' ? 5 : 0);
 exams.sort((a, b) => key(b) - key(a));
 
 fs.writeFileSync(path.join(root, 'src', 'data', 'content.json'), JSON.stringify({ exams, questions, cards }));
-console.log(`${exams.length} Prüfungen, ${questions.length} Fragen, ${cards.length} Karteikarten`);
+console.log(`${exams.length} Prüfungen, ${questions.length} Fragen (${questions.filter((q) => q.e).length} mit Erklärung), ${cards.length} Karteikarten`);

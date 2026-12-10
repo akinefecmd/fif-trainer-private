@@ -150,6 +150,7 @@ db.tests = db.tests ?? {};
 db.news = db.news ?? [];
 db.reports = db.reports ?? {}; // { [userId]: { [woche 'YYYY-Www']: Eintrag } }
 db.questions = db.questions ?? {}; // eigene Fragen der Ausbilder
+db.explanations = db.explanations ?? {}; // { [Frage-ID]: { e, by, ts } } – Erklärungen der Ausbilder
 let saveTimer = null;
 function save() {
   clearTimeout(saveTimer);
@@ -599,6 +600,23 @@ async function api(req, res, path, query) {
     delete db.questions[qm[1]];
     save();
     return send(res, 200, { ok: true });
+  }
+
+  // ---------- Erklärungen der Ausbilder (ersetzen die mitgelieferte Erklärung) ----------
+  if (path === '/api/explanations' && req.method === 'GET') {
+    return send(res, 200, { explanations: db.explanations });
+  }
+  if (path === '/api/explanations' && req.method === 'POST') {
+    if (!trainer) return onlyTrainer();
+    const b = await readBody(req);
+    const id = str(b.id, 40);
+    if (!QID.test(id)) return send(res, 400, { error: 'Unbekannte Frage.' });
+    const e = text(b.e, 1500);
+    if (e) db.explanations[id] = { e, by: me.name, ts: Date.now() };
+    else delete db.explanations[id];
+    audit('erklaerung_geaendert', me, id);
+    save();
+    return send(res, 200, { ok: true, explanation: db.explanations[id] ?? null });
   }
 
   // ---------- Digitales Berichtsheft ----------

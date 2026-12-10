@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Explanation } from '../components/explanation';
 import { Button, Card, Muted, ProgressBar, Ring, Row, Title } from '../components/ui';
 import { QUESTIONS, QUESTION_BY_ID, type Question } from '../data';
 import { call, useAccount } from '../lib/account';
@@ -218,7 +219,7 @@ export default function Quiz() {
               <View style={{ flex: 1 }}>
                 <Title size={16}>{chosen === q.a ? 'Richtig!' : `Richtig ist ${LETTERS[q.a]}`}</Title>
                 {chosen !== q.a ? <Muted style={{ color: t.text, marginTop: 4 }}>{q.o[q.a]}</Muted> : null}
-                {q.e ? <Muted style={{ marginTop: 8, lineHeight: 20 }}>{q.e}</Muted> : null}
+                <Explanation q={q} />
               </View>
             </Row>
           </Card>
@@ -359,7 +360,7 @@ function Result({
             <Ionicons name="checkmark-circle" size={18} color={t.success} />
             <Text style={{ flex: 1, color: t.text, fontWeight: '600' }}>{q.o[q.a]}</Text>
           </Row>
-          {q.e ? <Muted style={{ marginTop: 8, fontSize: 13 }}>💡 {q.e}</Muted> : null}
+          <Explanation q={q} compact />
         </Card>
       ))}
     </ScrollView>

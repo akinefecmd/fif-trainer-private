@@ -13,6 +13,8 @@ export interface Question {
   t: string;
   x: string;
   e?: string;
+  /** 1 = Erklärung automatisch (KI) erstellt */
+  k?: number;
 }
 
 export interface Card {

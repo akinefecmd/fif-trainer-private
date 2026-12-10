@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AccountProvider } from '../lib/account';
 import { CustomQuestionsProvider } from '../lib/custom';
+import { ExplanationsProvider } from '../lib/explanations';
 import { ProgressProvider } from '../lib/progress';
 import { useTheme } from '../lib/theme';
 
@@ -13,6 +14,7 @@ export default function RootLayout() {
       <ProgressProvider>
         <AccountProvider>
           <CustomQuestionsProvider>
+          <ExplanationsProvider>
           <StatusBar style={t.dark ? 'light' : 'dark'} />
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }}>
             <Stack.Screen name="(tabs)" />
@@ -26,6 +28,7 @@ export default function RootLayout() {
             <Stack.Screen name="fragen" />
             <Stack.Screen name="suche" />
           </Stack>
+          </ExplanationsProvider>
           </CustomQuestionsProvider>
         </AccountProvider>
       </ProgressProvider>
