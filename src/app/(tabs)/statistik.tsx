@@ -1,13 +1,16 @@
 import React, { useMemo, useState } from 'react';
 import { Alert, Platform, Pressable, Text, View } from 'react-native';
-import { Button, Card, Muted, PageTitle, ProgressBar, Row, Screen, SectionTitle, Title } from '../../components/ui';
+import { Button, Card, Input, Muted, PageTitle, ProgressBar, Row, Screen, SectionTitle, Title } from '../../components/ui';
 import { FAECHER, QUESTIONS } from '../../data';
 import { computeBadges, type Badge } from '../../lib/badges';
 import { dayKey, isMastered, streakDays, useProgress } from '../../lib/progress';
+import { enableReminders, remindersSupported } from '../../lib/reminder';
+import { formatGermanDate, parseGermanDate } from '../../lib/studyplan';
 import { FACH, THEMEN, useTheme } from '../../lib/theme';
 
 const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 const GOALS = [10, 20, 30, 50];
+const TIMES = ['', '07:00', '12:00', '17:00', '19:00', '21:00'];
 
 export default function Statistik() {
   const t = useTheme();
@@ -168,12 +171,74 @@ export default function Statistik() {
             </Pressable>
           ))}
         </View>
+        <Reminder />
+        <ExamDate />
         <Button title={confirm ? 'Wirklich alles löschen? Nochmal tippen' : 'Fortschritt zurücksetzen'} icon="trash-outline" variant="ghost" onPress={doReset} style={{ marginTop: 4 }} />
       </Card>
       <Muted style={{ textAlign: 'center', fontSize: 12 }}>
         {QUESTIONS.length} Fragen aus IHK-Abschlussprüfungen · nur für den internen Gebrauch
       </Muted>
     </Screen>
+  );
+}
+
+function Reminder() {
+  const t = useTheme();
+  const { state, setPrefs } = useProgress();
+  const [msg, setMsg] = useState('');
+  if (!remindersSupported) return null;
+  const pick = async (v: string) => {
+    if (v && !(await enableReminders())) {
+      setMsg('Benachrichtigungen sind für die App ausgeschaltet. Bitte in den Handy-Einstellungen erlauben.');
+      return;
+    }
+    setMsg(v ? `Du wirst täglich um ${v} Uhr erinnert – aber nur, wenn dein Tagesziel noch offen ist.` : '');
+    setPrefs({ remind: v });
+  };
+  return (
+    <View style={{ gap: 10, marginTop: 6 }}>
+      <Title size={15}>Tägliche Erinnerung</Title>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        {TIMES.map((v) => {
+          const on = (state.remind ?? '') === v;
+          return (
+            <Pressable key={v || 'aus'} onPress={() => pick(v)} style={{ paddingHorizontal: 12, paddingVertical: 9, borderRadius: 12, backgroundColor: on ? t.primary : t.cardAlt }}>
+              <Text style={{ color: on ? '#fff' : t.text, fontWeight: '700' }}>{v || 'Aus'}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      {msg ? <Muted style={{ fontSize: 13 }}>{msg}</Muted> : null}
+    </View>
+  );
+}
+
+function ExamDate() {
+  const { state, setPrefs } = useProgress();
+  const [v, setV] = useState(formatGermanDate(state.examDate));
+  const [err, setErr] = useState('');
+  const save = () => {
+    if (!v.trim()) {
+      setPrefs({ examDate: '' });
+      setErr('');
+      return;
+    }
+    const iso = parseGermanDate(v);
+    if (!iso) return setErr('Bitte als TT.MM.JJJJ eingeben, z. B. 05.05.2027');
+    setErr('');
+    setPrefs({ examDate: iso });
+  };
+  return (
+    <View style={{ gap: 10, marginTop: 6 }}>
+      <Title size={15}>Mein Prüfungstermin</Title>
+      <Row style={{ gap: 8 }}>
+        <View style={{ flex: 1 }}>
+          <Input value={v} onChange={setV} placeholder="TT.MM.JJJJ" />
+        </View>
+        <Button title="Speichern" onPress={save} />
+      </Row>
+      {err ? <Muted style={{ fontSize: 13 }}>{err}</Muted> : state.examDate ? <Muted style={{ fontSize: 13 }}>Countdown und Wochenplan siehst du auf der Startseite.</Muted> : <Muted style={{ fontSize: 13 }}>Dann bekommst du einen Countdown und einen Wochenplan.</Muted>}
+    </View>
   );
 }
 

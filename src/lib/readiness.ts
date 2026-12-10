@@ -50,7 +50,7 @@ export function computeReadiness(state: ProgressState): Readiness {
   return { readiness, perFach, seen, total: QUESTIONS.length, mastered, answered, correct, week, streak: streakDays(state.days) };
 }
 
-/** Alles, was an den Gruppenserver geht (keine einzelnen Antworten). */
+/** Alles, was an den Gruppenserver geht (keine einzelnen Antworten; offene Fehlerfragen nur als ID-Liste, der Ausbilder sieht sie nur zusammengezählt). */
 export function syncPayload(state: ProgressState) {
   const r = computeReadiness(state);
   const themes: Record<string, { n: number; ok: number }> = {};
@@ -69,7 +69,9 @@ export function syncPayload(state: ProgressState) {
     if (state.days[k]) days[k] = state.days[k];
   }
   const exams = state.hist.filter((h) => h.mode === 'exam').slice(-20).map((h) => ({ ts: h.ts, x: h.x ?? 'MIX', f: h.f ?? 'ALL', n: h.n, r: h.r }));
-  return { ...r, themes, days, exams };
+  // Nur IDs der zuletzt falsch beantworteten Fragen (für die Gruppen-Schwachstellen beim Ausbilder)
+  const wrong = QUESTIONS.filter((q) => state.q[q.id]?.last === 0).slice(0, 300).map((q) => q.id);
+  return { ...r, themes, days, exams, wrong };
 }
 
 /** Ranking nach IHK-Notenschlüssel (100-Punkte-Schlüssel) */

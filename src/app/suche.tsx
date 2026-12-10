@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
+import { Explanation } from '../components/explanation';
 import { BackHeader, Button, Card, Chip, Input, Muted, Page, Row } from '../components/ui';
 import { EXTRA, QUESTIONS, type Question } from '../data';
 import { useCustomQuestions } from '../lib/custom';
@@ -88,7 +89,7 @@ function Hit({ q, known }: { q: Question; known?: 0 | 1 }) {
               {LETTERS[i]}) {o}
             </Text>
           ))}
-          {q.e ? <Muted style={{ marginTop: 4 }}>💡 {q.e}</Muted> : null}
+          <Explanation q={q} compact />
           <Button title="Diese Frage üben" variant="ghost" icon="play-outline" onPress={() => router.push({ pathname: '/quiz', params: { mode: 'ids', ids: q.id } })} />
         </View>
       ) : null}

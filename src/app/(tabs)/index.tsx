@@ -2,9 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import React, { useMemo } from 'react';
-import { Image, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Card, IconBubble, Muted, ProgressBar, Ring, Row, Screen, SectionTitle, Title, type IconName } from '../../components/ui';
+import { Button, Card, IconBubble, Muted, ProgressBar, Ring, Row, Screen, SectionTitle, Title, type IconName } from '../../components/ui';
 import { CARDS, FAECHER, QUESTIONS } from '../../data';
 import { useAccount } from '../../lib/account';
 import { computeBadges } from '../../lib/badges';
@@ -14,7 +14,9 @@ import { useRemote } from '../../lib/remote';
 import { dayKey, isMastered, streakDays, useProgress } from '../../lib/progress';
 import { dueLabel, useTests } from '../../lib/tests';
 import { dueCards, wrongQuestions } from '../../lib/select';
-import { FACH, useTheme } from '../../lib/theme';
+import { computePlan } from '../../lib/studyplan';
+import { useDuels } from '../../lib/duels';
+import { FACH, THEMEN, useTheme } from '../../lib/theme';
 
 function greeting() {
   const h = new Date().getHours();
@@ -73,6 +75,7 @@ export default function Home() {
     <Screen header={header}>
       <NewsBanner />
       <TestsBanner />
+      <DuelBanner />
       <Card>
         <Row style={{ gap: 18 }}>
           <Ring value={today / state.goal} size={92} stroke={10} color={today >= state.goal ? t.accent : t.primary2}>
@@ -123,6 +126,8 @@ export default function Home() {
         <QuickTile icon="stopwatch" color={t.accent} title="Prüfung" sub="simulieren" onPress={() => router.push('/pruefung')} />
       </View>
 
+      <ExamPlanCard />
+
       <ExtrasRow />
 
       <SectionTitle>Deine Fächer</SectionTitle>
@@ -144,6 +149,90 @@ export default function Home() {
         </Card>
       ))}
     </Screen>
+  );
+}
+
+/** Countdown bis zur Prüfung + Wochenplan mit Fokus-Themen */
+function ExamPlanCard() {
+  const t = useTheme();
+  const { state, setGoal } = useProgress();
+  const plan = useMemo(() => computePlan(state), [state]);
+  if (!state.loaded) return null;
+  if (!plan) {
+    return (
+      <Card onPress={() => router.push('/statistik')}>
+        <Row>
+          <IconBubble icon="calendar" color="#2F6FED" />
+          <View style={{ flex: 1 }}>
+            <Title size={16}>Prüfungstermin eintragen</Title>
+            <Muted style={{ fontSize: 13 }}>Für Countdown und persönlichen Wochenplan</Muted>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={t.muted} />
+        </Row>
+      </Card>
+    );
+  }
+  return (
+    <Card style={{ gap: 12 }}>
+      <Row>
+        <View style={{ width: 64, height: 64, borderRadius: 18, backgroundColor: '#2F6FED', alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ color: '#fff', fontSize: 24, fontWeight: '800' }}>{plan.days}</Text>
+          <Text style={{ color: '#DCE7FF', fontSize: 11 }}>{plan.days === 1 ? 'Tag' : 'Tage'}</Text>
+        </View>
+        <View style={{ flex: 1 }}>
+          <Title size={16}>{plan.days === 0 ? 'Heute ist Prüfung!' : 'bis zur Prüfung'}</Title>
+          <Muted style={{ fontSize: 13, marginTop: 2 }}>{plan.tip}</Muted>
+        </View>
+      </Row>
+      {plan.days > 0 ? (
+        <>
+          <Muted style={{ fontSize: 13 }}>
+            Noch {plan.open} Fragen nicht sicher. Empfehlung: etwa <Text style={{ fontWeight: '800', color: t.text }}>{plan.perDay} Fragen pro Tag</Text>.
+          </Muted>
+          {plan.perDay !== state.goal ? (
+            <Button title={`Als Tagesziel übernehmen (${plan.perDay})`} variant="secondary" icon="flag" onPress={() => setGoal(plan.perDay)} />
+          ) : null}
+          <Title size={15}>Fokus diese Woche</Title>
+          {plan.focus.map((f) => (
+            <Pressable key={f.t} onPress={() => router.push({ pathname: '/quiz', params: { mode: 'smart', t: f.t, n: '10' } })}>
+              <Row style={{ gap: 10 }}>
+                <Text style={{ fontSize: 20 }}>{THEMEN[f.t].icon}</Text>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: t.text, fontWeight: '700' }}>{THEMEN[f.t].name}</Text>
+                  <ProgressBar value={f.pct / 100} height={6} color={f.pct < 50 ? t.error : t.primary2} />
+                </View>
+                <Text style={{ color: t.muted, fontWeight: '700', width: 44, textAlign: 'right' }}>{f.pct} %</Text>
+                <Ionicons name="play-circle" size={24} color={t.primary2} />
+              </Row>
+            </Pressable>
+          ))}
+          {plan.phase !== 'lernen' ? (
+            <Button title="Prüfung simulieren" icon="stopwatch" variant="accent" onPress={() => router.push('/pruefung')} />
+          ) : null}
+        </>
+      ) : null}
+    </Card>
+  );
+}
+
+/** Offene Duell-Herausforderungen */
+function DuelBanner() {
+  const t = useTheme();
+  const { account } = useAccount();
+  const { data } = useDuels(account?.role === 'azubi');
+  const open = (data?.duels ?? []).filter((d) => !d.mine);
+  if (!open.length) return null;
+  return (
+    <Card onPress={() => router.push('/duell')} style={{ borderColor: t.accent, borderWidth: 1.5 }}>
+      <Row>
+        <Text style={{ fontSize: 26 }}>⚔️</Text>
+        <View style={{ flex: 1 }}>
+          <Title size={16}>{open.length === 1 ? `${open[0].opponent.name} fordert dich heraus!` : `${open.length} Duelle warten auf dich`}</Title>
+          <Muted style={{ fontSize: 13 }}>10 Fragen – zeig, was du kannst</Muted>
+        </View>
+        <Ionicons name="chevron-forward" size={20} color={t.text} />
+      </Row>
+    </Card>
   );
 }
 

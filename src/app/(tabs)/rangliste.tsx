@@ -62,7 +62,7 @@ function JoinScreen() {
           <Text style={{ fontSize: 30 }}>🏆</Text>
           <View style={{ flex: 1 }}>
             <Title size={16}>Eurer Lerngruppe beitreten</Title>
-            <Muted style={{ fontSize: 13 }}>Den Gruppencode bekommst du von deinem Ausbilder. Geteilt werden nur Prozentwerte und Lernzeiten – keine einzelnen Antworten.</Muted>
+            <Muted style={{ fontSize: 13 }}>Den Gruppencode bekommst du von deinem Ausbilder. Geteilt werden nur Prozentwerte, Lernzeiten und welche Fragen noch offen sind. Der Ausbilder sieht offene Fragen nur zusammengezählt für die Gruppe, nicht pro Person.</Muted>
           </View>
         </Row>
       </Card>
@@ -312,6 +312,19 @@ function Board() {
           <Muted style={{ fontSize: 11 }}>Note nach IHK-Schlüssel: 1 ab 92 %, 2 ab 81 %, 3 ab 67 %, 4 ab 50 % (bestanden), 5 ab 30 %. Eine Frage zählt voll, wenn du sie 2× hintereinander richtig hattest.</Muted>
         </Card>
       )}
+
+      {isAzubi ? (
+        <Card onPress={() => router.push('/duell')} style={{ padding: 14 }}>
+          <Row>
+            <Text style={{ fontSize: 26 }}>⚔️</Text>
+            <View style={{ flex: 1 }}>
+              <Title size={16}>Duell</Title>
+              <Muted style={{ fontSize: 13 }}>Fordere jemanden heraus: gleiche 10 Fragen, wer hat mehr richtig?</Muted>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={t.muted} />
+          </Row>
+        </Card>
+      ) : null}
 
       <Row style={{ gap: 8 }}>
         <Chip label="🎓 Notenspiegel" active={view === 'tier'} onPress={() => setView('tier')} />

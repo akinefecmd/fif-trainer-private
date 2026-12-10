@@ -150,6 +150,8 @@ db.tests = db.tests ?? {};
 db.news = db.news ?? [];
 db.reports = db.reports ?? {}; // { [userId]: { [woche 'YYYY-Www']: Eintrag } }
 db.questions = db.questions ?? {}; // eigene Fragen der Ausbilder
+db.explanations = db.explanations ?? {}; // { [Frage-ID]: { e, by, ts } } – Erklärungen der Ausbilder
+db.duels = db.duels ?? {}; // { [id]: { id, by, to, qids, created, results: { [userId]: { r, n, secs, ts } } } }
 let saveTimer = null;
 function save() {
   clearTimeout(saveTimer);
@@ -225,6 +227,7 @@ function removeUser(id) {
   delete db.users[id];
   delete db.reports[id];
   for (const tst of Object.values(db.tests)) delete tst.results[id];
+  for (const d of Object.values(db.duels)) if (d.by === id || d.to === id) delete db.duels[d.id];
 }
 function reportSummary(id) {
   const r = Object.values(db.reports[id] ?? {});
@@ -258,6 +261,8 @@ function cleanStats(s = {}) {
     answered: num(s.answered), correct: num(s.correct),
     week: num(s.week), streak: num(s.streak, 0, 10000),
     days, themes, exams,
+    // IDs der zuletzt falsch beantworteten Fragen – für „Häufigste Fehlerfragen" im Ausbilder-Dashboard
+    wrong: (Array.isArray(s.wrong) ? s.wrong : []).map((x) => str(x, 30)).filter((x) => QID.test(x)).slice(0, 300),
   };
 }
 
@@ -524,6 +529,55 @@ async function api(req, res, path, query) {
     });
   }
 
+  // ---------- Duelle: zwei Azubis beantworten dieselben 10 Fragen ----------
+  if (path === '/api/duels' && req.method === 'GET') {
+    const now = Date.now();
+    // Alte Duelle (älter als 30 Tage) aufräumen
+    for (const d of Object.values(db.duels)) if (now - d.created > 30 * DAY) delete db.duels[d.id];
+    const name = (id) => (!db.users[id] ? 'Gelöscht' : db.users[id].showName === false ? 'Anonym' : db.users[id].name);
+    const mine = Object.values(db.duels).filter((d) => d.by === me.id || d.to === me.id).sort((a, b) => b.created - a.created).slice(0, 30);
+    return send(res, 200, {
+      duels: mine.map((d) => {
+        const other = d.by === me.id ? d.to : d.by;
+        const both = !!d.results[me.id] && !!d.results[other];
+        return {
+          id: d.id, qids: d.qids, created: d.created, challenger: d.by === me.id,
+          opponent: { id: other, name: name(other) },
+          mine: d.results[me.id] ?? null,
+          // Ergebnis des Gegners erst zeigen, wenn beide fertig sind
+          theirs: both ? d.results[other] : null,
+          theirsDone: !!d.results[other],
+        };
+      }),
+      opponents: azubis().filter((u) => u.id !== me.id && !u.inactive && u.showName !== false).map((u) => ({ id: u.id, name: u.name, lehrjahr: u.lehrjahr })).sort((a, b) => a.name.localeCompare(b.name)),
+    });
+  }
+  if (path === '/api/duels' && req.method === 'POST') {
+    if (me.role !== 'azubi') return send(res, 403, { error: 'Duelle gibt es nur für Azubis.' });
+    const b = await readBody(req);
+    const to = str(b.to, 20);
+    const other = db.users[to];
+    if (!other || other.role !== 'azubi' || other.inactive || to === me.id) return send(res, 400, { error: 'Gegner nicht gefunden.' });
+    const qids = [...new Set((Array.isArray(b.qids) ? b.qids : []).map((x) => str(x, 30)).filter((x) => QID.test(x)))].slice(0, 10);
+    if (qids.length < 5) return send(res, 400, { error: 'Zu wenige Fragen.' });
+    const open = Object.values(db.duels).filter((d) => d.by === me.id && !d.results[d.to]).length;
+    if (open >= 10) return send(res, 429, { error: 'Du hast schon 10 offene Duelle. Warte, bis deine Gegner gespielt haben.' });
+    const id = randomBytes(5).toString('hex');
+    db.duels[id] = { id, by: me.id, to, qids, created: Date.now(), results: {} };
+    save();
+    return send(res, 200, { ok: true, id });
+  }
+  const dm = path.match(/^\/api\/duels\/([a-f0-9]+)\/result$/);
+  if (dm && req.method === 'POST') {
+    const d = db.duels[dm[1]];
+    if (!d || (d.by !== me.id && d.to !== me.id)) return send(res, 404, { error: 'Duell nicht gefunden.' });
+    if (d.results[me.id]) return send(res, 200, { ok: true, already: true });
+    const b = await readBody(req);
+    d.results[me.id] = { ts: Date.now(), r: num(b.r, 0, d.qids.length), n: d.qids.length, secs: num(b.secs, 0, 86400) };
+    save();
+    return send(res, 200, { ok: true });
+  }
+
   const tm = path.match(/^\/api\/tests\/([a-f0-9]+)(\/result)?$/);
   if (tm) {
     const tst = db.tests[tm[1]];
@@ -599,6 +653,23 @@ async function api(req, res, path, query) {
     delete db.questions[qm[1]];
     save();
     return send(res, 200, { ok: true });
+  }
+
+  // ---------- Erklärungen der Ausbilder (ersetzen die mitgelieferte Erklärung) ----------
+  if (path === '/api/explanations' && req.method === 'GET') {
+    return send(res, 200, { explanations: db.explanations });
+  }
+  if (path === '/api/explanations' && req.method === 'POST') {
+    if (!trainer) return onlyTrainer();
+    const b = await readBody(req);
+    const id = str(b.id, 40);
+    if (!QID.test(id)) return send(res, 400, { error: 'Unbekannte Frage.' });
+    const e = text(b.e, 1500);
+    if (e) db.explanations[id] = { e, by: me.name, ts: Date.now() };
+    else delete db.explanations[id];
+    audit('erklaerung_geaendert', me, id);
+    save();
+    return send(res, 200, { ok: true, explanation: db.explanations[id] ?? null });
   }
 
   // ---------- Digitales Berichtsheft ----------
@@ -702,7 +773,17 @@ async function api(req, res, path, query) {
       themes[k].n += v.n;
       themes[k].ok += v.ok;
     }
-    return send(res, 200, { groupName: cfg.groupName, groupCode: cfg.groupCode, azubis: list, themes, now: Date.now() });
+    // Häufigste Fehlerfragen – nur als Summe, ohne Namen, und erst ab 2 Azubis pro Frage.
+    const hard = {};
+    for (const lj of [0, 1, 2, 3]) {
+      const cnt = {};
+      for (const u of azubis()) {
+        if (u.inactive || (lj && u.lehrjahr !== lj)) continue;
+        for (const id of u.stats?.wrong ?? []) cnt[id] = (cnt[id] ?? 0) + 1;
+      }
+      hard[lj] = Object.entries(cnt).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 40);
+    }
+    return send(res, 200, { groupName: cfg.groupName, groupCode: cfg.groupCode, azubis: list, themes, hard, now: Date.now() });
   }
 
   return send(res, 404, { error: 'Unbekannt.' });
@@ -739,12 +820,13 @@ function seedDemo() {
     const week = Object.entries(days).filter(([k]) => Date.now() - Date.parse(k) < 7 * DAY).reduce((a, [, v]) => a + v, 0);
     const themes = {};
     themesK.forEach((k, j) => { const n = 20 + ((i + j) * 7) % 60; themes[k] = { n, ok: Math.round(n * Math.min(1, Math.max(0.1, base / 100 + (((j * 5 + i) % 7) - 3) / 12))) }; });
+    const wrong = ['W2018-PuD-1', 'W2018-PuD-3', 'S2016-PuB-8', 'W2017-PuD-8', 'S2024-PuB-2', 'W2025-PuD-4', 'W2024-PuD-17', 'S2016-PuB-12'].filter((_, j) => (i + j) % 3 !== 0 && base < 90);
     const exams = [0, 1, 2].map((j) => ({ ts: Date.now() - (j * 3 + i) * DAY, x: ['W2025', 'S2025', 'W2024'][j], f: FAECHER[j], n: 25, r: Math.round(25 * Math.min(1, base / 100 + (j - 1) * 0.05)) }));
     const id = 'demo' + i;
     db.users[id] = {
       id, demo: true, token: randomBytes(24).toString('hex'), name, role: 'azubi', lehrjahr: 1 + (i % 3), showName: true,
       created: Date.now() - 60 * DAY, lastSync: Date.now() - (i === 11 ? 11 : i % 4) * DAY,
-      stats: cleanStats({ readiness, perFach, seen: Math.round(1476 * base / 100), total: 1476, mastered: Math.round(1476 * base / 130), answered: 300 + base * 25, correct: Math.round((300 + base * 25) * (0.45 + base / 250)), week, streak: i === 11 ? 0 : 1 + ((i * 3) % 12), days, themes, exams }),
+      stats: cleanStats({ readiness, perFach, seen: Math.round(1476 * base / 100), total: 1476, mastered: Math.round(1476 * base / 130), answered: 300 + base * 25, correct: Math.round((300 + base * 25) * (0.45 + base / 250)), week, streak: i === 11 ? 0 : 1 + ((i * 3) % 12), days, themes, exams, wrong }),
     };
   });
   // Beispieltest mit Ergebnissen

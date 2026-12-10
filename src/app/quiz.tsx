@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Explanation } from '../components/explanation';
 import { Button, Card, Muted, ProgressBar, Ring, Row, Title } from '../components/ui';
 import { QUESTIONS, QUESTION_BY_ID, type Question } from '../data';
 import { call, useAccount } from '../lib/account';
@@ -11,7 +12,7 @@ import { useProgress, type Session } from '../lib/progress';
 import { filterQuestions, pickSmart, shuffle, wrongQuestions } from '../lib/select';
 import { FACH, THEMEN, examLabel, ihkNote, useTheme } from '../lib/theme';
 
-type Params = { mode?: string; f?: string; t?: string; x?: string; n?: string; ordered?: string; ids?: string; lj?: string; testId?: string; title?: string; testPassword?: string };
+type Params = { mode?: string; f?: string; t?: string; x?: string; n?: string; ordered?: string; ids?: string; lj?: string; testId?: string; title?: string; testPassword?: string; duelId?: string };
 type SendState = 'idle' | 'sending' | 'sent' | 'error';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -32,6 +33,7 @@ function buildList(p: Params, stats: ReturnType<typeof useProgress>['state']['q'
       return shuffle(wrongQuestions(stats)).slice(0, p.n ? n : 9999);
     case 'ids':
     case 'test':
+    case 'duel':
       return (p.ids ?? '').split(',').map((id) => QUESTION_BY_ID[id]).filter(Boolean);
     case 'exam':
       if (p.x === 'mix') return shuffle(QUESTIONS).slice(0, n);
@@ -50,12 +52,17 @@ export default function Quiz() {
   const { state, answer, addSession } = useProgress();
   const { account } = useAccount();
   const isTest = params.mode === 'test' && !!params.testId;
-  const exam = params.mode === 'exam' || isTest;
+  const isDuel = params.mode === 'duel' && !!params.duelId;
+  // Test und Duell laufen wie eine Prüfung: Lösung erst am Ende.
+  const exam = params.mode === 'exam' || isTest || isDuel;
   const [sendState, setSendState] = useState<SendState>('idle');
 
-  const [list] = useState(() => buildList(params, state.q));
+  const [base] = useState(() => buildList(params, state.q));
+  // Falsch beantwortete Fragen kommen am Ende nochmal dran (max. 2 Wiederholungen je Frage).
+  const [list, setList] = useState<Question[]>(base);
+  const [retry, setRetry] = useState<number[]>(() => base.map(() => 0));
   const [idx, setIdx] = useState(0);
-  const [answers, setAnswers] = useState<(number | null)[]>(() => list.map(() => null));
+  const [answers, setAnswers] = useState<(number | null)[]>(() => base.map(() => null));
   const [done, setDone] = useState(false);
   const [secs, setSecs] = useState(0);
   const start = useRef(Date.now());
@@ -93,17 +100,33 @@ export default function Quiz() {
       const ok = i === q.a;
       answer(q.id, ok);
       haptic(ok);
+      if (!ok && retry[idx] < 2) {
+        setList([...list, q]);
+        setRetry([...retry, retry[idx] + 1]);
+        setAnswers([...next, null]);
+      }
     } else if (Platform.OS !== 'web') {
       Haptics.selectionAsync().catch(() => {});
     }
   };
 
+  const firstList = list.slice(0, base.length);
+  const firstAnswers = answers.slice(0, base.length);
+  const retries = list.length - base.length;
+  const fixed = list.filter((qq, i) => i >= base.length && answers[i] === qq.a).length;
+
   const finish = () => {
     const finalSecs = Math.floor((Date.now() - start.current) / 1000);
-    const r = list.filter((qq, i) => answers[i] === qq.a).length;
+    const r = firstList.filter((qq, i) => firstAnswers[i] === qq.a).length;
     if (exam) list.forEach((qq, i) => answer(qq.id, answers[i] === qq.a));
-    const mode: Session['mode'] = isTest ? 'test' : exam ? 'exam' : params.mode === 'smart' ? 'smart' : params.mode === 'wrong' ? 'wrong' : 'custom';
-    addSession({ ts: Date.now(), mode, n: list.length, r, secs: finalSecs, x: isTest ? 'TEST' : params.x, f: params.f });
+    const mode: Session['mode'] = isDuel ? 'duel' : isTest ? 'test' : exam ? 'exam' : params.mode === 'smart' ? 'smart' : params.mode === 'wrong' ? 'wrong' : 'custom';
+    addSession({ ts: Date.now(), mode, n: firstList.length, r, secs: finalSecs, x: isTest ? 'TEST' : isDuel ? 'DUELL' : params.x, f: params.f });
+    if (isDuel && account) {
+      setSendState('sending');
+      call(account.server, `/api/duels/${params.duelId}/result`, { token: account.token, body: { r, secs: finalSecs } })
+        .then(() => setSendState('sent'))
+        .catch(() => setSendState('error'));
+    }
     if (isTest && account) {
       setSendState('sending');
       call(account.server, `/api/tests/${params.testId}/result`, {
@@ -124,7 +147,7 @@ export default function Quiz() {
     } else finish();
   };
 
-  if (done) return <Result list={list} answers={answers} secs={secs} exam={exam} params={params} onClose={close} sendState={isTest ? sendState : undefined} />;
+  if (done) return <Result list={firstList} answers={firstAnswers} retries={retries} fixed={fixed} secs={secs} exam={exam && !isDuel} params={params} onClose={close} sendState={isTest || isDuel ? sendState : undefined} />;
 
   const answeredCount = answers.filter((a) => a !== null).length;
   const fach = FACH[q.f];
@@ -155,6 +178,7 @@ export default function Quiz() {
           <Tag label={fach.short} color={fach.color} />
           <Tag label={`${THEMEN[q.t]?.icon ?? ''} ${THEMEN[q.t]?.name ?? ''}`} color={t.muted} />
           <Tag label={`${examLabel(q.x)} · Nr. ${q.n}`} color={t.muted} />
+          {retry[idx] ? <Tag label="🔁 Wiederholung" color={t.accent} /> : null}
         </View>
 
         <Text style={{ color: t.text, fontSize: 20, fontWeight: '700', lineHeight: 28 }}>{q.q}</Text>
@@ -218,7 +242,7 @@ export default function Quiz() {
               <View style={{ flex: 1 }}>
                 <Title size={16}>{chosen === q.a ? 'Richtig!' : `Richtig ist ${LETTERS[q.a]}`}</Title>
                 {chosen !== q.a ? <Muted style={{ color: t.text, marginTop: 4 }}>{q.o[q.a]}</Muted> : null}
-                {q.e ? <Muted style={{ marginTop: 8, lineHeight: 20 }}>{q.e}</Muted> : null}
+                <Explanation q={q} />
               </View>
             </Row>
           </Card>
@@ -262,7 +286,11 @@ function Result({
   params,
   onClose,
   sendState,
+  retries = 0,
+  fixed = 0,
 }: {
+  retries?: number;
+  fixed?: number;
   list: Question[];
   answers: (number | null)[];
   secs: number;
@@ -303,6 +331,20 @@ function Result({
         ) : null}
       </Card>
 
+      {retries ? (
+        <Card style={{ backgroundColor: t.accentSoft, borderColor: 'transparent' }}>
+          <Row>
+            <Text style={{ fontSize: 24 }}>🔁</Text>
+            <View style={{ flex: 1 }}>
+              <Title size={15}>Fehler direkt wiederholt</Title>
+              <Muted style={{ fontSize: 13 }}>
+                Beim Wiederholen hast du {fixed} von {wrong.length} Fehlern richtig gelöst. Gezählt wird für die Statistik nur der erste Versuch.
+              </Muted>
+            </View>
+          </Row>
+        </Card>
+      ) : null}
+
       {sendState ? (
         <Card style={{ backgroundColor: sendState === 'error' ? t.errorSoft : t.primarySoft, borderColor: 'transparent' }}>
           <Row>
@@ -315,9 +357,11 @@ function Result({
               <Title size={15}>{params.title ?? 'Test'}</Title>
               <Muted style={{ fontSize: 13 }}>
                 {sendState === 'sent'
-                  ? 'Ergebnis wurde an deinen Ausbilder gesendet.'
+                  ? params.mode === 'duel'
+                    ? 'Ergebnis gespeichert. Sobald dein Gegner gespielt hat, siehst du unter „Duell", wer gewonnen hat.'
+                    : 'Ergebnis wurde an deinen Ausbilder gesendet.'
                   : sendState === 'error'
-                    ? 'Senden fehlgeschlagen – Server nicht erreichbar. Bitte später den Test erneut öffnen.'
+                    ? 'Senden fehlgeschlagen – Server nicht erreichbar. Bitte später nochmal öffnen.'
                     : 'Ergebnis wird gesendet …'}
               </Muted>
             </View>
@@ -359,7 +403,7 @@ function Result({
             <Ionicons name="checkmark-circle" size={18} color={t.success} />
             <Text style={{ flex: 1, color: t.text, fontWeight: '600' }}>{q.o[q.a]}</Text>
           </Row>
-          {q.e ? <Muted style={{ marginTop: 8, fontSize: 13 }}>💡 {q.e}</Muted> : null}
+          <Explanation q={q} compact />
         </Card>
       ))}
     </ScrollView>

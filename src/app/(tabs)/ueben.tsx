@@ -71,6 +71,17 @@ export default function Ueben() {
         </Card>
       ) : null}
 
+      <Card onPress={() => router.push('/szenarien')} style={{ padding: 14 }}>
+        <Row>
+          <IconBubble icon="mic" color="#0EA5E9" />
+          <View style={{ flex: 1 }}>
+            <Title size={16}>Mündliche Prüfung üben</Title>
+            <Muted style={{ fontSize: 13 }}>Situationen aus dem Fahrdienst – laut antworten, dann selbst prüfen</Muted>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={t.muted} />
+        </Row>
+      </Card>
+
       <SectionTitle>Sortieren nach</SectionTitle>
       <View style={{ flexDirection: 'row', backgroundColor: t.cardAlt, borderRadius: 14, padding: 4 }}>
         {(['thema', 'fach', 'lehrjahr'] as SortBy[]).map((s) => (
