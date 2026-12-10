@@ -6,6 +6,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Platform, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feedback, PopIn, PressableScale, Pulse } from '../components/motion';
+import { QuestionImage } from '../components/question-image';
 import { BackHeader, Button, Card, Muted, ProgressBar, Row, Title } from '../components/ui';
 import type { Question } from '../data';
 import { useProgress } from '../lib/progress';
@@ -202,6 +203,7 @@ export default function Blitz() {
         <PopIn key={idx} style={{ gap: 12 }}>
           <Muted style={{ color: fach.color, fontWeight: '700' }}>{fach.short}</Muted>
           <Text style={{ color: t.text, fontSize: 19, fontWeight: '700', lineHeight: 26 }}>{q.q}</Text>
+          <QuestionImage id={q.id} maxHeight={200} />
           {q.o.map((o, i) => {
             const show = picked !== null;
             const isRight = show && i === q.a;

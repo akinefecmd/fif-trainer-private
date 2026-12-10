@@ -15,6 +15,8 @@ export interface Question {
   e?: string;
   /** 1 = Erklärung automatisch (KI) erstellt */
   k?: number;
+  /** 1 = Frage hat eine Abbildung aus der Original-Prüfung (siehe images.ts) */
+  img?: number;
 }
 
 export interface Card {
