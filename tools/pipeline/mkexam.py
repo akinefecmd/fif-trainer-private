@@ -1,4 +1,4 @@
-import json,sys,importlib.util
+import json,os,sys,importlib.util
 from keys import KEYS
 X=sys.argv[1]
 spec=importlib.util.spec_from_file_location("m",f"src/{X}.py");m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
@@ -12,7 +12,7 @@ for f,n,t,q,o,a,e in m.Q:
     Q.append(d)
 C=getattr(m,"C",[])
 C=[{"f":f,"x":X,"u":u,"t":t,"q":q,"a":a} for f,u,t,q,a in C]
-old=json.load(open(f"exams/{X}.json")) if False else None
-json.dump({"Q":Q,"C":C},open(f"exams/{X}.json","w"),ensure_ascii=False,indent=0)
+OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","content","exams",f"{X}.json")
+json.dump({"Q":Q,"C":C},open(OUT,"w",encoding="utf-8"),ensure_ascii=False,indent=0)
 from collections import Counter
 print(X,"Fragen",len(Q),dict(Counter(q['f'] for q in Q)),"Karten",len(C),"Fehler",bad)
