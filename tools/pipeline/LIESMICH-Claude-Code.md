@@ -6,7 +6,7 @@ Noch offen: W2020 (PuB/PuD fast fertig gelesen), S2020, W2019, W2018, W2017, W20
 Ablauf pro Prüfung:
 1. Lösungsschlüssel stehen fertig in keys.py (alle 20 Prüfungen, geprüft). `python3 keyshow.py W2020` zeigt sie nummeriert.
 2. Fragen aus den PDFs (gescannt, OCR: `sh colocr.sh <pdf>` → col/, `python3 clean.py <id-präfix>`) abtippen nach src/<X>.py (Format siehe src/S2023.py).
-3. `python3 mkexam.py <X>` prüft gegen den Schlüssel und schreibt exams/<X>.json.
+3. `python3 mkexam.py <X>` prüft gegen den Schlüssel und schreibt content/exams/<X>.json (danach im Projektordner `npm run data`).
 4. `python3 build.py` baut FiF-Trainer.html, Ausbilder-Dashboard.html und die Webversion (ZIP).
 
 Datei-IDs (Präfix des PDF-Dateinamens) je Prüfung: PuB T1 / PuD T1 / WiSo

@@ -8,6 +8,8 @@ Wenn der Build abgeschlossen ist:
 2. Die heruntergeladene Datei in diesen Ordner verschieben.
 3. Die APK auf den Arbeitslaptop oder Android-Geräten öffnen und installieren.
 
-Hinweis: Diese Pilot-APK verwendet die lokale Serveradresse
-http://192.168.178.25:8787
-Sie ist daher nur nutzbar, wenn das Gerät dieselbe WLAN-Netzwerkumgebung erreichen kann.
+Hinweis: Die APK verbindet sich mit dem Gruppen-Server im Internet
+https://fif-trainer-api-l2z1.onrender.com
+und funktioniert daher in jedem Netz mit Internetzugang (WLAN oder mobile Daten).
+Der kostenlose Server schläft nach längerer Pause ein; die erste Anmeldung kann
+dann bis zu einer Minute dauern.

@@ -1,6 +1,6 @@
-import json,glob
+import json,glob,os
 Q=[];C=[]
-for f in sorted(glob.glob('/home/claude/exams/*.json')):
+for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','content','exams','*.json'))):
     d=json.load(open(f)); Q+=d['Q']; C+=d['C']
 for q in Q:
     assert len(q['o'])==5 and 1<=q['a']<=5 and q['t'] in "RZFKTSBNULAVW" and q['f'] in ("PuB","PuD","WiSo"), q

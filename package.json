@@ -38,7 +38,7 @@
     "typecheck": "tsc --noEmit",
     "server": "node server/index.mjs",
     "server:production": "node --experimental-wasm-modules server/index.mjs",
-    "backup": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/backup.ps1",
+    "backup": "node scripts/backup.mjs",
     "verify:production": "node scripts/verify-production.mjs",
     "install:windows-tasks": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/install-windows-tasks.ps1",
     "eas:login": "eas login",
