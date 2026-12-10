@@ -123,6 +123,11 @@ if (REMOTE) {
     console.log('Turso war leer: aktueller Datenstand hochgeladen.');
   }
 }
+if (!REMOTE) {
+  console.warn(process.env.RENDER
+    ? 'ACHTUNG: Turso ist NICHT eingerichtet (TURSO_DATABASE_URL / TURSO_AUTH_TOKEN fehlen). Konten gehen beim nächsten Neustart verloren!'
+    : 'Speicher: nur lokal (Turso nicht eingerichtet).');
+}
 let remoteBusy = false;
 let remoteDirty = false;
 async function pushRemote() {
@@ -358,6 +363,11 @@ function auth(req) {
   const u = Object.values(db.users).find((x) => x.token === tok) ?? null;
   if (!u) return null;
   if (u.tokenExpires && u.tokenExpires < Date.now()) return null;
+  // Wer die App nutzt, bleibt angemeldet: Ablauf gleitend auf 30 Tage verlängern (höchstens einmal täglich speichern).
+  if (!u.tokenExpires || u.tokenExpires < Date.now() + 29 * DAY) {
+    u.tokenExpires = Date.now() + 30 * DAY;
+    save();
+  }
   return u;
 }
 
@@ -383,7 +393,7 @@ async function api(req, res, path, query) {
   }
 
   if ((path === '/api/info' || path === '/health') && req.method === 'GET') {
-    return send(res, 200, { ok: true, groupName: cfg.groupName, members: azubis().length, coach: !!COACH_KEY });
+    return send(res, 200, { ok: true, groupName: cfg.groupName, members: azubis().length, coach: !!COACH_KEY, speicher: REMOTE ? 'turso' : 'nur-lokal' });
   }
 
   if (path === '/api/login' && req.method === 'POST') {
@@ -402,7 +412,8 @@ async function api(req, res, path, query) {
         ? verifyPersonalPassword(password, u)
         : !!cfg.azubiPassword && eq(password, cfg.azubiPassword);
     if (!valid) return send(res, 403, { error: 'Passwort stimmt nicht.' });
-    u.token = randomBytes(24).toString('hex');
+    // Gültigen Token behalten, damit andere Geräte (Handy + Browser) angemeldet bleiben.
+    if (!u.token || (u.tokenExpires && u.tokenExpires < Date.now())) u.token = randomBytes(24).toString('hex');
     u.tokenExpires = Date.now() + 30 * 24 * 60 * 60 * 1000;
     u.lastSync = u.lastSync ?? null;
     save();
