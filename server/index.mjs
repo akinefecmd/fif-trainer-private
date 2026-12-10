@@ -78,6 +78,74 @@ if (migrated) {
   db = { users: {} };
   sqlite.prepare('INSERT INTO app_state (id, value) VALUES (?, ?)').run('state', JSON.stringify(db));
 }
+
+// ---------- Externe Datenbank (Turso, optional) ----------
+// Render (Gratis-Tarif) löscht beim Neustart alle lokalen Dateien. Wenn
+// TURSO_DATABASE_URL + TURSO_AUTH_TOKEN gesetzt sind, wird der Datenstand
+// zusätzlich in einer kostenlosen Turso-Datenbank gespeichert und beim Start
+// von dort geladen. Ohne diese Variablen bleibt alles wie bisher (nur lokal).
+const REMOTE_URL = (process.env.TURSO_DATABASE_URL ?? '').trim().replace(/^libsql:\/\//, 'https://').replace(/\/+$/, '');
+const REMOTE_TOKEN = (process.env.TURSO_AUTH_TOKEN ?? '').trim();
+const REMOTE = Boolean(REMOTE_URL && REMOTE_TOKEN);
+async function remoteSql(sql, args = []) {
+  const r = await fetch(`${REMOTE_URL}/v2/pipeline`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${REMOTE_TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ requests: [{ type: 'execute', stmt: { sql, args: args.map((value) => ({ type: 'text', value })) } }, { type: 'close' }] }),
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!r.ok) throw new Error(`Turso HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  const first = (await r.json()).results?.[0];
+  if (first?.type !== 'ok') throw new Error(`Turso: ${JSON.stringify(first?.error ?? first).slice(0, 200)}`);
+  return first.response.result;
+}
+if (REMOTE) {
+  // Beim Start den Stand aus Turso holen. Klappt das nicht, lieber abbrechen
+  // (Render startet neu), statt mit leerer Datenbank die echten Daten zu überschreiben.
+  let remoteState;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await remoteSql('CREATE TABLE IF NOT EXISTS app_state (id TEXT PRIMARY KEY, value TEXT NOT NULL)');
+      remoteState = (await remoteSql('SELECT value FROM app_state WHERE id = ?', ['state'])).rows?.[0]?.[0]?.value;
+      break;
+    } catch (e) {
+      console.error(`Turso nicht erreichbar (Versuch ${attempt}/5): ${e.message ?? e}`);
+      if (attempt >= 5) process.exit(1);
+      await new Promise((r) => setTimeout(r, attempt * 2000));
+    }
+  }
+  if (remoteState) {
+    db = JSON.parse(remoteState);
+    sqlite.prepare("INSERT INTO app_state (id, value) VALUES ('state', ?) ON CONFLICT(id) DO UPDATE SET value = excluded.value").run(remoteState);
+    console.log(`Daten aus Turso geladen (${Object.keys(db.users ?? {}).length} Konten).`);
+  } else {
+    await remoteSql("INSERT INTO app_state (id, value) VALUES ('state', ?) ON CONFLICT(id) DO UPDATE SET value = excluded.value", [JSON.stringify(db)]);
+    console.log('Turso war leer: aktueller Datenstand hochgeladen.');
+  }
+}
+let remoteBusy = false;
+let remoteDirty = false;
+async function pushRemote() {
+  if (!REMOTE) return;
+  if (remoteBusy) { remoteDirty = true; return; }
+  remoteBusy = true;
+  try {
+    do {
+      remoteDirty = false;
+      try {
+        await remoteSql("INSERT INTO app_state (id, value) VALUES ('state', ?) ON CONFLICT(id) DO UPDATE SET value = excluded.value", [JSON.stringify(db)]);
+      } catch (e) {
+        console.error(`Speichern in Turso fehlgeschlagen, neuer Versuch in 5 s: ${e.message ?? e}`);
+        await new Promise((r) => setTimeout(r, 5000));
+        remoteDirty = true;
+      }
+    } while (remoteDirty);
+  } finally {
+    remoteBusy = false;
+  }
+}
+
+db.users = db.users ?? {};
 db.tests = db.tests ?? {};
 db.news = db.news ?? [];
 db.reports = db.reports ?? {}; // { [userId]: { [woche 'YYYY-Www']: Eintrag } }
@@ -86,8 +154,26 @@ let saveTimer = null;
 function save() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
+    saveTimer = null;
     sqlite.prepare("INSERT INTO app_state (id, value) VALUES ('state', ?) ON CONFLICT(id) DO UPDATE SET value = excluded.value").run(JSON.stringify(db));
+    pushRemote();
   }, 300);
+}
+// Render beendet den Server beim Einschlafen mit SIGTERM: offene Änderungen noch sichern.
+for (const sig of ['SIGTERM', 'SIGINT']) {
+  process.on(sig, async () => {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      sqlite.prepare("INSERT INTO app_state (id, value) VALUES ('state', ?) ON CONFLICT(id) DO UPDATE SET value = excluded.value").run(JSON.stringify(db));
+      pushRemote();
+    }
+    if (REMOTE) {
+      const until = Date.now() + 8000;
+      while ((remoteBusy || remoteDirty) && Date.now() < until) await new Promise((r) => setTimeout(r, 100));
+    }
+    process.exit(0);
+  });
 }
 function createBackup() {
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
