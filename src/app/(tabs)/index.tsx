@@ -16,6 +16,8 @@ import { dueLabel, useTests } from '../../lib/tests';
 import { dueCards, wrongQuestions } from '../../lib/select';
 import { computePlan } from '../../lib/studyplan';
 import { useDuels } from '../../lib/duels';
+import { PopIn, Pulse } from '../../components/motion';
+import { computeXp, levelOf, levelTitle } from '../../lib/xp';
 import { FACH, THEMEN, useTheme } from '../../lib/theme';
 
 function greeting() {
@@ -45,6 +47,7 @@ export default function Home() {
     [state.q],
   );
   const masteredAll = perFach.reduce((s, x) => s + x.mastered, 0);
+  const lvl = useMemo(() => levelOf(computeXp(state)), [state.q]);
 
   const header = (
     <LinearGradient colors={t.heroGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ paddingTop: insets.top + 18, paddingHorizontal: 20, paddingBottom: 52, borderBottomLeftRadius: 32, borderBottomRightRadius: 32 }}>
@@ -61,6 +64,13 @@ export default function Home() {
           <Text style={{ color: '#CFEDE4', fontSize: 15, fontWeight: '600' }}>{greeting()} 👋</Text>
           <Text style={{ color: '#fff', fontSize: 28, fontWeight: '800', marginTop: 2, letterSpacing: -0.5 }}>FiF Trainer</Text>
           <Text style={{ color: '#CFEDE4', fontSize: 14, marginTop: 4 }}>Fachkraft im Fahrbetrieb · IHK-Abschlussprüfung</Text>
+          <View style={{ marginTop: 10, gap: 4, maxWidth: 260 }}>
+            <Text style={{ color: '#fff', fontSize: 13, fontWeight: '800' }}>
+              ⭐ Level {lvl.level} · {levelTitle(lvl.level)}
+              <Text style={{ color: '#CFEDE4', fontWeight: '600' }}>  {lvl.into}/{lvl.need} XP</Text>
+            </Text>
+            <ProgressBar value={lvl.into / lvl.need} height={6} color={t.accent} track="rgba(255,255,255,0.22)" />
+          </View>
         </View>
         <View style={{ backgroundColor: 'rgba(255,255,255,0.16)', borderRadius: 18, paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center' }}>
           <Text style={{ fontSize: 22 }}>🔥</Text>
@@ -94,6 +104,7 @@ export default function Home() {
         </Row>
       </Card>
 
+      <Pulse active={today < state.goal}>
       <Card onPress={() => router.push({ pathname: '/quiz', params: { mode: 'smart', n: '10' } })} style={{ backgroundColor: t.primary, borderColor: t.primary }}>
         <Row>
           <View style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' }}>
@@ -106,6 +117,9 @@ export default function Home() {
           <Ionicons name="arrow-forward-circle" size={34} color="#fff" />
         </Row>
       </Card>
+      </Pulse>
+
+      <CoachCard />
 
       <View style={{ flexDirection: 'row', gap: 12 }}>
         <QuickTile
@@ -127,6 +141,8 @@ export default function Home() {
       </View>
 
       <ExamPlanCard />
+
+      <FunRow />
 
       <ExtrasRow />
 
@@ -256,6 +272,37 @@ function NewsBanner() {
         <Ionicons name="chevron-forward" size={20} color={t.text} />
       </Row>
     </Card>
+  );
+}
+
+/** KI-Lerncoach: Einstieg in den Chat */
+function CoachCard() {
+  const t = useTheme();
+  return (
+    <PopIn delay={120}>
+      <Card onPress={() => router.push('/coach')} style={{ borderColor: t.primary2, borderWidth: 1.5 }}>
+        <Row>
+          <View style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: t.primarySoft, alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 28 }}>🤖</Text>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Title size={17}>KI-Lerncoach</Title>
+            <Muted style={{ fontSize: 13, marginTop: 2 }}>Frag alles zur Prüfung, lass dich abfragen oder hol dir einen Lernzettel</Muted>
+          </View>
+          <Ionicons name="chatbubbles" size={26} color={t.primary2} />
+        </Row>
+      </Card>
+    </PopIn>
+  );
+}
+
+/** Blitz-Runde und Fokus-Timer */
+function FunRow() {
+  return (
+    <View style={{ flexDirection: 'row', gap: 12 }}>
+      <QuickTile icon="flash" color="#E11D74" title="Blitz-Runde" sub="60 Sek. Speed-Quiz" onPress={() => router.push('/blitz')} />
+      <QuickTile icon="timer" color="#0EA5E9" title="Fokus-Timer" sub="25 Min. konzentriert" onPress={() => router.push('/fokus')} />
+    </View>
   );
 }
 

@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { router } from 'expo-router';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 import { useTheme } from '../lib/theme';
+import { PressableScale } from './motion';
 
 export type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
@@ -49,9 +50,9 @@ export function Card({ children, style, onPress }: { children: React.ReactNode; 
   };
   if (!onPress) return <View style={[base, style]}>{children}</View>;
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [base, style, pressed && { transform: [{ scale: 0.98 }], opacity: 0.92 }]}>
+    <PressableScale onPress={onPress} scaleTo={0.97} style={[base, style]}>
       {children}
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -84,10 +85,11 @@ export function Button({
   const bg = { primary: t.primary, secondary: t.cardAlt, accent: t.accent, ghost: 'transparent' }[variant];
   const fg = { primary: '#fff', secondary: t.text, accent: '#2A1F00', ghost: t.primary }[variant];
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress}
       disabled={disabled}
-      style={({ pressed }) => [
+      haptic={!disabled}
+      style={[
         {
           backgroundColor: bg,
           borderRadius: 16,
@@ -97,15 +99,14 @@ export function Button({
           alignItems: 'center',
           justifyContent: 'center',
           gap: 8,
-          opacity: disabled ? 0.45 : pressed ? 0.85 : 1,
-          transform: [{ scale: pressed ? 0.98 : 1 }],
+          opacity: disabled ? 0.45 : 1,
         },
         style,
       ]}
     >
       {icon ? <Ionicons name={icon} size={19} color={fg} /> : null}
-      <Text style={{ color: fg, fontSize: 16, fontWeight: '700' }}>{title}</Text>
-    </Pressable>
+      {title ? <Text style={{ color: fg, fontSize: 16, fontWeight: '700' }}>{title}</Text> : null}
+    </PressableScale>
   );
 }
 
@@ -163,8 +164,9 @@ export function Chip({ label, active, onPress, color }: { label: string; active?
   const t = useTheme();
   const c = color ?? t.primary;
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress}
+      scaleTo={0.92}
       style={{
         paddingHorizontal: 14,
         paddingVertical: 9,
@@ -175,7 +177,7 @@ export function Chip({ label, active, onPress, color }: { label: string; active?
       }}
     >
       <Text style={{ color: active ? '#fff' : t.text, fontWeight: '600', fontSize: 14 }}>{label}</Text>
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -261,9 +263,9 @@ export function BackHeader({ title, subtitle, close, right }: { title: string; s
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-      <Pressable onPress={back} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
+      <PressableScale onPress={back} scaleTo={0.88} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
         <Ionicons name={close ? 'close' : 'chevron-back'} size={22} color={t.text} />
-      </Pressable>
+      </PressableScale>
       <View style={{ flex: 1 }}>
         <Text style={{ color: t.text, fontSize: 24, fontWeight: '800' }}>{title}</Text>
         {subtitle ? <Text style={{ color: t.muted, fontSize: 14 }}>{subtitle}</Text> : null}

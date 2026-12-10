@@ -31,6 +31,9 @@ export default function RootLayout() {
             <Stack.Screen name="suche" />
             <Stack.Screen name="duell" />
             <Stack.Screen name="szenarien" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+            <Stack.Screen name="coach" />
+            <Stack.Screen name="blitz" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+            <Stack.Screen name="fokus" />
           </Stack>
           </ExplanationsProvider>
           </CustomQuestionsProvider>

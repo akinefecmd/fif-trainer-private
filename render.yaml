@@ -18,6 +18,9 @@ services:
         sync: false
       - key: TURSO_AUTH_TOKEN
         sync: false
+      # KI-Lerncoach (optional): API-Schlüssel von console.anthropic.com
+      - key: ANTHROPIC_API_KEY
+        sync: false
       - key: GROUP_NAME
         sync: false
       - key: GROUP_CODE

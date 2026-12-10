@@ -5,6 +5,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Explanation } from '../components/explanation';
+import { Feedback, PressableScale } from '../components/motion';
 import { Button, Card, Muted, ProgressBar, Ring, Row, Title } from '../components/ui';
 import { QUESTIONS, QUESTION_BY_ID, type Question } from '../data';
 import { call, useAccount } from '../lib/account';
@@ -208,11 +209,14 @@ export default function Quiz() {
               badgeBg = t.primary2;
               badgeFg = '#fff';
             }
+            const fb = revealed && i === chosen ? (i === q.a ? 'pop' : 'shake') : revealed && i === q.a ? 'pop' : null;
             return (
-              <Pressable
-                key={i}
+              <Feedback key={`${idx}-${i}`} trigger={chosen} kind={fb}>
+              <PressableScale
                 onPress={() => choose(i)}
-                style={({ pressed }) => ({
+                haptic={false}
+                scaleTo={revealed ? 1 : 0.97}
+                style={{
                   flexDirection: 'row',
                   alignItems: 'center',
                   gap: 12,
@@ -222,15 +226,15 @@ export default function Quiz() {
                   borderColor: border,
                   backgroundColor: bg,
                   opacity: revealed && i !== q.a && i !== chosen ? 0.55 : 1,
-                  transform: [{ scale: pressed && !revealed ? 0.985 : 1 }],
-                })}
+                }}
               >
                 <View style={{ width: 34, height: 34, borderRadius: 11, backgroundColor: badgeBg, alignItems: 'center', justifyContent: 'center' }}>
                   <Text style={{ color: badgeFg, fontWeight: '800' }}>{LETTERS[i]}</Text>
                 </View>
                 <Text style={{ flex: 1, color: t.text, fontSize: 16, lineHeight: 22 }}>{opt}</Text>
                 {icon ? <Ionicons name={icon} size={24} color={i === q.a ? t.success : t.error} /> : null}
-              </Pressable>
+              </PressableScale>
+              </Feedback>
             );
           })}
         </View>
@@ -243,6 +247,15 @@ export default function Quiz() {
                 <Title size={16}>{chosen === q.a ? 'Richtig!' : `Richtig ist ${LETTERS[q.a]}`}</Title>
                 {chosen !== q.a ? <Muted style={{ color: t.text, marginTop: 4 }}>{q.o[q.a]}</Muted> : null}
                 <Explanation q={q} />
+                {account ? (
+                  <PressableScale
+                    onPress={() => router.push({ pathname: '/coach', params: { qid: q.id } })}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10, alignSelf: 'flex-start', backgroundColor: t.card, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8 }}
+                  >
+                    <Text style={{ fontSize: 15 }}>🤖</Text>
+                    <Text style={{ color: t.primary2, fontWeight: '800', fontSize: 14 }}>KI-Coach fragen</Text>
+                  </PressableScale>
+                ) : null}
               </View>
             </Row>
           </Card>
