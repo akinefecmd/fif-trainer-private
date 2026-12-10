@@ -6,6 +6,7 @@ import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Explanation } from '../components/explanation';
 import { Feedback, PressableScale } from '../components/motion';
+import { QuestionImage } from '../components/question-image';
 import { Button, Card, Muted, ProgressBar, Ring, Row, Title } from '../components/ui';
 import { QUESTIONS, QUESTION_BY_ID, type Question } from '../data';
 import { call, useAccount } from '../lib/account';
@@ -183,6 +184,7 @@ export default function Quiz() {
         </View>
 
         <Text style={{ color: t.text, fontSize: 20, fontWeight: '700', lineHeight: 28 }}>{q.q}</Text>
+        <QuestionImage id={q.id} />
 
         <View style={{ gap: 10, marginTop: 4 }}>
           {q.o.map((opt, i) => {
@@ -404,6 +406,9 @@ function Result({
           <Title size={15} style={{ lineHeight: 21 }}>
             {q.q}
           </Title>
+          <View style={{ marginTop: 8 }}>
+            <QuestionImage id={q.id} maxHeight={160} />
+          </View>
           {a !== null && a !== undefined ? (
             <Row style={{ marginTop: 10, alignItems: 'flex-start', gap: 8 }}>
               <Ionicons name="close-circle" size={18} color={t.error} />
