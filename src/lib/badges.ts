@@ -42,6 +42,7 @@ export function computeBadges(s: ProgressState): Badge[] {
   const bestExam = Math.max(0, ...exams.filter((h) => h.n >= 10).map((h) => (h.r / h.n) * 100));
   const tests = s.hist.filter((h) => h.mode === 'test').length;
   const cards = Object.values(s.c).filter((c) => c.box >= 3).length;
+  const blitzBest = Math.max(0, ...s.hist.filter((h) => h.x === 'BLITZ').map((h) => h.r));
   const perfect = s.hist.some((h) => h.n >= 10 && h.r === h.n);
   const fachBest = Math.max(
     ...FAECHER.map((f) => {
@@ -68,6 +69,7 @@ export function computeBadges(s: ProgressState): Badge[] {
     step('note1', '🥇', 'Bestnote', 'In einer Prüfungssimulation Note 1 (≥ 92 %)', Math.round(bestExam), 92),
     step('perfect', '✨', 'Fehlerfrei', 'Eine Runde mit mind. 10 Fragen ohne Fehler', perfect ? 1 : 0, 1),
     step('cards', '🗂️', 'Kartenprofi', '50 Karteikarten im 3. Fach oder höher', cards, 50),
+    step('blitz', '⚡', 'Blitzmerker', 'In einer Blitz-Runde 10 Fragen richtig', blitzBest, 10),
     step('test', '📬', 'Abgegeben', 'Einen Test vom Ausbilder abgegeben', tests, 1),
   ];
 }

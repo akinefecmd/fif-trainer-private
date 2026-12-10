@@ -276,6 +276,45 @@ function publicUser(u) {
   };
 }
 
+// ---------- KI-Lerncoach (Claude, optional) ----------
+// Aktiv nur, wenn ANTHROPIC_API_KEY gesetzt ist. Ohne Schlüssel meldet /api/coach
+// "nicht eingerichtet" und die App zeigt einen Hinweis statt eines Fehlers.
+const COACH_KEY = (process.env.ANTHROPIC_API_KEY ?? '').trim();
+const COACH_MODEL = (process.env.COACH_MODEL ?? '').trim() || 'claude-opus-5-5';
+const COACH_LIMIT = Math.max(1, Number(process.env.COACH_DAILY_LIMIT) || 40); // Nachrichten pro Person und Tag
+const COACH_SYSTEM = `Du bist der KI-Lerncoach im "FiF Trainer", einer internen Lern-App für Auszubildende "Fachkraft im Fahrbetrieb" (IHK-Abschlussprüfung, ÖPNV: Bus und Bahn).
+Fächer: Personenverkehr & Beförderungsleistungen; Planung & Disposition des Fahrbetriebes; Wirtschafts- & Sozialkunde.
+Themen u. a.: Kundenservice, Sicherheit & Unfall, Arbeits- und Ausbildungsrecht (BBiG, JArbSchG, ArbZG), Fahrzeugtechnik Bus/Bahn, PBefG, BOKraft, BOStrab, Tarif & Vertrieb, Lenk- und Ruhezeiten (VO (EG) 561/2006, Fahrpersonalrecht), Sozialversicherung & Steuern, Leitstelle, Fahrplan/Umlauf/Dienstplan, Kalkulation, Verträge.
+
+So antwortest du:
+- Immer auf Deutsch, freundlich, per Du, einfach und klar wie eine gute Nachhilfe. Kurze Absätze, Stichpunkte wo sinnvoll, gern ein Beispiel aus dem Fahrdienst.
+- Halte dich kurz (meist unter 200 Wörtern), außer jemand bittet um einen Lernzettel oder eine ausführliche Erklärung.
+- Bei Rechenaufgaben: Rechenweg Schritt für Schritt.
+- Nenne Paragrafen und Zahlen nur, wenn du dir sicher bist. Wenn du unsicher bist, sag es ehrlich und empfiehl, beim Ausbilder oder im Gesetzestext nachzusehen. Regeln können sich ändern; weise bei konkreten Grenzwerten darauf hin.
+- Wenn jemand "Quiz mich" sagt: stelle eine Frage mit Antworten A–D, warte auf die Antwort, dann auflösen und erklären.
+- Bleib beim Thema Ausbildung, Prüfung und Lernen. Bei völlig fremden Themen freundlich zurück zum Lernen lenken.
+- Formatierung: nur einfacher Text, Stichpunkte mit "•", **fett** sparsam. Keine Tabellen, keine Überschriften mit #.`;
+let coachClient = null;
+async function coach() {
+  if (!COACH_KEY) return null;
+  if (!coachClient) {
+    const { default: Anthropic } = await import('@anthropic-ai/sdk');
+    coachClient = new Anthropic({ apiKey: COACH_KEY, timeout: 90_000, maxRetries: 2 });
+  }
+  return coachClient;
+}
+const coachUse = new Map(); // userId -> { day, n }
+function coachLeft(id) {
+  const day = new Date().toISOString().slice(0, 10);
+  const u = coachUse.get(id);
+  return !u || u.day !== day ? COACH_LIMIT : Math.max(0, COACH_LIMIT - u.n);
+}
+function coachCount(id) {
+  const day = new Date().toISOString().slice(0, 10);
+  const u = coachUse.get(id);
+  coachUse.set(id, !u || u.day !== day ? { day, n: 1 } : { day, n: u.n + 1 });
+}
+
 // ---------- HTTP ----------
 function send(res, status, body) {
   res.writeHead(status, {
@@ -344,7 +383,7 @@ async function api(req, res, path, query) {
   }
 
   if ((path === '/api/info' || path === '/health') && req.method === 'GET') {
-    return send(res, 200, { ok: true, groupName: cfg.groupName, members: azubis().length });
+    return send(res, 200, { ok: true, groupName: cfg.groupName, members: azubis().length, coach: !!COACH_KEY });
   }
 
   if (path === '/api/login' && req.method === 'POST') {
@@ -653,6 +692,54 @@ async function api(req, res, path, query) {
     delete db.questions[qm[1]];
     save();
     return send(res, 200, { ok: true });
+  }
+
+  // ---------- KI-Lerncoach ----------
+  if (path === '/api/coach' && req.method === 'GET') {
+    return send(res, 200, { enabled: !!COACH_KEY, left: coachLeft(me.id), limit: COACH_LIMIT });
+  }
+  if (path === '/api/coach' && req.method === 'POST') {
+    const client = await coach().catch((e) => {
+      console.error('KI-Coach: SDK fehlt?', e.message ?? e);
+      return null;
+    });
+    if (!client) return send(res, 503, { error: 'Der KI-Coach ist noch nicht eingerichtet.', setup: true });
+    if (!trainer && coachLeft(me.id) <= 0) return send(res, 429, { error: `Tageslimit erreicht (${COACH_LIMIT} Nachrichten). Morgen geht's weiter!` });
+    const b = await readBody(req);
+    const msgs = (Array.isArray(b.messages) ? b.messages : [])
+      .slice(-16)
+      .map((m) => ({ role: m?.role === 'assistant' ? 'assistant' : 'user', content: text(m?.content, 3000) }))
+      .filter((m) => m.content);
+    while (msgs.length && msgs[0].role !== 'user') msgs.shift();
+    if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return send(res, 400, { error: 'Bitte eine Frage eingeben.' });
+    const ctx = text(b.context, 3000);
+    const system = ctx
+      ? `${COACH_SYSTEM}\n\nDie Person schaut gerade auf diese Prüfungsfrage aus der App:\n${ctx}`
+      : COACH_SYSTEM;
+    try {
+      const r = await client.beta.messages.create({
+        model: COACH_MODEL,
+        max_tokens: 4000,
+        output_config: { effort: 'low' },
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default',
+        system,
+        messages: msgs,
+      });
+      coachCount(me.id);
+      if (r.stop_reason === 'refusal') return send(res, 200, { reply: 'Dazu kann ich leider nichts sagen. Frag mich gern etwas anderes zur Ausbildung!', left: coachLeft(me.id) });
+      let reply = r.content.filter((x) => x.type === 'text').map((x) => x.text).join('\n').trim();
+      if (r.stop_reason === 'max_tokens') reply += '\n\n… (Antwort gekürzt – frag gern nach „weiter“)';
+      return send(res, 200, { reply: reply || 'Hm, dazu habe ich gerade keine Antwort. Versuch es anders formuliert.', left: coachLeft(me.id) });
+    } catch (e) {
+      console.error('KI-Coach Fehler:', e?.status ?? '', e?.message ?? e);
+      const status = e?.status;
+      const msg = status === 401 ? 'Der API-Schlüssel für den KI-Coach ist ungültig.'
+        : status === 429 ? 'Der KI-Coach ist gerade ausgelastet. Bitte gleich nochmal versuchen.'
+        : status === 400 && /credit|billing/i.test(String(e?.message)) ? 'Das Guthaben für den KI-Coach ist aufgebraucht.'
+        : 'Der KI-Coach antwortet gerade nicht. Bitte später nochmal versuchen.';
+      return send(res, 502, { error: msg });
+    }
   }
 
   // ---------- Erklärungen der Ausbilder (ersetzen die mitgelieferte Erklärung) ----------

@@ -9,4 +9,8 @@
    - Ein Token der Datenbank (Lesen + Schreiben) als `TURSO_AUTH_TOKEN` in Render eintragen.
    Beim Start lädt der Server die Daten aus Turso; ist Turso nicht erreichbar, bricht er ab statt leer zu starten.
    Ohne diese beiden Variablen läuft er wie früher nur lokal.
-4. Die HTTPS-API-URL (`https://fif-trainer-api.onrender.com`) als `EXPO_PUBLIC_API_URL` in `eas.json` und Netlify setzen.
+4. KI-Lerncoach (optional): Auf https://console.anthropic.com einen API-Schlüssel erstellen (Guthaben aufladen)
+   und als `ANTHROPIC_API_KEY` in Render eintragen. Ohne Schlüssel zeigt die App beim Coach nur einen Hinweis.
+   Optional: `COACH_DAILY_LIMIT` (Nachrichten pro Azubi und Tag, Standard 40; Ausbilder unbegrenzt),
+   `COACH_MODEL` (Standard `claude-opus-5-5`).
+5. Die HTTPS-API-URL (`https://fif-trainer-api.onrender.com`) als `EXPO_PUBLIC_API_URL` in `eas.json` und Netlify setzen.

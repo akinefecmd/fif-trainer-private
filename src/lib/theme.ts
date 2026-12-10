@@ -82,6 +82,7 @@ export function examLabel(x: string): string {
   if (x === 'TEST') return 'Test';
   if (x === 'DUELL') return 'Duell';
   if (x === 'MIX') return 'Zufallsprüfung';
+  if (x === 'BLITZ') return 'Blitz-Runde';
   const y = Number(x.slice(1));
   return x[0] === 'S' ? `Sommer ${y}` : `Winter ${y}/${String(y + 1).slice(2)}`;
 }
