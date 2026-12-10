@@ -15,7 +15,7 @@ Live-Server: **https://fif-trainer-api.onrender.com**
    (Zwei Server auf derselben Turso-Datenbank würden sich gegenseitig überschreiben.)
 5. Im Browser https://fif-trainer-api.onrender.com/api/info öffnen. Dort muss `"speicher":"turso"` stehen.
 6. **Build Command** prüfen: Dienst → **Settings** → *Build Command* muss lauten:
-   `npm ci && (npx expo export --platform web || echo "Web-Build übersprungen")`
+   `npm ci && npm run build:render`
    Dann **Manual Deploy → Deploy latest commit**. Danach öffnet https://fif-trainer-api.onrender.com
    direkt die Web-Version der App.
 

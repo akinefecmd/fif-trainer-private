@@ -19,6 +19,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const DATA = process.env.DATA_DIR ? normalize(process.env.DATA_DIR) : join(HERE, 'data');
 const DIST = join(HERE, '..', 'dist');
 const PORT = Number(process.env.PORT || 8787);
+console.log(`FiF Trainer Server startet … (Node ${process.version}, Port ${PORT}, Web-App ${existsSync(DIST) ? 'gebaut' : 'nicht gebaut'})`);
 mkdirSync(DATA, { recursive: true });
 
 // ---------- Konfiguration (Zugangscodes) ----------
@@ -100,6 +101,7 @@ async function remoteSql(sql, args = []) {
   return first.response.result;
 }
 if (REMOTE) {
+  console.log('Lade Daten aus Turso …');
   // Beim Start den Stand aus Turso holen. Klappt das nicht, lieber abbrechen
   // (Render startet neu), statt mit leerer Datenbank die echten Daten zu überschreiben.
   let remoteState;
@@ -1092,6 +1094,7 @@ if (process.argv.includes('--demo')) seedDemo();
 createServer(async (req, res) => {
   const path = (req.url ?? '/').split('?')[0];
   try {
+    if (path === '/health') return send(res, 200, { ok: true });
     if (path.startsWith('/api/')) return await api(req, res, path, new URL(req.url ?? '/', 'http://x').searchParams);
     return serveStatic(req, res, path);
   } catch (e) {
