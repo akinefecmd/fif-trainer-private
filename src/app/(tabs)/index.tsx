@@ -15,6 +15,7 @@ import { dayKey, isMastered, streakDays, useProgress } from '../../lib/progress'
 import { dueLabel, useTests } from '../../lib/tests';
 import { dueCards, wrongQuestions } from '../../lib/select';
 import { computePlan } from '../../lib/studyplan';
+import { useDuels } from '../../lib/duels';
 import { FACH, THEMEN, useTheme } from '../../lib/theme';
 
 function greeting() {
@@ -74,6 +75,7 @@ export default function Home() {
     <Screen header={header}>
       <NewsBanner />
       <TestsBanner />
+      <DuelBanner />
       <Card>
         <Row style={{ gap: 18 }}>
           <Ring value={today / state.goal} size={92} stroke={10} color={today >= state.goal ? t.accent : t.primary2}>
@@ -209,6 +211,27 @@ function ExamPlanCard() {
           ) : null}
         </>
       ) : null}
+    </Card>
+  );
+}
+
+/** Offene Duell-Herausforderungen */
+function DuelBanner() {
+  const t = useTheme();
+  const { account } = useAccount();
+  const { data } = useDuels(account?.role === 'azubi');
+  const open = (data?.duels ?? []).filter((d) => !d.mine);
+  if (!open.length) return null;
+  return (
+    <Card onPress={() => router.push('/duell')} style={{ borderColor: t.accent, borderWidth: 1.5 }}>
+      <Row>
+        <Text style={{ fontSize: 26 }}>⚔️</Text>
+        <View style={{ flex: 1 }}>
+          <Title size={16}>{open.length === 1 ? `${open[0].opponent.name} fordert dich heraus!` : `${open.length} Duelle warten auf dich`}</Title>
+          <Muted style={{ fontSize: 13 }}>10 Fragen – zeig, was du kannst</Muted>
+        </View>
+        <Ionicons name="chevron-forward" size={20} color={t.text} />
+      </Row>
     </Card>
   );
 }

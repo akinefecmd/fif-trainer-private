@@ -23,6 +23,14 @@ sowie 13 Themen.
   Azubis verwalten (Lehrjahr ändern, deaktivieren, entfernen), **Lernstands-Zertifikat als PDF**, **Export als CSV** (Excel)
 - **Tests:** Ausbilder stellen Tests zusammen (nach Lehrjahr, Fach, Thema) und schicken sie an alle, ein Lehrjahr
   oder einzelne Azubis – mit Abgabefrist. Azubis sehen offene Tests auf der Startseite, das Ergebnis geht automatisch zurück
+- **Erklärungen:** zu jeder Frage eine kurze Erklärung. Erklärungen aus `content/erklaerungen/` sind KI-erstellt und in der App
+  so gekennzeichnet; Ausbilder können jede Erklärung in der App korrigieren (gilt dann für die ganze Gruppe)
+- **Fehler direkt wiederholen:** falsch beantwortete Fragen kommen in derselben Runde nochmal dran (bis zu 2×)
+- **Erinnerung:** tägliche Benachrichtigung zur gewählten Uhrzeit – nur wenn das Tagesziel noch offen ist (Android/iOS)
+- **Prüfungs-Countdown:** Prüfungstermin eintragen → Tage bis zur Prüfung, empfohlene Fragen pro Tag, 3 Fokus-Themen der Woche
+- **Mündliche Prüfung:** Szenario-Karten (Kundengespräch, Notfall, Störung …) – laut antworten, dann mit Stichpunkten selbst prüfen
+- **Duell:** zwei Azubis beantworten dieselben 10 Fragen; Ergebnis, sobald beide gespielt haben
+- **Häufigste Fehlerfragen:** im Ausbilder-Dashboard, nur zusammengezählt (ohne Namen), mit „als Test schicken“
 - Hell- und Dunkelmodus, Fortschritt wird lokal auf dem Gerät gespeichert (offline nutzbar)
 
 ## Starten

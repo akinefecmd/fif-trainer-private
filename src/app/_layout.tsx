@@ -29,6 +29,7 @@ export default function RootLayout() {
             <Stack.Screen name="berichtsheft" />
             <Stack.Screen name="fragen" />
             <Stack.Screen name="suche" />
+            <Stack.Screen name="duell" />
             <Stack.Screen name="szenarien" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
           </Stack>
           </ExplanationsProvider>

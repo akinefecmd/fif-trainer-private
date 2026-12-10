@@ -12,7 +12,7 @@ import { useProgress, type Session } from '../lib/progress';
 import { filterQuestions, pickSmart, shuffle, wrongQuestions } from '../lib/select';
 import { FACH, THEMEN, examLabel, ihkNote, useTheme } from '../lib/theme';
 
-type Params = { mode?: string; f?: string; t?: string; x?: string; n?: string; ordered?: string; ids?: string; lj?: string; testId?: string; title?: string; testPassword?: string };
+type Params = { mode?: string; f?: string; t?: string; x?: string; n?: string; ordered?: string; ids?: string; lj?: string; testId?: string; title?: string; testPassword?: string; duelId?: string };
 type SendState = 'idle' | 'sending' | 'sent' | 'error';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -33,6 +33,7 @@ function buildList(p: Params, stats: ReturnType<typeof useProgress>['state']['q'
       return shuffle(wrongQuestions(stats)).slice(0, p.n ? n : 9999);
     case 'ids':
     case 'test':
+    case 'duel':
       return (p.ids ?? '').split(',').map((id) => QUESTION_BY_ID[id]).filter(Boolean);
     case 'exam':
       if (p.x === 'mix') return shuffle(QUESTIONS).slice(0, n);
@@ -51,7 +52,9 @@ export default function Quiz() {
   const { state, answer, addSession } = useProgress();
   const { account } = useAccount();
   const isTest = params.mode === 'test' && !!params.testId;
-  const exam = params.mode === 'exam' || isTest;
+  const isDuel = params.mode === 'duel' && !!params.duelId;
+  // Test und Duell laufen wie eine Prüfung: Lösung erst am Ende.
+  const exam = params.mode === 'exam' || isTest || isDuel;
   const [sendState, setSendState] = useState<SendState>('idle');
 
   const [base] = useState(() => buildList(params, state.q));
@@ -116,8 +119,14 @@ export default function Quiz() {
     const finalSecs = Math.floor((Date.now() - start.current) / 1000);
     const r = firstList.filter((qq, i) => firstAnswers[i] === qq.a).length;
     if (exam) list.forEach((qq, i) => answer(qq.id, answers[i] === qq.a));
-    const mode: Session['mode'] = isTest ? 'test' : exam ? 'exam' : params.mode === 'smart' ? 'smart' : params.mode === 'wrong' ? 'wrong' : 'custom';
-    addSession({ ts: Date.now(), mode, n: firstList.length, r, secs: finalSecs, x: isTest ? 'TEST' : params.x, f: params.f });
+    const mode: Session['mode'] = isDuel ? 'duel' : isTest ? 'test' : exam ? 'exam' : params.mode === 'smart' ? 'smart' : params.mode === 'wrong' ? 'wrong' : 'custom';
+    addSession({ ts: Date.now(), mode, n: firstList.length, r, secs: finalSecs, x: isTest ? 'TEST' : isDuel ? 'DUELL' : params.x, f: params.f });
+    if (isDuel && account) {
+      setSendState('sending');
+      call(account.server, `/api/duels/${params.duelId}/result`, { token: account.token, body: { r, secs: finalSecs } })
+        .then(() => setSendState('sent'))
+        .catch(() => setSendState('error'));
+    }
     if (isTest && account) {
       setSendState('sending');
       call(account.server, `/api/tests/${params.testId}/result`, {
@@ -138,7 +147,7 @@ export default function Quiz() {
     } else finish();
   };
 
-  if (done) return <Result list={firstList} answers={firstAnswers} retries={retries} fixed={fixed} secs={secs} exam={exam} params={params} onClose={close} sendState={isTest ? sendState : undefined} />;
+  if (done) return <Result list={firstList} answers={firstAnswers} retries={retries} fixed={fixed} secs={secs} exam={exam && !isDuel} params={params} onClose={close} sendState={isTest || isDuel ? sendState : undefined} />;
 
   const answeredCount = answers.filter((a) => a !== null).length;
   const fach = FACH[q.f];
@@ -348,9 +357,11 @@ function Result({
               <Title size={15}>{params.title ?? 'Test'}</Title>
               <Muted style={{ fontSize: 13 }}>
                 {sendState === 'sent'
-                  ? 'Ergebnis wurde an deinen Ausbilder gesendet.'
+                  ? params.mode === 'duel'
+                    ? 'Ergebnis gespeichert. Sobald dein Gegner gespielt hat, siehst du unter „Duell", wer gewonnen hat.'
+                    : 'Ergebnis wurde an deinen Ausbilder gesendet.'
                   : sendState === 'error'
-                    ? 'Senden fehlgeschlagen – Server nicht erreichbar. Bitte später den Test erneut öffnen.'
+                    ? 'Senden fehlgeschlagen – Server nicht erreichbar. Bitte später nochmal öffnen.'
                     : 'Ergebnis wird gesendet …'}
               </Muted>
             </View>

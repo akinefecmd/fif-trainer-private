@@ -313,6 +313,19 @@ function Board() {
         </Card>
       )}
 
+      {isAzubi ? (
+        <Card onPress={() => router.push('/duell')} style={{ padding: 14 }}>
+          <Row>
+            <Text style={{ fontSize: 26 }}>⚔️</Text>
+            <View style={{ flex: 1 }}>
+              <Title size={16}>Duell</Title>
+              <Muted style={{ fontSize: 13 }}>Fordere jemanden heraus: gleiche 10 Fragen, wer hat mehr richtig?</Muted>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={t.muted} />
+          </Row>
+        </Card>
+      ) : null}
+
       <Row style={{ gap: 8 }}>
         <Chip label="🎓 Notenspiegel" active={view === 'tier'} onPress={() => setView('tier')} />
         <Chip label="🔥 Diese Woche" active={view === 'week'} onPress={() => setView('week')} />
