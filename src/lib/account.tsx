@@ -35,26 +35,96 @@ export function normServer(s: string): string {
   return v;
 }
 
+/**
+ * Kaltstart-Anzeige: Der kostenlose Server schläft nach ~15 min ohne Nutzung ein
+ * und braucht dann bis zu einer Minute zum Aufwachen. Dauert eine Anfrage länger
+ * als ein paar Sekunden, zeigt die App "Server wacht auf …" statt eines Fehlers.
+ */
+let pendingSlow = 0;
+const wakeListeners = new Set<(waking: boolean) => void>();
+function setSlow(delta: number) {
+  const before = pendingSlow > 0;
+  pendingSlow = Math.max(0, pendingSlow + delta);
+  const after = pendingSlow > 0;
+  if (before !== after) wakeListeners.forEach((l) => l(after));
+}
+
+/** true, solange eine Server-Anfrage auffällig lange dauert (Server wacht vermutlich auf). */
+export function useServerWaking(): boolean {
+  const [waking, setWaking] = useState(pendingSlow > 0);
+  useEffect(() => {
+    wakeListeners.add(setWaking);
+    return () => {
+      wakeListeners.delete(setWaking);
+    };
+  }, []);
+  return waking;
+}
+
+const SLOW_AFTER_MS = 5000;
+const TIMEOUT_MS = 75_000;
+
 export async function call<T>(server: string, path: string, opts: { method?: string; token?: string; body?: unknown } = {}): Promise<T> {
+  const method = opts.method ?? (opts.body ? 'POST' : 'GET');
+  // GET-Anfragen dürfen nach einem Netzwerkfehler einmal wiederholt werden (z. B. während der Server neu startet).
+  const attempts = method === 'GET' ? 2 : 1;
+  let lastErr: unknown;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await callOnce<T>(server, path, method, opts);
+    } catch (e) {
+      lastErr = e;
+      if (!(e instanceof NetError) || i === attempts - 1) break;
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+  }
+  if (lastErr instanceof NetError) {
+    throw new Error(
+      lastErr.timeout
+        ? 'Der Server antwortet gerade nicht. Bitte in einer Minute nochmal versuchen.'
+        : 'Server nicht erreichbar. Internetverbindung prüfen und gleich nochmal versuchen.',
+    );
+  }
+  throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
+}
+
+class NetError extends Error {
+  constructor(public timeout: boolean) {
+    super(timeout ? 'timeout' : 'network');
+  }
+}
+
+async function callOnce<T>(server: string, path: string, method: string, opts: { token?: string; body?: unknown }): Promise<T> {
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 8000);
+  let slow = false;
+  const slowTimer = setTimeout(() => {
+    slow = true;
+    setSlow(1);
+  }, SLOW_AFTER_MS);
+  const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+  let res: Response;
   try {
-    const res = await fetch(server + path, {
-      method: opts.method ?? (opts.body ? 'POST' : 'GET'),
+    res = await fetch(server + path, {
+      method,
       headers: { 'Content-Type': 'application/json', ...(opts.token ? { Authorization: `Bearer ${opts.token}` } : {}) },
       body: opts.body ? JSON.stringify(opts.body) : undefined,
       signal: ctl.signal,
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error ?? `Fehler ${res.status}`);
-    return data as T;
   } catch (e: unknown) {
-    const msg = e instanceof Error ? e.message : String(e);
-    if (/abort|network|fetch|Failed/i.test(msg)) throw new Error('Server nicht erreichbar. Adresse prüfen und gleiches WLAN nutzen.');
-    throw e instanceof Error ? e : new Error(msg);
+    const msg = e instanceof Error ? `${e.name} ${e.message}` : String(e);
+    throw new NetError(/abort/i.test(msg));
   } finally {
+    clearTimeout(slowTimer);
     clearTimeout(timer);
+    if (slow) setSlow(-1);
   }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    // Render liefert beim Aufwachen/Neustart manchmal kurz 502/503 ohne JSON.
+    if ((res.status === 502 || res.status === 503) && !data.error) throw new NetError(false);
+    throw new Error(data.error ?? `Fehler ${res.status}`);
+  }
+  return data as T;
 }
 
 interface Ctx {

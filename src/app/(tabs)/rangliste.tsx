@@ -26,6 +26,7 @@ function JoinScreen() {
   const insets = useSafeAreaInsets();
   const { join, login } = useAccount();
   const [server, setServer] = useState(defaultServer());
+  const [editServer, setEditServer] = useState(!defaultServer());
   const [name, setName] = useState('');
   const [groupCode, setGroupCode] = useState('');
   const [trainer, setTrainer] = useState(false);
@@ -113,7 +114,13 @@ function JoinScreen() {
               </>
             )
             : <Field label="Dein persönliches Passwort" value={personalPassword} onChange={setPersonalPassword} placeholder="Passwort eingeben" />}
-        <Field label="Server-Adresse" value={server} onChange={setServer} placeholder="z. B. 192.168.178.20:8787" hint="Steht im Fenster, in dem der Server läuft." />
+        {editServer ? (
+          <Field label="Server-Adresse" value={server} onChange={setServer} placeholder="https://… oder 192.168.178.20:8787" hint="Nur ändern, wenn dein Ausbilder es sagt." />
+        ) : (
+          <Pressable onPress={() => setEditServer(true)} accessibilityRole="button">
+            <Muted style={{ fontSize: 12 }}>Server: {server.replace(/^https?:\/\//, '')} · ändern</Muted>
+          </Pressable>
+        )}
         {err ? <Text style={{ color: t.error, fontWeight: '600' }}>{err}</Text> : null}
         <Button
           title={busy ? 'Verbinde …' : mode === 'login' ? 'Anmelden' : trainer ? 'Als Ausbilder beitreten' : 'Als Azubi beitreten'}
