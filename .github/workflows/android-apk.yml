@@ -1,0 +1,44 @@
+# Baut die Android-APK für die Azubis über Expo (EAS) – per Knopfdruck auf GitHub.
+#
+# Einmalig einrichten:
+#   1. https://expo.dev → Konto (akinefes-team) → Settings → Access tokens → "Create token"
+#   2. GitHub → Repository → Settings → Secrets and variables → Actions → "New repository secret"
+#      Name: EXPO_TOKEN   Wert: der Token aus Schritt 1
+#
+# Starten: GitHub → Actions → "Android-APK bauen" → "Run workflow".
+# Der Bau läuft danach bei Expo weiter (ca. 10–20 Minuten). Den Download-Link findest du unter
+# https://expo.dev/accounts/akinefes-team/projects/fif-trainer/builds
+name: Android-APK bauen
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Token prüfen
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Das Secret EXPO_TOKEN fehlt. Anleitung steht oben in .github/workflows/android-apk.yml"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typen prüfen
+        run: npm run typecheck
+
+      - name: APK bei Expo bauen lassen
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx eas build --platform android --profile preview --non-interactive --no-wait

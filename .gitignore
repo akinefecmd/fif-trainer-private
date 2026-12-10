@@ -44,3 +44,7 @@ screenshots/
 
 # Local Netlify folder
 .netlify
+
+# APK-Dateien nicht ins Repo
+*.apk
+*.aab

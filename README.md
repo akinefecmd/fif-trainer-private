@@ -2,6 +2,9 @@
 
 Lern-App für Auszubildende **Fachkraft im Fahrbetrieb** zur Vorbereitung auf die IHK-Abschlussprüfung.
 
+> **Interne Veröffentlichung:** Schritt-für-Schritt in [RELEASE.md](RELEASE.md), Anleitung für Azubis in
+> [docs/onboarding-azubis.md](docs/onboarding-azubis.md). Live-Server und Web-Version: https://fif-trainer-api.onrender.com
+
 **Inhalt:** 1476 Multiple-Choice-Fragen aus 20 IHK-Abschlussprüfungen (S2016–W2025) und 104 Karteikarten,
 aufgeteilt auf die Fächer *Personenverkehr & Beförderungsleistungen*, *Planung & Disposition* und *WiSo*
 sowie 13 Themen.
@@ -95,19 +98,20 @@ Das elektronische Berichtsheft muss im Ausbildungsvertrag als Form vereinbart se
 - **Push-Benachrichtigungen** – brauchen eine fertig gebaute App (EAS) und einen Push-Dienst; bis dahin
   erscheinen Tests und Nachrichten als Hinweis auf der Startseite.
 - **Datei-Upload bei Abgaben, Videos** – würde Speicher, Backups und Datenschutz deutlich aufwendiger machen.
-- **KI-Funktionen** – Daten würden an externe Anbieter gehen; Fragen aus den IHK-Prüfungen per KI umzuschreiben
-  ist urheberrechtlich heikel.
+- **KI-Fragen umschreiben** – Fragen aus den IHK-Prüfungen per KI umzuschreiben ist urheberrechtlich heikel.
+  (Der KI-Lerncoach erklärt nur und ist nur aktiv, wenn auf dem Server ein Schlüssel eingetragen ist.)
 - **Mehrere Betriebe / Super-Admin** – ein Server pro Lerngruppe reicht für den Anfang.
 
 ## Als APK bauen (Android)
-Zum Ausprobieren reicht **Expo Go** (siehe oben). Für eine echte APK, die man ohne Expo Go installiert:
+Am einfachsten per Knopf auf GitHub: **Actions → „Android-APK bauen“ → Run workflow** (einmalig das Secret
+`EXPO_TOKEN` anlegen, siehe [RELEASE.md](RELEASE.md)). Oder am eigenen PC:
 ```bash
-npm install -g eas-cli
-eas login                 # kostenloses Expo-Konto
-eas build -p android --profile preview
+npx eas login                       # Expo-Konto (akinefes-team)
+npm run build:android-internal      # = eas build -p android --profile preview
 ```
-Nach ca. 10–15 Minuten gibt es einen Download-Link zur APK. Die Server-Adresse kann man fest einbauen:
-in `eas.json` bei `EXPO_PUBLIC_API_URL` eintragen (z. B. `https://lernen.example.de`).
+Nach ca. 10–20 Minuten gibt es einen Download-Link zur APK. Die Server-Adresse ist fest eingebaut
+(`EXPO_PUBLIC_API_URL` in `eas.json`, aktuell `https://fif-trainer-api.onrender.com`).
+Vor jeder neuen APK in `app.json` `version` und `android.versionCode` erhöhen.
 Ohne Cloud geht es lokal mit Android Studio: `npx expo prebuild -p android` und dann
 `cd android && ./gradlew assembleRelease` (APK in `android/app/build/outputs/apk/release/`).
 

@@ -3,7 +3,9 @@ services:
     name: fif-trainer-api
     runtime: node
     plan: free
-    buildCommand: npm ci
+    # Baut die Web-App mit, damit Azubis die Server-Adresse einfach im Browser öffnen können.
+    # Schlägt nur der Web-Build fehl, läuft der Server trotzdem.
+    buildCommand: npm ci && (npx expo export --platform web || echo "Web-Build übersprungen")
     startCommand: node server/index.mjs
     healthCheckPath: /health
     envVars:

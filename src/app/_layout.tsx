@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ServerWakeBanner } from '../components/server-wake';
 import { AccountProvider } from '../lib/account';
 import { CustomQuestionsProvider } from '../lib/custom';
 import { ExplanationsProvider } from '../lib/explanations';
@@ -35,6 +36,7 @@ export default function RootLayout() {
             <Stack.Screen name="blitz" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
             <Stack.Screen name="fokus" />
           </Stack>
+          <ServerWakeBanner />
           </ExplanationsProvider>
           </CustomQuestionsProvider>
         </AccountProvider>

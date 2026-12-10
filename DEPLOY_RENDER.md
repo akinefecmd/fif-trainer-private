@@ -17,4 +17,10 @@
    (kostenpflichtig, Modell über `COACH_MODEL`, Standard `claude-opus-5-5`).
    Ohne Schlüssel zeigt die App beim Coach nur einen Hinweis.
    Optional: `COACH_DAILY_LIMIT` (Nachrichten pro Azubi und Tag, Standard 40; Ausbilder unbegrenzt).
-5. Die HTTPS-API-URL (`https://fif-trainer-api.onrender.com`) als `EXPO_PUBLIC_API_URL` in `eas.json` und Netlify setzen.
+5. Die HTTPS-API-URL (`https://fif-trainer-api.onrender.com`) steht als `EXPO_PUBLIC_API_URL` in `eas.json`.
+6. Web-Version: Der Build-Befehl in `render.yaml` baut die Web-App mit (`npx expo export --platform web`),
+   der Server liefert sie unter derselben Adresse aus. Wurde der Dienst nicht per Blueprint angelegt,
+   den Build-Befehl unter *Settings → Build Command* von Hand übernehmen.
+7. Gratis-Tarif schläft nach ~15 min ohne Anfragen ein; die erste Anfrage dauert dann bis zu einer Minute.
+   Die App wartet bis zu 75 s und zeigt solange „Server wacht auf …“.
+8. Es darf nur **ein** Render-Dienst mit derselben Turso-Datenbank laufen (der alte `fif-trainer-api-l2z1` bleibt pausiert).
