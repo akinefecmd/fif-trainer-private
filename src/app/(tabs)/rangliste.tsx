@@ -62,7 +62,7 @@ function JoinScreen() {
           <Text style={{ fontSize: 30 }}>🏆</Text>
           <View style={{ flex: 1 }}>
             <Title size={16}>Eurer Lerngruppe beitreten</Title>
-            <Muted style={{ fontSize: 13 }}>Den Gruppencode bekommst du von deinem Ausbilder. Geteilt werden nur Prozentwerte und Lernzeiten – keine einzelnen Antworten.</Muted>
+            <Muted style={{ fontSize: 13 }}>Den Gruppencode bekommst du von deinem Ausbilder. Geteilt werden nur Prozentwerte, Lernzeiten und welche Fragen noch offen sind. Der Ausbilder sieht offene Fragen nur zusammengezählt für die Gruppe, nicht pro Person.</Muted>
           </View>
         </Row>
       </Card>

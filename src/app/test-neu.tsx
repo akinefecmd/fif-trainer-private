@@ -1,10 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, Card, Chip, Input, Muted, Row, SectionTitle } from '../components/ui';
-import { EXTRA, FAECHER } from '../data';
+import { EXTRA, FAECHER, QUESTION_BY_ID } from '../data';
 import { useCustomQuestions } from '../lib/custom';
 import { call, useAccount } from '../lib/account';
 import { filterQuestions, shuffle } from '../lib/select';
@@ -28,15 +28,18 @@ export default function TestNeu() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const { account } = useAccount();
+  // Vorauswahl, z. B. „Häufigste Fehler der Gruppe" aus dem Dashboard
+  const preset = useLocalSearchParams<{ ids?: string; title?: string; lj?: string }>();
+  const presetQs = useMemo(() => (preset.ids ?? '').split(',').map((id) => QUESTION_BY_ID[id]).filter(Boolean), [preset.ids]);
   const [lj, setLj] = useState('');
   const [fach, setFach] = useState('');
   const [thema, setThema] = useState('');
   const [src, setSrc] = useState<'ihk' | 'eigen' | 'beide'>('ihk');
   const { questions: custom } = useCustomQuestions();
   const [count, setCount] = useState(20);
-  const [title, setTitle] = useState('');
+  const [title, setTitle] = useState(preset.title ?? '');
   const [note, setNote] = useState('');
-  const [to, setTo] = useState<'alle' | '1' | '2' | '3' | 'einzeln'>('alle');
+  const [to, setTo] = useState<'alle' | '1' | '2' | '3' | 'einzeln'>(preset.lj === '1' || preset.lj === '2' || preset.lj === '3' ? preset.lj : 'alle');
   const [picked, setPicked] = useState<string[]>([]);
   const [due, setDue] = useState(7);
   const [azubis, setAzubis] = useState<Azubi[]>([]);
@@ -64,7 +67,7 @@ export default function TestNeu() {
     const own = src === 'ihk' ? [] : EXTRA.filter((q) => (!fach || q.f === fach) && (!thema || q.t === thema) && (!lj || String(THEMEN[q.t]?.lj) === lj));
     return [...ihk, ...own];
   }, [fach, thema, lj, src, custom]); // eslint-disable-line react-hooks/exhaustive-deps
-  const n = Math.min(count, pool.length);
+  const n = presetQs.length || Math.min(count, pool.length);
 
   const autoTitle = [thema ? THEMEN[thema].name : fach ? FACH[fach as keyof typeof FACH].short : 'Gemischter Test', lj ? `${lj}. LJ` : ''].filter(Boolean).join(' · ');
   const receivers = to === 'einzeln' ? azubis.filter((a) => picked.includes(a.id)) : azubis.filter((a) => to === 'alle' || String(a.lehrjahr) === to);
@@ -74,7 +77,7 @@ export default function TestNeu() {
     setBusy(true);
     setErr(null);
     try {
-      const qids = shuffle(pool).slice(0, n).map((q) => q.id);
+      const qids = (presetQs.length ? shuffle(presetQs) : shuffle(pool).slice(0, n)).map((q) => q.id);
       await call(account.server, '/api/tests', {
         token: account.token,
         body: {
@@ -104,6 +107,16 @@ export default function TestNeu() {
       </Row>
 
       <SectionTitle>1 · Fragen auswählen</SectionTitle>
+      {presetQs.length ? (
+        <Card style={{ gap: 8 }}>
+          <Text style={{ color: t.primary2, fontWeight: '700' }}>{presetQs.length} Fragen sind schon ausgewählt (häufigste Fehler der Gruppe).</Text>
+          {presetQs.map((q) => (
+            <Muted key={q.id} style={{ fontSize: 13 }} >
+              • {q.q.length > 90 ? q.q.slice(0, 90) + ' …' : q.q}
+            </Muted>
+          ))}
+        </Card>
+      ) : (
       <Card style={{ gap: 12 }}>
         {custom.length ? (
           <>
@@ -146,6 +159,7 @@ export default function TestNeu() {
           {pool.length} passende Fragen – der Test bekommt {n} zufällig ausgewählte.
         </Text>
       </Card>
+      )}
 
       <SectionTitle>2 · An wen?</SectionTitle>
       <Card style={{ gap: 12 }}>

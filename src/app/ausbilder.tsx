@@ -5,7 +5,7 @@ import { ActivityIndicator, Pressable, RefreshControl, ScrollView, Text, useWind
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TierBadge, TierList, type Entry } from '../components/rank';
 import { Button, Card, Chip, Input, Muted, ProgressBar, Row, SectionTitle, Title } from '../components/ui';
-import { FAECHER, type Fach } from '../data';
+import { FAECHER, QUESTION_BY_ID, type Fach } from '../data';
 import { agoLabel, call, useAccount } from '../lib/account';
 import { dateLabel, errText } from '../lib/remote';
 import { docHtml, esc, printHtml, saveText } from '../lib/share';
@@ -31,6 +31,8 @@ interface Dash {
   groupCode: string;
   azubis: Azubi[];
   themes: Record<string, { n: number; ok: number }>;
+  /** Häufigste Fehlerfragen je Lehrjahr (0 = alle): [Frage-ID, Anzahl Azubis] */
+  hard?: Record<string, [string, number][]>;
   now: number;
 }
 
@@ -319,6 +321,8 @@ export default function Ausbilder() {
                 })}
                 {!view.themeList.length ? <Muted>Noch keine Daten.</Muted> : null}
               </Card>
+
+              <HardQuestions list={(data?.hard?.[String(lj)] ?? []).filter(([id]) => QUESTION_BY_ID[id])} lj={lj} />
               <Muted style={{ fontSize: 11 }}>
                 Note = „wenn heute Prüfung wäre“: Anteil sicher gelernter Fragen (2× richtig in Folge = 100 %, zuletzt richtig = 60 %) über alle {view.active[0]?.total || 1476} Fragen, Mittel der drei Fächer, umgerechnet mit dem IHK-Notenschlüssel.
               </Muted>
@@ -544,4 +548,52 @@ function printCertificate(a: Azubi, trainer: string) {
     <p class="muted" style="font-size:8pt;margin-top:24px">Interne Bescheinigung über den Lernstand in der Lern-App. Ersetzt kein IHK-Prüfungszeugnis. Prüfungsreife = Anteil sicher gelernter Fragen aus früheren IHK-Abschlussprüfungen.</p>
   </div>`;
   printHtml(docHtml(`Lernstandsbescheinigung ${a.name}`, body)).catch(() => {});
+}
+
+/** Fragen, die gerade die meisten Azubis falsch haben – mit Knopf „als Test schicken". */
+function HardQuestions({ list, lj }: { list: [string, number][]; lj: number }) {
+  const t = useTheme();
+  const [all, setAll] = useState(false);
+  const shown = all ? list : list.slice(0, 5);
+  const top = list.slice(0, 10).map(([id]) => id);
+  return (
+    <>
+      <SectionTitle>Häufigste Fehlerfragen</SectionTitle>
+      <Card style={{ gap: 12 }}>
+        <Muted style={{ fontSize: 12 }}>Fragen, die mehrere Azubis zuletzt falsch beantwortet haben – nur zusammengezählt, ohne Namen.</Muted>
+        {shown.map(([id, n]) => {
+          const q = QUESTION_BY_ID[id];
+          return (
+            <View key={id} style={{ gap: 4 }}>
+              <Row style={{ alignItems: 'flex-start', gap: 10 }}>
+                <View style={{ minWidth: 34, paddingHorizontal: 6, height: 26, borderRadius: 8, backgroundColor: t.errorSoft, alignItems: 'center', justifyContent: 'center' }}>
+                  <Text style={{ color: t.error, fontWeight: '800', fontSize: 13 }}>{n}×</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: t.text, fontSize: 13, lineHeight: 18 }} numberOfLines={3}>{q.q}</Text>
+                  <Muted style={{ fontSize: 11, marginTop: 2 }}>
+                    {THEMEN[q.t]?.icon} {THEMEN[q.t]?.name} · {examLabel(q.x)} Nr. {q.n} · richtig: {String.fromCharCode(65 + q.a)}
+                  </Muted>
+                </View>
+              </Row>
+            </View>
+          );
+        })}
+        {!list.length ? <Muted>Noch keine Daten – erscheint, sobald mindestens zwei Azubis dieselbe Frage falsch haben.</Muted> : null}
+        {list.length > 5 ? (
+          <Pressable onPress={() => setAll(!all)}>
+            <Text style={{ color: t.primary2, fontWeight: '700' }}>{all ? 'weniger anzeigen' : `alle ${list.length} anzeigen`}</Text>
+          </Pressable>
+        ) : null}
+        {top.length >= 3 ? (
+          <Button
+            title={`Top ${top.length} als Test schicken`}
+            icon="paper-plane"
+            variant="accent"
+            onPress={() => router.push({ pathname: '/test-neu', params: { ids: top.join(','), title: 'Häufigste Fehler der Gruppe', lj: lj ? String(lj) : '' } })}
+          />
+        ) : null}
+      </Card>
+    </>
+  );
 }

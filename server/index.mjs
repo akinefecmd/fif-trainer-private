@@ -259,6 +259,8 @@ function cleanStats(s = {}) {
     answered: num(s.answered), correct: num(s.correct),
     week: num(s.week), streak: num(s.streak, 0, 10000),
     days, themes, exams,
+    // IDs der zuletzt falsch beantworteten Fragen – für „Häufigste Fehlerfragen" im Ausbilder-Dashboard
+    wrong: (Array.isArray(s.wrong) ? s.wrong : []).map((x) => str(x, 30)).filter((x) => QID.test(x)).slice(0, 300),
   };
 }
 
@@ -720,7 +722,17 @@ async function api(req, res, path, query) {
       themes[k].n += v.n;
       themes[k].ok += v.ok;
     }
-    return send(res, 200, { groupName: cfg.groupName, groupCode: cfg.groupCode, azubis: list, themes, now: Date.now() });
+    // Häufigste Fehlerfragen – nur als Summe, ohne Namen, und erst ab 2 Azubis pro Frage.
+    const hard = {};
+    for (const lj of [0, 1, 2, 3]) {
+      const cnt = {};
+      for (const u of azubis()) {
+        if (u.inactive || (lj && u.lehrjahr !== lj)) continue;
+        for (const id of u.stats?.wrong ?? []) cnt[id] = (cnt[id] ?? 0) + 1;
+      }
+      hard[lj] = Object.entries(cnt).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 40);
+    }
+    return send(res, 200, { groupName: cfg.groupName, groupCode: cfg.groupCode, azubis: list, themes, hard, now: Date.now() });
   }
 
   return send(res, 404, { error: 'Unbekannt.' });
@@ -757,12 +769,13 @@ function seedDemo() {
     const week = Object.entries(days).filter(([k]) => Date.now() - Date.parse(k) < 7 * DAY).reduce((a, [, v]) => a + v, 0);
     const themes = {};
     themesK.forEach((k, j) => { const n = 20 + ((i + j) * 7) % 60; themes[k] = { n, ok: Math.round(n * Math.min(1, Math.max(0.1, base / 100 + (((j * 5 + i) % 7) - 3) / 12))) }; });
+    const wrong = ['W2018-PuD-1', 'W2018-PuD-3', 'S2016-PuB-8', 'W2017-PuD-8', 'S2024-PuB-2', 'W2025-PuD-4', 'W2024-PuD-17', 'S2016-PuB-12'].filter((_, j) => (i + j) % 3 !== 0 && base < 90);
     const exams = [0, 1, 2].map((j) => ({ ts: Date.now() - (j * 3 + i) * DAY, x: ['W2025', 'S2025', 'W2024'][j], f: FAECHER[j], n: 25, r: Math.round(25 * Math.min(1, base / 100 + (j - 1) * 0.05)) }));
     const id = 'demo' + i;
     db.users[id] = {
       id, demo: true, token: randomBytes(24).toString('hex'), name, role: 'azubi', lehrjahr: 1 + (i % 3), showName: true,
       created: Date.now() - 60 * DAY, lastSync: Date.now() - (i === 11 ? 11 : i % 4) * DAY,
-      stats: cleanStats({ readiness, perFach, seen: Math.round(1476 * base / 100), total: 1476, mastered: Math.round(1476 * base / 130), answered: 300 + base * 25, correct: Math.round((300 + base * 25) * (0.45 + base / 250)), week, streak: i === 11 ? 0 : 1 + ((i * 3) % 12), days, themes, exams }),
+      stats: cleanStats({ readiness, perFach, seen: Math.round(1476 * base / 100), total: 1476, mastered: Math.round(1476 * base / 130), answered: 300 + base * 25, correct: Math.round((300 + base * 25) * (0.45 + base / 250)), week, streak: i === 11 ? 0 : 1 + ((i * 3) % 12), days, themes, exams, wrong }),
     };
   });
   // Beispieltest mit Ergebnissen
