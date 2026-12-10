@@ -5,6 +5,7 @@ import { AccountProvider } from '../lib/account';
 import { CustomQuestionsProvider } from '../lib/custom';
 import { ExplanationsProvider } from '../lib/explanations';
 import { ProgressProvider } from '../lib/progress';
+import { ReminderSync } from '../lib/reminder';
 import { useTheme } from '../lib/theme';
 
 export default function RootLayout() {
@@ -12,6 +13,7 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <ProgressProvider>
+        <ReminderSync />
         <AccountProvider>
           <CustomQuestionsProvider>
           <ExplanationsProvider>

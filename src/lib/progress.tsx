@@ -31,6 +31,10 @@ export interface ProgressState {
   hist: Session[];
   goal: number;
   name: string;
+  /** Tägliche Erinnerung, z. B. "18:30"; leer = aus */
+  remind?: string;
+  /** Prüfungstermin "YYYY-MM-DD"; leer = nicht gesetzt */
+  examDate?: string;
   loaded: boolean;
 }
 
@@ -53,6 +57,7 @@ type Action =
   | { type: 'session'; s: Session }
   | { type: 'goal'; goal: number }
   | { type: 'name'; name: string }
+  | { type: 'prefs'; patch: Partial<Pick<ProgressState, 'remind' | 'examDate'>> }
   | { type: 'reset' };
 
 function reducer(s: ProgressState, a: Action): ProgressState {
@@ -82,8 +87,10 @@ function reducer(s: ProgressState, a: Action): ProgressState {
       return { ...s, goal: a.goal };
     case 'name':
       return { ...s, name: a.name };
+    case 'prefs':
+      return { ...s, ...a.patch };
     case 'reset':
-      return { ...initial, loaded: true, goal: s.goal, name: s.name };
+      return { ...initial, loaded: true, goal: s.goal, name: s.name, remind: s.remind, examDate: s.examDate };
   }
 }
 
@@ -94,6 +101,7 @@ interface Ctx {
   addSession: (s: Session) => void;
   setGoal: (g: number) => void;
   setName: (n: string) => void;
+  setPrefs: (p: Partial<Pick<ProgressState, 'remind' | 'examDate'>>) => void;
   reset: () => void;
 }
 
@@ -123,11 +131,12 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const addSession = useCallback((s: Session) => dispatch({ type: 'session', s }), []);
   const setGoal = useCallback((goal: number) => dispatch({ type: 'goal', goal }), []);
   const setName = useCallback((name: string) => dispatch({ type: 'name', name }), []);
+  const setPrefs = useCallback((patch: Partial<Pick<ProgressState, 'remind' | 'examDate'>>) => dispatch({ type: 'prefs', patch }), []);
   const reset = useCallback(() => dispatch({ type: 'reset' }), []);
 
   const value = useMemo(
-    () => ({ state, answer, rateCard, addSession, setGoal, setName, reset }),
-    [state, answer, rateCard, addSession, setGoal, setName, reset],
+    () => ({ state, answer, rateCard, addSession, setGoal, setName, setPrefs, reset }),
+    [state, answer, rateCard, addSession, setGoal, setName, setPrefs, reset],
   );
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }
