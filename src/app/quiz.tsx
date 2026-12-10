@@ -54,9 +54,12 @@ export default function Quiz() {
   const exam = params.mode === 'exam' || isTest;
   const [sendState, setSendState] = useState<SendState>('idle');
 
-  const [list] = useState(() => buildList(params, state.q));
+  const [base] = useState(() => buildList(params, state.q));
+  // Falsch beantwortete Fragen kommen am Ende nochmal dran (max. 2 Wiederholungen je Frage).
+  const [list, setList] = useState<Question[]>(base);
+  const [retry, setRetry] = useState<number[]>(() => base.map(() => 0));
   const [idx, setIdx] = useState(0);
-  const [answers, setAnswers] = useState<(number | null)[]>(() => list.map(() => null));
+  const [answers, setAnswers] = useState<(number | null)[]>(() => base.map(() => null));
   const [done, setDone] = useState(false);
   const [secs, setSecs] = useState(0);
   const start = useRef(Date.now());
@@ -94,17 +97,27 @@ export default function Quiz() {
       const ok = i === q.a;
       answer(q.id, ok);
       haptic(ok);
+      if (!ok && retry[idx] < 2) {
+        setList([...list, q]);
+        setRetry([...retry, retry[idx] + 1]);
+        setAnswers([...next, null]);
+      }
     } else if (Platform.OS !== 'web') {
       Haptics.selectionAsync().catch(() => {});
     }
   };
 
+  const firstList = list.slice(0, base.length);
+  const firstAnswers = answers.slice(0, base.length);
+  const retries = list.length - base.length;
+  const fixed = list.filter((qq, i) => i >= base.length && answers[i] === qq.a).length;
+
   const finish = () => {
     const finalSecs = Math.floor((Date.now() - start.current) / 1000);
-    const r = list.filter((qq, i) => answers[i] === qq.a).length;
+    const r = firstList.filter((qq, i) => firstAnswers[i] === qq.a).length;
     if (exam) list.forEach((qq, i) => answer(qq.id, answers[i] === qq.a));
     const mode: Session['mode'] = isTest ? 'test' : exam ? 'exam' : params.mode === 'smart' ? 'smart' : params.mode === 'wrong' ? 'wrong' : 'custom';
-    addSession({ ts: Date.now(), mode, n: list.length, r, secs: finalSecs, x: isTest ? 'TEST' : params.x, f: params.f });
+    addSession({ ts: Date.now(), mode, n: firstList.length, r, secs: finalSecs, x: isTest ? 'TEST' : params.x, f: params.f });
     if (isTest && account) {
       setSendState('sending');
       call(account.server, `/api/tests/${params.testId}/result`, {
@@ -125,7 +138,7 @@ export default function Quiz() {
     } else finish();
   };
 
-  if (done) return <Result list={list} answers={answers} secs={secs} exam={exam} params={params} onClose={close} sendState={isTest ? sendState : undefined} />;
+  if (done) return <Result list={firstList} answers={firstAnswers} retries={retries} fixed={fixed} secs={secs} exam={exam} params={params} onClose={close} sendState={isTest ? sendState : undefined} />;
 
   const answeredCount = answers.filter((a) => a !== null).length;
   const fach = FACH[q.f];
@@ -156,6 +169,7 @@ export default function Quiz() {
           <Tag label={fach.short} color={fach.color} />
           <Tag label={`${THEMEN[q.t]?.icon ?? ''} ${THEMEN[q.t]?.name ?? ''}`} color={t.muted} />
           <Tag label={`${examLabel(q.x)} · Nr. ${q.n}`} color={t.muted} />
+          {retry[idx] ? <Tag label="🔁 Wiederholung" color={t.accent} /> : null}
         </View>
 
         <Text style={{ color: t.text, fontSize: 20, fontWeight: '700', lineHeight: 28 }}>{q.q}</Text>
@@ -263,7 +277,11 @@ function Result({
   params,
   onClose,
   sendState,
+  retries = 0,
+  fixed = 0,
 }: {
+  retries?: number;
+  fixed?: number;
   list: Question[];
   answers: (number | null)[];
   secs: number;
@@ -303,6 +321,20 @@ function Result({
           </View>
         ) : null}
       </Card>
+
+      {retries ? (
+        <Card style={{ backgroundColor: t.accentSoft, borderColor: 'transparent' }}>
+          <Row>
+            <Text style={{ fontSize: 24 }}>🔁</Text>
+            <View style={{ flex: 1 }}>
+              <Title size={15}>Fehler direkt wiederholt</Title>
+              <Muted style={{ fontSize: 13 }}>
+                Beim Wiederholen hast du {fixed} von {wrong.length} Fehlern richtig gelöst. Gezählt wird für die Statistik nur der erste Versuch.
+              </Muted>
+            </View>
+          </Row>
+        </Card>
+      ) : null}
 
       {sendState ? (
         <Card style={{ backgroundColor: sendState === 'error' ? t.errorSoft : t.primarySoft, borderColor: 'transparent' }}>
