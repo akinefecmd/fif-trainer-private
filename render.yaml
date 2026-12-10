@@ -18,7 +18,10 @@ services:
         sync: false
       - key: TURSO_AUTH_TOKEN
         sync: false
-      # KI-Lerncoach (optional): API-Schlüssel von console.anthropic.com
+      # KI-Lerncoach (optional): kostenlos mit GEMINI_API_KEY (aistudio.google.com),
+      # alternativ/zusätzlich kostenpflichtig mit ANTHROPIC_API_KEY (console.anthropic.com)
+      - key: GEMINI_API_KEY
+        sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: GROUP_NAME
