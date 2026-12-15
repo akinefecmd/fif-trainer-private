@@ -131,7 +131,7 @@ export default function Coach() {
         onContentSizeChange={() => scroll.current?.scrollToEnd({ animated: false })}
       >
         {off ? (
-          <Card style={{ gap: 8, borderColor: t.accent, borderWidth: 1.5 }}>
+          <Card style={{ gap: 8, borderColor: t.accentText, borderWidth: 1.5 }}>
             <Title size={16}>Der Coach ist noch nicht eingeschaltet</Title>
             <Muted>Euer Ausbilder bzw. Admin muss auf dem Server einmal einen KI-Schlüssel hinterlegen. Danach funktioniert der Chat hier sofort.</Muted>
           </Card>
@@ -172,7 +172,7 @@ export default function Coach() {
                   disabled={!!off}
                   style={{ backgroundColor: t.accentSoft, borderRadius: 16, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 10, opacity: off ? 0.5 : 1 }}
                 >
-                  <Ionicons name="document-text" size={18} color={t.accent} />
+                  <Ionicons name="document-text" size={18} color={t.accentText} />
                   <Text style={{ color: t.text, fontWeight: '700', flex: 1 }}>Lernzettel zu einem Thema erstellen</Text>
                   <Ionicons name={showThemes ? 'chevron-up' : 'chevron-down'} size={18} color={t.muted} />
                 </PressableScale>

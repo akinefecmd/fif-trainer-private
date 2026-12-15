@@ -628,7 +628,7 @@ function Result({
   const r = list.length - wrong.length;
   const p = list.length ? Math.round((r / list.length) * 100) : 0;
   const note = ihkNote(p);
-  const color = p >= 81 ? t.success : p >= 50 ? t.accent : t.error;
+  const color = p >= 81 ? t.success : p >= 50 ? t.accentText : t.error;
   const msg = p >= 92 ? 'Hervorragend! 🏆' : p >= 81 ? 'Sehr stark! 💪' : p >= 67 ? 'Gut gemacht! 👍' : p >= 50 ? 'Bestanden – weiter so! 🙂' : 'Dranbleiben – das wird! 📚';
 
   return (

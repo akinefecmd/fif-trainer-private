@@ -136,7 +136,7 @@ export default function KartenLernen() {
               return parts.length > 1 ? (
                 parts.map((part, i) => (
                   <Row key={i} style={{ alignItems: 'flex-start', gap: 10, marginBottom: 8 }}>
-                    <Text style={{ color: t.accent, fontSize: 18, lineHeight: 24 }}>•</Text>
+                    <Text style={{ color: t.accentText, fontSize: 18, lineHeight: 24 }}>•</Text>
                     <Text style={{ color: '#fff', fontSize: 17, lineHeight: 24, flex: 1 }}>{part}</Text>
                   </Row>
                 ))

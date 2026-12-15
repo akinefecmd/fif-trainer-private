@@ -33,7 +33,7 @@ export function tap() {
 /** Gut sichtbarer Tastatur-Fokus (WCAG 2.4.7 / 2.4.11) – nur im Browser, am Handy zeigt das System den Fokus. */
 const FOCUS_RING: ViewStyle | null = native
   ? null
-  : ({ outlineStyle: 'solid', outlineWidth: 3, outlineColor: '#0B6CA6', outlineOffset: 2 } as unknown as ViewStyle);
+  : ({ outlineStyle: 'solid', outlineWidth: 3, outlineColor: '#1D5AE0', outlineOffset: 2 } as unknown as ViewStyle);
 
 export function PressableScale({
   children,

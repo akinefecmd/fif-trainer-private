@@ -189,7 +189,7 @@ export default function Ausbilder() {
             <Kpi wide={wide} icon="ribbon" color={TIERS['1'].color} value={view.active.length ? noteExact(view.avg).toFixed(1).replace('.', ',') : '–'} label={`Ø Note (${Math.round(view.avg)} %)`} />
             <Kpi wide={wide} icon="trophy" color={TIERS['2'].color} value={`${view.ready}/${view.active.length}`} label="würden bestehen (Note 1–4)" />
             <Kpi wide={wide} icon="pulse" color="#2F6EEB" value={`${view.act7}/${view.all.length}`} label="aktiv (7 Tage)" />
-            <Kpi wide={wide} icon="flash" color={t.accent} value={`${view.weekSum}`} label="Fragen diese Woche" />
+            <Kpi wide={wide} icon="flash" color={t.accentText} value={`${view.weekSum}`} label="Fragen diese Woche" />
           </View>
 
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
@@ -247,7 +247,7 @@ export default function Ausbilder() {
           {view.inactive.length ? (
             <Card style={{ backgroundColor: t.accentSoft, borderColor: t.accentSoft }}>
               <Row style={{ alignItems: 'flex-start' }}>
-                <Ionicons name="alert-circle" size={22} color={t.accent} />
+                <Ionicons name="alert-circle" size={22} color={t.accentText} />
                 <View style={{ flex: 1 }}>
                   <Title size={15}>Seit über 7 Tagen nicht gelernt</Title>
                   <Muted style={{ fontSize: 13 }}>
@@ -317,7 +317,7 @@ export default function Ausbilder() {
                         <Text style={{ color: t.text, fontSize: 13, flex: 1 }}>{THEMEN[k]?.icon} {THEMEN[k]?.name ?? k}</Text>
                         <Text style={{ color: p < 0.5 ? t.error : t.muted, fontSize: 12, fontWeight: '700' }}>{Math.round(p * 100)} %</Text>
                       </Row>
-                      <ProgressBar value={p} height={6} color={p < 0.5 ? t.error : p < 0.7 ? t.accent : t.primary2} />
+                      <ProgressBar value={p} height={6} color={p < 0.5 ? t.error : p < 0.7 ? t.accentText : t.primary2} />
                     </View>
                   );
                 })}
@@ -357,7 +357,7 @@ function Action({ icon, color, title, sub, onPress, wide, badge }: { icon: React
           <Ionicons name={icon} size={20} color={color} />
         </View>
         {badge ? (
-          <View style={{ backgroundColor: '#B34700', borderRadius: 999, minWidth: 24, height: 24, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 7 }}>
+          <View style={{ backgroundColor: '#8A5A00', borderRadius: 999, minWidth: 24, height: 24, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 7 }}>
             <Text style={{ color: '#fff', fontWeight: '800', fontSize: 12 }}>{badge}</Text>
           </View>
         ) : null}

@@ -25,7 +25,7 @@ export function Screen({ children, header }: { children: React.ReactNode; header
       showsVerticalScrollIndicator={false}
     >
       {header}
-      <View style={{ paddingHorizontal: 18, gap: 14, marginTop: header ? -28 : insets.top + 16 }}>{children}</View>
+      <View style={{ paddingHorizontal: 18, gap: 14, marginTop: header ? -28 : insets.top + 16, width: '100%', maxWidth: 760, alignSelf: 'center' }}>{children}</View>
     </ScrollView>
   );
 }
@@ -62,9 +62,10 @@ export function Card({
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: t.border,
     ...Platform.select({
-      ios: { shadowColor: '#000', shadowOpacity: t.dark ? 0.3 : 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
-      android: { elevation: 2 },
-      default: { boxShadow: `0 6px 18px ${t.shadow}` } as ViewStyle,
+      // Zweistufiger Schatten: enger Kontaktschatten + weicher Raumschatten → Karte „schwebt“ leicht.
+      ios: { shadowColor: t.dark ? '#000' : '#0B1E46', shadowOpacity: t.dark ? 0.35 : 0.08, shadowRadius: 16, shadowOffset: { width: 0, height: 8 } },
+      android: { elevation: 3 },
+      default: { boxShadow: `0 1px 2px ${t.shadow}, 0 10px 28px ${t.shadow}` } as ViewStyle,
     }),
   };
   if (!onPress) return <View style={[base, style]} accessibilityLabel={accessibilityLabel}>{children}</View>;

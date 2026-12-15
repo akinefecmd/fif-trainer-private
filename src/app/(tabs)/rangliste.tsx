@@ -509,7 +509,7 @@ function WeekList({ list }: { list: Entry[] }) {
                 {e.week} <Text style={{ color: t.muted, fontWeight: '500' }}>{e.streak ? `· ${e.streak} 🔥` : ''}</Text>
               </Text>
             </Row>
-            <ProgressBar value={e.week / max} color={e.me ? t.accent : t.primary2} height={6} />
+            <ProgressBar value={e.week / max} color={e.me ? t.accentText : t.primary2} height={6} />
           </View>
         </Row>
       ))}

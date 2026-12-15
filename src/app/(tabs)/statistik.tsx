@@ -103,7 +103,7 @@ export default function Statistik() {
                   width: '100%',
                   height: Math.max(6, (w.n / maxW) * 90),
                   borderRadius: 8,
-                  backgroundColor: w.n >= state.goal ? t.accent : w.n ? t.primary2 : t.cardAlt,
+                  backgroundColor: w.n >= state.goal ? t.accentText : w.n ? t.primary2 : t.cardAlt,
                 }}
               />
               <Text style={{ color: w.today ? t.text : t.muted, fontSize: 12, fontWeight: w.today ? '800' : '500' }}>{w.label}</Text>
@@ -284,7 +284,7 @@ function Erfolge() {
 function BadgeTile({ b }: { b: Badge }) {
   const t = useTheme();
   return (
-    <Card style={{ flexBasis: '30%', flexGrow: 1, padding: 12, gap: 4, alignItems: 'center', backgroundColor: b.done ? t.accentSoft : t.card, borderColor: b.done ? t.accent : t.border }}>
+    <Card style={{ flexBasis: '30%', flexGrow: 1, padding: 12, gap: 4, alignItems: 'center', backgroundColor: b.done ? t.accentSoft : t.card, borderColor: b.done ? t.accentText : t.border }}>
       <Text style={{ fontSize: 30, opacity: b.done ? 1 : 0.35 }}>{b.emoji}</Text>
       <Text style={{ color: t.text, fontWeight: '800', fontSize: 13, textAlign: 'center' }}>{b.title}</Text>
       <Muted style={{ fontSize: 11, textAlign: 'center' }}>{b.desc}</Muted>
@@ -292,7 +292,7 @@ function BadgeTile({ b }: { b: Badge }) {
         <Text style={{ color: t.primary2, fontSize: 11, fontWeight: '700' }}>✓ geschafft</Text>
       ) : (
         <View style={{ width: '100%', gap: 2, marginTop: 2 }}>
-          <ProgressBar value={b.progress} height={5} color={t.accent} />
+          <ProgressBar value={b.progress} height={5} color={t.accentText} />
           <Muted style={{ fontSize: 10, textAlign: 'center' }}>{b.status}</Muted>
         </View>
       )}
