@@ -174,7 +174,7 @@ export function Glow({ size = 220, color, style }: { size?: number; color?: stri
   const t = useTheme();
   const c = color ?? t.cyan;
   return (
-    <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[{ position: 'absolute', width: size, height: size }, style]}>
+    <View pointerEvents="none" aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[{ position: 'absolute', width: size, height: size }, style]}>
       {[1, 0.72, 0.46].map((k, i) => (
         <View
           key={i}
@@ -205,7 +205,7 @@ export function Shine({ delay = 400 }: { delay?: number }) {
   }, [reduce, w, delay, x]);
   if (reduce) return null;
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, overflow: 'hidden' }} onLayout={(e) => setW(e.nativeEvent.layout.width)} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, overflow: 'hidden' }} onLayout={(e) => setW(e.nativeEvent.layout.width)} aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Animated.View style={{ position: 'absolute', top: -40, bottom: -40, width: 120, transform: [{ translateX: x.interpolate({ inputRange: [-1, 1], outputRange: [-160, w + 40] }) }, { rotate: '18deg' }] }}>
         <LinearGradient colors={['rgba(255,255,255,0)', 'rgba(255,255,255,0.18)', 'rgba(255,255,255,0)']} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={{ flex: 1 }} />
       </Animated.View>
@@ -229,7 +229,7 @@ export function Skeleton({ height = 16, width = '100%', radius = 8, style }: { h
     loop.start();
     return () => loop.stop();
   }, [reduce, o]);
-  return <Animated.View accessibilityElementsHidden style={[{ height, width, borderRadius: radius, backgroundColor: t.cardAlt, opacity: o }, style]} />;
+  return <Animated.View aria-hidden accessibilityElementsHidden style={[{ height, width, borderRadius: radius, backgroundColor: t.cardAlt, opacity: o }, style]} />;
 }
 
 /** Dezente Erfolgsanimation: Lichtpunkte, die aus der Mitte aufsteigen und verblassen. */
@@ -254,7 +254,7 @@ export function Celebration({ active }: { active: boolean }) {
   }, [active, reduce, parts]);
   if (!active || reduce) return null;
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', top: '45%', left: '50%' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <View pointerEvents="none" style={{ position: 'absolute', top: '45%', left: '50%' }} aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       {parts.map((p, i) => (
         <Animated.View
           key={i}

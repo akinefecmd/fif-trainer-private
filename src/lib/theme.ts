@@ -51,6 +51,8 @@ export const light = {
 
 export const dark: typeof light = {
   ...brand,
+  /** Im Dunkelmodus heller, damit ausgewählte Chips und Hauptknöpfe sich vom Kartengrund abheben (≥ 3:1) */
+  primary: '#3A66DD',
   primary2: '#6EA8FF',
   success: '#4ADE80',
   error: '#F87171',

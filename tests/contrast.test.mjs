@@ -64,3 +64,7 @@ test('Fachfarben: weiße Schrift darauf ≥ 4,5:1', () => {
   assert.equal(fach.length, 3);
   for (const c of fach) assert.ok(ratio('#FFFFFF', c) >= 4.5, `${c}: ${ratio('#FFFFFF', c).toFixed(2)}`);
 });
+
+test('Dunkelmodus: ausgewählte Elemente (primary) heben sich vom Grund ab ≥ 3:1', () => {
+  for (const bg of ['card', 'cardAlt', 'bg']) assert.ok(ratio(dark.primary, dark[bg]) >= 3, `primary auf ${bg}: ${ratio(dark.primary, dark[bg]).toFixed(2)}`);
+});

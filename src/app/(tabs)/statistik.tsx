@@ -7,7 +7,9 @@ import { computeBadges, type Badge } from '../../lib/badges';
 import { dayKey, isMastered, streakDays, useProgress } from '../../lib/progress';
 import { enableReminders, remindersSupported } from '../../lib/reminder';
 import { formatGermanDate, parseGermanDate } from '../../lib/studyplan';
-import { FACH, THEMEN, useTheme } from '../../lib/theme';
+import { FACH, THEMEN, examLabel, useTheme } from '../../lib/theme';
+import { AnimatedRing, CountUp, GrowBar } from '../../components/premium';
+import { computeReadiness, noteExact, pct, TIERS, tierOf } from '../../lib/readiness';
 
 const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 const GOALS = [10, 20, 30, 50];
@@ -52,6 +54,10 @@ export default function Statistik() {
   const maxW = Math.max(state.goal, ...week.map((w) => w.n));
   const quote = s.ans ? Math.round((s.right / s.ans) * 100) : 0;
 
+  const ready = useMemo(() => (QUESTIONS.length ? computeReadiness(state) : null), [state.q, state.days]);
+  const minutes = Math.round(state.hist.reduce((a, h) => a + (h.secs || 0), 0) / 60);
+  const exams = state.hist.filter((h) => h.mode === 'exam' && h.n > 0).slice(-5).reverse();
+
   const weak = Object.entries(s.th)
     .filter(([, v]) => v.n >= 3)
     .sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n)
@@ -84,34 +90,74 @@ export default function Statistik() {
     <Screen>
       <PageTitle title="Statistik" subtitle="So weit bist du schon gekommen." />
 
-      <View style={{ flexDirection: 'row', gap: 12 }}>
-        <Kpi value={`${streakDays(state.days)} 🔥`} label="Tage in Folge" />
-        <Kpi value={`${quote} %`} label="Trefferquote" />
-        <Kpi value={`${s.mast}`} label="sicher gelernt" />
-      </View>
+      {ready ? (
+        <Card style={{ gap: 16 }}>
+          <Row style={{ gap: 18 }}>
+            <AnimatedRing value={ready.readiness / 100} size={128} stroke={12} label="Prüfungsreife">
+              <Text style={{ color: t.text, fontSize: 26, fontWeight: '800' }}>{pct(ready.readiness)}</Text>
+              <Text style={{ color: t.muted, fontSize: 12, fontWeight: '600' }}>prüfungsreif</Text>
+            </AnimatedRing>
+            <View style={{ flex: 1, gap: 4 }}>
+              <Text style={{ color: t.muted, fontSize: 12, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' }}>Stand heute</Text>
+              <Text style={{ color: t.text, fontSize: 20, fontWeight: '800' }}>
+                Note {noteExact(ready.readiness).toFixed(1).replace('.', ',')}
+              </Text>
+              <Muted style={{ fontSize: 13 }}>
+                {TIERS[tierOf(ready.readiness)].emoji} {TIERS[tierOf(ready.readiness)].label} · {ready.seen} von {ready.total} Fragen bearbeitet
+              </Muted>
+            </View>
+          </Row>
+          <Muted style={{ fontSize: 12 }}>Geschätzt aus deinen bisherigen Antworten (IHK-Notenschlüssel). Ungeübte Fragen zählen als nicht gekonnt.</Muted>
+        </Card>
+      ) : null}
 
-      <Erfolge />
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+        <Kpi value={streakDays(state.days)} suffix="" label="Tage in Folge" icon="🔥" />
+        <Kpi value={quote} suffix=" %" label="Trefferquote" icon="🎯" />
+        <Kpi value={s.mast} suffix="" label="sicher gelernt" icon="✅" />
+        <Kpi value={minutes >= 120 ? Math.round(minutes / 6) / 10 : minutes} decimals={minutes >= 120 ? 1 : 0} suffix={minutes >= 120 ? ' h' : ' min'} label="Lernzeit" icon="⏱️" />
+      </View>
 
       <SectionTitle>Letzte 7 Tage</SectionTitle>
       <Card>
-        <View style={{ flexDirection: 'row', alignItems: 'flex-end', height: 130, gap: 10 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 10 }} accessible accessibilityLabel={`Fragen der letzten 7 Tage: ${week.map((w) => `${w.label} ${w.n}`).join(', ')}`}>
           {week.map((w, i) => (
             <View key={i} style={{ flex: 1, alignItems: 'center', gap: 6 }}>
               <Text style={{ color: t.muted, fontSize: 11, fontWeight: '600' }}>{w.n || ''}</Text>
-              <View
-                style={{
-                  width: '100%',
-                  height: Math.max(6, (w.n / maxW) * 90),
-                  borderRadius: 8,
-                  backgroundColor: w.n >= state.goal ? t.accentText : w.n ? t.primary2 : t.cardAlt,
-                }}
-              />
+              <GrowBar value={w.n} max={maxW} height={96} color={w.n >= state.goal ? '#E9A21F' : undefined} />
               <Text style={{ color: w.today ? t.text : t.muted, fontSize: 12, fontWeight: w.today ? '800' : '500' }}>{w.label}</Text>
             </View>
           ))}
         </View>
-        <Muted style={{ fontSize: 12, marginTop: 10 }}>Gelb = Tagesziel erreicht</Muted>
+        <Muted style={{ fontSize: 12, marginTop: 10 }}>Goldener Balken = Tagesziel erreicht ({state.goal} Fragen)</Muted>
       </Card>
+
+      <SectionTitle>Prüfungssimulationen</SectionTitle>
+      <Card style={{ gap: 12 }}>
+        {exams.length ? (
+          exams.map((h, i) => {
+            const p = Math.round((h.r / h.n) * 100);
+            return (
+              <Row key={h.ts + ':' + i} style={{ gap: 12 }}>
+                <View style={{ width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: p >= 50 ? t.successSoft : t.errorSoft }}>
+                  <Text style={{ color: p >= 50 ? t.success : t.error, fontWeight: '800' }}>{noteExact(p).toFixed(1).replace('.', ',')}</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: t.text, fontWeight: '700' }}>{h.x && h.x !== 'mix' ? examLabel(h.x) : 'Zufallsprüfung'}</Text>
+                  <Muted style={{ fontSize: 12 }}>
+                    {new Date(h.ts).toLocaleDateString('de-DE')} · {h.r}/{h.n} richtig · {Math.round(h.secs / 60)} min
+                  </Muted>
+                </View>
+                <Text style={{ color: t.text, fontWeight: '800' }}>{p} %</Text>
+              </Row>
+            );
+          })
+        ) : (
+          <Muted>Noch keine Prüfung simuliert. Unter „Prüfung“ kannst du eine starten – mit Zeitlimit wie in der echten Prüfung.</Muted>
+        )}
+      </Card>
+
+      <Erfolge />
 
       <SectionTitle>Fächer</SectionTitle>
       <Card style={{ gap: 16 }}>
@@ -300,12 +346,13 @@ function BadgeTile({ b }: { b: Badge }) {
   );
 }
 
-function Kpi({ value, label }: { value: string; label: string }) {
+function Kpi({ value, label, suffix, icon, decimals = 0 }: { value: number; label: string; suffix: string; icon: string; decimals?: number }) {
   const t = useTheme();
   return (
-    <Card style={{ flex: 1, padding: 14, alignItems: 'center' }}>
-      <Text style={{ color: t.text, fontSize: 20, fontWeight: '800' }}>{value}</Text>
-      <Muted style={{ fontSize: 11, marginTop: 2, textAlign: 'center' }}>{label}</Muted>
+    <Card style={{ flexBasis: '45%', flexGrow: 1, padding: 14, gap: 2 }} accessibilityLabel={`${label}: ${String(value).replace('.', ',')}${suffix}`}>
+      <Text style={{ fontSize: 18 }}>{icon}</Text>
+      <CountUp value={value} suffix={suffix} decimals={decimals} style={{ color: t.text, fontSize: 24, fontWeight: '800', marginTop: 4 }} />
+      <Muted style={{ fontSize: 12 }}>{label}</Muted>
     </Card>
   );
 }

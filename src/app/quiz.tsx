@@ -6,7 +6,8 @@ import { AccessibilityInfo, Platform, ScrollView, Text, View } from 'react-nativ
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Explanation } from '../components/explanation';
 import { Feedback, PressableScale } from '../components/motion';
-import { Button, Card, Muted, ProgressBar, Ring, Row, Title, WRAP } from '../components/ui';
+import { AnimatedRing, Celebration, CountUp } from '../components/premium';
+import { Button, Card, Muted, ProgressBar, Row, Title, WRAP } from '../components/ui';
 import { isCorrect, remaining, score, shuffleOrder } from '../../shared/scoring.cjs';
 import { correctOf, isMulti, QUESTIONS, QUESTION_BY_ID, type Question } from '../data';
 import { call, useAccount } from '../lib/account';
@@ -644,12 +645,13 @@ function Result({
         </Card>
       ) : null}
       <Card style={{ alignItems: 'center', gap: 10, paddingVertical: 28 }} accessibilityLabel={`Ergebnis: ${p} Prozent, ${r} von ${list.length} richtig${exam ? `, IHK-Note ${note.note}, ${p >= 50 ? 'bestanden' : 'nicht bestanden'}` : ''}`}>
-        <Ring value={p / 100} size={150} stroke={14} color={color}>
-          <Text style={{ fontSize: 38, fontWeight: '800', color: t.text }}>{p}%</Text>
+        <Celebration active={exam ? p >= 50 : p >= 81} />
+        <AnimatedRing value={p / 100} size={150} stroke={14} from={p >= 81 ? '#4ADE80' : p >= 50 ? '#F2C14E' : '#F87171'} to={color}>
+          <CountUp value={p} suffix="%" style={{ fontSize: 38, fontWeight: '800', color: t.text }} />
           <Muted style={{ fontSize: 13 }}>
             {r} von {list.length}
           </Muted>
-        </Ring>
+        </AnimatedRing>
         <Title size={22} style={{ marginTop: 8 }}>
           {msg}
         </Title>
