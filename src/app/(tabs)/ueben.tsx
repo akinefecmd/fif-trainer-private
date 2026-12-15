@@ -60,7 +60,7 @@ export default function Ueben() {
     <Screen>
       <PageTitle title="Üben" subtitle="Aufgaben nach Thema, Fach oder Lehrjahr – mit Lösung und Erklärung." />
 
-      <Pressable
+      <Pressable accessibilityRole="button"
         onPress={() => router.push('/suche')}
         style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: t.card, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 13, borderWidth: 1, borderColor: t.border }}
       >
@@ -95,7 +95,7 @@ export default function Ueben() {
       <SectionTitle>Sortieren nach</SectionTitle>
       <View style={{ flexDirection: 'row', backgroundColor: t.cardAlt, borderRadius: 14, padding: 4 }}>
         {(['thema', 'fach', 'lehrjahr'] as SortBy[]).map((s) => (
-          <Pressable
+          <Pressable accessibilityRole="button"
             key={s}
             onPress={() => setSortBy(s)}
             style={{ flex: 1, paddingVertical: 10, borderRadius: 11, alignItems: 'center', backgroundColor: sortBy === s ? t.card : 'transparent' }}
@@ -217,7 +217,7 @@ export default function Ueben() {
           return (
             <View key={x}>
               {i > 0 && <View style={{ height: 1, backgroundColor: t.border, marginHorizontal: 12 }} />}
-              <Pressable
+              <Pressable accessibilityRole="button"
                 onPress={() => router.push({ pathname: '/quiz', params: { mode: 'custom', x, n: '9999', ordered: '1', ...(fach ? { f: fach } : {}) } })}
                 style={({ pressed }) => ({ padding: 12, borderRadius: 16, backgroundColor: pressed ? t.cardAlt : 'transparent' })}
               >
@@ -271,7 +271,7 @@ function ThemeRow({ k, flt, color, first, onPress }: { k: string; flt: Filter; c
   return (
     <View>
       {!first && <View style={{ height: 1, backgroundColor: t.border, marginHorizontal: 12 }} />}
-      <Pressable onPress={onPress} style={({ pressed }) => ({ padding: 12, borderRadius: 16, backgroundColor: pressed ? t.cardAlt : 'transparent', gap: 6 })}>
+      <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ padding: 12, borderRadius: 16, backgroundColor: pressed ? t.cardAlt : 'transparent', gap: 6 })}>
         <Row>
           <Text style={{ fontSize: 20 }}>{THEMEN[k].icon}</Text>
           <View style={{ flex: 1 }}>

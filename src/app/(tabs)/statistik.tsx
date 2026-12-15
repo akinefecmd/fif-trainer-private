@@ -172,7 +172,7 @@ export default function Statistik() {
         <Title size={15}>Tagesziel (Fragen pro Tag)</Title>
         <View style={{ flexDirection: 'row', gap: 8 }}>
           {GOALS.map((g) => (
-            <Pressable
+            <Pressable accessibilityRole="button"
               key={g}
               onPress={() => setGoal(g)}
               style={{ flex: 1, paddingVertical: 10, borderRadius: 12, alignItems: 'center', backgroundColor: state.goal === g ? t.primary : t.cardAlt }}
@@ -212,7 +212,7 @@ function Reminder() {
         {TIMES.map((v) => {
           const on = (state.remind ?? '') === v;
           return (
-            <Pressable key={v || 'aus'} onPress={() => pick(v)} style={{ paddingHorizontal: 12, paddingVertical: 9, borderRadius: 12, backgroundColor: on ? t.primary : t.cardAlt }}>
+            <Pressable accessibilityRole="button" key={v || 'aus'} onPress={() => pick(v)} style={{ paddingHorizontal: 12, paddingVertical: 9, borderRadius: 12, backgroundColor: on ? t.primary : t.cardAlt }}>
               <Text style={{ color: on ? '#fff' : t.text, fontWeight: '700' }}>{v || 'Aus'}</Text>
             </Pressable>
           );
@@ -264,7 +264,7 @@ function Erfolge() {
     <>
       <SectionTitle
         right={
-          <Pressable onPress={() => setAll(!all)}>
+          <Pressable accessibilityRole="button" onPress={() => setAll(!all)}>
             <Text style={{ color: '#13896F', fontWeight: '700' }}>{all ? 'weniger' : `alle ${badges.length}`}</Text>
           </Pressable>
         }

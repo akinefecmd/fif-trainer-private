@@ -147,7 +147,7 @@ export default function Ausbilder() {
   const Header = (
     <Row style={{ justifyContent: 'space-between', flexWrap: 'wrap', rowGap: 8 }}>
       <Row>
-        <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace('/rangliste'))} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
+        <Pressable accessibilityRole="button" onPress={() => (router.canGoBack() ? router.back() : router.replace('/rangliste'))} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
           <Ionicons name="chevron-back" size={22} color={t.text} />
         </Pressable>
         <View>
@@ -204,6 +204,7 @@ export default function Ausbilder() {
               onPress={() => router.push('/berichtsheft')}
             />
             <Action wide={wide} icon="create" color="#8B5CF6" title="Eigene Fragen" sub="Fragen erstellen" onPress={() => router.push('/fragen')} />
+            <Action wide={wide} icon="shield-checkmark" color="#B34700" title="Prüfungsinhalte" sub="Prüfungen sperren/freischalten" onPress={() => router.push('/inhalte')} />
             <Action wide={wide} icon="download" color="#64748B" title="Export" sub="Lernstand als CSV (Excel)" onPress={exportCsv} />
           </View>
           {exportMsg ? <Muted style={{ fontSize: 13 }}>{exportMsg}</Muted> : null}
@@ -262,7 +263,7 @@ export default function Ausbilder() {
                 right={
                   <Row style={{ gap: 6 }}>
                     {(['reife', 'woche', 'inaktiv', 'name'] as Sort[]).map((s) => (
-                      <Pressable key={s} onPress={() => setSort(s)}>
+                      <Pressable accessibilityRole="button" key={s} onPress={() => setSort(s)}>
                         <Text style={{ color: sort === s ? t.primary2 : t.muted, fontWeight: sort === s ? '800' : '600', fontSize: 12 }}>
                           {{ reife: 'Reife', woche: 'Woche', inaktiv: 'Inaktiv', name: 'A–Z' }[s]}
                         </Text>
@@ -597,7 +598,7 @@ function HardQuestions({ list, lj }: { list: [string, number][]; lj: number }) {
         })}
         {!list.length ? <Muted>Noch keine Daten – erscheint, sobald mindestens zwei Azubis dieselbe Frage falsch haben.</Muted> : null}
         {list.length > 5 ? (
-          <Pressable onPress={() => setAll(!all)}>
+          <Pressable accessibilityRole="button" onPress={() => setAll(!all)}>
             <Text style={{ color: t.primary2, fontWeight: '700' }}>{all ? 'weniger anzeigen' : `alle ${list.length} anzeigen`}</Text>
           </Pressable>
         ) : null}

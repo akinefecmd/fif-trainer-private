@@ -39,7 +39,7 @@ export default function Szenarien() {
     <View style={{ flex: 1, backgroundColor: t.bg, paddingTop: insets.top + 8 }}>
       <View style={{ paddingHorizontal: 18, gap: 12, paddingBottom: 8 }}>
         <Row style={{ justifyContent: 'space-between' }}>
-          <Pressable onPress={close} hitSlop={12} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
+          <Pressable accessibilityRole="button" onPress={close} hitSlop={12} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name="close" size={22} color={t.text} />
           </Pressable>
           <Text style={{ color: t.text, fontWeight: '700', fontSize: 15 }}>{done ? 'Fertig' : `Szenario ${idx + 1} / ${list.length}`}</Text>
@@ -80,7 +80,7 @@ export default function Szenarien() {
               {s.points.map((p, i) => {
                 const on = ticked.includes(i);
                 return (
-                  <Pressable key={i} onPress={() => setTicked(on ? ticked.filter((x) => x !== i) : [...ticked, i])}>
+                  <Pressable accessibilityRole="button" key={i} onPress={() => setTicked(on ? ticked.filter((x) => x !== i) : [...ticked, i])}>
                     <Row style={{ alignItems: 'flex-start', gap: 10 }}>
                       <Ionicons name={on ? 'checkbox' : 'square-outline'} size={22} color={on ? t.success : t.muted} />
                       <Text style={{ flex: 1, color: t.text, fontSize: 15, lineHeight: 21 }}>{p}</Text>

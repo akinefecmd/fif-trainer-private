@@ -43,7 +43,7 @@ export function TierList({ list, onPress }: { list: Entry[]; onPress?: (e: Entry
             <View style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 6, padding: 8, alignItems: 'center' }}>
               {people.length ? (
                 people.map((e) => (
-                  <Pressable
+                  <Pressable accessibilityRole="button"
                     key={e.id}
                     onPress={onPress ? () => onPress(e) : undefined}
                     style={{

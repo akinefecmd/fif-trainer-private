@@ -68,7 +68,7 @@ function Hit({ q, known }: { q: Question; known?: 0 | 1 }) {
   const [open, setOpen] = useState(false);
   return (
     <Card style={{ padding: 14, gap: 6 }}>
-      <Pressable onPress={() => setOpen(!open)}>
+      <Pressable accessibilityRole="button" onPress={() => setOpen(!open)}>
         <Row style={{ alignItems: 'flex-start' }}>
           <View style={{ width: 8, height: 8, borderRadius: 4, marginTop: 7, backgroundColor: known === 1 ? t.success : known === 0 ? t.error : t.cardAlt }} />
           <View style={{ flex: 1 }}>

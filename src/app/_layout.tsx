@@ -37,6 +37,7 @@ export default function RootLayout() {
             <Stack.Screen name="coach" />
             <Stack.Screen name="blitz" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
             <Stack.Screen name="fokus" />
+            <Stack.Screen name="inhalte" />
           </Stack>
           <ServerWakeBanner />
           </ExplanationsProvider>

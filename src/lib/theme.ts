@@ -30,7 +30,7 @@ export const light = {
   successSoft: '#DCFCE7',
   errorSoft: '#FDE4E4',
   accentSoft: '#FFE9DA',
-  heroGradient: ['#1F3562', '#1488CA'] as readonly [string, string],
+  heroGradient: ['#1F3562', '#0B6CA6'] as readonly [string, string],
   shadow: 'rgba(16,32,28,0.08)',
 };
 
@@ -54,7 +54,7 @@ export const dark: typeof light = {
   successSoft: '#123522',
   errorSoft: '#3A1719',
   accentSoft: '#4A2A17',
-  heroGradient: ['#1F3562', '#1488CA'] as const,
+  heroGradient: ['#1F3562', '#0B6CA6'] as const,
   shadow: 'rgba(0,0,0,0.4)',
 };
 

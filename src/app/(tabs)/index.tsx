@@ -220,7 +220,7 @@ function ExamPlanCard() {
           ) : null}
           <Title size={15}>Fokus diese Woche</Title>
           {plan.focus.map((f) => (
-            <Pressable key={f.t} onPress={() => router.push({ pathname: '/quiz', params: { mode: 'smart', t: f.t, n: '10' } })}>
+            <Pressable accessibilityRole="button" key={f.t} onPress={() => router.push({ pathname: '/quiz', params: { mode: 'smart', t: f.t, n: '10' } })}>
               <Row style={{ gap: 10 }}>
                 <Text style={{ fontSize: 20 }}>{THEMEN[f.t].icon}</Text>
                 <View style={{ flex: 1 }}>

@@ -74,7 +74,7 @@ export default function KartenLernen() {
     <View style={{ flex: 1, backgroundColor: t.bg, paddingTop: insets.top + 8, paddingBottom: insets.bottom + 16 }}>
       <View style={{ paddingHorizontal: 18, gap: 12 }}>
         <Row style={{ justifyContent: 'space-between' }}>
-          <Pressable onPress={close} hitSlop={12} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
+          <Pressable accessibilityRole="button" onPress={close} hitSlop={12} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name="close" size={22} color={t.text} />
           </Pressable>
           <Text style={{ color: t.text, fontWeight: '700' }}>
@@ -85,7 +85,7 @@ export default function KartenLernen() {
         <ProgressBar value={idx / list.length} color="#8B5CF6" />
       </View>
 
-      <Pressable onPress={flip} style={{ flex: 1, margin: 18 }}>
+      <Pressable accessibilityRole="button" onPress={flip} style={{ flex: 1, margin: 18 }}>
         <Animated.View style={[face, { backgroundColor: t.card, borderWidth: 1, borderColor: t.border, transform: [{ perspective: 1200 }, { rotateY: front }] }]}>
           <Row style={{ gap: 8 }}>
             <View style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: fach.color + '22' }}>

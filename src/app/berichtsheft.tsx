@@ -70,14 +70,14 @@ function AzubiHeft({ name, lehrjahr }: { name: string; lehrjahr: number }) {
 
       <Card style={{ gap: 4 }}>
         <Row style={{ justifyContent: 'space-between' }}>
-          <Pressable onPress={() => setWeek(shiftWeek(week, -1))} hitSlop={12}>
+          <Pressable accessibilityRole="button" onPress={() => setWeek(shiftWeek(week, -1))} hitSlop={12}>
             <Ionicons name="chevron-back-circle" size={34} color={t.primary2} />
           </Pressable>
           <View style={{ alignItems: 'center', flex: 1 }}>
             <Title size={16}>{weekLabel(week)}</Title>
             <StatusPill r={cur} />
           </View>
-          <Pressable onPress={() => !isFuture && setWeek(shiftWeek(week, 1))} hitSlop={12} disabled={shiftWeek(week, 1) > weekKey()}>
+          <Pressable accessibilityRole="button" onPress={() => !isFuture && setWeek(shiftWeek(week, 1))} hitSlop={12} disabled={shiftWeek(week, 1) > weekKey()}>
             <Ionicons name="chevron-forward-circle" size={34} color={shiftWeek(week, 1) > weekKey() ? t.cardAlt : t.primary2} />
           </Pressable>
         </Row>
@@ -126,7 +126,7 @@ function AzubiHeft({ name, lehrjahr }: { name: string; lehrjahr: number }) {
         {!locked && !filled ? <Muted style={{ fontSize: 12 }}>Zum Einreichen die betrieblichen Tätigkeiten ausfüllen (mind. 10 Zeichen).</Muted> : null}
       </Card>
 
-      <SectionTitle right={signed ? <Pressable onPress={() => printReports(name, lehrjahr, reports)}><Text style={{ color: t.primary2, fontWeight: '700' }}>PDF / Drucken</Text></Pressable> : null}>
+      <SectionTitle right={signed ? <Pressable accessibilityRole="button" onPress={() => printReports(name, lehrjahr, reports)}><Text style={{ color: t.primary2, fontWeight: '700' }}>PDF / Drucken</Text></Pressable> : null}>
         Alle Wochen ({signed} abgezeichnet)
       </SectionTitle>
       {!data && !error ? <ActivityIndicator /> : null}
@@ -244,7 +244,7 @@ function ReviewCard({ r, user, open, onToggle, onDone }: { r: Report; user: stri
   };
   return (
     <Card style={{ gap: 10, borderColor: r.status === 'eingereicht' ? STATUS.eingereicht.color : t.border, borderWidth: r.status === 'eingereicht' ? 1.5 : undefined }}>
-      <Pressable onPress={onToggle}>
+      <Pressable accessibilityRole="button" onPress={onToggle}>
         <Row>
           <Ionicons name={STATUS[r.status].icon} size={22} color={STATUS[r.status].color} />
           <View style={{ flex: 1 }}>

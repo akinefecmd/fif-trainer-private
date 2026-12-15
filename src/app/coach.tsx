@@ -116,7 +116,7 @@ export default function Coach() {
           subtitle={status?.enabled ? `Heute noch ${status.left} Fragen frei` : 'Frag alles rund um die Prüfung'}
           right={
             msgs.length && !q ? (
-              <PressableScale onPress={() => setMsgs([])} hitSlop={8} style={{ padding: 8 }}>
+              <PressableScale onPress={() => setMsgs([])} hitSlop={8} accessibilityLabel="Neues Gespräch beginnen" style={{ padding: 10, minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
                 <Ionicons name="refresh" size={22} color={t.muted} />
               </PressableScale>
             ) : undefined
@@ -217,6 +217,7 @@ export default function Coach() {
         }}
       >
         <TextInput
+          accessibilityLabel="Deine Frage an den KI-Coach"
           value={input}
           onChangeText={setInput}
           placeholder={off ? 'Coach ist noch nicht eingerichtet' : 'Frag den Coach …'}
@@ -231,6 +232,7 @@ export default function Coach() {
             onPress={() => send(input)}
             disabled={!input.trim() || busy || !!off}
             scaleTo={0.85}
+            accessibilityLabel="Nachricht senden"
             style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: input.trim() && !busy ? t.accent : t.cardAlt, alignItems: 'center', justifyContent: 'center' }}
           >
             <Ionicons name="arrow-up" size={24} color={input.trim() && !busy ? '#2A1F00' : t.muted} />

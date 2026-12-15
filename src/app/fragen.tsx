@@ -61,7 +61,7 @@ function QuestionCard({ q, trainer, onDeleted }: { q: CustomQuestion; trainer: b
   };
   return (
     <Card style={{ gap: 8, padding: 14 }}>
-      <Pressable onPress={() => setOpen(!open)}>
+      <Pressable accessibilityRole="button" onPress={() => setOpen(!open)}>
         <Text style={{ color: t.text, fontSize: 15, fontWeight: '600' }}>{q.q}</Text>
         <Muted style={{ fontSize: 12, marginTop: 4 }}>
           {FACH[q.f].short} · {THEMEN[q.t]?.icon} {THEMEN[q.t]?.name} · {q.by} · {agoLabel(q.ts)}
@@ -137,7 +137,7 @@ function Editor({ onSaved }: { onSaved: () => void }) {
       <Muted style={{ fontSize: 13, fontWeight: '700' }}>Antworten – richtige antippen</Muted>
       {o.map((x, i) => (
         <Row key={i} style={{ gap: 8 }}>
-          <Pressable
+          <Pressable accessibilityRole="button"
             onPress={() => setA(i)}
             style={{ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: a === i ? t.success : t.cardAlt }}
           >

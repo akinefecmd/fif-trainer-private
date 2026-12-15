@@ -76,7 +76,7 @@ export function Explanation({ q, compact }: { q: Question; compact?: boolean }) 
         </Muted>
       ) : null}
       {trainer ? (
-        <Pressable onPress={startEdit} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 }}>
+        <Pressable accessibilityRole="button" onPress={startEdit} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 }}>
           <Ionicons name="create-outline" size={15} color={t.primary2} />
           <Text style={{ color: t.primary2, fontSize: 13, fontWeight: '700' }}>{ex ? 'Erklärung ändern' : 'Erklärung schreiben'}</Text>
         </Pressable>

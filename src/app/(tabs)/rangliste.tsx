@@ -225,7 +225,8 @@ function Board() {
         mediaTypes: ['images'],
         allowsEditing: true,
         aspect: [1, 1],
-        quality: 0.55,
+        // Klein halten: der Server nimmt Profilbilder bis ca. 110 KB an (sonst klare Fehlermeldung).
+        quality: 0.25,
         base64: true,
       });
       if (result.canceled || !result.assets[0]?.base64) return;
