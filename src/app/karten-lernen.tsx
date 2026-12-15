@@ -23,14 +23,21 @@ export default function KartenLernen() {
   });
   const [idx, setIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  // Lösung steht erst nach dem Umdrehen auf der Seite (nicht nur unsichtbar): so lässt sie sich
+  // im Browser weder durchscheinend sehen noch per Markieren/Kopieren aufdecken.
+  const [revealed, setRevealed] = useState(false);
   const [known, setKnown] = useState(0);
   const anim = useRef(new Animated.Value(0)).current;
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   const flip = () => {
-    Animated.spring(anim, { toValue: flipped ? 0 : 1, useNativeDriver: Platform.OS !== 'web', friction: 8, tension: 60 }).start();
-    setFlipped(!flipped);
+    const toBack = !flipped;
+    if (toBack) setRevealed(true);
+    Animated.spring(anim, { toValue: toBack ? 1 : 0, useNativeDriver: Platform.OS !== 'web', friction: 8, tension: 60 }).start(({ finished }) => {
+      if (finished && !toBack) setRevealed(false);
+    });
+    setFlipped(toBack);
   };
 
   const rate = (k: boolean) => {
@@ -39,6 +46,7 @@ export default function KartenLernen() {
     if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     anim.setValue(0);
     setFlipped(false);
+    setRevealed(false);
     setIdx(idx + 1);
   };
 
@@ -59,6 +67,10 @@ export default function KartenLernen() {
   const fach = FACH[c.f];
   const front = anim.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] });
   const back = anim.interpolate({ inputRange: [0, 1], outputRange: ['180deg', '360deg'] });
+  // Zusätzlich zur Drehung: genau in der Mitte der Drehung die Seite wechseln. backfaceVisibility allein
+  // reicht im Browser nicht – Chrome blendet dabei den Hintergrund aus, aber nicht die Schrift.
+  const frontOpacity = anim.interpolate({ inputRange: [0, 0.5, 0.501, 1], outputRange: [1, 1, 0, 0] });
+  const backOpacity = anim.interpolate({ inputRange: [0, 0.5, 0.501, 1], outputRange: [0, 0, 1, 1] });
   const face = {
     position: 'absolute' as const,
     top: 0,
@@ -85,8 +97,14 @@ export default function KartenLernen() {
         <ProgressBar value={idx / list.length} color="#8457EA" />
       </View>
 
-      <Pressable accessibilityRole="button" onPress={flip} style={{ flex: 1, margin: 18 }}>
-        <Animated.View style={[face, { backgroundColor: t.card, borderWidth: 1, borderColor: t.border, transform: [{ perspective: 1200 }, { rotateY: front }] }]}>
+      <Pressable accessibilityRole="button" accessibilityHint={flipped ? 'Tippen, um die Frage wieder zu zeigen' : 'Tippen, um die Lösung zu zeigen'} onPress={flip} style={{ flex: 1, margin: 18 }}>
+        <Animated.View
+          pointerEvents={flipped ? 'none' : 'auto'}
+          accessibilityElementsHidden={flipped}
+          importantForAccessibility={flipped ? 'no-hide-descendants' : 'auto'}
+          aria-hidden={flipped}
+          style={[face, { backgroundColor: t.card, borderWidth: 1, borderColor: t.border, opacity: frontOpacity, transform: [{ perspective: 1200 }, { rotateY: front }] }]}
+        >
           <Row style={{ gap: 8 }}>
             <View style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: fach.color + '22' }}>
               <Text style={{ color: t.text, fontWeight: '700', fontSize: 12 }}>{fach.short}</Text>
@@ -104,10 +122,16 @@ export default function KartenLernen() {
           </Row>
         </Animated.View>
 
-        <Animated.View style={[face, { backgroundColor: t.primary, transform: [{ perspective: 1200 }, { rotateY: back }] }]}>
-          <Text style={{ color: '#CFEDE4', fontWeight: '700', fontSize: 13, textTransform: 'uppercase', letterSpacing: 1 }}>Lösung</Text>
+        <Animated.View
+          pointerEvents={flipped ? 'auto' : 'none'}
+          accessibilityElementsHidden={!flipped}
+          importantForAccessibility={flipped ? 'auto' : 'no-hide-descendants'}
+          aria-hidden={!flipped}
+          style={[face, { backgroundColor: t.primary, opacity: backOpacity, transform: [{ perspective: 1200 }, { rotateY: back }] }]}
+        >
+          {revealed ? <Text style={{ color: '#E3EEF8', fontWeight: '700', fontSize: 13, textTransform: 'uppercase', letterSpacing: 1 }}>Lösung</Text> : null}
           <ScrollView style={{ flex: 1, marginTop: 12 }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}>
-            {(() => {
+            {!revealed ? null : (() => {
               const parts = splitAnswer(c.a);
               return parts.length > 1 ? (
                 parts.map((part, i) => (

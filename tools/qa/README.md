@@ -10,6 +10,7 @@ Diese Skripte spielen die Web-App in einem echten Chrome durch. Sie ergänzen `n
 | `loop.py` | Kein Dauer-Abgleich: nach dem Lernen genau ein Fortschritts-Upload |
 | `axe.py light` / `axe.py dark` | Automatischer WCAG-2.2-A/AA-Scan (axe-core) von 29 Seiten |
 | `reflow.py` | Nichts läuft bei 320 px Breite über den Rand (WCAG 1.4.10) |
+| `karten.py` | Karteikarten: Lösung steht erst nach dem Umdrehen auf der Seite (nicht durchscheinend, nicht markierbar) |
 
 ## Ausführen
 
