@@ -132,7 +132,14 @@ export default function Quiz() {
       setSendState('sending');
       call(account.server, `/api/tests/${params.testId}/result`, {
         token: account.token,
-        body: { r, secs: finalSecs, testPassword: params.testPassword, wrong: list.filter((qq, i) => answers[i] !== qq.a).map((qq) => qq.id) },
+        body: {
+          r,
+          secs: finalSecs,
+          testPassword: params.testPassword,
+          wrong: list.filter((qq, i) => answers[i] !== qq.a).map((qq) => qq.id),
+          // Gewählte Antworten – der Server wertet den Test damit selbst aus (-1 = nicht beantwortet).
+          answers: Object.fromEntries(firstList.map((qq, i) => [qq.id, firstAnswers[i] ?? -1])),
+        },
       })
         .then(() => setSendState('sent'))
         .catch(() => setSendState('error'));

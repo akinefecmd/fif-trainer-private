@@ -159,6 +159,25 @@ db.reports = db.reports ?? {}; // { [userId]: { [woche 'YYYY-Www']: Eintrag } }
 db.questions = db.questions ?? {}; // eigene Fragen der Ausbilder
 db.explanations = db.explanations ?? {}; // { [Frage-ID]: { e, by, ts } } – Erklärungen der Ausbilder
 db.duels = db.duels ?? {}; // { [id]: { id, by, to, qids, created, results: { [userId]: { r, n, secs, ts } } } }
+// In der App geänderte Gruppen-Passwörter. Liegen in der Datenbank (also auch in Turso), damit sie einen
+// Neustart überleben – vorher hat Render sie bei jedem Aufwachen mit den Umgebungsvariablen überschrieben.
+// Notfall-Reset: FORCE_ENV_PASSWORDS=1 setzen, dann gelten wieder die Umgebungsvariablen.
+db.passwords = db.passwords ?? {};
+if (process.env.FORCE_ENV_PASSWORDS === '1') db.passwords = {};
+for (const k of ['azubiPassword', 'testPassword', 'trainerPassword']) if (db.passwords[k]) cfg[k] = db.passwords[k];
+
+// Richtige Antworten der IHK-Fragen – damit der Server Test-Ergebnisse selbst auswertet,
+// statt der Punktzahl aus der App zu vertrauen.
+const ANSWER = (() => {
+  try {
+    const c = JSON.parse(readFileSync(join(HERE, '..', 'src', 'data', 'content.json'), 'utf8'));
+    return Object.fromEntries(c.questions.map((q) => [q.id, q.a]));
+  } catch (e) {
+    console.warn('Fragenkatalog nicht gefunden – Tests werden nicht serverseitig ausgewertet:', e.message ?? e);
+    return {};
+  }
+})();
+const answerOf = (id) => (id in ANSWER ? ANSWER[id] : db.questions[id]?.a);
 let saveTimer = null;
 function save() {
   clearTimeout(saveTimer);
@@ -505,15 +524,35 @@ function auth(req) {
   return u;
 }
 
-// Einfache Bremse gegen Durchprobieren der Codes
+// Bremse gegen Durchprobieren der Codes.
+// Gezählt werden nur FEHLGESCHLAGENE Versuche – sonst sperrt sich eine ganze Klasse im selben WLAN
+// gegenseitig aus. Hinter Render/Caddy ist remoteAddress die Proxy-Adresse; dann zählt der letzte
+// Eintrag in X-Forwarded-For (den hängt der Proxy selbst an, er ist nicht fälschbar).
+const TRUST_PROXY = !!process.env.RENDER || process.env.TRUST_PROXY === '1';
 const tries = new Map();
-function limited(ip) {
-  const now = Date.now();
-  const t = (tries.get(ip) ?? []).filter((x) => now - x < 10 * 60000);
-  t.push(now);
-  tries.set(ip, t);
-  return t.length > 20;
+const WINDOW = 10 * 60000;
+function clientIp(req) {
+  if (TRUST_PROXY) {
+    const xff = String(req.headers['x-forwarded-for'] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+    if (xff.length) return xff[xff.length - 1];
+  }
+  return req.socket.remoteAddress ?? '-';
 }
+function recent(key) {
+  const now = Date.now();
+  const t = (tries.get(key) ?? []).filter((x) => now - x < WINDOW);
+  if (t.length) tries.set(key, t); else tries.delete(key);
+  return t;
+}
+/** true, wenn für diese Adresse oder diesen Namen schon zu viele Fehlversuche vorliegen. */
+function limited(req, name = '') {
+  return recent('ip:' + clientIp(req)).length >= 20 || (!!name && recent('name:' + name.toLowerCase()).length >= 10);
+}
+function failed(req, name = '') {
+  for (const key of ['ip:' + clientIp(req), ...(name ? ['name:' + name.toLowerCase()] : [])]) tries.set(key, [...recent(key), Date.now()]);
+}
+setInterval(() => { for (const k of [...tries.keys()]) recent(k); }, WINDOW).unref();
+const nameTaken = (name, exceptId = null) => Object.values(db.users).some((u) => u.id !== exceptId && u.name.toLowerCase() === name.toLowerCase());
 
 async function api(req, res, path, query) {
   if (req.method === 'OPTIONS') {
@@ -531,21 +570,26 @@ async function api(req, res, path, query) {
   }
 
   if (path === '/api/login' && req.method === 'POST') {
-    if (limited(req.socket.remoteAddress)) return send(res, 429, { error: 'Zu viele Versuche. Bitte später nochmal.' });
     const b = await readBody(req);
     const name = str(b.name, 40);
     const password = str(b.password, 100);
+    if (limited(req, name)) return send(res, 429, { error: 'Zu viele Versuche. Bitte in 10 Minuten nochmal.' });
     if (!name || !password) return send(res, 400, { error: 'Name und Passwort eingeben.' });
-    if (!eq(b.groupCode ?? '', cfg.groupCode)) return send(res, 403, { error: 'Gruppencode stimmt nicht.' });
+    if (!eq(b.groupCode ?? '', cfg.groupCode)) { failed(req); return send(res, 403, { error: 'Gruppencode stimmt nicht.' }); }
     const u = Object.values(db.users).find((x) => x.name.toLowerCase() === name.toLowerCase());
-    if (!u) return send(res, 404, { error: 'Konto nicht gefunden. Bitte zuerst beitreten.' });
-    if (u.inactive) return send(res, 403, { error: 'Dieses Konto wurde vom Ausbilder deaktiviert.' });
+    // Gleiche Meldung für "Konto gibt es nicht" und "Passwort falsch": sonst lässt sich abfragen, wer Mitglied ist.
+    if (!u) { failed(req, name); return send(res, 403, { error: 'Name oder Passwort stimmt nicht.' }); }
+    if (u.role === 'azubi' && !u.personalPasswordHash) {
+      // Früher reichte hier das gemeinsame Azubi-Passwort – damit konnte sich jeder aus der Gruppe
+      // mit dem Namen eines anderen anmelden. Ohne persönliches Passwort geht es jetzt nur über den Ausbilder.
+      failed(req, name);
+      return send(res, 403, { error: 'Für dieses Konto ist noch kein persönliches Passwort gesetzt. Bitte den Ausbilder, im Dashboard ein Einmal-Passwort zu erstellen.' });
+    }
     const valid = u.role === 'ausbilder'
       ? !!cfg.trainerPassword && eq(password, cfg.trainerPassword)
-      : u.personalPasswordHash
-        ? verifyPersonalPassword(password, u)
-        : !!cfg.azubiPassword && eq(password, cfg.azubiPassword);
-    if (!valid) return send(res, 403, { error: 'Passwort stimmt nicht.' });
+      : verifyPersonalPassword(password, u);
+    if (!valid) { failed(req, name); return send(res, 403, { error: 'Name oder Passwort stimmt nicht.' }); }
+    if (u.inactive) return send(res, 403, { error: 'Dieses Konto wurde vom Ausbilder deaktiviert.' });
     // Gültigen Token behalten, damit andere Geräte (Handy + Browser) angemeldet bleiben.
     if (!u.token || (u.tokenExpires && u.tokenExpires < Date.now())) u.token = randomBytes(24).toString('hex');
     u.tokenExpires = Date.now() + 30 * 24 * 60 * 60 * 1000;
@@ -555,19 +599,23 @@ async function api(req, res, path, query) {
   }
 
   if (path === '/api/join' && req.method === 'POST') {
-    if (limited(req.socket.remoteAddress)) return send(res, 429, { error: 'Zu viele Versuche. Bitte später nochmal.' });
+    if (limited(req)) return send(res, 429, { error: 'Zu viele Versuche. Bitte in 10 Minuten nochmal.' });
     const b = await readBody(req);
     const name = str(b.name, 40);
     if (name.length < 2) return send(res, 400, { error: 'Bitte einen Namen eingeben.' });
-    if (!eq(b.groupCode ?? '', cfg.groupCode)) return send(res, 403, { error: 'Gruppencode stimmt nicht.' });
+    if (!eq(b.groupCode ?? '', cfg.groupCode)) { failed(req); return send(res, 403, { error: 'Gruppencode stimmt nicht.' }); }
     const trainer = !!str(b.trainerPassword) || !!str(b.trainerCode);
     if (trainer) {
       const passwordOk = !!cfg.trainerPassword && eq(str(b.trainerPassword), cfg.trainerPassword);
       const legacyCodeOk = !!cfg.trainerCode && !!str(b.trainerCode) && eq(str(b.trainerCode), cfg.trainerCode);
-      if (!passwordOk && !legacyCodeOk) return send(res, 403, { error: 'Ausbilder-Passwort stimmt nicht.' });
+      if (!passwordOk && !legacyCodeOk) { failed(req); return send(res, 403, { error: 'Ausbilder-Passwort stimmt nicht.' }); }
     } else {
-      if (!cfg.azubiPassword || !eq(str(b.azubiPassword), cfg.azubiPassword)) return send(res, 403, { error: 'Azubi-Passwort stimmt nicht.' });
+      if (!cfg.azubiPassword || !eq(str(b.azubiPassword), cfg.azubiPassword)) { failed(req); return send(res, 403, { error: 'Azubi-Passwort stimmt nicht.' }); }
+      // Die App verlangt das schon immer; ältere Versionen oder direkte Aufrufe konnten es aber weglassen.
+      if (str(b.personalPassword, 100).length < 8) return send(res, 400, { error: 'Bitte ein eigenes Passwort mit mindestens 8 Zeichen festlegen.' });
     }
+    // Namen müssen eindeutig sein, weil die Anmeldung über den Namen läuft.
+    if (nameTaken(name)) return send(res, 409, { error: 'Diesen Namen gibt es in der Gruppe schon. Bitte z. B. den Nachnamen-Anfangsbuchstaben ergänzen – oder „Mit Konto anmelden“ wählen.' });
     const id = randomBytes(6).toString('hex');
     const u = {
       id, token: randomBytes(24).toString('hex'), name, role: trainer ? 'ausbilder' : 'azubi',
@@ -604,7 +652,10 @@ async function api(req, res, path, query) {
 
   if (path === '/api/me' && req.method === 'POST') {
     const b = await readBody(req);
-    if (b.name !== undefined && str(b.name, 40).length >= 2) me.name = str(b.name, 40);
+    if (b.name !== undefined && str(b.name, 40).length >= 2) {
+      if (nameTaken(str(b.name, 40), me.id)) return send(res, 409, { error: 'Diesen Namen gibt es in der Gruppe schon.' });
+      me.name = str(b.name, 40);
+    }
     if (b.lehrjahr !== undefined) me.lehrjahr = num(b.lehrjahr, 1, 3) || me.lehrjahr;
     if (b.showName !== undefined) me.showName = !!b.showName;
     if (b.profilePicture !== undefined) {
@@ -658,7 +709,9 @@ async function api(req, res, path, query) {
       return send(res, 403, { error: 'Das alte Passwort stimmt nicht.' });
     }
     cfg[field] = newPassword;
+    db.passwords[field] = newPassword;
     writeFileSync(CFG_FILE, JSON.stringify(cfg, null, 2));
+    save();
     audit('passwort_geaendert', me, kind);
     return send(res, 200, { ok: true, kind });
   }
@@ -772,8 +825,18 @@ async function api(req, res, path, query) {
       if (!cfg.testPassword || !eq(str(b.testPassword), cfg.testPassword)) return send(res, 403, { error: 'Test-Passwort stimmt nicht.' });
       if (tst.results[me.id]) return send(res, 200, { ok: true, already: true, result: tst.results[me.id] });
       const n = tst.qids.length;
-      const r = num(b.r, 0, n);
-      tst.results[me.id] = { ts: Date.now(), r, n, secs: num(b.secs, 0, 86400), wrong: (Array.isArray(b.wrong) ? b.wrong : []).map((x) => str(x, 30)).filter((x) => tst.qids.includes(x)) };
+      let r, wrong, verified = false;
+      if (b.answers && typeof b.answers === 'object' && tst.qids.every((id) => answerOf(id) !== undefined)) {
+        // Neue App-Versionen schicken die gewählten Antworten – der Server zählt selbst.
+        wrong = tst.qids.filter((id) => Number(b.answers[id]) !== answerOf(id));
+        r = n - wrong.length;
+        verified = true;
+      } else {
+        // Ältere App-Versionen schicken nur die Punktzahl. Wird angenommen, aber als ungeprüft markiert.
+        r = num(b.r, 0, n);
+        wrong = (Array.isArray(b.wrong) ? b.wrong : []).map((x) => str(x, 30)).filter((x) => tst.qids.includes(x));
+      }
+      tst.results[me.id] = { ts: Date.now(), r, n, secs: num(b.secs, 0, 86400), wrong, verified };
       save();
       return send(res, 200, { ok: true, result: tst.results[me.id] });
     }
@@ -936,8 +999,18 @@ async function api(req, res, path, query) {
       const b = await readBody(req);
       if (b.lehrjahr !== undefined) u.lehrjahr = num(b.lehrjahr, 1, 3) || u.lehrjahr;
       if (b.inactive !== undefined) u.inactive = !!b.inactive;
+      let tempPassword;
+      if (b.resetPassword) {
+        // Einmal-Passwort für Azubis, die ihr Passwort vergessen haben (oder noch keins hatten).
+        // Alte Sitzungen werden dabei beendet. Der Azubi ändert es danach unter „Mein persönliches Passwort“.
+        tempPassword = randomBytes(6).toString('base64url');
+        u.personalPasswordSalt = randomBytes(16).toString('hex');
+        u.personalPasswordHash = passwordHash(tempPassword, u.personalPasswordSalt);
+        u.token = randomBytes(24).toString('hex');
+        audit('passwort_zurueckgesetzt', me, u.id);
+      }
       save();
-      return send(res, 200, { ok: true });
+      return send(res, 200, { ok: true, ...(tempPassword ? { tempPassword } : {}) });
     }
     if (req.method === 'DELETE') {
       removeUser(u.id);
@@ -1098,7 +1171,11 @@ createServer(async (req, res) => {
     if (path.startsWith('/api/')) return await api(req, res, path, new URL(req.url ?? '/', 'http://x').searchParams);
     return serveStatic(req, res, path);
   } catch (e) {
-    return send(res, 400, { error: String(e.message ?? e) });
+    // Nur die eigenen, harmlosen Meldungen an die App geben – interne Fehlertexte bleiben im Server-Log.
+    const known = e?.message === 'zu groß' || e?.message === 'ungültiges JSON';
+    if (!known) console.error('Fehler bei', req.method, path, e);
+    if (res.headersSent) return res.end();
+    return send(res, known ? 400 : 500, { error: known ? e.message : 'Interner Fehler. Bitte später nochmal versuchen.' });
   }
 }).listen(PORT, () => {
   const ips = Object.values(networkInterfaces()).flat().filter((n) => n && n.family === 'IPv4' && !n.internal).map((n) => n.address);
