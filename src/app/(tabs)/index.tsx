@@ -384,7 +384,12 @@ function TestsBanner() {
 
 function QuickTile({ icon, color, title, sub, onPress, disabled }: { icon: IconName; color: string; title: string; sub: string; onPress: () => void; disabled?: boolean }) {
   return (
-    <Card onPress={disabled ? undefined : onPress} style={{ flex: 1, padding: 14, opacity: disabled ? 0.6 : 1 }}>
+    // Nicht verfügbar: gestrichelter Rahmen statt blasser Schrift – Text bleibt lesbar (Kontrast WCAG 1.4.3).
+    <Card
+      onPress={disabled ? undefined : onPress}
+      accessibilityLabel={disabled ? `${title}, ${sub}, gerade nicht verfügbar` : undefined}
+      style={{ flex: 1, padding: 14, ...(disabled ? { borderStyle: 'dashed' as const, borderWidth: 1.5, shadowOpacity: 0, elevation: 0 } : {}) }}
+    >
       <IconBubble icon={icon} color={color} size={40} />
       <Title size={15} style={{ marginTop: 10 }}>
         {title}
