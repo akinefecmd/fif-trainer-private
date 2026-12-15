@@ -8,7 +8,9 @@
 // (npx expo export --platform web), wird die Web-App gleich mit ausgeliefert.
 
 import { createServer } from 'node:http';
-import { pbkdf2Sync, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, pbkdf2Sync, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { gzipSync } from 'node:zlib';
 import { DatabaseSync } from 'node:sqlite';
 import { appendFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, normalize } from 'node:path';
@@ -16,6 +18,9 @@ import { fileURLToPath } from 'node:url';
 import { networkInterfaces } from 'node:os';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
+const require = createRequire(import.meta.url);
+const { merge: mergeProgress, sanitize: sanitizeProgress } = require('../shared/progress-sync.cjs');
+const { score } = require('../shared/scoring.cjs');
 const DATA = process.env.DATA_DIR ? normalize(process.env.DATA_DIR) : join(HERE, 'data');
 const DIST = join(HERE, '..', 'dist');
 const PORT = Number(process.env.PORT || 8787);
@@ -166,18 +171,41 @@ db.passwords = db.passwords ?? {};
 if (process.env.FORCE_ENV_PASSWORDS === '1') db.passwords = {};
 for (const k of ['azubiPassword', 'testPassword', 'trainerPassword']) if (db.passwords[k]) cfg[k] = db.passwords[k];
 
-// Richtige Antworten der IHK-Fragen – damit der Server Test-Ergebnisse selbst auswertet,
-// statt der Punktzahl aus der App zu vertrauen.
-const ANSWER = (() => {
+// ---------- Fragenkatalog (nach Nutzungsrechten getrennt) ----------
+// server/catalog/catalog.json enthält ALLE Fragen mit Status (s): oeffentlich | intern | deaktiviert.
+// Erzeugt von `npm run data` aus content/ und content/freigaben.json.
+// Ausbilder können zur Laufzeit "intern" ↔ "deaktiviert" umschalten (db.contentStatus),
+// aber nie etwas veröffentlichen – das ist eine Rechtsentscheidung und läuft nur über freigaben.json.
+const CATALOG = (() => {
   try {
-    const c = JSON.parse(readFileSync(join(HERE, '..', 'src', 'data', 'content.json'), 'utf8'));
-    return Object.fromEntries(c.questions.map((q) => [q.id, q.a]));
+    return JSON.parse(readFileSync(join(HERE, 'catalog', 'catalog.json'), 'utf8'));
   } catch (e) {
-    console.warn('Fragenkatalog nicht gefunden – Tests werden nicht serverseitig ausgewertet:', e.message ?? e);
-    return {};
+    console.warn('Fragenkatalog server/catalog/catalog.json fehlt (npm run data) – keine Fragen verfügbar:', e.message ?? e);
+    return { version: 'leer', exams: [], questions: [], cards: [] };
   }
 })();
+const ANSWER = Object.fromEntries(CATALOG.questions.map((q) => [q.id, q.a]));
 const answerOf = (id) => (id in ANSWER ? ANSWER[id] : db.questions[id]?.a);
+db.contentStatus = db.contentStatus ?? { exams: {}, items: {} };
+/** Wirksamer Status: Datei-"deaktiviert" ist endgültig; sonst darf der Ausbilder deaktivieren/reaktivieren. */
+function statusOf(item) {
+  if (item.s === 'deaktiviert') return 'deaktiviert';
+  const o = db.contentStatus.items[item.id] ?? db.contentStatus.exams[item.x];
+  return o === 'deaktiviert' ? 'deaktiviert' : item.s;
+}
+let catalogCache = null; // { key, version, body, gz }
+function catalogPayload() {
+  const key = JSON.stringify(db.contentStatus);
+  if (catalogCache?.key === key) return catalogCache;
+  const strip = ({ s, ...rest }) => rest;
+  const questions = CATALOG.questions.filter((q) => statusOf(q) !== 'deaktiviert').map(strip);
+  const cards = CATALOG.cards.filter((c) => statusOf(c) !== 'deaktiviert').map(strip);
+  const exams = CATALOG.exams.filter((x) => questions.some((q) => q.x === x));
+  const version = createHash('sha256').update(CATALOG.version + key).digest('hex').slice(0, 16);
+  const body = JSON.stringify({ version, exams, questions, cards });
+  catalogCache = { key, version, body, gz: gzipSync(body) };
+  return catalogCache;
+}
 let saveTimer = null;
 function save() {
   clearTimeout(saveTimer);
@@ -212,6 +240,72 @@ function createBackup() {
   return backup;
 }
 setInterval(createBackup, 24 * 60 * 60 * 1000).unref();
+
+// ---------- Lernfortschritt (eine Zeile je Konto) ----------
+// Liegt bewusst NICHT im großen JSON-Stand: pro Person bis ~150 KB, wird oft geschrieben.
+// value = aktueller Stand, prev = Stand davor (Sicherung gegen Datenverlust), updated = Zeitpunkt.
+// Geschrieben wird nie blind überschrieben, sondern immer zusammengeführt (shared/progress-sync.cjs).
+const PROGRESS_SQL = 'CREATE TABLE IF NOT EXISTS progress (user_id TEXT PRIMARY KEY, value TEXT NOT NULL, prev TEXT, updated INTEGER NOT NULL)';
+sqlite.exec(PROGRESS_SQL);
+if (REMOTE) {
+  try {
+    await remoteSql(PROGRESS_SQL);
+  } catch (e) {
+    console.error('Turso: Tabelle progress konnte nicht angelegt werden:', e.message ?? e);
+  }
+}
+const locks = new Map();
+/** Führt fn für dieselbe Person nacheinander aus (zwei Geräte gleichzeitig → kein verlorenes Update). */
+function withLock(key, fn) {
+  const prev = locks.get(key) ?? Promise.resolve();
+  const run = prev.catch(() => {}).then(fn);
+  const tail = run.catch(() => {});
+  locks.set(key, tail);
+  tail.then(() => { if (locks.get(key) === tail) locks.delete(key); });
+  return run;
+}
+async function getProgress(id) {
+  const row = sqlite.prepare('SELECT value, updated FROM progress WHERE user_id = ?').get(id);
+  if (row) return { state: JSON.parse(row.value), updated: Number(row.updated) };
+  if (!REMOTE) return null;
+  // Render löscht lokale Dateien beim Neustart: dann aus Turso nachladen.
+  // Schlägt das fehl, NICHT so tun, als gäbe es nichts – sonst würde der Stand anderer Geräte überschrieben.
+  const r = (await remoteSql('SELECT value, prev, updated FROM progress WHERE user_id = ?', [id])).rows?.[0];
+  if (!r) return null;
+  const value = r[0]?.value, prev = r[1]?.value ?? null, updated = Number(r[2]?.value ?? 0);
+  sqlite.prepare('INSERT INTO progress (user_id, value, prev, updated) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO NOTHING').run(id, value, prev, updated);
+  return { state: JSON.parse(value), updated };
+}
+const remoteProgressTimers = new Map();
+function pushProgressRemote(id, attempt = 1) {
+  if (!REMOTE) return;
+  clearTimeout(remoteProgressTimers.get(id));
+  remoteProgressTimers.set(id, setTimeout(async () => {
+    remoteProgressTimers.delete(id);
+    const row = sqlite.prepare('SELECT value, prev, updated FROM progress WHERE user_id = ?').get(id);
+    try {
+      if (row) {
+        await remoteSql('INSERT INTO progress (user_id, value, prev, updated) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET value = excluded.value, prev = excluded.prev, updated = excluded.updated', [id, row.value, row.prev ?? '', String(row.updated)]);
+      } else {
+        await remoteSql('DELETE FROM progress WHERE user_id = ?', [id]);
+      }
+    } catch (e) {
+      console.error(`Turso: Fortschritt ${id} nicht gespeichert (Versuch ${attempt}):`, e.message ?? e);
+      if (attempt < 5) pushProgressRemote(id, attempt + 1);
+    }
+  }, attempt === 1 ? 1500 : attempt * 5000));
+}
+function putProgress(id, state, old) {
+  const updated = Date.now();
+  sqlite.prepare('INSERT INTO progress (user_id, value, prev, updated) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET prev = progress.value, value = excluded.value, updated = excluded.updated')
+    .run(id, JSON.stringify(state), old ? JSON.stringify(old) : null, updated);
+  pushProgressRemote(id);
+  return updated;
+}
+function deleteProgress(id) {
+  sqlite.prepare('DELETE FROM progress WHERE user_id = ?').run(id);
+  pushProgressRemote(id);
+}
 
 const FAECHER = ['PuB', 'PuD', 'WiSo'];
 const DAY = 86400000;
@@ -251,6 +345,7 @@ function cleanTarget(t) {
 }
 function removeUser(id) {
   delete db.users[id];
+  deleteProgress(id);
   delete db.reports[id];
   for (const tst of Object.values(db.tests)) delete tst.results[id];
   for (const d of Object.values(db.duels)) if (d.by === id || d.to === id) delete db.duels[d.id];
@@ -487,14 +582,24 @@ function send(res, status, body) {
   });
   res.end(JSON.stringify(body));
 }
-function readBody(req) {
+function readBody(req, limit = 200_000) {
   return new Promise((resolve, reject) => {
     let raw = '';
+    let total = 0;
+    let tooBig = false;
     req.on('data', (c) => {
+      total += c.length;
+      // Zu große Anfragen noch bis zum Ende lesen (verwerfen), damit die App eine verständliche
+      // Antwort bekommt statt eines Verbindungsabbruchs. Erst bei absurden Größen hart abbrechen.
+      if (total > limit * 20) { reject(new Error('zu groß')); req.destroy(); return; }
+      if (tooBig) return;
       raw += c;
-      if (raw.length > 200_000) { reject(new Error('zu groß')); req.destroy(); }
+      if (raw.length > limit) { tooBig = true; raw = ''; }
     });
-    req.on('end', () => { try { resolve(raw ? JSON.parse(raw) : {}); } catch { reject(new Error('ungültiges JSON')); } });
+    req.on('end', () => {
+      if (tooBig) return reject(new Error('zu groß'));
+      try { resolve(raw ? JSON.parse(raw) : {}); } catch { reject(new Error('ungültiges JSON')); }
+    });
   });
 }
 function eq(a, b) {
@@ -510,19 +615,59 @@ function verifyPersonalPassword(password, u) {
   const expected = Buffer.from(u.personalPasswordHash, 'hex');
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
+// ---------- Sitzungen ----------
+// Jede Anmeldung (Gerät) bekommt einen eigenen Token. Gespeichert wird nur sein SHA-256-Hash –
+// wer die Datenbank liest, kann damit keine Sitzung übernehmen. Höchstens 10 Geräte je Konto.
+const SESSION_DAYS = 30;
+const MAX_SESSIONS = 10;
+const hashToken = (t) => createHash('sha256').update(String(t)).digest('hex');
+const sessionIndex = new Map(); // Token-Hash -> Nutzer-ID
+function indexSessions() {
+  sessionIndex.clear();
+  for (const u of Object.values(db.users)) for (const s of u.sessions ?? []) sessionIndex.set(s.h, u.id);
+}
+// Umstellung alter Daten: Klartext-Token -> Hash (bestehende Anmeldungen bleiben gültig).
+for (const u of Object.values(db.users)) {
+  u.sessions = u.sessions ?? [];
+  if (u.token) {
+    u.sessions.push({ h: hashToken(u.token), exp: u.tokenExpires ?? Date.now() + SESSION_DAYS * DAY, created: u.created ?? Date.now() });
+    delete u.token;
+    delete u.tokenExpires;
+  }
+}
+indexSessions();
+function newSession(u) {
+  const token = randomBytes(24).toString('hex');
+  const now = Date.now();
+  u.sessions = [...(u.sessions ?? []).filter((s) => s.exp > now), { h: hashToken(token), exp: now + SESSION_DAYS * DAY, created: now }].slice(-MAX_SESSIONS);
+  indexSessions();
+  return token;
+}
+function endSessions(u, keepHash = null) {
+  u.sessions = (u.sessions ?? []).filter((s) => s.h === keepHash);
+  indexSessions();
+}
 function auth(req) {
   const tok = (req.headers.authorization ?? '').replace(/^Bearer /, '');
   if (!tok) return null;
-  const u = Object.values(db.users).find((x) => x.token === tok) ?? null;
-  if (!u) return null;
-  if (u.tokenExpires && u.tokenExpires < Date.now()) return null;
+  const h = hashToken(tok);
+  const u = db.users[sessionIndex.get(h)];
+  const s = u?.sessions?.find((x) => x.h === h);
+  if (!u || !s) return null;
+  if (s.exp < Date.now()) return null;
   // Wer die App nutzt, bleibt angemeldet: Ablauf gleitend auf 30 Tage verlängern (höchstens einmal täglich speichern).
-  if (!u.tokenExpires || u.tokenExpires < Date.now() + 29 * DAY) {
-    u.tokenExpires = Date.now() + 30 * DAY;
+  if (s.exp < Date.now() + (SESSION_DAYS - 1) * DAY) {
+    s.exp = Date.now() + SESSION_DAYS * DAY;
     save();
   }
+  req.sessionHash = h;
   return u;
 }
+const userOut = (u) => ({ id: u.id, name: u.name, role: u.role, lehrjahr: u.lehrjahr, showName: u.showName, mustChangePassword: !!u.mustChangePassword });
+// Übergang: ALLOW_LEGACY_GROUP_LOGIN=1 erlaubt Azubis ohne persönliches Passwort die Anmeldung mit dem
+// Gruppen-Passwort – danach MÜSSEN sie sofort ein eigenes Passwort setzen. Standard: aus (sicher).
+const ALLOW_LEGACY = process.env.ALLOW_LEGACY_GROUP_LOGIN === '1';
+const TEMP_PASSWORD_DAYS = 7;
 
 // Bremse gegen Durchprobieren der Codes.
 // Gezählt werden nur FEHLGESCHLAGENE Versuche – sonst sperrt sich eine ganze Klasse im selben WLAN
@@ -579,23 +724,31 @@ async function api(req, res, path, query) {
     const u = Object.values(db.users).find((x) => x.name.toLowerCase() === name.toLowerCase());
     // Gleiche Meldung für "Konto gibt es nicht" und "Passwort falsch": sonst lässt sich abfragen, wer Mitglied ist.
     if (!u) { failed(req, name); return send(res, 403, { error: 'Name oder Passwort stimmt nicht.' }); }
+    let legacy = false;
     if (u.role === 'azubi' && !u.personalPasswordHash) {
       // Früher reichte hier das gemeinsame Azubi-Passwort – damit konnte sich jeder aus der Gruppe
-      // mit dem Namen eines anderen anmelden. Ohne persönliches Passwort geht es jetzt nur über den Ausbilder.
-      failed(req, name);
-      return send(res, 403, { error: 'Für dieses Konto ist noch kein persönliches Passwort gesetzt. Bitte den Ausbilder, im Dashboard ein Einmal-Passwort zu erstellen.' });
+      // mit dem Namen eines anderen anmelden. Ohne persönliches Passwort geht es nur über den Ausbilder
+      // (oder übergangsweise mit ALLOW_LEGACY_GROUP_LOGIN=1 und sofortiger Passwortänderung).
+      if (!ALLOW_LEGACY) {
+        failed(req, name);
+        return send(res, 403, { error: 'Für dieses Konto ist noch kein persönliches Passwort gesetzt. Bitte deinen Ausbilder, im Dashboard ein Einmal-Passwort für dich zu erstellen.' });
+      }
+      legacy = !!cfg.azubiPassword && eq(password, cfg.azubiPassword);
     }
-    const valid = u.role === 'ausbilder'
+    const valid = legacy || (u.role === 'ausbilder'
       ? !!cfg.trainerPassword && eq(password, cfg.trainerPassword)
-      : verifyPersonalPassword(password, u);
+      : verifyPersonalPassword(password, u));
     if (!valid) { failed(req, name); return send(res, 403, { error: 'Name oder Passwort stimmt nicht.' }); }
     if (u.inactive) return send(res, 403, { error: 'Dieses Konto wurde vom Ausbilder deaktiviert.' });
-    // Gültigen Token behalten, damit andere Geräte (Handy + Browser) angemeldet bleiben.
-    if (!u.token || (u.tokenExpires && u.tokenExpires < Date.now())) u.token = randomBytes(24).toString('hex');
-    u.tokenExpires = Date.now() + 30 * 24 * 60 * 60 * 1000;
+    if (u.mustChangePassword && u.tempPasswordExpires && u.tempPasswordExpires < Date.now()) {
+      return send(res, 403, { error: 'Dein Einmal-Passwort ist abgelaufen (7 Tage). Bitte deinen Ausbilder um ein neues.' });
+    }
+    if (legacy) u.mustChangePassword = true;
+    const token = newSession(u);
     u.lastSync = u.lastSync ?? null;
+    audit('anmeldung', u);
     save();
-    return send(res, 200, { token: u.token, user: { id: u.id, name: u.name, role: u.role, lehrjahr: u.lehrjahr, showName: u.showName }, groupName: cfg.groupName });
+    return send(res, 200, { token, user: userOut(u), groupName: cfg.groupName });
   }
 
   if (path === '/api/join' && req.method === 'POST') {
@@ -618,17 +771,18 @@ async function api(req, res, path, query) {
     if (nameTaken(name)) return send(res, 409, { error: 'Diesen Namen gibt es in der Gruppe schon. Bitte z. B. den Nachnamen-Anfangsbuchstaben ergänzen – oder „Mit Konto anmelden“ wählen.' });
     const id = randomBytes(6).toString('hex');
     const u = {
-      id, token: randomBytes(24).toString('hex'), name, role: trainer ? 'ausbilder' : 'azubi',
+      id, name, role: trainer ? 'ausbilder' : 'azubi', sessions: [],
       lehrjahr: num(b.lehrjahr, 1, 3) || 1, showName: b.showName !== false, created: Date.now(), lastSync: null, stats: null,
-      tokenExpires: Date.now() + 30 * 24 * 60 * 60 * 1000,
     };
     if (!trainer && str(b.personalPassword, 100).length >= 8) {
       u.personalPasswordSalt = randomBytes(16).toString('hex');
       u.personalPasswordHash = passwordHash(str(b.personalPassword, 100), u.personalPasswordSalt);
     }
     db.users[id] = u;
+    const token = newSession(u);
+    audit('beitritt', u);
     save();
-    return send(res, 200, { token: u.token, user: { id, name: u.name, role: u.role, lehrjahr: u.lehrjahr, showName: u.showName }, groupName: cfg.groupName });
+    return send(res, 200, { token, user: userOut(u), groupName: cfg.groupName });
   }
 
   const me = auth(req);
@@ -639,12 +793,27 @@ async function api(req, res, path, query) {
   const trainer = me.role === 'ausbilder';
   const onlyTrainer = () => send(res, 403, { error: 'Nur für Ausbilder.' });
 
+  if (path === '/api/logout' && req.method === 'POST') {
+    me.sessions = (me.sessions ?? []).filter((s) => s.h !== req.sessionHash);
+    indexSessions();
+    save();
+    return send(res, 200, { ok: true });
+  }
+  if (path === '/api/me' && req.method === 'GET') {
+    return send(res, 200, { user: userOut(me), groupName: cfg.groupName });
+  }
+  // Nach einem Einmal-Passwort muss zuerst ein eigenes Passwort gesetzt werden.
+  if (me.mustChangePassword && !['/api/me/password', '/api/me/export'].includes(path) && !(path === '/api/me' && req.method === 'DELETE')) {
+    return send(res, 403, { error: 'Bitte lege zuerst ein eigenes Passwort fest (Rangliste → Mein persönliches Passwort).', code: 'PASSWORT_AENDERN' });
+  }
+
   // Auskunft nach Art. 15 DSGVO: alle eigenen Daten als JSON
   if (path === '/api/me/export' && req.method === 'GET') {
-    const { token, ...user } = me;
+    const { sessions, personalPasswordHash, personalPasswordSalt, ...user } = me;
     return send(res, 200, {
       exportiert: new Date().toISOString(),
-      user,
+      user: { ...user, angemeldeteGeraete: (sessions ?? []).length },
+      lernfortschritt: await getProgress(me.id),
       testErgebnisse: Object.values(db.tests).filter((t) => t.results[me.id]).map((t) => ({ test: t.title, ...t.results[me.id] })),
       berichtsheft: Object.values(db.reports[me.id] ?? {}),
     });
@@ -652,18 +821,21 @@ async function api(req, res, path, query) {
 
   if (path === '/api/me' && req.method === 'POST') {
     const b = await readBody(req);
-    if (b.name !== undefined && str(b.name, 40).length >= 2) {
-      if (nameTaken(str(b.name, 40), me.id)) return send(res, 409, { error: 'Diesen Namen gibt es in der Gruppe schon.' });
-      me.name = str(b.name, 40);
+    // Erst alles prüfen, dann ändern – sonst bleibt bei einem Fehler eine halbe Änderung zurück.
+    const name = b.name !== undefined ? str(b.name, 40) : null;
+    if (name !== null && name.length >= 2 && nameTaken(name, me.id)) return send(res, 409, { error: 'Diesen Namen gibt es in der Gruppe schon.' });
+    let picture;
+    if (b.profilePicture !== undefined) {
+      picture = String(b.profilePicture ?? '');
+      if (picture && !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(picture)) return send(res, 400, { error: 'Das Bildformat wird nicht unterstützt (JPEG, PNG oder WebP).' });
+      if (picture.length > 150_000) return send(res, 400, { error: 'Das Bild ist zu groß. Bitte ein kleineres Bild wählen.' });
     }
+    if (name !== null && name.length >= 2) me.name = name;
     if (b.lehrjahr !== undefined) me.lehrjahr = num(b.lehrjahr, 1, 3) || me.lehrjahr;
     if (b.showName !== undefined) me.showName = !!b.showName;
-    if (b.profilePicture !== undefined) {
-      const picture = String(b.profilePicture ?? '');
-      me.profilePicture = /^data:image\/\w+;base64,[A-Za-z0-9+/=]+$/.test(picture) && picture.length <= 300000 ? picture : undefined;
-    }
+    if (picture !== undefined) me.profilePicture = picture || undefined;
     save();
-    return send(res, 200, { user: { id: me.id, name: me.name, role: me.role, lehrjahr: me.lehrjahr, showName: me.showName } });
+    return send(res, 200, { user: userOut(me) });
   }
   if (path === '/api/me' && req.method === 'DELETE') {
     removeUser(me.id);
@@ -683,9 +855,17 @@ async function api(req, res, path, query) {
       ? verifyPersonalPassword(oldPassword, me)
       : !!cfg.azubiPassword && eq(oldPassword, cfg.azubiPassword);
     if (!valid) return send(res, 403, { error: 'Das aktuelle Passwort stimmt nicht.' });
+    if (newPassword === oldPassword || (cfg.azubiPassword && eq(newPassword, cfg.azubiPassword))) {
+      return send(res, 400, { error: 'Bitte ein neues, eigenes Passwort wählen (nicht das alte und nicht das Gruppen-Passwort).' });
+    }
     const salt = randomBytes(16).toString('hex');
     me.personalPasswordSalt = salt;
     me.personalPasswordHash = passwordHash(newPassword, salt);
+    delete me.mustChangePassword;
+    delete me.tempPasswordExpires;
+    // Alle anderen Geräte abmelden – wer das alte Passwort kannte, ist danach draußen.
+    endSessions(me, req.sessionHash);
+    audit('eigenes_passwort_geaendert', me);
     save();
     return send(res, 200, { ok: true });
   }
@@ -717,6 +897,72 @@ async function api(req, res, path, query) {
   }
 
   if (me.inactive) return send(res, 403, { error: 'Dein Konto wurde vom Ausbilder deaktiviert.' });
+
+  // ---------- Lernfortschritt: Gerätewechsel, Offline, Konflikte ----------
+  if (path === '/api/progress' && req.method === 'GET') {
+    const p = await getProgress(me.id);
+    return send(res, 200, { state: p?.state ?? null, updated: p?.updated ?? null });
+  }
+  if (path === '/api/progress' && req.method === 'POST') {
+    const b = await readBody(req, 3_000_000);
+    const incoming = sanitizeProgress(b.state);
+    const out = await withLock('progress:' + me.id, async () => {
+      const cur = await getProgress(me.id);
+      const merged = mergeProgress(cur?.state, incoming);
+      if (JSON.stringify(merged).length > 2_000_000) throw new Error('zu groß');
+      const updated = putProgress(me.id, merged, cur?.state);
+      return { state: merged, updated };
+    });
+    return send(res, 200, out);
+  }
+
+  // ---------- Fragenkatalog (nur für angemeldete, aktive Mitglieder) ----------
+  if (path === '/api/catalog' && req.method === 'GET') {
+    const c = catalogPayload();
+    if (query.get('have') === c.version) return send(res, 200, { version: c.version, unchanged: true });
+    const gzipOk = /\bgzip\b/.test(String(req.headers['accept-encoding'] ?? ''));
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'Access-Control-Allow-Origin': '*',
+      Vary: 'Accept-Encoding',
+      ...(gzipOk ? { 'Content-Encoding': 'gzip' } : {}),
+    });
+    return res.end(gzipOk ? c.gz : c.body);
+  }
+  if (path === '/api/catalog/status' && req.method === 'GET') {
+    if (!trainer) return onlyTrainer();
+    const exams = CATALOG.exams.map((x) => {
+      const items = CATALOG.questions.filter((q) => q.x === x);
+      return {
+        x, n: items.length,
+        file: items[0]?.s ?? 'intern',
+        active: items.filter((q) => statusOf(q) !== 'deaktiviert').length,
+        override: db.contentStatus.exams[x] ?? null,
+      };
+    });
+    return send(res, 200, { exams, items: db.contentStatus.items, oeffentlich: CATALOG.questions.filter((q) => q.s === 'oeffentlich').length });
+  }
+  if (path === '/api/catalog/status' && req.method === 'POST') {
+    if (!trainer) return onlyTrainer();
+    const b = await readBody(req);
+    const status = str(b.status, 20);
+    if (!['intern', 'deaktiviert'].includes(status)) return send(res, 400, { error: 'Status muss "intern" oder "deaktiviert" sein. Veröffentlichen geht nur über content/freigaben.json.' });
+    if (b.exam) {
+      const x = str(b.exam, 8);
+      if (!CATALOG.exams.includes(x)) return send(res, 404, { error: 'Prüfung nicht gefunden.' });
+      if (status === 'intern') delete db.contentStatus.exams[x]; else db.contentStatus.exams[x] = status;
+      audit('inhalt_status', me, `${x}=${status}`);
+    } else if (b.question) {
+      const id = str(b.question, 40);
+      if (!CATALOG.questions.some((q) => q.id === id) && !CATALOG.cards.some((c) => c.id === id)) return send(res, 404, { error: 'Frage nicht gefunden.' });
+      if (status === 'intern' && !db.contentStatus.exams[id.slice(0, 5)]) delete db.contentStatus.items[id]; else db.contentStatus.items[id] = status;
+      audit('inhalt_status', me, `${id}=${status}`);
+    } else return send(res, 400, { error: 'Prüfung oder Frage angeben.' });
+    save();
+    return send(res, 200, { ok: true, version: catalogPayload().version });
+  }
 
   if (path === '/api/sync' && req.method === 'POST') {
     const b = await readBody(req);
@@ -810,7 +1056,10 @@ async function api(req, res, path, query) {
     if (!d || (d.by !== me.id && d.to !== me.id)) return send(res, 404, { error: 'Duell nicht gefunden.' });
     if (d.results[me.id]) return send(res, 200, { ok: true, already: true });
     const b = await readBody(req);
-    d.results[me.id] = { ts: Date.now(), r: num(b.r, 0, d.qids.length), n: d.qids.length, secs: num(b.secs, 0, 86400) };
+    // Wie bei Tests: mit Antworten wertet der Server selbst aus, ältere Apps schicken nur die Punktzahl.
+    const canScore = b.answers && typeof b.answers === 'object' && d.qids.every((id) => answerOf(id) !== undefined);
+    const r = canScore ? score(d.qids, answerOf, b.answers).r : num(b.r, 0, d.qids.length);
+    d.results[me.id] = { ts: Date.now(), r, n: d.qids.length, secs: num(b.secs, 0, 86400), verified: !!canScore };
     save();
     return send(res, 200, { ok: true });
   }
@@ -827,9 +1076,10 @@ async function api(req, res, path, query) {
       const n = tst.qids.length;
       let r, wrong, verified = false;
       if (b.answers && typeof b.answers === 'object' && tst.qids.every((id) => answerOf(id) !== undefined)) {
-        // Neue App-Versionen schicken die gewählten Antworten – der Server zählt selbst.
-        wrong = tst.qids.filter((id) => Number(b.answers[id]) !== answerOf(id));
-        r = n - wrong.length;
+        // Neue App-Versionen schicken die gewählten Antworten – der Server zählt selbst (shared/scoring.cjs).
+        const res2 = score(tst.qids, answerOf, b.answers);
+        wrong = res2.wrong;
+        r = res2.r;
         verified = true;
       } else {
         // Ältere App-Versionen schicken nur die Punktzahl. Wird angenommen, aber als ungeprüft markiert.
@@ -1006,7 +1256,9 @@ async function api(req, res, path, query) {
         tempPassword = randomBytes(6).toString('base64url');
         u.personalPasswordSalt = randomBytes(16).toString('hex');
         u.personalPasswordHash = passwordHash(tempPassword, u.personalPasswordSalt);
-        u.token = randomBytes(24).toString('hex');
+        u.mustChangePassword = true;
+        u.tempPasswordExpires = Date.now() + TEMP_PASSWORD_DAYS * DAY;
+        endSessions(u);
         audit('passwort_zurueckgesetzt', me, u.id);
       }
       save();
@@ -1110,7 +1362,7 @@ function seedDemo() {
     const exams = [0, 1, 2].map((j) => ({ ts: Date.now() - (j * 3 + i) * DAY, x: ['W2025', 'S2025', 'W2024'][j], f: FAECHER[j], n: 25, r: Math.round(25 * Math.min(1, base / 100 + (j - 1) * 0.05)) }));
     const id = 'demo' + i;
     db.users[id] = {
-      id, demo: true, token: randomBytes(24).toString('hex'), name, role: 'azubi', lehrjahr: 1 + (i % 3), showName: true,
+      id, demo: true, sessions: [], name, role: 'azubi', lehrjahr: 1 + (i % 3), showName: true,
       created: Date.now() - 60 * DAY, lastSync: Date.now() - (i === 11 ? 11 : i % 4) * DAY,
       stats: cleanStats({ readiness, perFach, seen: Math.round(1476 * base / 100), total: 1476, mastered: Math.round(1476 * base / 130), answered: 300 + base * 25, correct: Math.round((300 + base * 25) * (0.45 + base / 250)), week, streak: i === 11 ? 0 : 1 + ((i * 3) % 12), days, themes, exams, wrong }),
     };
@@ -1172,10 +1424,12 @@ createServer(async (req, res) => {
     return serveStatic(req, res, path);
   } catch (e) {
     // Nur die eigenen, harmlosen Meldungen an die App geben – interne Fehlertexte bleiben im Server-Log.
-    const known = e?.message === 'zu groß' || e?.message === 'ungültiges JSON';
+    const known = { 'zu groß': 'Die Daten sind zu groß.', 'ungültiges JSON': 'ungültiges JSON' }[e?.message];
     if (!known) console.error('Fehler bei', req.method, path, e);
     if (res.headersSent) return res.end();
-    return send(res, known ? 400 : 500, { error: known ? e.message : 'Interner Fehler. Bitte später nochmal versuchen.' });
+    // Turso/Netz nicht erreichbar: 503, damit die App es später nochmal versucht (und nichts überschreibt).
+    if (!known && /Turso|fetch failed|timeout/i.test(String(e?.message))) return send(res, 503, { error: 'Speicher gerade nicht erreichbar. Bitte gleich nochmal versuchen.' });
+    return send(res, known ? (e.message === 'zu groß' ? 413 : 400) : 500, { error: known ?? 'Interner Fehler. Bitte später nochmal versuchen.' });
   }
 }).listen(PORT, () => {
   const ips = Object.values(networkInterfaces()).flat().filter((n) => n && n.family === 'IPv4' && !n.internal).map((n) => n.address);
