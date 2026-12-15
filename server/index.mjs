@@ -345,6 +345,7 @@ function cleanTarget(t) {
 }
 function removeUser(id) {
   delete db.users[id];
+  delete db.coachUse?.[id];
   deleteProgress(id);
   delete db.reports[id];
   for (const tst of Object.values(db.tests)) delete tst.results[id];
@@ -556,16 +557,18 @@ async function coachReply(system, msgs) {
   }
   return claudeReply(system, msgs);
 }
-const coachUse = new Map(); // userId -> { day, n }
+// Tageslimit je Person – in der Datenbank, damit ein Neustart (Render schläft oft ein) es nicht zurücksetzt.
+db.coachUse = db.coachUse ?? {}; // userId -> { day, n }
 function coachLeft(id) {
   const day = new Date().toISOString().slice(0, 10);
-  const u = coachUse.get(id);
+  const u = db.coachUse[id];
   return !u || u.day !== day ? COACH_LIMIT : Math.max(0, COACH_LIMIT - u.n);
 }
 function coachCount(id) {
   const day = new Date().toISOString().slice(0, 10);
-  const u = coachUse.get(id);
-  coachUse.set(id, !u || u.day !== day ? { day, n: 1 } : { day, n: u.n + 1 });
+  const u = db.coachUse[id];
+  db.coachUse[id] = !u || u.day !== day ? { day, n: 1 } : { day, n: u.n + 1 };
+  save();
 }
 
 // ---------- HTTP ----------
@@ -627,15 +630,21 @@ function indexSessions() {
   for (const u of Object.values(db.users)) for (const s of u.sessions ?? []) sessionIndex.set(s.h, u.id);
 }
 // Umstellung alter Daten: Klartext-Token -> Hash (bestehende Anmeldungen bleiben gültig).
+let migratedTokens = 0;
 for (const u of Object.values(db.users)) {
   u.sessions = u.sessions ?? [];
   if (u.token) {
     u.sessions.push({ h: hashToken(u.token), exp: u.tokenExpires ?? Date.now() + SESSION_DAYS * DAY, created: u.created ?? Date.now() });
     delete u.token;
     delete u.tokenExpires;
+    migratedTokens++;
   }
 }
 indexSessions();
+if (migratedTokens) {
+  console.log(`${migratedTokens} Anmeldungen auf gehashte Token umgestellt.`);
+  save(); // sofort, damit keine Klartext-Token mehr in SQLite/Turso liegen
+}
 function newSession(u) {
   const token = randomBytes(24).toString('hex');
   const now = Date.now();
@@ -787,7 +796,12 @@ async function api(req, res, path, query) {
 
   const me = auth(req);
   if (!me) {
-    if (path !== '/api/join' && path !== '/api/login') audit('zugriff_abgelehnt', null, path);
+    // Höchstens ein Protokolleintrag je Adresse und 10 Minuten – sonst ließe sich das Protokoll vollschreiben.
+    const k = 'audit:' + clientIp(req);
+    if (!recent(k).length) {
+      tries.set(k, [Date.now()]);
+      audit('zugriff_abgelehnt', null, `${path} von ${clientIp(req)}`);
+    }
     return send(res, 401, { error: 'Nicht angemeldet oder Sitzung abgelaufen.' });
 }
   const trainer = me.role === 'ausbilder';
@@ -1327,7 +1341,17 @@ async function api(req, res, path, query) {
   return send(res, 404, { error: 'Unbekannt.' });
 }
 
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.ico': 'image/x-icon', '.ttf': 'font/ttf', '.svg': 'image/svg+xml' };
+// Schutz der Web-App: kein fremdes JavaScript, keine Einbettung in fremde Seiten.
+// Damit wäre selbst bei einer XSS-Lücke das Ausleiten des Anmelde-Tokens an fremde Server deutlich erschwert.
+// connect-src erlaubt https/http, weil die App mit dem selbst eingetragenen Gruppenserver spricht.
+const SECURITY_HEADERS = {
+  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+};
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.ico': 'image/x-icon', '.ttf': 'font/ttf', '.woff': 'font/woff', '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.txt': 'text/plain', '.svg': 'image/svg+xml' };
 function serveStatic(req, res, path) {
   if (!existsSync(DIST)) {
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -1335,7 +1359,13 @@ function serveStatic(req, res, path) {
   }
   let p = normalize(join(DIST, decodeURIComponent(path)));
   if (!p.startsWith(DIST) || !existsSync(p) || statSync(p).isDirectory()) p = join(DIST, 'index.html');
-  res.writeHead(200, { 'Content-Type': MIME[extname(p)] ?? 'application/octet-stream' });
+  const html = extname(p) === '.html';
+  res.writeHead(200, {
+    'Content-Type': MIME[extname(p)] ?? 'application/octet-stream',
+    // Gebaute Dateien tragen einen Hash im Namen → dürfen lange zwischengespeichert werden; index.html nie.
+    'Cache-Control': html ? 'no-cache' : /\/_expo\/static\//.test(p) ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
+    ...SECURITY_HEADERS,
+  });
   createReadStream(p).pipe(res);
 }
 

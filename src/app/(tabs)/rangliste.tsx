@@ -94,7 +94,7 @@ function JoinScreen() {
               <Title size={15}>Name in der Rangliste zeigen</Title>
               <Muted style={{ fontSize: 12 }}>Aus: Du erscheinst als „Anonym“. Ausbilder sehen deinen Namen.</Muted>
             </View>
-            <Switch value={showName} onValueChange={setShowName} trackColor={{ true: t.primary2 }} />
+            <Switch value={showName} onValueChange={setShowName} trackColor={{ true: t.primary2, false: t.inputBorder }} accessibilityLabel="Name in der Rangliste zeigen" />
           </Row>
         ) : null}
         <View style={{ gap: 8 }}>

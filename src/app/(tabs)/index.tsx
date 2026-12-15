@@ -14,7 +14,7 @@ import { STATUS, weekKey, type Report } from '../../lib/reports';
 import { useRemote } from '../../lib/remote';
 import { dayKey, isMastered, streakDays, useProgress } from '../../lib/progress';
 import { dueLabel, useTests } from '../../lib/tests';
-import { dueCards, wrongQuestions } from '../../lib/select';
+import { dueCards, dueReviews, wrongQuestions } from '../../lib/select';
 import { computePlan } from '../../lib/studyplan';
 import { useDuels } from '../../lib/duels';
 import { PopIn, Pulse } from '../../components/motion';
@@ -35,6 +35,7 @@ export default function Home() {
   const today = state.days[dayKey()] ?? 0;
   const streak = streakDays(state.days);
   const wrong = useMemo(() => wrongQuestions(state.q).length, [state.q]);
+  const reviews = useMemo(() => dueReviews(state.q), [state.q]);
   const due = useMemo(() => dueCards(state.c).length, [state.c]);
 
   const perFach = useMemo(
@@ -122,7 +123,9 @@ export default function Home() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={{ color: '#fff', fontSize: 18, fontWeight: '800' }}>Weiterlernen</Text>
-            <Text style={{ color: '#CFEDE4', fontSize: 14, marginTop: 2 }}>10 Fragen – passend für dich ausgewählt</Text>
+            <Text style={{ color: '#E3EEF8', fontSize: 14, marginTop: 2 }}>
+              {reviews ? `${reviews} Wiederholungen fällig · ` : ''}10 Fragen – passend für dich ausgewählt
+            </Text>
           </View>
           <Ionicons name="arrow-forward-circle" size={34} color="#fff" />
         </Row>

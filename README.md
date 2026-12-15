@@ -34,7 +34,10 @@ sowie 13 Themen.
 - **Mündliche Prüfung:** Szenario-Karten (Kundengespräch, Notfall, Störung …) – laut antworten, dann mit Stichpunkten selbst prüfen
 - **Duell:** zwei Azubis beantworten dieselben 10 Fragen; Ergebnis, sobald beide gespielt haben
 - **Häufigste Fehlerfragen:** im Ausbilder-Dashboard, nur zusammengezählt (ohne Namen), mit „als Test schicken“
-- Hell- und Dunkelmodus, Fortschritt wird lokal auf dem Gerät gespeichert (offline nutzbar)
+- Hell- und Dunkelmodus, Fortschritt lokal gespeichert (offline nutzbar) und mit Konto auf allen Geräten abgeglichen
+- **Prüfungsmodus:** einstellbares Zeitlimit mit Warnung und automatischer Abgabe, Übersicht aller Fragen, Markieren
+- **Barrierefreiheit:** Screenreader-Beschriftungen, Tastaturbedienung im Browser (1–5/A–E, Enter, Pfeile),
+  sichtbarer Fokus, Farbkontraste nach WCAG 2.2 AA (automatisch geprüft)
 
 ## Starten
 ```bash
@@ -118,7 +121,35 @@ Ohne Cloud geht es lokal mit Android Studio: `npx expo prebuild -p android` und 
 ## Neue Prüfungen hinzufügen
 1. Prüfung als JSON (gleiches Format wie `content/exams/W2025.json`) nach `content/exams/` legen.
    Werkzeuge zum Erstellen aus den PDFs liegen in `tools/pipeline/` (siehe `LIESMICH-Claude-Code.md`).
-2. `npm run data` ausführen → erzeugt `src/data/content.json`.
+2. Freigabe-Status in `content/freigaben.json` eintragen (ohne Eintrag gilt `intern`).
+3. `npm run data` ausführen → erzeugt `src/data/content.json` (nur öffentliche Inhalte, im App-Paket) und
+   `server/catalog/catalog.json` (alles, nur auf dem Server).
+
+## Fragenkatalog und Nutzungsrechte (ab 2.0)
+Die IHK-Aufgaben stecken **nicht mehr im App-Paket**. Jede Prüfung hat in `content/freigaben.json` einen Status:
+
+| Status | App-Paket (APK/Web) | Gruppenserver |
+|---|---|---|
+| `oeffentlich` | ja | ja |
+| `intern` (Standard, alle 20 Prüfungen) | nein | nur an angemeldete, aktive Mitglieder |
+| `deaktiviert` | nein | nein |
+
+Nach der Anmeldung lädt die App den Katalog (komprimiert ca. 250 KB, beim nächsten Mal nur ein Versionsabgleich) und hält ihn offline vor; beim Abmelden
+wird er gelöscht. Ausbilder können Prüfungen unter *Dashboard → Prüfungsinhalte* sperren und wieder freischalten,
+aber nichts veröffentlichen. Offene Rechtsfragen: [docs/RECHTLICHE-FRAGEN.md](docs/RECHTLICHE-FRAGEN.md).
+
+## Lernfortschritt auf mehreren Geräten (ab 2.0)
+Mit Konto wird der Fortschritt automatisch auf dem Server gesichert und mit allen Geräten abgeglichen
+(`shared/progress-sync.cjs`). Offline wird lokal weitergelernt; beim nächsten Abgleich wird zusammengeführt,
+nicht überschrieben: je Frage gilt die neueste Antwort, Lerntage und Prüfungsverläufe werden vereinigt.
+„Alles zurücksetzen“ gilt auf allen Geräten. Der Server bewahrt zusätzlich den vorherigen Stand auf.
+
+## Tests und Prüfungen vor dem Ausliefern
+```bash
+npm run typecheck   # TypeScript
+npm test            # 34 automatisierte Tests: Anmeldung, Berechtigungen, Katalog, Auswertung, Fortschritt, Kontraste
+```
+Die Server-Tests starten jeweils einen eigenen Server mit leerem Testordner – keine echten Daten nötig.
 
 ## Projektstruktur
 - `src/app/` – Bildschirme (Expo Router): Tabs `index`, `ueben`, `pruefung`, `rangliste`, `statistik`; `quiz`, `karten`,
@@ -126,9 +157,15 @@ Ohne Cloud geht es lokal mit Android Studio: `npx expo prebuild -p android` und 
 - `src/components/ui.tsx` – Design-Bausteine (Karten, Buttons, Ringe, Balken)
 - `src/lib/` – Farben/Theme, Fortschritt (AsyncStorage), Fragenauswahl, Konto/Server, Erfolge (`badges.ts`),
   Berichtsheft (`reports.ts`), eigene Fragen (`custom.tsx`), Drucken/PDF/Export (`share.ts`)
-- `server/index.mjs` – Gruppen-Server: Rangliste, Dashboard, Tests, Nachrichten, Berichtsheft, eigene Fragen, Export
-- `content/exams/` – Quelldaten der Prüfungen
+- `server/index.mjs` – Gruppen-Server: Rangliste, Dashboard, Tests, Nachrichten, Berichtsheft, eigene Fragen, Export,
+  Fragenkatalog, Lernfortschritt
+- `server/catalog/catalog.json` – kompletter Fragenkatalog mit Freigabe-Status (erzeugt, nur Server)
+- `shared/` – Logik, die App und Server gemeinsam nutzen (Auswertung, Fortschritts-Abgleich)
+- `tests/` – automatisierte Tests (`npm test`)
+- `content/exams/` – Quelldaten der Prüfungen, `content/freigaben.json` – Nutzungsrechte je Prüfung
 
 ## Wichtig: Urheberrecht
-Die Prüfungsaufgaben sind urheberrechtlich geschützt (IHK/PAL) und nicht für den freien Verkehr bestimmt.
+Die Prüfungsaufgaben sind urheberrechtlich geschützt und nicht für den freien Verkehr bestimmt.
 Die App deshalb **nicht öffentlich** in App Store / Play Store oder ins Internet stellen – nur intern verwenden.
+Ab Version 2.0 enthält das App-Paket keine ungeklärten Inhalte mehr; ältere APKs und Web-Versionen schon –
+diese bitte ersetzen. Details und offene Fragen: [docs/RECHTLICHE-FRAGEN.md](docs/RECHTLICHE-FRAGEN.md).
