@@ -1,5 +1,13 @@
 #!/usr/bin/env node
-// FiF Trainer – interner Lerngruppen-Server (ohne Zusatzpakete, nur Node.js ≥ 18)
+// FiF Trainer – interner Lerngruppen-Server (ohne Zusatzpakete, nur Node.js ≥ 22.5)
+//
+// Aufbau: index.mjs = Speicher, Anmeldung und API-Routen.
+//   lib/validate.mjs  Eingaben prüfen, Notenschlüssel, Statistik bereinigen
+//   lib/security.mjs  Passwörter, Token-Hashes, Bremse gegen Durchprobieren
+//   lib/http.mjs      Antworten, Anfragen lesen, Web-App ausliefern (mit CSP)
+//   lib/coach.mjs     KI-Lerncoach (Gemini/Claude)
+//   lib/demo.mjs      Demo-Daten (--demo)
+//   ../shared/        Auswertung und Fortschritts-Abgleich (auch in der App benutzt)
 //
 //   node server/index.mjs            → startet auf Port 8787
 //   node server/index.mjs --demo     → legt zusätzlich Demo-Azubis an (zum Ausprobieren)
@@ -8,14 +16,19 @@
 // (npx expo export --platform web), wird die Web-App gleich mit ausgeliefert.
 
 import { createServer } from 'node:http';
-import { createHash, pbkdf2Sync, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { gzipSync } from 'node:zlib';
 import { DatabaseSync } from 'node:sqlite';
-import { appendFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
-import { dirname, extname, join, normalize } from 'node:path';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
+import { dirname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { networkInterfaces } from 'node:os';
+import { COACH_KEY, COACH_LIMIT, CoachError, coachReply } from './lib/coach.mjs';
+import { seedDemo } from './lib/demo.mjs';
+import { readBody, send, serveStatic } from './lib/http.mjs';
+import { clientIp, eq, failed, hashToken, limited, passwordHash, recent, tries, verifyPersonalPassword } from './lib/security.mjs';
+import { cleanStats, csvCell, DAY, FAECHER, num, QID, str, text, tierOf } from './lib/validate.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -307,32 +320,6 @@ function deleteProgress(id) {
   pushProgressRemote(id);
 }
 
-const FAECHER = ['PuB', 'PuD', 'WiSo'];
-const DAY = 86400000;
-
-export function tierOf(p) {
-  // IHK-Notenschlüssel
-  if (p >= 92) return '1';
-  if (p >= 81) return '2';
-  if (p >= 67) return '3';
-  if (p >= 50) return '4';
-  if (p >= 30) return '5';
-  return '6';
-}
-
-function num(v, min = 0, max = 1e9) {
-  const n = Number(v);
-  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : 0;
-}
-function str(v, max = 60) {
-  return String(v ?? '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, max);
-}
-/** Wie str, erlaubt aber Zeilenumbrüche (für längere Texte). */
-function text(v, max = 4000) {
-  return String(v ?? '').replace(/\r/g, '').replace(/[\u0000-\u0009\u000b-\u001f]/g, '').trim().slice(0, max);
-}
-const QID = /^([SW]\d{4}-(PuB|PuD|WiSo)-\d+|C-[a-f0-9]{8})$/;
-const WEEK = /^\d{4}-W\d{2}$/;
 const azubis = () => Object.values(db.users).filter((u) => u.role === 'azubi');
 /** Ziel-Logik für Tests und Nachrichten: einzelne Azubis, ein Lehrjahr oder alle (nur aktive Konten). */
 function isTarget(target, u) {
@@ -360,34 +347,6 @@ function reportSummary(id) {
     last: r.map((x) => x.week).sort().pop() ?? null,
   };
 }
-const csvCell = (v) => {
-  const s = String(v ?? '');
-  return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-};
-
-/** Übernimmt nur bekannte Felder aus den gesendeten Statistiken. */
-function cleanStats(s = {}) {
-  const per = {};
-  for (const f of FAECHER) per[f] = num(s.perFach?.[f], 0, 100);
-  const days = {};
-  for (const [k, v] of Object.entries(s.days ?? {}).slice(-60)) if (/^\d{4}-\d\d-\d\d$/.test(k)) days[k] = num(v, 0, 5000);
-  const themes = {};
-  for (const [k, v] of Object.entries(s.themes ?? {}).slice(0, 20)) if (/^[A-Z]$/.test(k)) themes[k] = { n: num(v?.n), ok: num(v?.ok) };
-  const exams = (Array.isArray(s.exams) ? s.exams : []).slice(-20).map((e) => ({
-    ts: num(e?.ts, 0, 1e13), x: str(e?.x, 8), f: str(e?.f, 6), n: num(e?.n, 0, 200), r: num(e?.r, 0, 200),
-  }));
-  return {
-    readiness: num(s.readiness, 0, 100),
-    perFach: per,
-    seen: num(s.seen), total: num(s.total), mastered: num(s.mastered),
-    answered: num(s.answered), correct: num(s.correct),
-    week: num(s.week), streak: num(s.streak, 0, 10000),
-    days, themes, exams,
-    // IDs der zuletzt falsch beantworteten Fragen – für „Häufigste Fehlerfragen" im Ausbilder-Dashboard
-    wrong: (Array.isArray(s.wrong) ? s.wrong : []).map((x) => str(x, 30)).filter((x) => QID.test(x)).slice(0, 300),
-  };
-}
-
 function publicUser(u) {
   const s = u.stats ?? cleanStats();
   return {
@@ -398,165 +357,6 @@ function publicUser(u) {
   };
 }
 
-// ---------- KI-Lerncoach (optional) ----------
-// Kostenlos mit GEMINI_API_KEY (Google AI Studio, Gratis-Kontingent) oder
-// alternativ mit ANTHROPIC_API_KEY (Claude, kostenpflichtig). Ist beides gesetzt,
-// wird zuerst Gemini benutzt und Claude nur, wenn Gemini nicht antwortet.
-// Ohne Schlüssel meldet /api/coach "nicht eingerichtet" und die App zeigt einen Hinweis.
-const GEMINI_KEY = (process.env.GEMINI_API_KEY ?? '').trim();
-const ANTHROPIC_KEY = (process.env.ANTHROPIC_API_KEY ?? '').trim();
-const COACH_KEY = GEMINI_KEY || ANTHROPIC_KEY;
-const COACH_MODEL = (process.env.COACH_MODEL ?? '').trim() || 'claude-opus-5-5';
-const COACH_LIMIT = Math.max(1, Number(process.env.COACH_DAILY_LIMIT) || 40); // Nachrichten pro Person und Tag
-const COACH_SYSTEM = `Du bist der KI-Lerncoach im "FiF Trainer", einer internen Lern-App für Auszubildende "Fachkraft im Fahrbetrieb" (IHK-Abschlussprüfung, ÖPNV: Bus und Bahn).
-Fächer: Personenverkehr & Beförderungsleistungen; Planung & Disposition des Fahrbetriebes; Wirtschafts- & Sozialkunde.
-Themen u. a.: Kundenservice, Sicherheit & Unfall, Arbeits- und Ausbildungsrecht (BBiG, JArbSchG, ArbZG), Fahrzeugtechnik Bus/Bahn, PBefG, BOKraft, BOStrab, Tarif & Vertrieb, Lenk- und Ruhezeiten (VO (EG) 561/2006, Fahrpersonalrecht), Sozialversicherung & Steuern, Leitstelle, Fahrplan/Umlauf/Dienstplan, Kalkulation, Verträge.
-
-So antwortest du:
-- Immer auf Deutsch, freundlich, per Du, einfach und klar wie eine gute Nachhilfe. Kurze Absätze, Stichpunkte wo sinnvoll, gern ein Beispiel aus dem Fahrdienst.
-- Halte dich kurz (meist unter 200 Wörtern), außer jemand bittet um einen Lernzettel oder eine ausführliche Erklärung.
-- Bei Rechenaufgaben: Rechenweg Schritt für Schritt.
-- Nenne Paragrafen und Zahlen nur, wenn du dir sicher bist. Wenn du unsicher bist, sag es ehrlich und empfiehl, beim Ausbilder oder im Gesetzestext nachzusehen. Regeln können sich ändern; weise bei konkreten Grenzwerten darauf hin.
-- Wenn jemand "Quiz mich" sagt: stelle eine Frage mit Antworten A–D, warte auf die Antwort, dann auflösen und erklären.
-- Bleib beim Thema Ausbildung, Prüfung und Lernen. Bei völlig fremden Themen freundlich zurück zum Lernen lenken.
-- Formatierung: nur einfacher Text, Stichpunkte mit "•", **fett** sparsam. Keine Tabellen, keine Überschriften mit #.`;
-let coachClient = null;
-async function claude() {
-  if (!ANTHROPIC_KEY) return null;
-  if (!coachClient) {
-    const { default: Anthropic } = await import('@anthropic-ai/sdk');
-    coachClient = new Anthropic({ apiKey: ANTHROPIC_KEY, timeout: 90_000, maxRetries: 2 });
-  }
-  return coachClient;
-}
-
-class CoachError extends Error {
-  constructor(status, message) {
-    super(message);
-    this.status = status;
-  }
-}
-
-// Gemini: Google benennt die Gratis-Modelle oft um. Darum fragt der Server beim
-// ersten Mal ab, welche Modelle der Schlüssel nutzen darf, und nimmt das erste
-// passende aus dieser Liste (oder GEMINI_MODEL, falls gesetzt).
-const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
-const GEMINI_PREFER = [
-  'gemini-flash-latest',
-  'gemini-3.8-flash',
-  'gemini-3.6-flash',
-  'gemini-3-flash-preview',
-  'gemini-3.5-flash-lite',
-  'gemini-flash-lite-latest',
-  'gemini-3.1-flash-lite',
-  'gemini-2.5-flash',
-];
-let geminiModels = null; // Reihenfolge der Kandidaten
-async function geminiCandidates() {
-  if (geminiModels) return geminiModels;
-  const pinned = (process.env.GEMINI_MODEL ?? '').trim();
-  let available = [];
-  try {
-    const r = await fetch(`${GEMINI_BASE}/models?pageSize=200`, { headers: { 'x-goog-api-key': GEMINI_KEY }, signal: AbortSignal.timeout(15000) });
-    if (r.status === 400 || r.status === 401 || r.status === 403) throw new CoachError(401, 'Der Gemini-Schlüssel ist ungültig.');
-    const j = await r.json();
-    available = (j.models ?? [])
-      .filter((m) => (m.supportedGenerationMethods ?? []).includes('generateContent'))
-      .map((m) => String(m.name).replace(/^models\//, ''));
-  } catch (e) {
-    if (e instanceof CoachError) throw e;
-    console.error('Gemini-Modellliste nicht abrufbar:', e.message ?? e);
-  }
-  const ok = GEMINI_PREFER.filter((m) => !available.length || available.includes(m));
-  if (!ok.length && available.length) {
-    // Unbekannte neue Namen: irgendein Flash-Modell ohne Bild/Audio nehmen.
-    ok.push(...available.filter((m) => /flash/.test(m) && !/image|tts|audio|live|embed/.test(m)).sort().reverse().slice(0, 3));
-  }
-  geminiModels = pinned ? [pinned, ...ok.filter((m) => m !== pinned)] : ok;
-  console.log('KI-Coach (Gemini) Modelle:', geminiModels.join(', ') || '–');
-  return geminiModels;
-}
-async function geminiReply(system, msgs) {
-  const models = await geminiCandidates();
-  let last = new CoachError(502, 'Der KI-Coach antwortet gerade nicht. Bitte später nochmal versuchen.');
-  for (const model of models) {
-    let r;
-    try {
-      r = await fetch(`${GEMINI_BASE}/models/${encodeURIComponent(model)}:generateContent`, {
-        method: 'POST',
-        headers: { 'x-goog-api-key': GEMINI_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: system }] },
-          contents: msgs.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
-          generationConfig: { maxOutputTokens: 4000 },
-        }),
-        signal: AbortSignal.timeout(60000),
-      });
-    } catch (e) {
-      console.error(`Gemini ${model}:`, e.message ?? e);
-      continue;
-    }
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) {
-      const msg = j?.error?.message ?? '';
-      console.error(`Gemini ${model} HTTP ${r.status}: ${String(msg).slice(0, 200)}`);
-      if (r.status === 400 && /api key/i.test(msg)) throw new CoachError(401, 'Der Gemini-Schlüssel ist ungültig.');
-      if (r.status === 401 || r.status === 403) throw new CoachError(401, 'Der Gemini-Schlüssel ist ungültig.');
-      if (r.status === 429) last = new CoachError(429, 'Das kostenlose Kontingent des KI-Coaches ist gerade aufgebraucht. Bitte in ein paar Minuten nochmal versuchen.');
-      continue; // nächstes Modell probieren (z. B. nicht im Gratis-Tarif oder umbenannt)
-    }
-    const cand = j.candidates?.[0];
-    let reply = (cand?.content?.parts ?? []).filter((p) => p.text && !p.thought).map((p) => p.text).join('').trim();
-    if (!reply && (cand?.finishReason === 'SAFETY' || j.promptFeedback?.blockReason)) return { reply: '', refused: true };
-    if (cand?.finishReason === 'MAX_TOKENS' && reply) reply += '\n\n… (Antwort gekürzt – frag gern nach „weiter“)';
-    if (reply) {
-      // Funktionierendes Modell nach vorne, damit die nächste Anfrage gleich klappt.
-      geminiModels = [model, ...models.filter((m) => m !== model)];
-      return { reply };
-    }
-  }
-  throw last;
-}
-async function claudeReply(system, msgs) {
-  const client = await claude();
-  try {
-    const r = await client.beta.messages.create({
-      model: COACH_MODEL,
-      max_tokens: 4000,
-      output_config: { effort: 'low' },
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      system,
-      messages: msgs,
-    });
-    if (r.stop_reason === 'refusal') return { reply: '', refused: true };
-    let reply = r.content.filter((x) => x.type === 'text').map((x) => x.text).join('\n').trim();
-    if (r.stop_reason === 'max_tokens') reply += '\n\n… (Antwort gekürzt – frag gern nach „weiter“)';
-    return { reply };
-  } catch (e) {
-    console.error('KI-Coach (Claude) Fehler:', e?.status ?? '', e?.message ?? e);
-    const status = e?.status;
-    throw new CoachError(
-      status === 401 ? 401 : status === 429 ? 429 : 502,
-      status === 401 ? 'Der API-Schlüssel für den KI-Coach ist ungültig.'
-        : status === 429 ? 'Der KI-Coach ist gerade ausgelastet. Bitte gleich nochmal versuchen.'
-        : status === 400 && /credit|billing/i.test(String(e?.message)) ? 'Das Guthaben für den KI-Coach ist aufgebraucht.'
-        : 'Der KI-Coach antwortet gerade nicht. Bitte später nochmal versuchen.',
-    );
-  }
-}
-/** Gemini zuerst (kostenlos), Claude als Ersatz, falls eingerichtet. */
-async function coachReply(system, msgs) {
-  if (GEMINI_KEY) {
-    try {
-      return await geminiReply(system, msgs);
-    } catch (e) {
-      if (!ANTHROPIC_KEY) throw e;
-      console.error('Gemini fehlgeschlagen, nehme Claude:', e.message);
-    }
-  }
-  return claudeReply(system, msgs);
-}
 // Tageslimit je Person – in der Datenbank, damit ein Neustart (Render schläft oft ein) es nicht zurücksetzt.
 db.coachUse = db.coachUse ?? {}; // userId -> { day, n }
 function coachLeft(id) {
@@ -571,59 +371,11 @@ function coachCount(id) {
   save();
 }
 
-// ---------- HTTP ----------
-function send(res, status, body) {
-  res.writeHead(status, {
-    'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': 'no-store',
-    'X-Content-Type-Options': 'nosniff',
-    'X-Frame-Options': 'DENY',
-    'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-    'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
-  });
-  res.end(JSON.stringify(body));
-}
-function readBody(req, limit = 200_000) {
-  return new Promise((resolve, reject) => {
-    let raw = '';
-    let total = 0;
-    let tooBig = false;
-    req.on('data', (c) => {
-      total += c.length;
-      // Zu große Anfragen noch bis zum Ende lesen (verwerfen), damit die App eine verständliche
-      // Antwort bekommt statt eines Verbindungsabbruchs. Erst bei absurden Größen hart abbrechen.
-      if (total > limit * 20) { reject(new Error('zu groß')); req.destroy(); return; }
-      if (tooBig) return;
-      raw += c;
-      if (raw.length > limit) { tooBig = true; raw = ''; }
-    });
-    req.on('end', () => {
-      if (tooBig) return reject(new Error('zu groß'));
-      try { resolve(raw ? JSON.parse(raw) : {}); } catch { reject(new Error('ungültiges JSON')); }
-    });
-  });
-}
-function eq(a, b) {
-  const x = Buffer.from(String(a).toUpperCase()), y = Buffer.from(String(b).toUpperCase());
-  return x.length === y.length && timingSafeEqual(x, y);
-}
-function passwordHash(password, salt) {
-  return pbkdf2Sync(password, salt, 100000, 32, 'sha256').toString('hex');
-}
-function verifyPersonalPassword(password, u) {
-  if (!u.personalPasswordSalt || !u.personalPasswordHash) return false;
-  const actual = Buffer.from(passwordHash(password, u.personalPasswordSalt), 'hex');
-  const expected = Buffer.from(u.personalPasswordHash, 'hex');
-  return actual.length === expected.length && timingSafeEqual(actual, expected);
-}
 // ---------- Sitzungen ----------
 // Jede Anmeldung (Gerät) bekommt einen eigenen Token. Gespeichert wird nur sein SHA-256-Hash –
 // wer die Datenbank liest, kann damit keine Sitzung übernehmen. Höchstens 10 Geräte je Konto.
 const SESSION_DAYS = 30;
 const MAX_SESSIONS = 10;
-const hashToken = (t) => createHash('sha256').update(String(t)).digest('hex');
 const sessionIndex = new Map(); // Token-Hash -> Nutzer-ID
 function indexSessions() {
   sessionIndex.clear();
@@ -678,34 +430,6 @@ const userOut = (u) => ({ id: u.id, name: u.name, role: u.role, lehrjahr: u.lehr
 const ALLOW_LEGACY = process.env.ALLOW_LEGACY_GROUP_LOGIN === '1';
 const TEMP_PASSWORD_DAYS = 7;
 
-// Bremse gegen Durchprobieren der Codes.
-// Gezählt werden nur FEHLGESCHLAGENE Versuche – sonst sperrt sich eine ganze Klasse im selben WLAN
-// gegenseitig aus. Hinter Render/Caddy ist remoteAddress die Proxy-Adresse; dann zählt der letzte
-// Eintrag in X-Forwarded-For (den hängt der Proxy selbst an, er ist nicht fälschbar).
-const TRUST_PROXY = !!process.env.RENDER || process.env.TRUST_PROXY === '1';
-const tries = new Map();
-const WINDOW = 10 * 60000;
-function clientIp(req) {
-  if (TRUST_PROXY) {
-    const xff = String(req.headers['x-forwarded-for'] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-    if (xff.length) return xff[xff.length - 1];
-  }
-  return req.socket.remoteAddress ?? '-';
-}
-function recent(key) {
-  const now = Date.now();
-  const t = (tries.get(key) ?? []).filter((x) => now - x < WINDOW);
-  if (t.length) tries.set(key, t); else tries.delete(key);
-  return t;
-}
-/** true, wenn für diese Adresse oder diesen Namen schon zu viele Fehlversuche vorliegen. */
-function limited(req, name = '') {
-  return recent('ip:' + clientIp(req)).length >= 20 || (!!name && recent('name:' + name.toLowerCase()).length >= 10);
-}
-function failed(req, name = '') {
-  for (const key of ['ip:' + clientIp(req), ...(name ? ['name:' + name.toLowerCase()] : [])]) tries.set(key, [...recent(key), Date.now()]);
-}
-setInterval(() => { for (const k of [...tries.keys()]) recent(k); }, WINDOW).unref();
 const nameTaken = (name, exceptId = null) => Object.values(db.users).some((u) => u.id !== exceptId && u.name.toLowerCase() === name.toLowerCase());
 
 async function api(req, res, path, query) {
@@ -1365,117 +1089,14 @@ async function api(req, res, path, query) {
   return send(res, 404, { error: 'Unbekannt.' });
 }
 
-// Schutz der Web-App: kein fremdes JavaScript, keine Einbettung in fremde Seiten.
-// Damit wäre selbst bei einer XSS-Lücke das Ausleiten des Anmelde-Tokens an fremde Server deutlich erschwert.
-// connect-src erlaubt https/http, weil die App mit dem selbst eingetragenen Gruppenserver spricht.
-const SECURITY_HEADERS = {
-  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
-  'X-Content-Type-Options': 'nosniff',
-  'X-Frame-Options': 'DENY',
-  'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-};
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.ico': 'image/x-icon', '.ttf': 'font/ttf', '.woff': 'font/woff', '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.txt': 'text/plain', '.svg': 'image/svg+xml' };
-function serveStatic(req, res, path) {
-  if (!existsSync(DIST)) {
-    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-    return res.end('FiF Trainer Server läuft. (Web-App nicht gebaut: npx expo export --platform web)');
-  }
-  let p = normalize(join(DIST, decodeURIComponent(path)));
-  if (!p.startsWith(DIST) || !existsSync(p) || statSync(p).isDirectory()) p = join(DIST, 'index.html');
-  const html = extname(p) === '.html';
-  res.writeHead(200, {
-    'Content-Type': MIME[extname(p)] ?? 'application/octet-stream',
-    // Gebaute Dateien tragen einen Hash im Namen → dürfen lange zwischengespeichert werden; index.html nie.
-    'Cache-Control': html ? 'no-cache' : /\/_expo\/static\//.test(p) ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
-    ...SECURITY_HEADERS,
-  });
-  createReadStream(p).pipe(res);
-}
-
-// ---------- Demo-Daten ----------
-function seedDemo() {
-  if (Object.values(db.users).some((u) => u.demo)) return;
-  const names = ['Lena K.', 'Murat Y.', 'Sophie B.', 'Jonas W.', 'Aylin D.', 'Tim R.', 'Mia S.', 'Kevin L.', 'Elif A.', 'Paul H.', 'Nina F.', 'Ben T.'];
-  const themesK = ['R', 'Z', 'F', 'K', 'T', 'S', 'B', 'N', 'U', 'L', 'A', 'V', 'W'];
-  names.forEach((name, i) => {
-    const base = [94, 86, 81, 77, 69, 63, 55, 48, 40, 31, 22, 12][i];
-    const perFach = { PuB: Math.min(100, base + 4 - (i % 3) * 3), PuD: Math.max(0, base - 6 + (i % 2) * 5), WiSo: Math.min(100, base + 3) };
-    const readiness = Math.round((perFach.PuB + perFach.PuD + perFach.WiSo) / 3);
-    const days = {};
-    for (let d = 0; d < 14; d++) {
-      if ((d + i) % (i > 8 ? 5 : 2) === 0 && !(i === 11 && d < 10)) {
-        const dt = new Date(Date.now() - d * DAY);
-        days[dt.toISOString().slice(0, 10)] = 10 + ((i * 7 + d * 13) % 45);
-      }
-    }
-    const week = Object.entries(days).filter(([k]) => Date.now() - Date.parse(k) < 7 * DAY).reduce((a, [, v]) => a + v, 0);
-    const themes = {};
-    themesK.forEach((k, j) => { const n = 20 + ((i + j) * 7) % 60; themes[k] = { n, ok: Math.round(n * Math.min(1, Math.max(0.1, base / 100 + (((j * 5 + i) % 7) - 3) / 12))) }; });
-    const wrong = ['W2018-PuD-1', 'W2018-PuD-3', 'S2016-PuB-8', 'W2017-PuD-8', 'S2024-PuB-2', 'W2025-PuD-4', 'W2024-PuD-17', 'S2016-PuB-12'].filter((_, j) => (i + j) % 3 !== 0 && base < 90);
-    const exams = [0, 1, 2].map((j) => ({ ts: Date.now() - (j * 3 + i) * DAY, x: ['W2025', 'S2025', 'W2024'][j], f: FAECHER[j], n: 25, r: Math.round(25 * Math.min(1, base / 100 + (j - 1) * 0.05)) }));
-    const id = 'demo' + i;
-    db.users[id] = {
-      id, demo: true, sessions: [], name, role: 'azubi', lehrjahr: 1 + (i % 3), showName: true,
-      created: Date.now() - 60 * DAY, lastSync: Date.now() - (i === 11 ? 11 : i % 4) * DAY,
-      stats: cleanStats({ readiness, perFach, seen: Math.round(1476 * base / 100), total: 1476, mastered: Math.round(1476 * base / 130), answered: 300 + base * 25, correct: Math.round((300 + base * 25) * (0.45 + base / 250)), week, streak: i === 11 ? 0 : 1 + ((i * 3) % 12), days, themes, exams, wrong }),
-    };
-  });
-  // Beispieltest mit Ergebnissen
-  const qids = ['W2018-PuD-1', 'W2018-PuD-3', 'W2018-PuD-4', 'W2018-PuB-5', 'W2018-PuB-6', 'W2017-PuD-8', 'S2016-PuB-8', 'S2016-PuB-12', 'S2016-PuD-24', 'W2016-PuD-1'];
-  const results = {};
-  for (let i = 0; i < 9; i++) {
-    const r = Math.max(2, 10 - Math.floor(i * 0.9));
-    results['demo' + i] = { ts: Date.now() - i * 3600000, r, n: 10, secs: 400 + i * 30, wrong: qids.slice(0, 10 - r) };
-  }
-  db.tests.demo = {
-    id: 'demo', title: 'Lenk-, Ruhe- & Arbeitszeiten', qids, created: Date.now() - 2 * DAY, by: 'Ausbildungsleitung', due: Date.now() + 3 * DAY,
-    note: 'Wiederholung vor der Zwischenprüfung', meta: { f: '', t: 'Z', lj: 2 }, target: { lehrjahr: 0, ids: [] }, results,
-  };
-  db.news.push(
-    { id: 'demo1', ts: Date.now() - 3 * DAY, by: 'Ausbildungsleitung', title: 'Willkommen im FiF Trainer 👋', text: 'Bitte lernt jeden Tag mindestens 20 Fragen. Die Rangliste aktualisiert sich automatisch.', important: false, target: { lehrjahr: 0, ids: [] } },
-    { id: 'demo2', ts: Date.now() - 2 * 3600000, by: 'Ausbildungsleitung', title: 'Zwischenprüfung am 18. März', text: 'Anmeldung bis Ende Februar. Schaut euch besonders „Lenk-, Ruhe- & Arbeitszeiten“ an – dazu gibt es einen Test.', important: true, target: { lehrjahr: 2, ids: [] } },
-  );
-  const wk = (off) => {
-    const d = new Date(Date.now() - off * 7 * DAY);
-    const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-    const day = t.getUTCDay() || 7;
-    t.setUTCDate(t.getUTCDate() + 4 - day);
-    const y = t.getUTCFullYear();
-    const w = Math.ceil(((t - Date.UTC(y, 0, 1)) / DAY + 1) / 7);
-    return `${y}-W${String(w).padStart(2, '0')}`;
-  };
-  for (const [i, uid] of ['demo0', 'demo1', 'demo4'].entries()) {
-    db.reports[uid] = {};
-    for (let off = 1; off <= 3; off++) {
-      const week = wk(off);
-      const status = off === 1 ? (i === 2 ? 'zurueck' : 'eingereicht') : 'abgezeichnet';
-      db.reports[uid][week] = {
-        week, abteilung: ['Leitstelle', 'Kundencenter', 'Betriebshof'][off - 1], stunden: 38.5,
-        betrieb: '- Fahrgastinformation bei Störungen unterstützt\n- Dienstpläne für die Woche geprüft\n- Fundsachen erfasst und weitergeleitet',
-        unterweisung: off === 2 ? 'Unterweisung Arbeitssicherheit (Betriebshof)' : '',
-        schule: 'LF 5: Fahrpläne erstellen · WiSo: Sozialversicherung',
-        status, comment: status === 'zurueck' ? 'Bitte die Tätigkeiten am Mittwoch genauer beschreiben.' : '',
-        updated: Date.now() - off * 7 * DAY, submitted: Date.now() - off * 7 * DAY,
-        signedBy: status === 'abgezeichnet' ? 'Ausbildungsleitung' : null, signedTs: status === 'abgezeichnet' ? Date.now() - (off - 1) * 7 * DAY : null,
-      };
-    }
-  }
-  db.questions['C-00000001'] = { id: 'C-00000001', f: 'PuB', n: 1, t: 'S', x: 'EIGEN', ts: Date.now() - DAY, by: 'Ausbildungsleitung',
-    q: 'Ein Fahrgast hat seinen Rucksack im Bus vergessen. Wohin wird er im Betrieb zuerst weitergeleitet?', o: ['Direkt zur Polizei', 'Ins betriebliche Fundbüro', 'Er bleibt beim Fahrer bis Dienstende', 'In die Leitstelle zur Vernichtung'], a: 1,
-    e: 'Fundsachen werden bei uns zentral im Fundbüro erfasst. Erst nach Ablauf der Frist gehen sie an das städtische Fundamt.' };
-  db.questions['C-00000002'] = { id: 'C-00000002', f: 'PuD', n: 2, t: 'Z', x: 'EIGEN', ts: Date.now() - DAY, by: 'Ausbildungsleitung',
-    q: 'Wie lange muss die Fahrtunterbrechung nach 4,5 Stunden Lenkzeit mindestens sein (ohne Aufteilung)?', o: ['15 Minuten', '30 Minuten', '45 Minuten', '60 Minuten'], a: 2 };
-  save();
-}
-if (process.argv.includes('--demo')) seedDemo();
+if (process.argv.includes('--demo')) seedDemo(db, save);
 
 createServer(async (req, res) => {
   const path = (req.url ?? '/').split('?')[0];
   try {
     if (path === '/health') return send(res, 200, { ok: true });
     if (path.startsWith('/api/')) return await api(req, res, path, new URL(req.url ?? '/', 'http://x').searchParams);
-    return serveStatic(req, res, path);
+    return serveStatic(req, res, path, DIST);
   } catch (e) {
     // Nur die eigenen, harmlosen Meldungen an die App geben – interne Fehlertexte bleiben im Server-Log.
     const known = { 'zu groß': 'Die Daten sind zu groß.', 'ungültiges JSON': 'ungültiges JSON' }[e?.message];

@@ -70,7 +70,7 @@ Trefferquote je Thema und Ergebnisse der Prüfungssimulationen. Keine einzelnen 
 Azubis können ihren Namen in der Rangliste ausblenden („Anonym“) – Ausbilder sehen ihn trotzdem.
 „Gruppe verlassen“ löscht das Konto auf dem Server.
 
-**Prüfungsreife:** Jede der 1476 Fragen zählt: sicher gelernt (2× hintereinander richtig) = 100 %,
+**Prüfungsreife:** Jede Frage zählt (seit 2.0 zählen 150 wortgleiche Wiederholungen aus mehreren Prüfungen nur einmal, also 1326 statt 1476): sicher gelernt (2× hintereinander richtig) = 100 %,
 zuletzt richtig = 60 %, falsch/nie gesehen = 0 %. Mittelwert je Fach, Gesamtwert = Mittel der drei Fächer.
 Noten nach IHK-Schlüssel: **1** ≥ 92 % · **2** ≥ 81 · **3** ≥ 67 · **4** ≥ 50 (bestanden) · **5** ≥ 30 · **6** darunter.
 Zusätzlich wird eine Kommanote (z. B. 2,4) angezeigt.

@@ -1,0 +1,26 @@
+# Prüft jeden Push und Pull Request: TypeScript, 44 Server- und Logik-Tests, Fragenkatalog aktuell.
+name: Prüfungen
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: TypeScript
+        run: npm run typecheck
+      - name: Tests (Anmeldung, Berechtigungen, Katalog, Auswertung, Fortschritt, Kontraste)
+        run: npm test
+      - name: Fragenkatalog passt zu content/ und freigaben.json
+        run: |
+          npm run data
+          git diff --exit-code -- src/data/content.json server/catalog/catalog.json

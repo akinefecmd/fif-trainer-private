@@ -25,18 +25,46 @@ export interface Readiness {
   streak: number;
 }
 
+/**
+ * Manche Fragen kommen in mehreren Prüfungen wortgleich vor (gleicher Text, gleiche richtige Antwort).
+ * Für die Prüfungsreife zählen sie nur einmal – sonst würde, wer sie kann, überbewertet.
+ * Gezählt wird der beste Stand innerhalb der Gruppe.
+ */
+const norm = (s: string) => s.toLowerCase().replace(/[^a-zäöüß0-9]+/g, ' ').trim();
+let groupCache: { n: number; first?: string; groups: { f: Fach; ids: string[] }[] } | null = null;
+export function questionGroups(): { f: Fach; ids: string[] }[] {
+  if (groupCache && groupCache.n === QUESTIONS.length && groupCache.first === QUESTIONS[0]?.id) return groupCache.groups;
+  const map = new Map<string, { f: Fach; ids: string[] }>();
+  for (const q of QUESTIONS) {
+    const k = `${q.f}|${norm(q.q)}|${norm(q.o[q.a] ?? '')}`;
+    const g = map.get(k);
+    if (g) g.ids.push(q.id);
+    else map.set(k, { f: q.f, ids: [q.id] });
+  }
+  groupCache = { n: QUESTIONS.length, first: QUESTIONS[0]?.id, groups: [...map.values()] };
+  return groupCache.groups;
+}
+
 export function computeReadiness(state: ProgressState): Readiness {
   const sum: Record<string, number> = {}, cnt: Record<string, number> = {};
   let seen = 0, mastered = 0, answered = 0, correct = 0;
-  for (const q of QUESTIONS) {
-    const st = state.q[q.id];
-    cnt[q.f] = (cnt[q.f] ?? 0) + 1;
-    sum[q.f] = (sum[q.f] ?? 0) + questionScore(st);
-    if (!st) continue;
-    seen++;
-    if (st.streak >= 2) mastered++;
-    answered += st.r + st.w;
-    correct += st.r;
+  for (const g of questionGroups()) {
+    cnt[g.f] = (cnt[g.f] ?? 0) + 1;
+    let best = 0;
+    let any = false;
+    let ok2 = false;
+    for (const id of g.ids) {
+      const st = state.q[id];
+      if (!st) continue;
+      any = true;
+      best = Math.max(best, questionScore(st));
+      if (st.streak >= 2) ok2 = true;
+      answered += st.r + st.w;
+      correct += st.r;
+    }
+    sum[g.f] = (sum[g.f] ?? 0) + best;
+    if (any) seen++;
+    if (ok2) mastered++;
   }
   const perFach = {} as Record<Fach, number>;
   for (const f of FAECHER) perFach[f] = cnt[f] ? Math.round((sum[f] / cnt[f]) * 1000) / 10 : 0;
@@ -47,7 +75,7 @@ export function computeReadiness(state: ProgressState): Readiness {
     d.setDate(d.getDate() - i);
     week += state.days[dayKey(d)] ?? 0;
   }
-  return { readiness, perFach, seen, total: QUESTIONS.length, mastered, answered, correct, week, streak: streakDays(state.days) };
+  return { readiness, perFach, seen, total: questionGroups().length, mastered, answered, correct, week, streak: streakDays(state.days) };
 }
 
 /** Alles, was an den Gruppenserver geht (keine einzelnen Antworten; offene Fehlerfragen nur als ID-Liste, der Ausbilder sieht sie nur zusammengezählt). */

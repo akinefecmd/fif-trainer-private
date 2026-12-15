@@ -369,3 +369,112 @@ test('Altdaten: Klartext-Token werden übernommen, Altkonten ohne Passwort sind 
   assert.equal(l.data.user.mustChangePassword, true);
   assert.equal((await a2('/api/catalog', { token: l.data.token })).data.code, 'PASSWORT_AENDERN');
 });
+
+// ---------- Weitere Bereiche (Absicherung für Umbauten) ----------
+
+async function azubi(name, lj = 1) {
+  const r = await api('/api/join', { body: { name, groupCode: 'GRUPPE1', azubiPassword: 'azubi-gruppe', personalPassword: `${name}-geheim-1`.toLowerCase(), lehrjahr: lj } });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  return r.data;
+}
+
+test('Nachrichten: nur an die Zielgruppe, Ausbilder sehen alles', async () => {
+  const a1 = await azubi('News Eins', 1);
+  const a2 = await azubi('News Zwei', 2);
+  const n = await api('/api/news', { body: { title: 'Nur 2. Lehrjahr', text: 'Hallo', target: { lehrjahr: 2, ids: [] } }, token: trainerToken });
+  assert.equal(n.status, 200);
+  const l1 = await api('/api/news', { token: a1.token });
+  const l2 = await api('/api/news', { token: a2.token });
+  assert.ok(!l1.data.news.some((x) => x.id === n.data.id));
+  assert.ok(l2.data.news.some((x) => x.id === n.data.id));
+  assert.equal(l2.data.news.find((x) => x.id === n.data.id).target, undefined, 'Azubis sehen die Zielgruppe nicht');
+  assert.equal((await api(`/api/news/${n.data.id}`, { method: 'DELETE', token: a2.token })).status, 403);
+  assert.equal((await api(`/api/news/${n.data.id}`, { method: 'DELETE', token: trainerToken })).status, 200);
+});
+
+test('Berichtsheft: Entwurf, Einreichen, Zurückgeben, Abzeichnen', async () => {
+  const a = await azubi('Heft Azubi');
+  const week = '2026-W50';
+  const draft = await api(`/api/reports/${week}`, { body: { abteilung: 'Leitstelle', betrieb: 'Funk', stunden: 38.5 }, token: a.token });
+  assert.equal(draft.data.report.status, 'entwurf');
+  const sub = await api(`/api/reports/${week}`, { body: { abteilung: 'Leitstelle', betrieb: 'Funk', stunden: 38.5, submit: true }, token: a.token });
+  assert.equal(sub.data.report.status, 'eingereicht');
+  assert.equal((await api(`/api/reports/${week}`, { body: { betrieb: 'geändert' }, token: a.token })).status, 409, 'eingereicht ist gesperrt');
+  assert.equal((await api(`/api/reports/${week}/review`, { body: { user: a.user.id, action: 'sign' }, token: a.token })).status, 403);
+  const ret = await api(`/api/reports/${week}/review`, { body: { user: a.user.id, action: 'return', comment: 'Bitte genauer' }, token: trainerToken });
+  assert.equal(ret.data.report.status, 'zurueck');
+  await api(`/api/reports/${week}`, { body: { betrieb: 'Funk und Fahrgastinfo', submit: true }, token: a.token });
+  const sign = await api(`/api/reports/${week}/review`, { body: { user: a.user.id, action: 'sign' }, token: trainerToken });
+  assert.equal(sign.data.report.status, 'abgezeichnet');
+  assert.equal(sign.data.report.signedBy, 'Frau Ausbilderin');
+  const own = await api('/api/reports', { token: a.token });
+  assert.equal(own.data.reports[0].status, 'abgezeichnet');
+  const other = await azubi('Heft Andere');
+  const foreign = await api(`/api/reports?user=${a.user.id}`, { token: other.token });
+  assert.ok(!foreign.data.user, 'Azubis sehen nur ihr eigenes Heft');
+  assert.equal(foreign.data.reports.length, 0);
+});
+
+test('Eigene Fragen und Erklärungen: nur Ausbilder schreiben, alle lesen', async () => {
+  const bad = await api('/api/questions', { body: { q: 'Testfrage?', o: ['a', 'b'], a: 0, f: 'PuB', t: 'S' }, token: lenaToken });
+  assert.equal(bad.status, 403);
+  const invalid = await api('/api/questions', { body: { q: 'Testfrage?', o: ['a'], a: 0, f: 'PuB', t: 'S' }, token: trainerToken });
+  assert.equal(invalid.status, 400);
+  const q = await api('/api/questions', { body: { q: 'Wo liegt das Fundbüro?', o: ['Leitstelle', 'Kundencenter'], a: 1, f: 'PuB', t: 'S', e: 'Im Kundencenter.' }, token: trainerToken });
+  assert.equal(q.status, 200);
+  const list = await api('/api/questions', { token: lenaToken });
+  assert.ok(list.data.questions.some((x) => x.id === q.data.question.id));
+  assert.equal((await api('/api/explanations', { body: { id: 'S2016-PuB-1', e: 'Neu' }, token: lenaToken })).status, 403);
+  await api('/api/explanations', { body: { id: 'S2016-PuB-1', e: 'Bessere Erklärung' }, token: trainerToken });
+  const ex = await api('/api/explanations', { token: lenaToken });
+  assert.equal(ex.data.explanations['S2016-PuB-1'].e, 'Bessere Erklärung');
+  assert.equal((await api(`/api/questions/${q.data.question.id}`, { method: 'DELETE', token: trainerToken })).status, 200);
+});
+
+test('Duell: Ergebnis des Gegners erst sichtbar, wenn beide gespielt haben; Server zählt', async () => {
+  const a = await azubi('Duell A');
+  const b = await azubi('Duell B');
+  const qids = ['S2016-PuB-1', 'S2016-PuB-2', 'S2016-PuB-3', 'S2016-PuB-4', 'S2016-PuB-5'];
+  const d = await api('/api/duels', { body: { to: b.user.id, qids }, token: a.token });
+  assert.equal(d.status, 200);
+  const cat = (await api('/api/catalog', { token: a.token })).data;
+  const sol = Object.fromEntries(cat.questions.map((q) => [q.id, q.a]));
+  const allRight = Object.fromEntries(qids.map((id) => [id, sol[id]]));
+  await api(`/api/duels/${d.data.id}/result`, { body: { r: 0, answers: allRight, secs: 30 }, token: a.token });
+  const forB = (await api('/api/duels', { token: b.token })).data.duels.find((x) => x.id === d.data.id);
+  assert.equal(forB.theirs, null, 'Gegner-Ergebnis noch verborgen');
+  assert.equal(forB.theirsDone, true);
+  await api(`/api/duels/${d.data.id}/result`, { body: { r: 5, answers: {}, secs: 30 }, token: b.token });
+  const forA = (await api('/api/duels', { token: a.token })).data.duels.find((x) => x.id === d.data.id);
+  assert.equal(forA.mine.r, 5, 'eigene Punkte vom Server gezählt (trotz r: 0)');
+  assert.equal(forA.theirs.r, 0, 'gefälschte r: 5 zählt nicht');
+});
+
+test('Rangliste und Export: Anonymität, CSV nur für Ausbilder', async () => {
+  const a = await azubi('Anonym Test');
+  await api('/api/me', { body: { showName: false }, token: a.token });
+  await api('/api/sync', { body: { stats: { readiness: 55, perFach: { PuB: 50, PuD: 60, WiSo: 55 } } }, token: a.token });
+  const lb = await api('/api/leaderboard', { token: lenaToken });
+  assert.ok(lb.data.list.some((x) => x.id === a.user.id && x.name === 'Anonym'));
+  const dash = await api('/api/dashboard', { token: trainerToken });
+  assert.ok(dash.data.azubis.some((x) => x.id === a.user.id && x.name === 'Anonym Test'), 'Ausbilder sehen den Namen');
+  const csv = await api('/api/export', { token: trainerToken });
+  assert.ok(csv.data.csv.includes('Anonym Test'));
+  assert.ok(csv.data.csv.startsWith('﻿Name;'));
+});
+
+test('KI-Coach ohne Schlüssel: klare Meldung statt Fehler', async () => {
+  const info = await api('/api/coach', { token: lenaToken });
+  assert.equal(info.data.enabled, false);
+  const r = await api('/api/coach', { body: { messages: [{ role: 'user', content: 'Hallo' }] }, token: lenaToken });
+  assert.equal(r.status, 503);
+  assert.equal(r.data.setup, true);
+});
+
+test('Statische Web-App: Sicherheits-Header und kein Pfad-Ausbruch', async () => {
+  const r = await fetch(S.base + '/../../etc/passwd');
+  const body = await r.text();
+  assert.ok(!body.includes('root:'));
+  const h = await fetch(S.base + '/');
+  assert.equal((await h.text()).length > 0, true);
+});

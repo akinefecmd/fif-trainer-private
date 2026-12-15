@@ -327,7 +327,7 @@ export default function Ausbilder() {
               <HardQuestions list={(data?.hard?.[String(lj)] ?? []).filter(([id]) => QUESTION_BY_ID[id])} lj={lj} />
               {data?.trainers?.length ? <Trainers list={data.trainers} /> : null}
               <Muted style={{ fontSize: 11 }}>
-                Note = „wenn heute Prüfung wäre“: Anteil sicher gelernter Fragen (2× richtig in Folge = 100 %, zuletzt richtig = 60 %) über alle {view.active[0]?.total || 1476} Fragen, Mittel der drei Fächer, umgerechnet mit dem IHK-Notenschlüssel.
+                Note = „wenn heute Prüfung wäre“: Anteil sicher gelernter Fragen (2× richtig in Folge = 100 %, zuletzt richtig = 60 %) über alle {view.active[0]?.total || 1326} Fragen (wortgleiche Fragen aus mehreren Prüfungen zählen einmal), Mittel der drei Fächer, umgerechnet mit dem IHK-Notenschlüssel.
               </Muted>
             </View>
           </View>
