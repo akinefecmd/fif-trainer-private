@@ -1111,12 +1111,22 @@ createServer(async (req, res) => {
     return send(res, known ? (e.message === 'zu groß' ? 413 : 400) : 500, { error: known ?? 'Interner Fehler. Bitte später nochmal versuchen.' });
   }
 }).listen(PORT, () => {
-  const ips = Object.values(networkInterfaces()).flat().filter((n) => n && n.family === 'IPv4' && !n.internal).map((n) => n.address);
   console.log(`\n  FiF Trainer Server läuft auf Port ${PORT}`);
-  for (const ip of ips) console.log(`  → im WLAN erreichbar unter:  http://${ip}:${PORT}`);
-  console.log(`\n  Gruppencode (für Azubis):     ${cfg.groupCode}`);
-  console.log(`  Azubi-Passwort:               ${cfg.azubiPassword}`);
-  console.log(`  Test-Passwort:                ${cfg.testPassword}`);
-  console.log(`  Ausbilder-Passwort:           ${cfg.trainerPassword}`);
-  console.log(`  (Zugänge ändern: server/data/config.json)\n`);
+  // Zugangsdaten nur im eigenen Fenster am PC anzeigen – nie in Server-Logs (Render, Docker, Dateien),
+  // die andere lesen oder die lange aufbewahrt werden. Erzwingen mit SHOW_SECRETS=1.
+  const local = !!process.stdout.isTTY && !process.env.RENDER && process.env.NODE_ENV !== 'production';
+  if (local) {
+    const ips = Object.values(networkInterfaces()).flat().filter((n) => n && n.family === 'IPv4' && !n.internal).map((n) => n.address);
+    for (const ip of ips) console.log(`  → im WLAN erreichbar unter:  http://${ip}:${PORT}`);
+  }
+  if (local || process.env.SHOW_SECRETS === '1') {
+    console.log(`\n  Gruppencode (für Azubis):     ${cfg.groupCode}`);
+    console.log(`  Azubi-Passwort:               ${cfg.azubiPassword}`);
+    console.log(`  Test-Passwort:                ${cfg.testPassword}`);
+    console.log(`  Ausbilder-Passwort:           ${cfg.trainerPassword}`);
+    console.log(`  (Zugänge ändern: server/data/config.json)\n`);
+  } else {
+    console.log('  Zugangsdaten werden aus Sicherheitsgründen nicht ins Log geschrieben.');
+    console.log('  Sie stehen in den Umgebungsvariablen bzw. wurden in der App geändert (Dashboard → Passwörter).\n');
+  }
 });

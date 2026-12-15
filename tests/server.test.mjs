@@ -492,3 +492,11 @@ test('Statische Web-App: Sicherheits-Header und kein Pfad-Ausbruch', async () =>
   const h = await fetch(S.base + '/');
   assert.equal((await h.text()).length > 0, true);
 });
+
+test('Server-Log enthält keine Passwörter oder Codes', () => {
+  const log = S.log();
+  for (const secret of ['GRUPPE1', 'azubi-gruppe', 'test-pw-123', 'ausbilder-pw', lenaToken]) {
+    assert.ok(!log.includes(secret), `Geheimnis im Log: ${secret.slice(0, 4)}…`);
+  }
+  assert.match(log, /nicht ins Log geschrieben/);
+});
