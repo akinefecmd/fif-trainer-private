@@ -1,4 +1,4 @@
-import { FAECHER, QUESTIONS, type Fach } from '../data';
+import { correctOf, FAECHER, QUESTIONS, type Fach } from '../data';
 import { dayKey, streakDays, type ProgressState } from './progress';
 
 /**
@@ -36,7 +36,7 @@ export function questionGroups(): { f: Fach; ids: string[] }[] {
   if (groupCache && groupCache.n === QUESTIONS.length && groupCache.first === QUESTIONS[0]?.id) return groupCache.groups;
   const map = new Map<string, { f: Fach; ids: string[] }>();
   for (const q of QUESTIONS) {
-    const k = `${q.f}|${norm(q.q)}|${norm(q.o[q.a] ?? '')}`;
+    const k = `${q.f}|${norm(q.q)}|${correctOf(q).map((i) => norm(q.o[i] ?? '')).join('+')}`;
     const g = map.get(k);
     if (g) g.ids.push(q.id);
     else map.set(k, { f: q.f, ids: [q.id] });

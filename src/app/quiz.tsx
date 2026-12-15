@@ -7,8 +7,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Explanation } from '../components/explanation';
 import { Feedback, PressableScale } from '../components/motion';
 import { Button, Card, Muted, ProgressBar, Ring, Row, Title, WRAP } from '../components/ui';
-import { remaining, score, shuffleOrder } from '../../shared/scoring.cjs';
-import { QUESTIONS, QUESTION_BY_ID, type Question } from '../data';
+import { isCorrect, remaining, score, shuffleOrder } from '../../shared/scoring.cjs';
+import { correctOf, isMulti, QUESTIONS, QUESTION_BY_ID, type Question } from '../data';
 import { call, useAccount } from '../lib/account';
 import { useProgress, type Session } from '../lib/progress';
 import { filterQuestions, pickSmart, shuffle, wrongQuestions } from '../lib/select';
@@ -71,7 +71,10 @@ export default function Quiz() {
   // Ausnahme: echte Prüfungssimulation mit „Original-Reihenfolge“.
   const [orders, setOrders] = useState<number[][]>(() => base.map((q) => orderFor(q, params.mode === 'exam' && !!params.ordered)));
   const [idx, setIdx] = useState(0);
-  const [answers, setAnswers] = useState<(number | null)[]>(() => base.map(() => null));
+  // Angekreuzte Antworten je Frage (Original-Indizes), null = nichts angekreuzt.
+  const [answers, setAnswers] = useState<(number[] | null)[]>(() => base.map(() => null));
+  // Üben: erst „Antwort prüfen“ deckt auf – Ankreuzen allein verrät noch nichts (kein Raten durch Antippen).
+  const [checked, setChecked] = useState<boolean[]>(() => base.map(() => false));
   const [flagged, setFlagged] = useState<boolean[]>(() => base.map(() => false));
   const [overview, setOverview] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
@@ -100,7 +103,7 @@ export default function Quiz() {
   const firstList = list.slice(0, base.length);
   const firstAnswers = answers.slice(0, base.length);
   const retries = list.length - base.length;
-  const fixed = list.filter((qq, i) => i >= base.length && answers[i] === qq.a).length;
+  const fixed = list.filter((qq, i) => i >= base.length && isCorrect(qq.a, answers[i])).length;
   const answeredCount = (exam ? answers : firstAnswers).filter((a) => a !== null).length;
 
   const finish = (auto = false) => {
@@ -110,7 +113,7 @@ export default function Quiz() {
     const chosen = Object.fromEntries(firstList.map((qq, i) => [qq.id, firstAnswers[i] ?? -1]));
     const result = score(firstList.map((qq) => qq.id), (id) => QUESTION_BY_ID[id]?.a, chosen);
     const r = result.r;
-    if (exam) list.forEach((qq, i) => answer(qq.id, answers[i] === qq.a));
+    if (exam) list.forEach((qq, i) => answer(qq.id, isCorrect(qq.a, answers[i])));
     const mode: Session['mode'] = isDuel ? 'duel' : isTest ? 'test' : exam ? 'exam' : params.mode === 'smart' ? 'smart' : params.mode === 'wrong' ? 'wrong' : 'custom';
     addSession({ ts: Date.now(), mode, n: firstList.length, r, secs: finalSecs, x: isTest ? 'TEST' : isDuel ? 'DUELL' : params.x, f: params.f });
     if (isDuel && account) {
@@ -179,30 +182,43 @@ export default function Quiz() {
   const q = list[idx];
   const order = orders[idx] ?? q.o.map((_, i) => i);
   const chosen = answers[idx];
-  const revealed = !exam && chosen !== null;
+  const multi = isMulti(q);
+  const right = correctOf(q);
+  const revealed = !exam && !!checked[idx];
   const letterOf = (orig: number) => LETTERS[order.indexOf(orig)] ?? '?';
+  const rightLetters = right.map(letterOf).sort().join(', ');
+  const ok = isCorrect(q.a, chosen);
 
+  /** Ankreuzen: bei einer richtigen Antwort ersetzt ein neues Kreuz das alte, bei Mehrfachauswahl wird umgeschaltet. */
   const choose = (orig: number) => {
     if (revealed) return;
+    const cur = chosen ?? [];
+    const sel = multi ? (cur.includes(orig) ? cur.filter((x) => x !== orig) : [...cur, orig]) : cur[0] === orig && exam ? [] : [orig];
     const next = answers.slice();
-    next[idx] = orig;
+    next[idx] = sel.length ? sel : null;
     setAnswers(next);
     setConfirmSubmit(false);
-    if (!exam) {
-      const ok = orig === q.a;
-      answer(q.id, ok);
-      haptic(ok);
-      AccessibilityInfo.announceForAccessibility(ok ? 'Richtig.' : `Falsch. Richtig ist ${letterOf(q.a)}: ${q.o[q.a]}`);
-      if (!ok && retry[idx] < 2) {
-        setList([...list, q]);
-        setRetry([...retry, retry[idx] + 1]);
-        setAnswers([...next, null]);
-        setOrders([...orders, orderFor(q, false)]);
-        setFlagged([...flagged, false]);
-      }
-    } else if (Platform.OS !== 'web') {
-      Haptics.selectionAsync().catch(() => {});
-    }
+    if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
+  };
+
+  /** Üben: „Antwort prüfen“ – jetzt erst richtig/falsch zeigen und werten. */
+  const check = () => {
+    if (exam || revealed || !chosen) return;
+    answer(q.id, ok);
+    haptic(ok);
+    AccessibilityInfo.announceForAccessibility(
+      ok ? 'Richtig.' : `Falsch. Richtig ${right.length > 1 ? 'sind' : 'ist'} ${rightLetters}: ${right.map((i) => q.o[i]).join('; ')}`,
+    );
+    const nextChecked = checked.slice();
+    nextChecked[idx] = true;
+    if (!ok && retry[idx] < 2) {
+      setList([...list, q]);
+      setRetry([...retry, retry[idx] + 1]);
+      setAnswers([...answers, null]);
+      setOrders([...orders, orderFor(q, false)]);
+      setFlagged([...flagged, false]);
+      setChecked([...nextChecked, false]);
+    } else setChecked(nextChecked);
   };
 
   const goTo = (i: number) => {
@@ -235,6 +251,9 @@ export default function Quiz() {
     if (pos >= 0 && pos < order.length) {
       e.preventDefault();
       choose(order[pos]);
+    } else if (e.key === 'Enter' && !exam && !revealed && chosen) {
+      e.preventDefault();
+      check();
     } else if ((e.key === 'Enter' || e.key === 'ArrowRight') && (exam || revealed)) {
       e.preventDefault();
       next();
@@ -319,46 +338,53 @@ export default function Quiz() {
             {q.q}
           </Text>
 
-          <View style={{ gap: 10, marginTop: 4 }} accessibilityRole="radiogroup" accessibilityLabel="Antworten">
+          <Muted style={{ fontSize: 13, fontWeight: '700', color: multi ? t.accentText : t.muted }}>
+            {multi ? `Mehrere Antworten sind richtig – kreuze alle richtigen an (${right.length}).` : 'Kreuze eine Antwort an.'}
+          </Muted>
+
+          <View
+            style={{ gap: 10, marginTop: 2 }}
+            accessibilityRole={multi ? undefined : 'radiogroup'}
+            accessibilityLabel={multi ? 'Antworten, Mehrfachauswahl' : 'Antworten'}
+          >
             {order.map((orig, pos) => {
               const opt = q.o[orig];
+              const isRight = right.includes(orig);
+              const isChosen = !!chosen?.includes(orig);
               let bg = t.card;
               let border = t.border;
               let badgeBg = t.cardAlt;
               let badgeFg = t.text;
               let icon: React.ComponentProps<typeof Ionicons>['name'] | null = null;
-              let state = '';
-              if (revealed && orig === q.a) {
+              let state = isChosen ? ', angekreuzt' : '';
+              if (revealed && isRight) {
                 bg = t.successSoft;
                 border = t.success;
                 badgeBg = t.success;
                 badgeFg = t.onColor;
                 icon = 'checkmark-circle';
-                state = ', richtige Antwort';
-              } else if (revealed && orig === chosen) {
+                state = isChosen ? ', angekreuzt, richtig' : ', richtig – hättest du ankreuzen müssen';
+              } else if (revealed && isChosen) {
                 bg = t.errorSoft;
                 border = t.error;
                 badgeBg = t.error;
                 badgeFg = t.onColor;
                 icon = 'close-circle';
-                state = ', deine Antwort, falsch';
-              } else if (exam && orig === chosen) {
+                state = ', angekreuzt, falsch';
+              } else if (isChosen) {
                 bg = t.primarySoft;
                 border = t.primary2;
-                badgeBg = t.primary2;
-                badgeFg = t.onColor;
-                icon = 'radio-button-on';
               }
-              const fb = revealed && orig === chosen ? (orig === q.a ? 'pop' : 'shake') : revealed && orig === q.a ? 'pop' : null;
+              const fb = revealed && isChosen ? (isRight ? 'pop' : 'shake') : revealed && isRight ? 'pop' : null;
               return (
-                <Feedback key={`${idx}-${orig}`} trigger={chosen} kind={fb}>
+                <Feedback key={`${idx}-${orig}`} trigger={exam ? chosen : checked[idx]} kind={fb}>
                   <PressableScale
                     onPress={() => choose(orig)}
                     haptic={false}
                     scaleTo={revealed ? 1 : 0.97}
-                    accessibilityRole="radio"
-                    accessibilityState={{ checked: chosen === orig, disabled: revealed }}
-                    aria-checked={chosen === orig}
+                    accessibilityRole={multi ? 'checkbox' : 'radio'}
+                    accessibilityState={{ checked: isChosen, disabled: revealed }}
+                    aria-checked={isChosen}
                     accessibilityLabel={`Antwort ${LETTERS[pos]}: ${opt}${state}`}
                     style={{
                       flexDirection: 'row',
@@ -375,8 +401,26 @@ export default function Quiz() {
                     <View style={{ width: 34, height: 34, borderRadius: 11, backgroundColor: badgeBg, alignItems: 'center', justifyContent: 'center' }}>
                       <Text style={{ color: badgeFg, fontWeight: '800' }}>{LETTERS[pos]}</Text>
                     </View>
-                    <Text style={[{ flex: 1, color: revealed && orig !== q.a && orig !== chosen ? t.muted : t.text, fontSize: 16, lineHeight: 22 }, WRAP]}>{opt}</Text>
-                    {icon ? <Ionicons name={icon} size={24} color={orig === q.a && revealed ? t.success : revealed ? t.error : t.primary2} /> : null}
+                    <Text style={[{ flex: 1, color: revealed && !isRight && !isChosen ? t.muted : t.text, fontSize: 16, lineHeight: 22 }, WRAP]}>{opt}</Text>
+                    {icon ? (
+                      <Ionicons name={icon} size={26} color={isRight ? t.success : t.error} />
+                    ) : (
+                      // Kästchen zum Ankreuzen (wie auf dem Prüfungsbogen)
+                      <View
+                        style={{
+                          width: 28,
+                          height: 28,
+                          borderRadius: multi ? 6 : 14,
+                          borderWidth: 2,
+                          borderColor: isChosen ? t.primary2 : t.inputBorder,
+                          backgroundColor: isChosen ? t.primary2 : 'transparent',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        {isChosen ? <Ionicons name="close" size={22} color={t.onColor} /> : null}
+                      </View>
+                    )}
                   </PressableScale>
                 </Feedback>
               );
@@ -384,12 +428,21 @@ export default function Quiz() {
           </View>
 
           {revealed ? (
-            <Card style={{ backgroundColor: chosen === q.a ? t.successSoft : t.errorSoft, borderColor: 'transparent' }}>
+            <Card style={{ backgroundColor: ok ? t.successSoft : t.errorSoft, borderColor: 'transparent' }}>
               <Row style={{ alignItems: 'flex-start' }}>
-                <Text style={{ fontSize: 26 }} accessibilityElementsHidden importantForAccessibility="no">{chosen === q.a ? '✅' : '💡'}</Text>
+                <Text style={{ fontSize: 26 }} accessibilityElementsHidden importantForAccessibility="no">{ok ? '✅' : '💡'}</Text>
                 <View style={{ flex: 1 }}>
-                  <Title size={16}>{chosen === q.a ? 'Richtig!' : `Richtig ist ${letterOf(q.a)}`}</Title>
-                  {chosen !== q.a ? <Muted style={{ color: t.text, marginTop: 4 }}>{q.o[q.a]}</Muted> : null}
+                  <Title size={16} accessibilityLiveRegion="polite">{ok ? 'Richtig!' : `Richtig ${right.length > 1 ? 'sind' : 'ist'} ${rightLetters}`}</Title>
+                  {!ok ? (
+                    <View style={{ marginTop: 4, gap: 2 }}>
+                      {right.map((i) => (
+                        <Muted key={i} style={{ color: t.text }}>
+                          {right.length > 1 ? `${letterOf(i)}) ` : ''}
+                          {q.o[i]}
+                        </Muted>
+                      ))}
+                    </View>
+                  ) : null}
                   <Explanation q={q} />
                   {account ? (
                     <PressableScale
@@ -406,7 +459,9 @@ export default function Quiz() {
             </Card>
           ) : null}
           {Platform.OS === 'web' ? (
-            <Muted style={{ fontSize: 12, textAlign: 'center' }}>Tastatur: 1–{order.length} oder A–{LETTERS[order.length - 1]} wählt · Enter = weiter{exam ? ' · ← zurück' : ''}</Muted>
+            <Muted style={{ fontSize: 12, textAlign: 'center' }}>
+              Tastatur: 1–{order.length} oder A–{LETTERS[order.length - 1]} kreuzt an · Enter = {exam ? 'weiter · ← zurück' : 'prüfen / weiter'}
+            </Muted>
           ) : null}
         </ScrollView>
       )}
@@ -444,7 +499,11 @@ export default function Quiz() {
             />
           </>
         ) : (
-          <Button title={idx === list.length - 1 ? 'Auswertung' : 'Weiter'} icon={idx === list.length - 1 ? 'trophy' : 'arrow-forward'} disabled={!revealed} onPress={next} style={{ flex: 1 }} />
+          revealed ? (
+            <Button title={idx === list.length - 1 ? 'Auswertung' : 'Weiter'} icon={idx === list.length - 1 ? 'trophy' : 'arrow-forward'} onPress={next} style={{ flex: 1 }} />
+          ) : (
+            <Button title="Antwort prüfen" icon="checkmark-done" variant="accent" disabled={!chosen} onPress={check} style={{ flex: 1 }} />
+          )
         )}
       </View>
     </View>
@@ -469,7 +528,7 @@ function Overview({
   onClose,
 }: {
   list: Question[];
-  answers: (number | null)[];
+  answers: (number[] | null)[];
   flagged: boolean[];
   current: number;
   unanswered: number;
@@ -556,7 +615,7 @@ function Result({
   retries?: number;
   fixed?: number;
   list: Question[];
-  answers: (number | null)[];
+  answers: (number[] | null)[];
   secs: number;
   exam: boolean;
   params: Params;
@@ -565,7 +624,7 @@ function Result({
 }) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
-  const wrong = useMemo(() => list.map((q, i) => ({ q, a: answers[i] })).filter((x) => x.a !== x.q.a), [list, answers]);
+  const wrong = useMemo(() => list.map((q, i) => ({ q, a: answers[i] })).filter((x) => !isCorrect(x.q.a, x.a)), [list, answers]);
   const r = list.length - wrong.length;
   const p = list.length ? Math.round((r / list.length) * 100) : 0;
   const note = ihkNote(p);
@@ -665,18 +724,22 @@ function Result({
           <Title size={15} style={{ lineHeight: 21 }}>
             {q.q}
           </Title>
-          {a !== null && a !== undefined ? (
-            <Row style={{ marginTop: 10, alignItems: 'flex-start', gap: 8 }}>
-              <Ionicons name="close-circle" size={18} color={t.error} />
-              <Muted style={{ flex: 1 }}>{q.o[a]}</Muted>
-            </Row>
+          {a?.length ? (
+            a.map((i) => (
+              <Row key={`c${i}`} style={{ marginTop: 8, alignItems: 'flex-start', gap: 8 }}>
+                <Ionicons name={correctOf(q).includes(i) ? 'checkmark-circle' : 'close-circle'} size={18} color={correctOf(q).includes(i) ? t.success : t.error} />
+                <Muted style={{ flex: 1 }}>Angekreuzt: {q.o[i]}</Muted>
+              </Row>
+            ))
           ) : (
             <Muted style={{ marginTop: 10 }}>Nicht beantwortet</Muted>
           )}
-          <Row style={{ marginTop: 6, alignItems: 'flex-start', gap: 8 }}>
-            <Ionicons name="checkmark-circle" size={18} color={t.success} />
-            <Text style={{ flex: 1, color: t.text, fontWeight: '600' }}>{q.o[q.a]}</Text>
-          </Row>
+          {correctOf(q).map((i) => (
+            <Row key={`r${i}`} style={{ marginTop: 6, alignItems: 'flex-start', gap: 8 }}>
+              <Ionicons name="checkmark-circle" size={18} color={t.success} />
+              <Text style={{ flex: 1, color: t.text, fontWeight: '600' }}>{q.o[i]}</Text>
+            </Row>
+          ))}
           <Explanation q={q} compact />
         </Card>
       ))}

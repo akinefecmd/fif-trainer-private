@@ -8,13 +8,25 @@ export interface Question {
   n: number;
   q: string;
   o: string[];
-  /** Index der richtigen Antwort (0-basiert) */
-  a: number;
+  /**
+   * Index der richtigen Antwort (0-basiert). Eine Liste bei Mehrfachauswahl –
+   * kommt nur bei eigenen Fragen der Ausbilder vor; IHK-Fragen haben genau eine richtige Antwort.
+   */
+  a: number | number[];
   t: string;
   x: string;
   e?: string;
   /** 1 = Erklärung automatisch (KI) erstellt */
   k?: number;
+}
+
+/** Richtige Antwort(en) als Liste. */
+export function correctOf(q: Question): number[] {
+  return Array.isArray(q.a) ? q.a : [q.a];
+}
+/** true, wenn mehrere Antworten angekreuzt werden müssen. */
+export function isMulti(q: Question): boolean {
+  return Array.isArray(q.a) && q.a.length > 1;
 }
 
 export interface Card {

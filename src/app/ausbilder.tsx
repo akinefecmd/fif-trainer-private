@@ -5,7 +5,7 @@ import { ActivityIndicator, Pressable, RefreshControl, ScrollView, Text, useWind
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TierBadge, TierList, type Entry } from '../components/rank';
 import { Button, Card, Chip, Input, Muted, ProgressBar, Row, SectionTitle, Title } from '../components/ui';
-import { FAECHER, QUESTION_BY_ID, type Fach } from '../data';
+import { correctOf, FAECHER, QUESTION_BY_ID, type Fach } from '../data';
 import { agoLabel, call, useAccount } from '../lib/account';
 import { dateLabel, errText } from '../lib/remote';
 import { docHtml, esc, printHtml, saveText } from '../lib/share';
@@ -631,7 +631,7 @@ function HardQuestions({ list, lj }: { list: [string, number][]; lj: number }) {
                 <View style={{ flex: 1 }}>
                   <Text style={{ color: t.text, fontSize: 13, lineHeight: 18 }} numberOfLines={3}>{q.q}</Text>
                   <Muted style={{ fontSize: 11, marginTop: 2 }}>
-                    {THEMEN[q.t]?.icon} {THEMEN[q.t]?.name} · {examLabel(q.x)} Nr. {q.n} · richtig: {String.fromCharCode(65 + q.a)}
+                    {THEMEN[q.t]?.icon} {THEMEN[q.t]?.name} · {examLabel(q.x)} Nr. {q.n} · richtig: {correctOf(q).map((i) => String.fromCharCode(65 + i)).join(', ')}
                   </Muted>
                 </View>
               </Row>

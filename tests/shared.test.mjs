@@ -6,7 +6,7 @@ import sync from '../shared/progress-sync.cjs';
 import scoring from '../shared/scoring.cjs';
 
 const { merge, sanitize, fingerprint, changedSince } = sync;
-const { score, ihkGrade, shuffleOrder, remaining } = scoring;
+const { score, ihkGrade, shuffleOrder, remaining, isCorrect } = scoring;
 
 const q = (ts, r = 1, w = 0, last = 1, streak = 1) => ({ r, w, last, streak, ts });
 
@@ -125,4 +125,17 @@ test('changedSince: nur neue Einträge, Einstellungen immer; Delta + Server ergi
   assert.equal(d.goal, 25);
   const server = merge({}, changedSince(state, 0)); // früherer Voll-Upload
   assert.equal(fingerprint(merge(server, d)), fingerprint(merge({}, state)));
+});
+
+test('Mehrfachauswahl: nur genau die richtigen Kreuze zählen', () => {
+  assert.equal(isCorrect([1, 3], [3, 1]), true, 'Reihenfolge egal');
+  assert.equal(isCorrect([1, 3], [1]), false, 'eins fehlt');
+  assert.equal(isCorrect([1, 3], [1, 2, 3]), false, 'eins zu viel');
+  assert.equal(isCorrect([1, 3], []), false);
+  assert.equal(isCorrect(2, 2), true, 'Einfachauswahl wie bisher');
+  assert.equal(isCorrect(2, [2]), true);
+  assert.equal(isCorrect(0, null), false);
+  const res = score(['m', 's'], (id) => ({ m: [0, 2], s: 1 })[id], { m: [2, 0], s: [] });
+  assert.equal(res.r, 1);
+  assert.deepEqual(res.unanswered, ['s']);
 });

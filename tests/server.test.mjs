@@ -429,6 +429,20 @@ test('Eigene Fragen und Erklärungen: nur Ausbilder schreiben, alle lesen', asyn
   const ex = await api('/api/explanations', { token: lenaToken });
   assert.equal(ex.data.explanations['S2016-PuB-1'].e, 'Bessere Erklärung');
   assert.equal((await api(`/api/questions/${q.data.question.id}`, { method: 'DELETE', token: trainerToken })).status, 200);
+  // Mehrfachauswahl
+  const all = await api('/api/questions', { body: { q: 'Welche Farben?', o: ['rot', 'blau'], a: [0, 1], f: 'PuB', t: 'S' }, token: trainerToken });
+  assert.equal(all.status, 400, 'nicht alle Antworten dürfen richtig sein');
+  const multi = await api('/api/questions', { body: { q: 'Was gehört zur Abfahrtskontrolle?', o: ['Spiegel', 'Radio', 'Bremsen', 'Kaffee'], a: [2, 0], f: 'PuB', t: 'S' }, token: trainerToken });
+  assert.equal(multi.status, 200);
+  assert.deepEqual(multi.data.question.a, [0, 2]);
+  // Test mit der Mehrfachfrage: nur vollständig richtig zählt
+  const tst = await api('/api/tests', { body: { title: 'Mehrfach', qids: [multi.data.question.id] }, token: trainerToken });
+  const a = await azubi('Mehrfach Azubi');
+  const half = await api(`/api/tests/${tst.data.id}/result`, { body: { testPassword: 'test-pw-123', answers: { [multi.data.question.id]: [0] } }, token: a.token });
+  assert.equal(half.data.result.r, 0);
+  const b = await azubi('Mehrfach Zwei');
+  const full = await api(`/api/tests/${tst.data.id}/result`, { body: { testPassword: 'test-pw-123', answers: { [multi.data.question.id]: [2, 0] } }, token: b.token });
+  assert.equal(full.data.result.r, 1);
 });
 
 test('Duell: Ergebnis des Gegners erst sichtbar, wenn beide gespielt haben; Server zählt', async () => {

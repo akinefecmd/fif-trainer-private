@@ -12,11 +12,34 @@ function ihkGrade(percent) {
   return 6;
 }
 
+/** Richtige Antwort(en) einer Frage als sortierte Liste: 2 → [2], [3, 1] → [1, 3]. */
+function solutionSet(sol) {
+  const list = Array.isArray(sol) ? sol : [sol];
+  return Array.from(new Set(list.map(Number).filter((x) => Number.isInteger(x) && x >= 0))).sort((a, b) => a - b);
+}
+
+/** Gewählte Antwort(en) normalisieren; null = nicht beantwortet. */
+function chosenSet(raw) {
+  if (raw === null || raw === undefined || raw === '') return null;
+  const list = (Array.isArray(raw) ? raw : [raw]).map(Number).filter((x) => Number.isInteger(x) && x >= 0);
+  return list.length ? Array.from(new Set(list)).sort((a, b) => a - b) : null;
+}
+
+/**
+ * Richtig, wenn genau die richtigen Antworten angekreuzt sind – bei Mehrfachauswahl alle und keine falsche.
+ * (Wie in der Prüfung: Teilpunkte gibt es nicht.)
+ */
+function isCorrect(solution, raw) {
+  const c = chosenSet(raw);
+  const s = solutionSet(solution);
+  return !!c && s.length > 0 && c.length === s.length && c.every((x, i) => x === s[i]);
+}
+
 /**
  * Wertet Antworten aus.
  * @param {string[]} ids             Fragen-IDs in Reihenfolge
- * @param {(id: string) => number | undefined} solution  richtige Antwort (Index) je Frage
- * @param {Record<string, number|null|undefined>} answers  gewählte Antwort (Original-Index) je Frage; fehlt/-1/null = unbeantwortet
+ * @param {(id: string) => number | number[] | undefined} solution  richtige Antwort(en) (Index) je Frage
+ * @param {Record<string, number|number[]|null|undefined>} answers  gewählte Antwort(en) (Original-Index) je Frage; fehlt/-1/null/[] = unbeantwortet
  * @returns {{ n: number, r: number, wrong: string[], unanswered: string[], percent: number, grade: number, passed: boolean, complete: boolean }}
  *   complete = false, wenn für mindestens eine Frage keine Lösung bekannt ist (dann wird sie nicht gewertet).
  */
@@ -31,11 +54,10 @@ function score(ids, solution, answers) {
     if (sol === undefined || sol === null) continue;
     known++;
     const raw = answers ? answers[id] : undefined;
-    const a = raw === null || raw === undefined || raw === '' ? -1 : Number(raw);
-    if (!Number.isInteger(a) || a < 0) {
+    if (!chosenSet(raw)) {
       unanswered.push(id);
       wrong.push(id);
-    } else if (a === sol) r++;
+    } else if (isCorrect(sol, raw)) r++;
     else wrong.push(id);
   }
   const n = known;
@@ -68,4 +90,4 @@ function remaining(limitSecs, startedAt, now) {
   return Math.max(0, Math.ceil(limitSecs - (now - startedAt) / 1000));
 }
 
-module.exports = { ihkGrade, score, shuffleOrder, remaining };
+module.exports = { ihkGrade, score, shuffleOrder, remaining, isCorrect, solutionSet, chosenSet };

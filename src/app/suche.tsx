@@ -3,7 +3,7 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Explanation } from '../components/explanation';
 import { BackHeader, Button, Card, Chip, Input, Muted, Page, Row } from '../components/ui';
-import { EXTRA, QUESTIONS, type Question } from '../data';
+import { correctOf, EXTRA, QUESTIONS, type Question } from '../data';
 import { useCustomQuestions } from '../lib/custom';
 import { useProgress } from '../lib/progress';
 import { examLabel, FACH, THEMEN, useTheme } from '../lib/theme';
@@ -85,7 +85,7 @@ function Hit({ q, known }: { q: Question; known?: 0 | 1 }) {
       {open ? (
         <View style={{ gap: 4, paddingLeft: 20 }}>
           {q.o.map((o, i) => (
-            <Text key={i} style={{ color: i === q.a ? t.success : t.muted, fontWeight: i === q.a ? '700' : '400' }}>
+            <Text key={i} style={{ color: correctOf(q).includes(i) ? t.success : t.muted, fontWeight: correctOf(q).includes(i) ? '700' : '400' }}>
               {LETTERS[i]}) {o}
             </Text>
           ))}

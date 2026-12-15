@@ -878,10 +878,14 @@ async function api(req, res, path, query) {
     const b = await readBody(req);
     const q = text(b.q, 1000);
     const o = (Array.isArray(b.o) ? b.o : []).map((x) => text(x, 300)).filter(Boolean).slice(0, 6);
-    const a = num(b.a, 0, 5);
+    // Eine richtige Antwort (Zahl) oder mehrere (Liste, Mehrfachauswahl). Mindestens eine Antwort muss falsch sein.
+    const raw = Array.isArray(b.a) ? b.a : [b.a];
+    const list = [...new Set(raw.map(Number).filter((x) => Number.isInteger(x) && x >= 0))].sort((x, y) => x - y);
     if (q.length < 5) return send(res, 400, { error: 'Bitte die Frage eingeben.' });
     if (o.length < 2) return send(res, 400, { error: 'Mindestens zwei Antworten eingeben.' });
-    if (a >= o.length) return send(res, 400, { error: 'Bitte die richtige Antwort markieren.' });
+    if (!list.length || list.some((x) => x >= o.length)) return send(res, 400, { error: 'Bitte die richtige Antwort markieren.' });
+    if (list.length >= o.length) return send(res, 400, { error: 'Mindestens eine Antwort muss falsch sein.' });
+    const a = list.length === 1 ? list[0] : list;
     if (!FAECHER.includes(b.f)) return send(res, 400, { error: 'Bitte ein Fach wählen.' });
     if (!/^[A-Z]$/.test(String(b.t))) return send(res, 400, { error: 'Bitte ein Thema wählen.' });
     if (Object.keys(db.questions).length >= 3000) return send(res, 400, { error: 'Maximal 3000 eigene Fragen.' });
