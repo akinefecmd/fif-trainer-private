@@ -149,6 +149,26 @@ function syncable(state) {
   return out;
 }
 
+/**
+ * Nur die Einträge, die sich seit `since` (lokale Uhr, ms) geändert haben – für den sparsamen Upload.
+ * Einstellungen und Rücksetz-Zeitpunkt gehen immer mit (sind klein). since = 0 → alles.
+ */
+function changedSince(state, since) {
+  const all = syncable(state);
+  if (!since) return all;
+  const q = {};
+  for (const [id, v] of Object.entries(all.q)) if ((v.ts ?? 0) > since) q[id] = v;
+  const c = {};
+  for (const [id, v] of Object.entries(all.c)) if (cardTs(v) > since) c[id] = v;
+  const fromDay = dayOf(since);
+  const days = {};
+  for (const [k, v] of Object.entries(all.days)) if (k >= fromDay) days[k] = v;
+  const hist = all.hist.filter((h) => (h.ts ?? 0) > since);
+  const out = { q, c, days, hist, prefsTs: all.prefsTs, resetTs: all.resetTs };
+  for (const k of PREF_KEYS) if (all[k] !== undefined) out[k] = all[k];
+  return out;
+}
+
 /** Stabiler Vergleich zweier Stände (Schlüsselreihenfolge egal). */
 function fingerprint(s) {
   const sortObj = (o) => Object.keys(o ?? {}).sort().map((k) => [k, o[k]]);
@@ -163,4 +183,4 @@ function fingerprint(s) {
   ]);
 }
 
-module.exports = { merge, sanitize, syncable, fingerprint, PREF_KEYS };
+module.exports = { merge, sanitize, syncable, fingerprint, changedSince, PREF_KEYS };

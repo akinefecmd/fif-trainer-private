@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import sync from '../shared/progress-sync.cjs';
 import scoring from '../shared/scoring.cjs';
 
-const { merge, sanitize, fingerprint } = sync;
+const { merge, sanitize, fingerprint, changedSince } = sync;
 const { score, ihkGrade, shuffleOrder, remaining } = scoring;
 
 const q = (ts, r = 1, w = 0, last = 1, streak = 1) => ({ r, w, last, streak, ts });
@@ -106,4 +106,23 @@ test('remaining: Countdown mit Wanduhr, nie negativ', () => {
   assert.equal(remaining(60, 0, 30_000), 30);
   assert.equal(remaining(60, 0, 61_000), 0);
   assert.equal(remaining(60, 0, 59_500), 1);
+});
+
+test('changedSince: nur neue Einträge, Einstellungen immer; Delta + Server ergibt den vollen Stand', () => {
+  const t0 = Date.parse('2026-12-01T10:00:00');
+  const state = {
+    q: { 'S2016-PuB-1': q(t0 - 1000), 'S2016-PuB-2': q(t0 + 1000) },
+    c: { 'S2017-PuB-U1': { box: 1, due: 1, ts: t0 + 5 } },
+    days: { '2026-11-30': 3, '2026-12-01': 4 },
+    hist: [{ ts: t0 - 5, mode: 'exam', n: 1, r: 1, secs: 1 }, { ts: t0 + 5, mode: 'smart', n: 2, r: 2, secs: 2 }],
+    prefsTs: 7, goal: 25,
+  };
+  const d = changedSince(state, t0);
+  assert.deepEqual(Object.keys(d.q), ['S2016-PuB-2']);
+  assert.deepEqual(Object.keys(d.c), ['S2017-PuB-U1']);
+  assert.deepEqual(Object.keys(d.days), ['2026-12-01']);
+  assert.equal(d.hist.length, 1);
+  assert.equal(d.goal, 25);
+  const server = merge({}, changedSince(state, 0)); // früherer Voll-Upload
+  assert.equal(fingerprint(merge(server, d)), fingerprint(merge({}, state)));
 });

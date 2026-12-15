@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
-import { fingerprint, syncable, type SyncState } from '../../shared/progress-sync.cjs';
+import { changedSince, fingerprint, syncable, type SyncState } from '../../shared/progress-sync.cjs';
 import { QUESTIONS } from '../data';
 import { useProgress } from './progress';
 import { syncPayload } from './readiness';
@@ -177,14 +177,25 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const syncing = useRef(false);
+  // Sparsamer Abgleich: Beim ersten Mal je App-Start alles, danach nur Änderungen seit dem letzten Upload.
+  // known = Server-Stand, den diese App komplett kennt; dann schickt der Server nur bei fremden Änderungen Daten.
+  const syncMeta = useRef<{ key: string; pushed: number; known: number | null }>({ key: '', pushed: 0, known: null });
   const syncNow = useCallback(async () => {
     if (!account || account.mustChangePassword || !stateRef.current.loaded || syncing.current) return;
     syncing.current = true;
     try {
       // 1) Lernfortschritt sichern und mit anderen Geräten abgleichen.
       //    Der Server führt zusammen statt zu überschreiben – offline Gelerntes geht nicht verloren.
+      const key = `${account.server}|${account.id}`;
+      if (syncMeta.current.key !== key) syncMeta.current = { key, pushed: 0, known: null };
+      const snapshotAt = Date.now();
       const local = syncable(stateRef.current as Partial<SyncState>);
-      const r = await call<{ state: SyncState | null }>(account.server, '/api/progress', { token: account.token, body: { state: local } });
+      const delta = changedSince(local, syncMeta.current.pushed);
+      const r = await call<{ state?: SyncState; updated: number; upToDate?: boolean }>(account.server, '/api/progress', {
+        token: account.token,
+        body: { state: delta, known: syncMeta.current.known },
+      });
+      syncMeta.current = { key, pushed: snapshotAt - 1, known: r.updated };
       if (r.state && fingerprint(r.state) !== fingerprint(local)) mergeRemote(r.state);
       // 2) Kennzahlen für Rangliste/Dashboard – nur mit geladenem Fragenkatalog, sonst stünde dort 0 %.
       if (account.role === 'azubi' && QUESTIONS.length) {

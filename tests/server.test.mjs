@@ -267,6 +267,23 @@ test('Fortschritt: zwei Geräte, offline gelernt, nichts geht verloren', async (
   assert.deepEqual(Object.keys(g.data.state.q).sort(), ['S2016-PuB-1', 'S2016-PuB-2']);
 });
 
+test('Fortschritt: sparsamer Abgleich – Daten nur zurück, wenn ein anderes Gerät etwas geändert hat', async () => {
+  const j = await api('/api/join', { body: { name: 'Delta', groupCode: 'GRUPPE1', azubiPassword: 'azubi-gruppe', personalPassword: 'delta-geheim-1' } });
+  const tok = j.data.token;
+  const q = (ts) => ({ r: 1, w: 0, last: 1, streak: 1, ts });
+  const first = await api('/api/progress', { body: { state: { q: { 'S2016-PuB-1': q(1000) } } }, token: tok });
+  assert.ok(first.data.state, 'ohne bekannten Stand kommt alles');
+  const second = await api('/api/progress', { body: { state: { q: { 'S2016-PuB-2': q(2000) } }, known: first.data.updated }, token: tok });
+  assert.equal(second.data.upToDate, true);
+  assert.equal(second.data.state, undefined, 'nichts Fremdes geändert → keine Daten zurück');
+  // anderes Gerät schreibt dazwischen
+  const other = (await api('/api/login', { body: { name: 'Delta', groupCode: 'GRUPPE1', password: 'delta-geheim-1' } })).data.token;
+  await api('/api/progress', { body: { state: { q: { 'S2016-PuB-3': q(3000) } } }, token: other });
+  const third = await api('/api/progress', { body: { state: {}, known: second.data.updated }, token: tok });
+  assert.ok(third.data.state, 'fremde Änderung → voller Stand');
+  assert.deepEqual(Object.keys(third.data.state.q).sort(), ['S2016-PuB-1', 'S2016-PuB-2', 'S2016-PuB-3']);
+});
+
 test('Fortschritt: gleichzeitige Uploads überschreiben sich nicht', async () => {
   const j = await api('/api/join', { body: { name: 'Paul', groupCode: 'GRUPPE1', azubiPassword: 'azubi-gruppe', personalPassword: 'paul-geheim-1' } });
   const q = (ts) => ({ r: 1, w: 0, last: 1, streak: 1, ts });

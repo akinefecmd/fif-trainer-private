@@ -922,14 +922,19 @@ async function api(req, res, path, query) {
     return send(res, 200, { state: p?.state ?? null, updated: p?.updated ?? null });
   }
   if (path === '/api/progress' && req.method === 'POST') {
+    // Die App schickt nur Änderungen seit dem letzten Abgleich (oder beim ersten Mal alles).
+    // known = Versionsstand des Servers, den die App zuletzt komplett kannte. Stimmt er, hat kein anderes
+    // Gerät etwas geändert → keine Daten zurück (spart Datenvolumen). Sonst kommt der volle Stand.
     const b = await readBody(req, 3_000_000);
     const incoming = sanitizeProgress(b.state);
+    const known = Number(b.known) || null;
     const out = await withLock('progress:' + me.id, async () => {
       const cur = await getProgress(me.id);
       const merged = mergeProgress(cur?.state, incoming);
       if (JSON.stringify(merged).length > 2_000_000) throw new Error('zu groß');
       const updated = putProgress(me.id, merged, cur?.state);
-      return { state: merged, updated };
+      const upToDate = !!known && !!cur && known === cur.updated;
+      return upToDate ? { updated, upToDate: true } : { state: merged, updated };
     });
     return send(res, 200, out);
   }

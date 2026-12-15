@@ -18,4 +18,5 @@ export declare function merge(a: Partial<SyncState> | null | undefined, b: Parti
 export declare function sanitize(s: unknown): SyncState;
 export declare function syncable(s: Partial<SyncState>): SyncState;
 export declare function fingerprint(s: Partial<SyncState>): string;
+export declare function changedSince(s: Partial<SyncState>, since: number): SyncState;
 export declare const PREF_KEYS: readonly string[];
