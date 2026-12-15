@@ -44,9 +44,10 @@ function JoinScreen() {
     setErr(null);
     try {
       if (mode === 'login') {
-        await login({ server, name, groupCode, password: trainer ? trainerPassword : personalPassword });
+        // Azubis und Ausbilder melden sich mit ihrem persönlichen Passwort an.
+        await login({ server, name, groupCode, password: personalPassword });
       } else {
-        await join({ server, name, groupCode, azubiPassword: trainer ? undefined : azubiPassword, personalPassword: trainer ? undefined : personalPassword, trainerPassword: trainer ? trainerPassword : undefined, lehrjahr, showName });
+        await join({ server, name, groupCode, azubiPassword: trainer ? undefined : azubiPassword, personalPassword, trainerPassword: trainer ? trainerPassword : undefined, lehrjahr, showName });
       }
     } catch (e) {
       setErr(e instanceof Error ? e.message : String(e));
@@ -104,16 +105,24 @@ function JoinScreen() {
             <Chip label="Ausbilder-Portal" active={trainer} onPress={() => setTrainer(true)} />
           </Row>
         </View>
-        {trainer
-          ? <Field label="Ausbilder-Passwort" value={trainerPassword} onChange={setTrainerPassword} placeholder="Dein Ausbilder-Passwort" />
-          : mode === 'join'
-            ? (
-              <>
-                <Field label="Gruppen-Azubi-Passwort" value={azubiPassword} onChange={setAzubiPassword} placeholder="Vom Ausbilder erhalten" />
-                <Field label="Eigenes neues Passwort" value={personalPassword} onChange={setPersonalPassword} placeholder="Mindestens 8 Zeichen" />
-              </>
-            )
-            : <Field label="Dein persönliches Passwort" value={personalPassword} onChange={setPersonalPassword} placeholder="Passwort eingeben" />}
+        {mode === 'join' ? (
+          <>
+            {trainer ? (
+              <Field label="Gruppen-Ausbilder-Passwort" value={trainerPassword} onChange={setTrainerPassword} placeholder="Ausbilder-Passwort der Gruppe" />
+            ) : (
+              <Field label="Gruppen-Azubi-Passwort" value={azubiPassword} onChange={setAzubiPassword} placeholder="Vom Ausbilder erhalten" />
+            )}
+            <Field label="Eigenes neues Passwort" value={personalPassword} onChange={setPersonalPassword} placeholder="Mindestens 8 Zeichen" hint="Damit meldest du dich künftig an. Niemand sonst kennt es." />
+          </>
+        ) : (
+          <Field
+            label="Dein persönliches Passwort"
+            value={personalPassword}
+            onChange={setPersonalPassword}
+            placeholder="Passwort eingeben"
+            hint={trainer ? 'Noch kein eigenes Passwort? Dann einmalig das Ausbilder-Passwort der Gruppe – danach legst du ein eigenes fest.' : undefined}
+          />
+        )}
         {editServer ? (
           <Field label="Server-Adresse" value={server} onChange={setServer} placeholder="https://… oder 192.168.178.20:8787" hint="Nur ändern, wenn dein Ausbilder es sagt." />
         ) : (
@@ -126,7 +135,7 @@ function JoinScreen() {
           title={busy ? 'Verbinde …' : mode === 'login' ? 'Anmelden' : trainer ? 'Als Ausbilder beitreten' : 'Als Azubi beitreten'}
           icon="log-in-outline"
           onPress={submit}
-          disabled={busy || name.trim().length < 2 || !groupCode || !server || (trainer ? !trainerPassword : mode === 'login' ? !personalPassword : !azubiPassword || personalPassword.length < 8)}
+          disabled={busy || name.trim().length < 2 || !groupCode || !server || (mode === 'login' ? !personalPassword : (trainer ? !trainerPassword : !azubiPassword) || personalPassword.length < 8)}
         />
       </Card>
     </ScrollView>
@@ -410,11 +419,18 @@ function Board() {
         </Row>
         {profileMsg ? <Text style={{ color: profileMsg.includes('gespeichert') || profileMsg.includes('entfernt') ? t.success : t.error, fontWeight: '600' }}>{profileMsg}</Text> : null}
         {isAzubi ? (
+          <Row style={{ justifyContent: 'space-between' }}>
+            <Text style={{ color: t.text, fontSize: 14, flex: 1 }}>Name in der Rangliste zeigen</Text>
+            <Switch
+              value={account.showName}
+              onValueChange={(v) => update({ showName: v }).then(load).catch(() => {})}
+              trackColor={{ true: t.primary2, false: t.inputBorder }}
+              accessibilityLabel="Name in der Rangliste zeigen"
+            />
+          </Row>
+        ) : null}
+        {(
           <>
-            <Row style={{ justifyContent: 'space-between' }}>
-              <Text style={{ color: t.text, fontSize: 14, flex: 1 }}>Name in der Rangliste zeigen</Text>
-              <Switch value={account.showName} onValueChange={(v) => update({ showName: v }).then(load).catch(() => {})} trackColor={{ true: t.primary2 }} />
-            </Row>
             <Button
               title={passwordOpen ? 'Passwort-Bereich schließen' : 'Mein persönliches Passwort ändern'}
               icon="key-outline"
@@ -424,7 +440,11 @@ function Board() {
             {passwordOpen ? (
               <View style={{ gap: 10 }}>
                 <Muted style={{ fontSize: 12 }}>
-                  {account.mustChangePassword ? 'Als aktuelles Passwort das Einmal-Passwort vom Ausbilder eingeben.' : 'Aktuelles Passwort eingeben (bei Konten ohne eigenes Passwort: das Gruppen-Azubi-Passwort).'}
+                  {account.mustChangePassword
+                    ? isAzubi
+                      ? 'Als aktuelles Passwort das Einmal-Passwort vom Ausbilder eingeben.'
+                      : 'Als aktuelles Passwort das bisherige Ausbilder-Passwort der Gruppe eingeben.'
+                    : `Aktuelles Passwort eingeben (bei Konten ohne eigenes Passwort: das Gruppen-${isAzubi ? 'Azubi' : 'Ausbilder'}-Passwort).`}
                 </Muted>
                 <Input value={oldPassword} onChange={setOldPassword} placeholder="Aktuelles Passwort" label="Aktuelles Passwort" secure />
                 <Input value={newPassword} onChange={setNewPassword} placeholder="Neues eigenes Passwort (mindestens 8 Zeichen)" label="Neues eigenes Passwort, mindestens 8 Zeichen" secure />
@@ -442,7 +462,7 @@ function Board() {
               </View>
             ) : null}
           </>
-        ) : null}
+        )}
         <Button
           title="Meine gespeicherten Daten herunterladen"
           icon="download-outline"

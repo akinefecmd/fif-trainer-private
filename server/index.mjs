@@ -744,9 +744,11 @@ async function api(req, res, path, query) {
       }
       legacy = !!cfg.azubiPassword && eq(password, cfg.azubiPassword);
     }
-    const valid = legacy || (u.role === 'ausbilder'
-      ? !!cfg.trainerPassword && eq(password, cfg.trainerPassword)
-      : verifyPersonalPassword(password, u));
+    // Ausbilder ohne persönliches Passwort (Konten von vor 2.0): einmalig mit dem Gruppen-Ausbilder-Passwort,
+    // danach müssen sie ein eigenes festlegen. Mit persönlichem Passwort gilt NUR dieses.
+    const trainerLegacy = u.role === 'ausbilder' && !u.personalPasswordHash && !!cfg.trainerPassword && eq(password, cfg.trainerPassword);
+    if (trainerLegacy) legacy = true;
+    const valid = legacy || verifyPersonalPassword(password, u);
     if (!valid) { failed(req, name); return send(res, 403, { error: 'Name oder Passwort stimmt nicht.' }); }
     if (u.inactive) return send(res, 403, { error: 'Dieses Konto wurde vom Ausbilder deaktiviert.' });
     if (u.mustChangePassword && u.tempPasswordExpires && u.tempPasswordExpires < Date.now()) {
@@ -773,8 +775,12 @@ async function api(req, res, path, query) {
       if (!passwordOk && !legacyCodeOk) { failed(req); return send(res, 403, { error: 'Ausbilder-Passwort stimmt nicht.' }); }
     } else {
       if (!cfg.azubiPassword || !eq(str(b.azubiPassword), cfg.azubiPassword)) { failed(req); return send(res, 403, { error: 'Azubi-Passwort stimmt nicht.' }); }
-      // Die App verlangt das schon immer; ältere Versionen oder direkte Aufrufe konnten es aber weglassen.
-      if (str(b.personalPassword, 100).length < 8) return send(res, 400, { error: 'Bitte ein eigenes Passwort mit mindestens 8 Zeichen festlegen.' });
+    }
+    // Jede Person bekommt ein eigenes Passwort – auch Ausbilder (seit 2.0). Das Gruppen-Passwort dient nur dem Beitritt.
+    const personal = str(b.personalPassword, 100);
+    if (personal.length < 8) return send(res, 400, { error: 'Bitte ein eigenes Passwort mit mindestens 8 Zeichen festlegen.' });
+    if ((cfg.azubiPassword && eq(personal, cfg.azubiPassword)) || (cfg.trainerPassword && eq(personal, cfg.trainerPassword))) {
+      return send(res, 400, { error: 'Das eigene Passwort darf nicht das Gruppen-Passwort sein.' });
     }
     // Namen müssen eindeutig sein, weil die Anmeldung über den Namen läuft.
     if (nameTaken(name)) return send(res, 409, { error: 'Diesen Namen gibt es in der Gruppe schon. Bitte z. B. den Nachnamen-Anfangsbuchstaben ergänzen – oder „Mit Konto anmelden“ wählen.' });
@@ -783,10 +789,8 @@ async function api(req, res, path, query) {
       id, name, role: trainer ? 'ausbilder' : 'azubi', sessions: [],
       lehrjahr: num(b.lehrjahr, 1, 3) || 1, showName: b.showName !== false, created: Date.now(), lastSync: null, stats: null,
     };
-    if (!trainer && str(b.personalPassword, 100).length >= 8) {
-      u.personalPasswordSalt = randomBytes(16).toString('hex');
-      u.personalPasswordHash = passwordHash(str(b.personalPassword, 100), u.personalPasswordSalt);
-    }
+    u.personalPasswordSalt = randomBytes(16).toString('hex');
+    u.personalPasswordHash = passwordHash(personal, u.personalPasswordSalt);
     db.users[id] = u;
     const token = newSession(u);
     audit('beitritt', u);
@@ -859,7 +863,7 @@ async function api(req, res, path, query) {
   }
 
   if (path === '/api/me/password' && req.method === 'POST') {
-    if (me.role !== 'azubi') return send(res, 403, { error: 'Nur für Azubis.' });
+    const groupPw = me.role === 'ausbilder' ? cfg.trainerPassword : cfg.azubiPassword;
     const b = await readBody(req);
     const oldPassword = str(b.oldPassword, 100);
     const newPassword = str(b.newPassword, 100);
@@ -867,9 +871,9 @@ async function api(req, res, path, query) {
     if (newPassword.length < 8) return send(res, 400, { error: 'Das neue Passwort braucht mindestens 8 Zeichen.' });
     const valid = me.personalPasswordHash
       ? verifyPersonalPassword(oldPassword, me)
-      : !!cfg.azubiPassword && eq(oldPassword, cfg.azubiPassword);
+      : !!groupPw && eq(oldPassword, groupPw);
     if (!valid) return send(res, 403, { error: 'Das aktuelle Passwort stimmt nicht.' });
-    if (newPassword === oldPassword || (cfg.azubiPassword && eq(newPassword, cfg.azubiPassword))) {
+    if (newPassword === oldPassword || (cfg.azubiPassword && eq(newPassword, cfg.azubiPassword)) || (cfg.trainerPassword && eq(newPassword, cfg.trainerPassword))) {
       return send(res, 400, { error: 'Bitte ein neues, eigenes Passwort wählen (nicht das alte und nicht das Gruppen-Passwort).' });
     }
     const salt = randomBytes(16).toString('hex');
@@ -1258,7 +1262,21 @@ async function api(req, res, path, query) {
   if (um) {
     if (!trainer) return onlyTrainer();
     const u = db.users[um[1]];
-    if (!u || u.role !== 'azubi') return send(res, 404, { error: 'Azubi nicht gefunden.' });
+    if (!u || (u.role !== 'azubi' && u.role !== 'ausbilder')) return send(res, 404, { error: 'Konto nicht gefunden.' });
+    if (u.role === 'ausbilder') {
+      // Andere Ausbilder: nur Einmal-Passwort (wer sein Passwort vergessen hat), nicht löschen/deaktivieren.
+      const b = req.method === 'POST' ? await readBody(req) : {};
+      if (req.method !== 'POST' || !b.resetPassword || u.id === me.id) return send(res, 403, { error: 'Bei Ausbilder-Konten ist nur ein Einmal-Passwort möglich (nicht für dich selbst).' });
+      const tempPassword = randomBytes(6).toString('base64url');
+      u.personalPasswordSalt = randomBytes(16).toString('hex');
+      u.personalPasswordHash = passwordHash(tempPassword, u.personalPasswordSalt);
+      u.mustChangePassword = true;
+      u.tempPasswordExpires = Date.now() + TEMP_PASSWORD_DAYS * DAY;
+      endSessions(u);
+      audit('passwort_zurueckgesetzt', me, u.id);
+      save();
+      return send(res, 200, { ok: true, tempPassword });
+    }
     if (req.method === 'POST') {
       const b = await readBody(req);
       if (b.lehrjahr !== undefined) u.lehrjahr = num(b.lehrjahr, 1, 3) || u.lehrjahr;
@@ -1335,7 +1353,8 @@ async function api(req, res, path, query) {
       }
       hard[lj] = Object.entries(cnt).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 40);
     }
-    return send(res, 200, { groupName: cfg.groupName, groupCode: cfg.groupCode, azubis: list, themes, hard, now: Date.now() });
+    const trainers = Object.values(db.users).filter((u) => u.role === 'ausbilder').map((u) => ({ id: u.id, name: u.name, me: u.id === me.id, ownPassword: !!u.personalPasswordHash && !u.mustChangePassword }));
+    return send(res, 200, { groupName: cfg.groupName, groupCode: cfg.groupCode, azubis: list, themes, hard, trainers, now: Date.now() });
   }
 
   return send(res, 404, { error: 'Unbekannt.' });

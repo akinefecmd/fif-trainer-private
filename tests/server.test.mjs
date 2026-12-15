@@ -55,7 +55,7 @@ let S, api, trainerToken, lenaToken, lenaId;
 before(async () => {
   S = await startServer();
   api = client(S.base);
-  const t = await api('/api/join', { body: { name: 'Frau Ausbilderin', groupCode: 'GRUPPE1', trainerPassword: 'ausbilder-pw' } });
+  const t = await api('/api/join', { body: { name: 'Frau Ausbilderin', groupCode: 'GRUPPE1', trainerPassword: 'ausbilder-pw', personalPassword: 'frau-a-geheim' } });
   assert.equal(t.status, 200, JSON.stringify(t.data));
   trainerToken = t.data.token;
   const l = await api('/api/join', { body: { name: 'Lena', groupCode: 'GRUPPE1', azubiPassword: 'azubi-gruppe', personalPassword: 'lena-geheim-1' } });
@@ -82,8 +82,30 @@ test('Beitritt: persönliches Passwort ist Pflicht, Namen sind eindeutig', async
   assert.equal(dup.status, 409);
   const wrongGroup = await api('/api/join', { body: { name: 'Eve', groupCode: 'FALSCH', azubiPassword: 'azubi-gruppe', personalPassword: 'xxxxxxxx1' } });
   assert.equal(wrongGroup.status, 403);
-  const wrongTrainer = await api('/api/join', { body: { name: 'Eve', groupCode: 'GRUPPE1', trainerPassword: 'falsch' } });
+  const wrongTrainer = await api('/api/join', { body: { name: 'Eve', groupCode: 'GRUPPE1', trainerPassword: 'falsch', personalPassword: 'xxxxxxxx1' } });
   assert.equal(wrongTrainer.status, 403);
+  const trainerNoPw = await api('/api/join', { body: { name: 'Eve', groupCode: 'GRUPPE1', trainerPassword: 'ausbilder-pw' } });
+  assert.equal(trainerNoPw.status, 400, 'auch Ausbilder brauchen ein eigenes Passwort');
+  const groupAsOwn = await api('/api/join', { body: { name: 'Eve', groupCode: 'GRUPPE1', azubiPassword: 'azubi-gruppe', personalPassword: 'azubi-gruppe' } });
+  assert.equal(groupAsOwn.status, 400, 'Gruppen-Passwort ist als eigenes Passwort verboten');
+});
+
+test('Ausbilder: Anmeldung nur mit persönlichem Passwort, Einmal-Passwort durch andere Ausbilder', async () => {
+  const shared = await api('/api/login', { body: { name: 'Frau Ausbilderin', groupCode: 'GRUPPE1', password: 'ausbilder-pw' } });
+  assert.equal(shared.status, 403, 'mit eigenem Passwort gilt das Gruppen-Passwort nicht mehr');
+  const own = await api('/api/login', { body: { name: 'Frau Ausbilderin', groupCode: 'GRUPPE1', password: 'frau-a-geheim' } });
+  assert.equal(own.status, 200);
+  assert.equal(own.data.user.role, 'ausbilder');
+  const b = await api('/api/join', { body: { name: 'Herr Ausbilder', groupCode: 'GRUPPE1', trainerPassword: 'ausbilder-pw', personalPassword: 'herr-b-geheim' } });
+  const self = await api(`/api/users/${b.data.user.id}`, { body: { resetPassword: true }, token: b.data.token });
+  assert.equal(self.status, 403, 'nicht für sich selbst');
+  const del = await api(`/api/users/${b.data.user.id}`, { method: 'DELETE', token: trainerToken });
+  assert.equal(del.status, 403, 'Ausbilder-Konten nicht löschbar');
+  const reset = await api(`/api/users/${b.data.user.id}`, { body: { resetPassword: true }, token: trainerToken });
+  assert.equal(reset.status, 200);
+  const l = await api('/api/login', { body: { name: 'Herr Ausbilder', groupCode: 'GRUPPE1', password: reset.data.tempPassword } });
+  assert.equal(l.data.user.mustChangePassword, true);
+  assert.equal((await api('/api/dashboard', { token: l.data.token })).data.code, 'PASSWORT_AENDERN');
 });
 
 test('Anmeldung: nur mit persönlichem Passwort, gleiche Meldung für unbekannte Namen', async () => {
@@ -308,12 +330,20 @@ test('Altdaten: Klartext-Token werden übernommen, Altkonten ohne Passwort sind 
   const seed = {
     users: {
       old1: { id: 'old1', name: 'Altkonto', role: 'azubi', lehrjahr: 1, showName: true, created: Date.now() - 1e9, token: 'alter-klartext-token', tokenExpires: Date.now() + 1e9 },
+      oldT: { id: 'oldT', name: 'Alt-Ausbilder', role: 'ausbilder', lehrjahr: 1, showName: true, created: Date.now() - 1e9 },
     },
   };
   const s1 = await startServer({ seed });
   const a1 = client(s1.base);
   assert.equal((await a1('/api/me', { token: 'alter-klartext-token' })).status, 200, 'bestehende Anmeldung bleibt gültig');
   assert.equal((await a1('/api/login', { body: { name: 'Altkonto', groupCode: 'GRUPPE1', password: 'azubi-gruppe' } })).status, 403);
+  // Alt-Ausbilder ohne eigenes Passwort: einmal mit Gruppen-Passwort, dann Pflicht zur Änderung
+  const t1 = await a1('/api/login', { body: { name: 'Alt-Ausbilder', groupCode: 'GRUPPE1', password: 'ausbilder-pw' } });
+  assert.equal(t1.status, 200);
+  assert.equal(t1.data.user.mustChangePassword, true);
+  const ch = await a1('/api/me/password', { body: { oldPassword: 'ausbilder-pw', newPassword: 'alt-ausb-neu-1' }, token: t1.data.token });
+  assert.equal(ch.status, 200);
+  assert.equal((await a1('/api/login', { body: { name: 'Alt-Ausbilder', groupCode: 'GRUPPE1', password: 'ausbilder-pw' } })).status, 403, 'danach gilt nur noch das eigene');
 
   const s2 = await startServer({ seed, env: { ALLOW_LEGACY_GROUP_LOGIN: '1' } });
   const a2 = client(s2.base);

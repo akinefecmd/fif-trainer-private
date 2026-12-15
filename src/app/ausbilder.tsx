@@ -33,6 +33,7 @@ interface Dash {
   themes: Record<string, { n: number; ok: number }>;
   /** Häufigste Fehlerfragen je Lehrjahr (0 = alle): [Frage-ID, Anzahl Azubis] */
   hard?: Record<string, [string, number][]>;
+  trainers?: { id: string; name: string; me: boolean; ownPassword: boolean }[];
   now: number;
 }
 
@@ -324,6 +325,7 @@ export default function Ausbilder() {
               </Card>
 
               <HardQuestions list={(data?.hard?.[String(lj)] ?? []).filter(([id]) => QUESTION_BY_ID[id])} lj={lj} />
+              {data?.trainers?.length ? <Trainers list={data.trainers} /> : null}
               <Muted style={{ fontSize: 11 }}>
                 Note = „wenn heute Prüfung wäre“: Anteil sicher gelernter Fragen (2× richtig in Folge = 100 %, zuletzt richtig = 60 %) über alle {view.active[0]?.total || 1476} Fragen, Mittel der drei Fächer, umgerechnet mit dem IHK-Notenschlüssel.
               </Muted>
@@ -568,6 +570,46 @@ function printCertificate(a: Azubi, trainer: string) {
 }
 
 /** Fragen, die gerade die meisten Azubis falsch haben – mit Knopf „als Test schicken". */
+/** Ausbilder-Konten: Einmal-Passwort für Kolleginnen und Kollegen, die ihr Passwort vergessen haben. */
+function Trainers({ list }: { list: NonNullable<Dash['trainers']> }) {
+  const t = useTheme();
+  const { account } = useAccount();
+  const [temp, setTemp] = useState<Record<string, string>>({});
+  const [err, setErr] = useState<string | null>(null);
+  const reset = async (id: string) => {
+    if (!account) return;
+    setErr(null);
+    try {
+      const r = await call<{ tempPassword: string }>(account.server, `/api/users/${id}`, { token: account.token, body: { resetPassword: true } });
+      setTemp((m) => ({ ...m, [id]: r.tempPassword }));
+    } catch (e) {
+      setErr(errText(e));
+    }
+  };
+  return (
+    <Card style={{ gap: 10 }}>
+      <Title size={16} accessibilityRole="header">Ausbilder-Konten</Title>
+      {list.map((x) => (
+        <View key={x.id} style={{ gap: 4 }}>
+          <Row style={{ justifyContent: 'space-between' }}>
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: t.text, fontWeight: '700' }}>{x.name}{x.me ? ' (du)' : ''}</Text>
+              <Muted style={{ fontSize: 12 }}>{x.ownPassword ? 'Eigenes Passwort gesetzt' : 'Noch kein eigenes Passwort'}</Muted>
+            </View>
+            {!x.me ? <Button title="Einmal-Passwort" icon="key-outline" variant="secondary" style={{ paddingVertical: 10 }} onPress={() => reset(x.id)} label={`Einmal-Passwort für ${x.name} erstellen`} /> : null}
+          </Row>
+          {temp[x.id] ? (
+            <Text selectable accessibilityLiveRegion="polite" style={{ color: t.text, fontWeight: '700' }}>
+              Einmal-Passwort für {x.name}: {temp[x.id]} (7 Tage gültig, nur jetzt sichtbar)
+            </Text>
+          ) : null}
+        </View>
+      ))}
+      {err ? <Text style={{ color: t.error }}>{err}</Text> : null}
+    </Card>
+  );
+}
+
 function HardQuestions({ list, lj }: { list: [string, number][]; lj: number }) {
   const t = useTheme();
   const [all, setAll] = useState(false);
