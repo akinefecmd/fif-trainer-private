@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { BackHeader, Button, Card, Chip, Input, Muted, Page, Row, SectionTitle, Title } from '../components/ui';
-import { FAECHER, type Fach } from '../data';
+import { correctOf, FAECHER, type Fach } from '../data';
 import { agoLabel, useAccount } from '../lib/account';
 import { useCustomQuestions, type CustomQuestion } from '../lib/custom';
 import { useProgress } from '../lib/progress';
@@ -61,7 +61,7 @@ function QuestionCard({ q, trainer, onDeleted }: { q: CustomQuestion; trainer: b
   };
   return (
     <Card style={{ gap: 8, padding: 14 }}>
-      <Pressable onPress={() => setOpen(!open)}>
+      <Pressable accessibilityRole="button" onPress={() => setOpen(!open)}>
         <Text style={{ color: t.text, fontSize: 15, fontWeight: '600' }}>{q.q}</Text>
         <Muted style={{ fontSize: 12, marginTop: 4 }}>
           {FACH[q.f].short} · {THEMEN[q.t]?.icon} {THEMEN[q.t]?.name} · {q.by} · {agoLabel(q.ts)}
@@ -70,8 +70,8 @@ function QuestionCard({ q, trainer, onDeleted }: { q: CustomQuestion; trainer: b
       {open ? (
         <View style={{ gap: 4 }}>
           {q.o.map((o, i) => (
-            <Text key={i} style={{ color: i === q.a ? t.success : t.text, fontWeight: i === q.a ? '700' : '400' }}>
-              {LETTERS[i]}) {o} {i === q.a ? '✓' : ''}
+            <Text key={i} style={{ color: correctOf(q).includes(i) ? t.success : t.text, fontWeight: correctOf(q).includes(i) ? '700' : '400' }}>
+              {LETTERS[i]}) {o} {correctOf(q).includes(i) ? '✓' : ''}
             </Text>
           ))}
           {q.e ? <Muted style={{ marginTop: 4 }}>💡 {q.e}</Muted> : null}
@@ -89,7 +89,8 @@ function Editor({ onSaved }: { onSaved: () => void }) {
   const [th, setTh] = useState('');
   const [q, setQ] = useState('');
   const [o, setO] = useState(['', '', '', '']);
-  const [a, setA] = useState(0);
+  // Richtige Antworten (Indizes). Eine = Einfachauswahl, mehrere = Mehrfachauswahl (Azubis kreuzen alle an).
+  const [a, setA] = useState<number[]>([0]);
   const [e, setE] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -100,11 +101,11 @@ function Editor({ onSaved }: { onSaved: () => void }) {
     try {
       // leere Antworten entfernen, richtige Antwort mitverschieben
       const filled = o.map((x, i) => ({ x: x.trim(), i })).filter((x) => x.x);
-      const na = filled.findIndex((x) => x.i === a);
-      await api('/api/questions', { body: { f, t: th, q, o: filled.map((x) => x.x), a: na, e } });
+      const na = filled.map((x, j) => (a.includes(x.i) ? j : -1)).filter((j) => j >= 0);
+      await api('/api/questions', { body: { f, t: th, q, o: filled.map((x) => x.x), a: na.length === 1 ? na[0] : na, e } });
       setQ('');
       setO(['', '', '', '']);
-      setA(0);
+      setA([0]);
       setE('');
       setMsg({ ok: true, text: 'Frage gespeichert – sie ist jetzt bei allen Azubis verfügbar.' });
       onSaved();
@@ -115,7 +116,9 @@ function Editor({ onSaved }: { onSaved: () => void }) {
     }
   };
 
-  const ok = q.trim().length >= 5 && th && o.filter((x) => x.trim()).length >= 2 && o[a].trim();
+  const filledCount = o.filter((x) => x.trim()).length;
+  const ok = q.trim().length >= 5 && th && filledCount >= 2 && a.length >= 1 && a.every((i) => o[i]?.trim()) && a.length < filledCount;
+  const toggle = (i: number) => setA(a.includes(i) ? a.filter((x) => x !== i) : [...a, i].sort((x, y) => x - y));
 
   return (
     <Card style={{ gap: 10 }}>
@@ -134,14 +137,18 @@ function Editor({ onSaved }: { onSaved: () => void }) {
       </Row>
       <Muted style={{ fontSize: 13, fontWeight: '700' }}>Frage</Muted>
       <Input value={q} onChange={setQ} placeholder="Frage eingeben" multiline lines={2} />
-      <Muted style={{ fontSize: 13, fontWeight: '700' }}>Antworten – richtige antippen</Muted>
+      <Muted style={{ fontSize: 13, fontWeight: '700' }}>Antworten – richtige antippen (mehrere möglich = Mehrfachauswahl)</Muted>
       {o.map((x, i) => (
         <Row key={i} style={{ gap: 8 }}>
           <Pressable
-            onPress={() => setA(i)}
-            style={{ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: a === i ? t.success : t.cardAlt }}
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: a.includes(i) }}
+            aria-checked={a.includes(i)}
+            accessibilityLabel={`Antwort ${LETTERS[i]} ist richtig`}
+            onPress={() => toggle(i)}
+            style={{ width: 44, height: 44, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: a.includes(i) ? t.success : t.cardAlt, borderWidth: 1, borderColor: a.includes(i) ? t.success : t.inputBorder }}
           >
-            <Text style={{ color: a === i ? '#fff' : t.text, fontWeight: '800' }}>{a === i ? '✓' : LETTERS[i]}</Text>
+            <Text style={{ color: a.includes(i) ? t.onColor : t.text, fontWeight: '800' }}>{a.includes(i) ? '✓' : LETTERS[i]}</Text>
           </Pressable>
           <View style={{ flex: 1 }}>
             <Input value={x} onChange={(v) => setO(o.map((y, j) => (j === i ? v : y)))} placeholder={`Antwort ${LETTERS[i]}${i >= 2 ? ' (optional)' : ''}`} />
@@ -151,7 +158,9 @@ function Editor({ onSaved }: { onSaved: () => void }) {
       {o.length < 6 ? <Button title="Weitere Antwort" icon="add" variant="ghost" onPress={() => setO([...o, ''])} /> : null}
       <Muted style={{ fontSize: 13, fontWeight: '700' }}>Erklärung (optional)</Muted>
       <Input value={e} onChange={setE} placeholder="Warum ist das richtig?" multiline lines={2} />
-      {msg ? <Text style={{ color: msg.ok ? t.success : t.error, fontWeight: '600' }}>{msg.text}</Text> : null}
+      {a.length > 1 ? <Muted style={{ fontSize: 12 }}>Mehrfachauswahl: {a.length} richtige Antworten. Azubis müssen genau diese ankreuzen.</Muted> : null}
+      {a.length >= filledCount && filledCount >= 2 ? <Muted style={{ fontSize: 12, color: t.error }}>Mindestens eine Antwort muss falsch sein.</Muted> : null}
+      {msg ? <Text accessibilityLiveRegion="polite" style={{ color: msg.ok ? t.success : t.error, fontWeight: '600' }}>{msg.text}</Text> : null}
       <Button title={busy ? 'Speichert …' : 'Frage speichern'} icon="save-outline" onPress={save} disabled={busy || !ok} />
     </Card>
   );

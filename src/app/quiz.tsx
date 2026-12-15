@@ -2,18 +2,19 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { AccessibilityInfo, Platform, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Explanation } from '../components/explanation';
 import { Feedback, PressableScale } from '../components/motion';
-import { Button, Card, Muted, ProgressBar, Ring, Row, Title } from '../components/ui';
-import { QUESTIONS, QUESTION_BY_ID, type Question } from '../data';
+import { Button, Card, Muted, ProgressBar, Ring, Row, Title, WRAP } from '../components/ui';
+import { isCorrect, remaining, score, shuffleOrder } from '../../shared/scoring.cjs';
+import { correctOf, isMulti, QUESTIONS, QUESTION_BY_ID, type Question } from '../data';
 import { call, useAccount } from '../lib/account';
 import { useProgress, type Session } from '../lib/progress';
 import { filterQuestions, pickSmart, shuffle, wrongQuestions } from '../lib/select';
 import { FACH, THEMEN, examLabel, ihkNote, useTheme } from '../lib/theme';
 
-type Params = { mode?: string; f?: string; t?: string; x?: string; n?: string; ordered?: string; ids?: string; lj?: string; testId?: string; title?: string; testPassword?: string; duelId?: string };
+type Params = { mode?: string; f?: string; t?: string; x?: string; n?: string; ordered?: string; ids?: string; lj?: string; testId?: string; title?: string; testPassword?: string; duelId?: string; /** Zeitlimit in Sekunden */ limit?: string };
 type SendState = 'idle' | 'sending' | 'sent' | 'error';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -35,10 +36,12 @@ function buildList(p: Params, stats: ReturnType<typeof useProgress>['state']['q'
     case 'ids':
     case 'test':
     case 'duel':
-      return (p.ids ?? '').split(',').map((id) => QUESTION_BY_ID[id]).filter(Boolean);
+      // Auch bei Tests und Duellen eigene Reihenfolge je Person – erschwert Abschreiben und Auswendiglernen.
+      return shuffle((p.ids ?? '').split(',').map((id) => QUESTION_BY_ID[id]).filter(Boolean));
     case 'exam':
       if (p.x === 'mix') return shuffle(QUESTIONS).slice(0, n);
-      return filterQuestions(flt).sort(byNumber).slice(0, n);
+      // Standard: zufällige Reihenfolge. "Original" nur, wenn ausdrücklich gewählt (echte Prüfungssimulation).
+      return (p.ordered ? filterQuestions(flt).sort(byNumber) : shuffle(filterQuestions(flt))).slice(0, n);
     default: {
       const qs = filterQuestions(flt);
       return (p.ordered ? qs.sort(byNumber) : shuffle(qs)).slice(0, n);
@@ -62,69 +65,60 @@ export default function Quiz() {
   // Falsch beantwortete Fragen kommen am Ende nochmal dran (max. 2 Wiederholungen je Frage).
   const [list, setList] = useState<Question[]>(base);
   const [retry, setRetry] = useState<number[]>(() => base.map(() => 0));
+  // Anzeige-Reihenfolge der Antworten (Original-Indizes). Immer neu gemischt – in jedem Modus –,
+  // damit man Inhalte lernt statt Positionen („die richtige ist meistens C“). Ausgewertet wird über den
+  // Original-Index, deshalb ändert das Mischen nichts an der Auswertung (App und Server).
+  // Ausnahme: echte Prüfungssimulation mit „Original-Reihenfolge“.
+  const [orders, setOrders] = useState<number[][]>(() => base.map((q) => orderFor(q, params.mode === 'exam' && !!params.ordered)));
   const [idx, setIdx] = useState(0);
-  const [answers, setAnswers] = useState<(number | null)[]>(() => base.map(() => null));
+  // Angekreuzte Antworten je Frage (Original-Indizes), null = nichts angekreuzt.
+  const [answers, setAnswers] = useState<(number[] | null)[]>(() => base.map(() => null));
+  // Üben: erst „Antwort prüfen“ deckt auf – Ankreuzen allein verrät noch nichts (kein Raten durch Antippen).
+  const [checked, setChecked] = useState<boolean[]>(() => base.map(() => false));
+  const [flagged, setFlagged] = useState<boolean[]>(() => base.map(() => false));
+  const [overview, setOverview] = useState(false);
+  const [confirmSubmit, setConfirmSubmit] = useState(false);
+  const [confirmClose, setConfirmClose] = useState(false);
   const [done, setDone] = useState(false);
-  const [secs, setSecs] = useState(0);
+  const [timeUp, setTimeUp] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
   const start = useRef(Date.now());
+  const warned = useRef<{ five: boolean; one: boolean }>({ five: false, one: false });
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+
+  // Zeitlimit in Sekunden (nur Prüfung/Test). 0 = ohne Limit.
+  const limit = exam && !isDuel ? Math.max(0, Number(params.limit) || 0) : 0;
+  const secs = Math.floor((now - start.current) / 1000);
+  const left = remaining(limit, start.current, now);
 
   useEffect(() => {
     if (done) return;
-    const i = setInterval(() => setSecs(Math.floor((Date.now() - start.current) / 1000)), 1000);
+    // Wanduhr statt Zähler: stimmt auch, wenn die App zwischendurch im Hintergrund war.
+    const i = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(i);
   }, [done]);
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
-  if (!list.length) {
-    return (
-      <View style={{ flex: 1, backgroundColor: t.bg, alignItems: 'center', justifyContent: 'center', padding: 30, gap: 16 }}>
-        <Text style={{ fontSize: 48 }}>🎉</Text>
-        <Title size={20}>Keine Fragen offen</Title>
-        <Muted style={{ textAlign: 'center' }}>Hier gibt es gerade nichts zu wiederholen. Super!</Muted>
-        <Button title="Zurück" onPress={close} />
-      </View>
-    );
-  }
-
-  const q = list[idx];
-  const chosen = answers[idx];
-  const revealed = !exam && chosen !== null;
-
-  const choose = (i: number) => {
-    if (revealed) return;
-    const next = answers.slice();
-    next[idx] = i;
-    setAnswers(next);
-    if (!exam) {
-      const ok = i === q.a;
-      answer(q.id, ok);
-      haptic(ok);
-      if (!ok && retry[idx] < 2) {
-        setList([...list, q]);
-        setRetry([...retry, retry[idx] + 1]);
-        setAnswers([...next, null]);
-      }
-    } else if (Platform.OS !== 'web') {
-      Haptics.selectionAsync().catch(() => {});
-    }
-  };
-
   const firstList = list.slice(0, base.length);
   const firstAnswers = answers.slice(0, base.length);
   const retries = list.length - base.length;
-  const fixed = list.filter((qq, i) => i >= base.length && answers[i] === qq.a).length;
+  const fixed = list.filter((qq, i) => i >= base.length && isCorrect(qq.a, answers[i])).length;
+  const answeredCount = (exam ? answers : firstAnswers).filter((a) => a !== null).length;
 
-  const finish = () => {
+  const finish = (auto = false) => {
+    if (done) return;
     const finalSecs = Math.floor((Date.now() - start.current) / 1000);
-    const r = firstList.filter((qq, i) => firstAnswers[i] === qq.a).length;
-    if (exam) list.forEach((qq, i) => answer(qq.id, answers[i] === qq.a));
+    // Eine Auswertung für App und Server (shared/scoring.cjs)
+    const chosen = Object.fromEntries(firstList.map((qq, i) => [qq.id, firstAnswers[i] ?? -1]));
+    const result = score(firstList.map((qq) => qq.id), (id) => QUESTION_BY_ID[id]?.a, chosen);
+    const r = result.r;
+    if (exam) list.forEach((qq, i) => answer(qq.id, isCorrect(qq.a, answers[i])));
     const mode: Session['mode'] = isDuel ? 'duel' : isTest ? 'test' : exam ? 'exam' : params.mode === 'smart' ? 'smart' : params.mode === 'wrong' ? 'wrong' : 'custom';
     addSession({ ts: Date.now(), mode, n: firstList.length, r, secs: finalSecs, x: isTest ? 'TEST' : isDuel ? 'DUELL' : params.x, f: params.f });
     if (isDuel && account) {
       setSendState('sending');
-      call(account.server, `/api/duels/${params.duelId}/result`, { token: account.token, body: { r, secs: finalSecs } })
+      call(account.server, `/api/duels/${params.duelId}/result`, { token: account.token, body: { r, secs: finalSecs, answers: chosen } })
         .then(() => setSendState('sent'))
         .catch(() => setSendState('error'));
     }
@@ -132,168 +126,475 @@ export default function Quiz() {
       setSendState('sending');
       call(account.server, `/api/tests/${params.testId}/result`, {
         token: account.token,
-        body: {
-          r,
-          secs: finalSecs,
-          testPassword: params.testPassword,
-          wrong: list.filter((qq, i) => answers[i] !== qq.a).map((qq) => qq.id),
-          // Gewählte Antworten – der Server wertet den Test damit selbst aus (-1 = nicht beantwortet).
-          answers: Object.fromEntries(firstList.map((qq, i) => [qq.id, firstAnswers[i] ?? -1])),
-        },
+        // Gewählte Antworten – der Server wertet den Test damit selbst aus (-1 = nicht beantwortet).
+        body: { r, secs: finalSecs, testPassword: params.testPassword, wrong: result.wrong, answers: chosen },
       })
         .then(() => setSendState('sent'))
         .catch(() => setSendState('error'));
     }
-    setSecs(finalSecs);
+    setTimeUp(auto);
+    setNow(Date.now());
     setDone(true);
   };
+  const finishRef = useRef(finish);
+  finishRef.current = finish;
 
-  const next = () => {
-    if (idx < list.length - 1) {
-      setIdx(idx + 1);
-      scroll.current?.scrollTo({ y: 0, animated: false });
-    } else finish();
+  // Restzeit-Warnungen und automatische Abgabe
+  useEffect(() => {
+    if (!limit || done) return;
+    const warn = (msg: string) => {
+      AccessibilityInfo.announceForAccessibility(msg);
+      if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+    };
+    if (left <= 0) {
+      finishRef.current(true);
+    } else if (left <= 60 && !warned.current.one) {
+      warned.current = { five: true, one: true };
+      warn('Noch eine Minute. Danach wird automatisch abgegeben.');
+    } else if (left <= 300 && !warned.current.five && limit > 300) {
+      warned.current.five = true;
+      warn('Noch fünf Minuten.');
+    }
+  }, [left, limit, done]);
+
+  // Tastatur im Browser: 1–6 oder A–F wählt eine Antwort, Enter/Pfeil rechts = weiter, Pfeil links = zurück
+  const keyRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+    const h = (e: KeyboardEvent) => keyRef.current(e);
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, []);
+
+  if (!list.length) {
+    return (
+      <View style={{ flex: 1, backgroundColor: t.bg, alignItems: 'center', justifyContent: 'center', padding: 30, gap: 16 }}>
+        <Text style={{ fontSize: 48 }} accessibilityElementsHidden importantForAccessibility="no">🎉</Text>
+        <Title size={20} accessibilityRole="header">Keine Fragen offen</Title>
+        <Muted style={{ textAlign: 'center' }}>Hier gibt es gerade nichts zu wiederholen. Super!</Muted>
+        <Button title="Zurück" onPress={close} />
+      </View>
+    );
+  }
+
+  if (done) return <Result list={firstList} answers={firstAnswers} retries={retries} fixed={fixed} secs={Math.min(secs, limit || secs)} exam={exam && !isDuel} params={params} onClose={close} sendState={isTest || isDuel ? sendState : undefined} timeUp={timeUp} />;
+
+  const q = list[idx];
+  const order = orders[idx] ?? q.o.map((_, i) => i);
+  const chosen = answers[idx];
+  const multi = isMulti(q);
+  const right = correctOf(q);
+  const revealed = !exam && !!checked[idx];
+  const letterOf = (orig: number) => LETTERS[order.indexOf(orig)] ?? '?';
+  const rightLetters = right.map(letterOf).sort().join(', ');
+  const ok = isCorrect(q.a, chosen);
+
+  /** Ankreuzen: bei einer richtigen Antwort ersetzt ein neues Kreuz das alte, bei Mehrfachauswahl wird umgeschaltet. */
+  const choose = (orig: number) => {
+    if (revealed) return;
+    const cur = chosen ?? [];
+    const sel = multi ? (cur.includes(orig) ? cur.filter((x) => x !== orig) : [...cur, orig]) : cur[0] === orig && exam ? [] : [orig];
+    const next = answers.slice();
+    next[idx] = sel.length ? sel : null;
+    setAnswers(next);
+    setConfirmSubmit(false);
+    if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
   };
 
-  if (done) return <Result list={firstList} answers={firstAnswers} retries={retries} fixed={fixed} secs={secs} exam={exam && !isDuel} params={params} onClose={close} sendState={isTest || isDuel ? sendState : undefined} />;
+  /** Üben: „Antwort prüfen“ – jetzt erst richtig/falsch zeigen und werten. */
+  const check = () => {
+    if (exam || revealed || !chosen) return;
+    answer(q.id, ok);
+    haptic(ok);
+    AccessibilityInfo.announceForAccessibility(
+      ok ? 'Richtig.' : `Falsch. Richtig ${right.length > 1 ? 'sind' : 'ist'} ${rightLetters}: ${right.map((i) => q.o[i]).join('; ')}`,
+    );
+    const nextChecked = checked.slice();
+    nextChecked[idx] = true;
+    if (!ok && retry[idx] < 2) {
+      setList([...list, q]);
+      setRetry([...retry, retry[idx] + 1]);
+      setAnswers([...answers, null]);
+      setOrders([...orders, orderFor(q, false)]);
+      setFlagged([...flagged, false]);
+      setChecked([...nextChecked, false]);
+    } else setChecked(nextChecked);
+  };
 
-  const answeredCount = answers.filter((a) => a !== null).length;
+  const goTo = (i: number) => {
+    setIdx(Math.max(0, Math.min(list.length - 1, i)));
+    setOverview(false);
+    setConfirmSubmit(false);
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  };
+  const unanswered = exam ? answers.filter((a) => a === null).length : 0;
+  const submit = () => {
+    if (unanswered > 0 && !confirmSubmit) {
+      setConfirmSubmit(true);
+      setOverview(true);
+      AccessibilityInfo.announceForAccessibility(`${unanswered} Fragen sind noch unbeantwortet. Zum Abgeben nochmal tippen.`);
+      return;
+    }
+    finish(false);
+  };
+  const next = () => {
+    if (idx < list.length - 1) goTo(idx + 1);
+    else if (exam) submit();
+    else finish(false);
+  };
+
+  keyRef.current = (e: KeyboardEvent) => {
+    const target = e.target as HTMLElement | null;
+    if (target && /input|textarea/i.test(target.tagName)) return;
+    const k = e.key.toUpperCase();
+    const pos = /^[1-6]$/.test(k) ? Number(k) - 1 : LETTERS.indexOf(k);
+    if (pos >= 0 && pos < order.length) {
+      e.preventDefault();
+      choose(order[pos]);
+    } else if (e.key === 'Enter' && !exam && !revealed && chosen) {
+      e.preventDefault();
+      check();
+    } else if ((e.key === 'Enter' || e.key === 'ArrowRight') && (exam || revealed)) {
+      e.preventDefault();
+      next();
+    } else if (e.key === 'ArrowLeft' && exam && idx > 0) {
+      e.preventDefault();
+      goTo(idx - 1);
+    }
+  };
+
   const fach = FACH[q.f];
+  const timeColor = limit && left <= 60 ? t.error : limit && left <= 300 ? t.accentText : t.muted;
+  const shownSecs = limit ? left : secs;
+  const clock = `${Math.floor(shownSecs / 60)}:${String(shownSecs % 60).padStart(2, '0')}`;
+  const clockLabel = limit
+    ? `Restzeit ${Math.floor(left / 60)} Minuten ${left % 60} Sekunden`
+    : `Bisher ${Math.floor(secs / 60)} Minuten ${secs % 60} Sekunden`;
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg, paddingTop: insets.top + 8 }}>
       {/* Kopf */}
       <View style={{ paddingHorizontal: 18, gap: 12, paddingBottom: 8 }}>
         <Row style={{ justifyContent: 'space-between' }}>
-          <Pressable onPress={close} hitSlop={12} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
-            <Ionicons name="close" size={22} color={t.text} />
-          </Pressable>
-          <Text style={{ color: t.text, fontWeight: '700', fontSize: 15 }}>
+          <PressableScale
+            onPress={() => (exam && answeredCount > 0 && !confirmClose ? setConfirmClose(true) : close())}
+            accessibilityLabel={confirmClose ? 'Wirklich beenden? Antworten gehen verloren. Zum Beenden nochmal tippen.' : exam ? 'Prüfung abbrechen' : 'Üben beenden'}
+            hitSlop={12}
+            style={{ minWidth: 44, height: 44, paddingHorizontal: confirmClose ? 12 : 0, borderRadius: 22, backgroundColor: confirmClose ? t.errorSoft : t.card, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 6 }}
+          >
+            <Ionicons name="close" size={22} color={confirmClose ? t.error : t.text} />
+            {confirmClose ? <Text style={{ color: t.error, fontWeight: '700' }}>Abbrechen?</Text> : null}
+          </PressableScale>
+          <Text style={{ color: t.text, fontWeight: '700', fontSize: 15 }} accessibilityLabel={`Frage ${idx + 1} von ${list.length}`}>
             {idx + 1} / {list.length}
           </Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: t.card, paddingHorizontal: 10, height: 40, borderRadius: 20 }}>
-            <Ionicons name="time-outline" size={16} color={t.muted} />
-            <Text style={{ color: t.muted, fontVariant: ['tabular-nums'], fontWeight: '600' }}>
-              {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, '0')}
-            </Text>
+          <View
+            accessible
+            accessibilityLabel={clockLabel}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: limit && left <= 300 ? (left <= 60 ? t.errorSoft : t.accentSoft) : t.card, paddingHorizontal: 12, height: 44, borderRadius: 22 }}
+          >
+            <Ionicons name={limit ? 'hourglass-outline' : 'time-outline'} size={16} color={timeColor} />
+            <Text style={{ color: timeColor, fontVariant: ['tabular-nums'], fontWeight: '700' }}>{clock}</Text>
           </View>
         </Row>
-        <ProgressBar value={(exam ? answeredCount : idx + (revealed ? 1 : 0)) / list.length} color={fach.color} />
+        <ProgressBar
+          value={(exam ? answeredCount : idx + (revealed ? 1 : 0)) / list.length}
+          color={fach.color}
+          label={exam ? `${answeredCount} von ${list.length} beantwortet` : 'Fortschritt'}
+        />
+        {limit && left <= 300 ? (
+          <Text accessibilityLiveRegion="polite" style={{ color: left <= 60 ? t.error : t.accentText, fontWeight: '700', fontSize: 13, textAlign: 'center' }}>
+            {left <= 60 ? 'Weniger als 1 Minute – danach wird automatisch abgegeben.' : `Noch ${Math.ceil(left / 60)} Minuten.`}
+          </Text>
+        ) : null}
       </View>
 
-      <ScrollView ref={scroll} contentContainerStyle={{ padding: 18, paddingBottom: 140, gap: 14 }} showsVerticalScrollIndicator={false}>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-          <Tag label={fach.short} color={fach.color} />
-          <Tag label={`${THEMEN[q.t]?.icon ?? ''} ${THEMEN[q.t]?.name ?? ''}`} color={t.muted} />
-          <Tag label={`${examLabel(q.x)} · Nr. ${q.n}`} color={t.muted} />
-          {retry[idx] ? <Tag label="🔁 Wiederholung" color={t.accent} /> : null}
-        </View>
+      {exam && overview ? (
+        <Overview
+          list={list}
+          answers={answers}
+          flagged={flagged}
+          current={idx}
+          unanswered={unanswered}
+          confirm={confirmSubmit}
+          onPick={goTo}
+          onSubmit={submit}
+          onClose={() => {
+            setOverview(false);
+            setConfirmSubmit(false);
+          }}
+        />
+      ) : (
+        <ScrollView ref={scroll} contentContainerStyle={{ padding: 18, paddingBottom: 150, gap: 14, maxWidth: 820, width: '100%', alignSelf: 'center' }} showsVerticalScrollIndicator={false}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+            <Tag label={fach.short} color={fach.color} />
+            <Tag label={`${THEMEN[q.t]?.icon ?? ''} ${THEMEN[q.t]?.name ?? ''}`} color={t.muted} />
+            <Tag label={`${examLabel(q.x)} · Nr. ${q.n}`} color={t.muted} />
+            {retry[idx] ? <Tag label="🔁 Wiederholung" color={t.accentText} /> : null}
+            {flagged[idx] ? <Tag label="🚩 Markiert" color={t.accentText} /> : null}
+          </View>
 
-        <Text style={{ color: t.text, fontSize: 20, fontWeight: '700', lineHeight: 28 }}>{q.q}</Text>
+          <Text accessibilityRole="header" style={[{ color: t.text, fontSize: 20, fontWeight: '700', lineHeight: 28 }, WRAP]}>
+            {q.q}
+          </Text>
 
-        <View style={{ gap: 10, marginTop: 4 }}>
-          {q.o.map((opt, i) => {
-            let bg = t.card;
-            let border = t.border;
-            let badgeBg = t.cardAlt;
-            let badgeFg = t.text;
-            let icon: React.ComponentProps<typeof Ionicons>['name'] | null = null;
-            if (revealed && i === q.a) {
-              bg = t.successSoft;
-              border = t.success;
-              badgeBg = t.success;
-              badgeFg = '#fff';
-              icon = 'checkmark-circle';
-            } else if (revealed && i === chosen) {
-              bg = t.errorSoft;
-              border = t.error;
-              badgeBg = t.error;
-              badgeFg = '#fff';
-              icon = 'close-circle';
-            } else if (exam && i === chosen) {
-              bg = t.primarySoft;
-              border = t.primary2;
-              badgeBg = t.primary2;
-              badgeFg = '#fff';
-            }
-            const fb = revealed && i === chosen ? (i === q.a ? 'pop' : 'shake') : revealed && i === q.a ? 'pop' : null;
-            return (
-              <Feedback key={`${idx}-${i}`} trigger={chosen} kind={fb}>
-              <PressableScale
-                onPress={() => choose(i)}
-                haptic={false}
-                scaleTo={revealed ? 1 : 0.97}
-                style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: 12,
-                  padding: 14,
-                  borderRadius: 18,
-                  borderWidth: 2,
-                  borderColor: border,
-                  backgroundColor: bg,
-                  opacity: revealed && i !== q.a && i !== chosen ? 0.55 : 1,
-                }}
-              >
-                <View style={{ width: 34, height: 34, borderRadius: 11, backgroundColor: badgeBg, alignItems: 'center', justifyContent: 'center' }}>
-                  <Text style={{ color: badgeFg, fontWeight: '800' }}>{LETTERS[i]}</Text>
-                </View>
-                <Text style={{ flex: 1, color: t.text, fontSize: 16, lineHeight: 22 }}>{opt}</Text>
-                {icon ? <Ionicons name={icon} size={24} color={i === q.a ? t.success : t.error} /> : null}
-              </PressableScale>
-              </Feedback>
-            );
-          })}
-        </View>
+          <Muted style={{ fontSize: 13, fontWeight: '700', color: multi ? t.accentText : t.muted }}>
+            {multi ? `Mehrere Antworten sind richtig – kreuze alle richtigen an (${right.length}).` : 'Kreuze eine Antwort an.'}
+          </Muted>
 
-        {revealed ? (
-          <Card style={{ backgroundColor: chosen === q.a ? t.successSoft : t.errorSoft, borderColor: 'transparent' }}>
-            <Row style={{ alignItems: 'flex-start' }}>
-              <Text style={{ fontSize: 26 }}>{chosen === q.a ? '✅' : '💡'}</Text>
-              <View style={{ flex: 1 }}>
-                <Title size={16}>{chosen === q.a ? 'Richtig!' : `Richtig ist ${LETTERS[q.a]}`}</Title>
-                {chosen !== q.a ? <Muted style={{ color: t.text, marginTop: 4 }}>{q.o[q.a]}</Muted> : null}
-                <Explanation q={q} />
-                {account ? (
+          <View
+            style={{ gap: 10, marginTop: 2 }}
+            accessibilityRole={multi ? undefined : 'radiogroup'}
+            accessibilityLabel={multi ? 'Antworten, Mehrfachauswahl' : 'Antworten'}
+          >
+            {order.map((orig, pos) => {
+              const opt = q.o[orig];
+              const isRight = right.includes(orig);
+              const isChosen = !!chosen?.includes(orig);
+              let bg = t.card;
+              let border = t.border;
+              let badgeBg = t.cardAlt;
+              let badgeFg = t.text;
+              let icon: React.ComponentProps<typeof Ionicons>['name'] | null = null;
+              let state = isChosen ? ', angekreuzt' : '';
+              if (revealed && isRight) {
+                bg = t.successSoft;
+                border = t.success;
+                badgeBg = t.success;
+                badgeFg = t.onColor;
+                icon = 'checkmark-circle';
+                state = isChosen ? ', angekreuzt, richtig' : ', richtig – hättest du ankreuzen müssen';
+              } else if (revealed && isChosen) {
+                bg = t.errorSoft;
+                border = t.error;
+                badgeBg = t.error;
+                badgeFg = t.onColor;
+                icon = 'close-circle';
+                state = ', angekreuzt, falsch';
+              } else if (isChosen) {
+                bg = t.primarySoft;
+                border = t.primary2;
+              }
+              const fb = revealed && isChosen ? (isRight ? 'pop' : 'shake') : revealed && isRight ? 'pop' : null;
+              return (
+                <Feedback key={`${idx}-${orig}`} trigger={exam ? chosen : checked[idx]} kind={fb}>
                   <PressableScale
-                    onPress={() => router.push({ pathname: '/coach', params: { qid: q.id } })}
-                    style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10, alignSelf: 'flex-start', backgroundColor: t.card, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8 }}
+                    onPress={() => choose(orig)}
+                    haptic={false}
+                    scaleTo={revealed ? 1 : 0.97}
+                    accessibilityRole={multi ? 'checkbox' : 'radio'}
+                    accessibilityState={{ checked: isChosen, disabled: revealed }}
+                    aria-checked={isChosen}
+                    accessibilityLabel={`Antwort ${LETTERS[pos]}: ${opt}${state}`}
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: 12,
+                      padding: 14,
+                      minHeight: 56,
+                      borderRadius: 18,
+                      borderWidth: 2,
+                      borderColor: border,
+                      backgroundColor: bg,
+                    }}
                   >
-                    <Text style={{ fontSize: 15 }}>🤖</Text>
-                    <Text style={{ color: t.primary2, fontWeight: '800', fontSize: 14 }}>KI-Coach fragen</Text>
+                    <View style={{ width: 34, height: 34, borderRadius: 11, backgroundColor: badgeBg, alignItems: 'center', justifyContent: 'center' }}>
+                      <Text style={{ color: badgeFg, fontWeight: '800' }}>{LETTERS[pos]}</Text>
+                    </View>
+                    <Text style={[{ flex: 1, color: revealed && !isRight && !isChosen ? t.muted : t.text, fontSize: 16, lineHeight: 22 }, WRAP]}>{opt}</Text>
+                    {icon ? (
+                      <Ionicons name={icon} size={26} color={isRight ? t.success : t.error} />
+                    ) : (
+                      // Kästchen zum Ankreuzen (wie auf dem Prüfungsbogen)
+                      <View
+                        style={{
+                          width: 28,
+                          height: 28,
+                          borderRadius: multi ? 6 : 14,
+                          borderWidth: 2,
+                          borderColor: isChosen ? t.primary2 : t.inputBorder,
+                          backgroundColor: isChosen ? t.primary2 : 'transparent',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        {isChosen ? <Ionicons name="close" size={22} color={t.onColor} /> : null}
+                      </View>
+                    )}
                   </PressableScale>
-                ) : null}
-              </View>
-            </Row>
-          </Card>
-        ) : null}
-      </ScrollView>
+                </Feedback>
+              );
+            })}
+          </View>
+
+          {revealed ? (
+            <Card style={{ backgroundColor: ok ? t.successSoft : t.errorSoft, borderColor: 'transparent' }}>
+              <Row style={{ alignItems: 'flex-start' }}>
+                <Text style={{ fontSize: 26 }} accessibilityElementsHidden importantForAccessibility="no">{ok ? '✅' : '💡'}</Text>
+                <View style={{ flex: 1 }}>
+                  <Title size={16} accessibilityLiveRegion="polite">{ok ? 'Richtig!' : `Richtig ${right.length > 1 ? 'sind' : 'ist'} ${rightLetters}`}</Title>
+                  {!ok ? (
+                    <View style={{ marginTop: 4, gap: 2 }}>
+                      {right.map((i) => (
+                        <Muted key={i} style={{ color: t.text }}>
+                          {right.length > 1 ? `${letterOf(i)}) ` : ''}
+                          {q.o[i]}
+                        </Muted>
+                      ))}
+                    </View>
+                  ) : null}
+                  <Explanation q={q} />
+                  {account ? (
+                    <PressableScale
+                      onPress={() => router.push({ pathname: '/coach', params: { qid: q.id } })}
+                      accessibilityLabel="KI-Coach fragen (zu dieser Frage)"
+                      style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10, alignSelf: 'flex-start', backgroundColor: t.card, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 10, minHeight: 44 }}
+                    >
+                      <Text style={{ fontSize: 15 }} accessibilityElementsHidden importantForAccessibility="no">🤖</Text>
+                      <Text style={{ color: t.link, fontWeight: '800', fontSize: 14 }}>KI-Coach fragen</Text>
+                    </PressableScale>
+                  ) : null}
+                </View>
+              </Row>
+            </Card>
+          ) : null}
+          {Platform.OS === 'web' ? (
+            <Muted style={{ fontSize: 12, textAlign: 'center' }}>
+              Tastatur: 1–{order.length} oder A–{LETTERS[order.length - 1]} kreuzt an · Enter = {exam ? 'weiter · ← zurück' : 'prüfen / weiter'}
+            </Muted>
+          ) : null}
+        </ScrollView>
+      )}
 
       {/* Fußleiste */}
-      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: 18, paddingBottom: insets.bottom + 14, backgroundColor: t.bg, borderTopWidth: 1, borderTopColor: t.border, flexDirection: 'row', gap: 10 }}>
+      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: 14, paddingBottom: insets.bottom + 12, backgroundColor: t.bg, borderTopWidth: 1, borderTopColor: t.border, flexDirection: 'row', gap: 8 }}>
         {exam ? (
           <>
-            <Button title="" icon="chevron-back" variant="secondary" disabled={idx === 0} onPress={() => setIdx(idx - 1)} style={{ width: 56 }} />
+            <Button title="" label="Vorherige Frage" icon="chevron-back" variant="secondary" disabled={idx === 0} onPress={() => goTo(idx - 1)} style={{ width: 52, paddingHorizontal: 0 }} />
+            <Button
+              title=""
+              label={overview ? 'Übersicht schließen' : `Übersicht aller Fragen, ${unanswered} unbeantwortet`}
+              icon={overview ? 'close' : 'grid-outline'}
+              variant="secondary"
+              onPress={() => {
+                setOverview(!overview);
+                setConfirmSubmit(false);
+              }}
+              style={{ width: 52, paddingHorizontal: 0 }}
+            />
+            <Button
+              title=""
+              label={flagged[idx] ? 'Markierung entfernen' : 'Frage markieren, um sie später nochmal anzusehen'}
+              icon={flagged[idx] ? 'flag' : 'flag-outline'}
+              variant="secondary"
+              onPress={() => setFlagged(flagged.map((f, i) => (i === idx ? !f : f)))}
+              style={{ width: 52, paddingHorizontal: 0 }}
+            />
             <Button
               title={idx === list.length - 1 ? `Abgeben (${answeredCount}/${list.length})` : 'Weiter'}
-              icon={idx === list.length - 1 ? 'flag' : undefined}
+              icon={idx === list.length - 1 ? 'flag' : 'chevron-forward'}
               variant={idx === list.length - 1 ? 'accent' : 'primary'}
               onPress={next}
               style={{ flex: 1 }}
             />
           </>
         ) : (
-          <Button title={idx === list.length - 1 ? 'Auswertung' : 'Weiter'} icon={idx === list.length - 1 ? 'trophy' : 'arrow-forward'} disabled={!revealed} onPress={next} style={{ flex: 1 }} />
+          revealed ? (
+            <Button title={idx === list.length - 1 ? 'Auswertung' : 'Weiter'} icon={idx === list.length - 1 ? 'trophy' : 'arrow-forward'} onPress={next} style={{ flex: 1 }} />
+          ) : (
+            <Button title="Antwort prüfen" icon="checkmark-done" variant="accent" disabled={!chosen} onPress={check} style={{ flex: 1 }} />
+          )
         )}
       </View>
     </View>
   );
 }
 
-function Tag({ label, color }: { label: string; color: string }) {
+function orderFor(q: Question, keep: boolean): number[] {
+  const ident = q.o.map((_, i) => i);
+  return keep ? ident : shuffleOrder(q.o.length, Math.floor(Math.random() * 2 ** 31));
+}
+
+/** Prüfungsübersicht: alle Fragen auf einen Blick, Sprung zu jeder Frage, Abgabe. */
+function Overview({
+  list,
+  answers,
+  flagged,
+  current,
+  unanswered,
+  confirm,
+  onPick,
+  onSubmit,
+  onClose,
+}: {
+  list: Question[];
+  answers: (number[] | null)[];
+  flagged: boolean[];
+  current: number;
+  unanswered: number;
+  confirm: boolean;
+  onPick: (i: number) => void;
+  onSubmit: () => void;
+  onClose: () => void;
+}) {
+  const t = useTheme();
+  const nextOpen = answers.findIndex((a) => a === null);
   return (
-    <View style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: color + '1F' }}>
-      <Text style={{ color, fontSize: 12, fontWeight: '700' }}>{label}</Text>
+    <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 150, gap: 14, maxWidth: 820, width: '100%', alignSelf: 'center' }}>
+      <Title size={18} accessibilityRole="header">Übersicht</Title>
+      <Muted>
+        {list.length - unanswered} von {list.length} beantwortet{flagged.some(Boolean) ? ` · ${flagged.filter(Boolean).length} markiert` : ''}
+      </Muted>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        {list.map((q, i) => {
+          const done = answers[i] !== null;
+          const label = `Frage ${i + 1}, ${done ? 'beantwortet' : 'offen'}${flagged[i] ? ', markiert' : ''}${i === current ? ', aktuelle Frage' : ''}`;
+          return (
+            <PressableScale
+              key={`${q.id}-${i}`}
+              onPress={() => onPick(i)}
+              accessibilityLabel={label}
+              scaleTo={0.92}
+              style={{
+                width: 48,
+                height: 48,
+                borderRadius: 12,
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: done ? t.primarySoft : t.card,
+                borderWidth: i === current ? 3 : 1,
+                borderColor: i === current ? t.primary2 : flagged[i] ? t.accentText : t.inputBorder,
+              }}
+            >
+              <Text style={{ color: t.text, fontWeight: '800' }}>{i + 1}</Text>
+              {flagged[i] ? <Text style={{ position: 'absolute', top: 1, right: 3, fontSize: 10 }}>🚩</Text> : null}
+            </PressableScale>
+          );
+        })}
+      </View>
+      <Muted style={{ fontSize: 12 }}>Hell = offen · Blau hinterlegt = beantwortet · 🚩 = markiert · Rahmen = aktuelle Frage</Muted>
+      {confirm ? (
+        <Card style={{ backgroundColor: t.accentSoft, borderColor: t.accentText, borderWidth: 1, gap: 8 }}>
+          <Title size={16} accessibilityLiveRegion="polite">
+            {unanswered} {unanswered === 1 ? 'Frage ist' : 'Fragen sind'} noch offen
+          </Title>
+          <Muted style={{ color: t.text }}>Offene Fragen zählen als falsch. Trotzdem abgeben?</Muted>
+        </Card>
+      ) : null}
+      {nextOpen >= 0 ? <Button title={`Zur ersten offenen Frage (${nextOpen + 1})`} icon="arrow-forward" variant="secondary" onPress={() => onPick(nextOpen)} /> : null}
+      <Button title={confirm ? 'Ja, jetzt abgeben' : 'Prüfung abgeben'} icon="flag" variant="accent" onPress={onSubmit} />
+      <Button title="Zurück zur Frage" variant="ghost" onPress={onClose} />
+    </ScrollView>
+  );
+}
+
+function Tag({ label, color }: { label: string; color: string }) {
+  const t = useTheme();
+  // Text immer in Textfarbe (Kontrast), die Fachfarbe nur als Punkt und Hintergrund-Tönung.
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: color + '1F' }}>
+      <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: color }} />
+      <Text style={{ color: t.text, fontSize: 12, fontWeight: '700' }}>{label}</Text>
     </View>
   );
 }
@@ -308,11 +609,13 @@ function Result({
   sendState,
   retries = 0,
   fixed = 0,
+  timeUp = false,
 }: {
+  timeUp?: boolean;
   retries?: number;
   fixed?: number;
   list: Question[];
-  answers: (number | null)[];
+  answers: (number[] | null)[];
   secs: number;
   exam: boolean;
   params: Params;
@@ -321,16 +624,26 @@ function Result({
 }) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
-  const wrong = useMemo(() => list.map((q, i) => ({ q, a: answers[i] })).filter((x) => x.a !== x.q.a), [list, answers]);
+  const wrong = useMemo(() => list.map((q, i) => ({ q, a: answers[i] })).filter((x) => !isCorrect(x.q.a, x.a)), [list, answers]);
   const r = list.length - wrong.length;
-  const p = Math.round((r / list.length) * 100);
+  const p = list.length ? Math.round((r / list.length) * 100) : 0;
   const note = ihkNote(p);
   const color = p >= 81 ? t.success : p >= 50 ? t.accent : t.error;
   const msg = p >= 92 ? 'Hervorragend! 🏆' : p >= 81 ? 'Sehr stark! 💪' : p >= 67 ? 'Gut gemacht! 👍' : p >= 50 ? 'Bestanden – weiter so! 🙂' : 'Dranbleiben – das wird! 📚';
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: t.bg }} contentContainerStyle={{ padding: 18, paddingTop: insets.top + 24, paddingBottom: insets.bottom + 30, gap: 14 }}>
-      <Card style={{ alignItems: 'center', gap: 10, paddingVertical: 28 }}>
+      {timeUp ? (
+        <Card style={{ backgroundColor: t.accentSoft, borderColor: t.accentText, borderWidth: 1 }}>
+          <Row>
+            <Ionicons name="hourglass" size={24} color={t.accentText} />
+            <Title size={15} style={{ flex: 1 }} accessibilityLiveRegion="assertive">
+              Zeit abgelaufen – deine Antworten wurden automatisch abgegeben.
+            </Title>
+          </Row>
+        </Card>
+      ) : null}
+      <Card style={{ alignItems: 'center', gap: 10, paddingVertical: 28 }} accessibilityLabel={`Ergebnis: ${p} Prozent, ${r} von ${list.length} richtig${exam ? `, IHK-Note ${note.note}, ${p >= 50 ? 'bestanden' : 'nicht bestanden'}` : ''}`}>
         <Ring value={p / 100} size={150} stroke={14} color={color}>
           <Text style={{ fontSize: 38, fontWeight: '800', color: t.text }}>{p}%</Text>
           <Muted style={{ fontSize: 13 }}>
@@ -411,18 +724,22 @@ function Result({
           <Title size={15} style={{ lineHeight: 21 }}>
             {q.q}
           </Title>
-          {a !== null && a !== undefined ? (
-            <Row style={{ marginTop: 10, alignItems: 'flex-start', gap: 8 }}>
-              <Ionicons name="close-circle" size={18} color={t.error} />
-              <Muted style={{ flex: 1 }}>{q.o[a]}</Muted>
-            </Row>
+          {a?.length ? (
+            a.map((i) => (
+              <Row key={`c${i}`} style={{ marginTop: 8, alignItems: 'flex-start', gap: 8 }}>
+                <Ionicons name={correctOf(q).includes(i) ? 'checkmark-circle' : 'close-circle'} size={18} color={correctOf(q).includes(i) ? t.success : t.error} />
+                <Muted style={{ flex: 1 }}>Angekreuzt: {q.o[i]}</Muted>
+              </Row>
+            ))
           ) : (
             <Muted style={{ marginTop: 10 }}>Nicht beantwortet</Muted>
           )}
-          <Row style={{ marginTop: 6, alignItems: 'flex-start', gap: 8 }}>
-            <Ionicons name="checkmark-circle" size={18} color={t.success} />
-            <Text style={{ flex: 1, color: t.text, fontWeight: '600' }}>{q.o[q.a]}</Text>
-          </Row>
+          {correctOf(q).map((i) => (
+            <Row key={`r${i}`} style={{ marginTop: 6, alignItems: 'flex-start', gap: 8 }}>
+              <Ionicons name="checkmark-circle" size={18} color={t.success} />
+              <Text style={{ flex: 1, color: t.text, fontWeight: '600' }}>{q.o[i]}</Text>
+            </Row>
+          ))}
           <Explanation q={q} compact />
         </Card>
       ))}

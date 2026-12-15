@@ -69,7 +69,7 @@ export default function DuellScreen() {
             <Card style={{ gap: 8 }}>
               <Title size={15}>Wen forderst du heraus?</Title>
               {(data?.opponents ?? []).map((o) => (
-                <Pressable key={o.id} disabled={busy} onPress={() => challenge(o.id, o.name)}>
+                <Pressable accessibilityRole="button" key={o.id} disabled={busy} onPress={() => challenge(o.id, o.name)}>
                   <Row style={{ paddingVertical: 8 }}>
                     <Ionicons name="person-circle" size={28} color={t.primary2} />
                     <Text style={{ flex: 1, color: t.text, fontWeight: '600' }}>{o.name}</Text>
@@ -127,7 +127,7 @@ export default function DuellScreen() {
                       Du {d.mine?.r}/{d.mine?.n} ({fmt(d.mine?.secs ?? 0)}) · {d.opponent.name} {d.theirs?.r}/{d.theirs?.n} ({fmt(d.theirs?.secs ?? 0)})
                     </Muted>
                   </View>
-                  <Pressable onPress={() => challenge(d.opponent.id, d.opponent.name)} hitSlop={8} disabled={busy}>
+                  <Pressable accessibilityRole="button" onPress={() => challenge(d.opponent.id, d.opponent.name)} hitSlop={8} disabled={busy}>
                     <Text style={{ color: t.primary2, fontWeight: '700' }}>Revanche</Text>
                   </Pressable>
                 </Row>

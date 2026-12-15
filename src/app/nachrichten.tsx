@@ -138,7 +138,7 @@ function Compose({ onSent }: { onSent: () => void }) {
       ) : null}
       <Row style={{ justifyContent: 'space-between' }}>
         <Text style={{ color: t.text, flex: 1 }}>Als wichtig markieren</Text>
-        <Switch value={important} onValueChange={setImportant} trackColor={{ true: t.accent }} />
+        <Switch value={important} onValueChange={setImportant} trackColor={{ true: t.accent, false: t.inputBorder }} accessibilityLabel="Als wichtig markieren" />
       </Row>
       {msg ? <Text style={{ color: msg.ok ? t.success : t.error, fontWeight: '600' }}>{msg.text}</Text> : null}
       <Button

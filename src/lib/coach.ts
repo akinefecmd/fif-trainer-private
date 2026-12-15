@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { Question } from '../data';
+import { correctOf, isMulti, type Question } from '../data';
 import { useAccount } from './account';
 import { THEMEN, examLabel } from './theme';
 
@@ -65,7 +65,7 @@ export function questionContext(q: Question): string {
     `Thema: ${THEMEN[q.t]?.name ?? q.t} (${examLabel(q.x)}, Nr. ${q.n})`,
     `Frage: ${q.q}`,
     ...q.o.map((o, i) => `${L[i]}) ${o}`),
-    `Richtige Antwort: ${L[q.a]}`,
+    `Richtige Antwort${isMulti(q) ? 'en' : ''}: ${correctOf(q).map((i) => L[i]).join(', ')}`,
     q.e ? `Erklärung in der App: ${q.e}` : '',
   ]
     .filter(Boolean)

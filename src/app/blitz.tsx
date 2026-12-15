@@ -7,7 +7,7 @@ import { Platform, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feedback, PopIn, PressableScale, Pulse } from '../components/motion';
 import { BackHeader, Button, Card, Muted, ProgressBar, Row, Title } from '../components/ui';
-import type { Question } from '../data';
+import { correctOf, type Question } from '../data';
 import { useProgress } from '../lib/progress';
 import { pickSmart } from '../lib/select';
 import { FACH, useTheme } from '../lib/theme';
@@ -102,7 +102,7 @@ export default function Blitz() {
   const choose = (i: number) => {
     if (picked !== null || phase !== 'play') return;
     const q = list[idx];
-    const ok = i === q.a;
+    const ok = i === correctOf(q)[0];
     setPicked(i);
     answer(q.id, ok);
     haptic(ok);
@@ -200,14 +200,15 @@ export default function Blitz() {
       </View>
       <ScrollView contentContainerStyle={{ padding: 18, gap: 12, maxWidth: 820, width: '100%', alignSelf: 'center' }}>
         <PopIn key={idx} style={{ gap: 12 }}>
-          <Muted style={{ color: fach.color, fontWeight: '700' }}>{fach.short}</Muted>
+          <Muted style={{ color: t.text, fontWeight: '700' }}>{fach.short}</Muted>
           <Text style={{ color: t.text, fontSize: 19, fontWeight: '700', lineHeight: 26 }}>{q.q}</Text>
           {q.o.map((o, i) => {
             const show = picked !== null;
-            const isRight = show && i === q.a;
-            const isWrong = show && i === picked && i !== q.a;
+            const right = correctOf(q)[0];
+            const isRight = show && i === right;
+            const isWrong = show && i === picked && i !== right;
             return (
-              <Feedback key={i} trigger={picked} kind={isWrong ? 'shake' : isRight && picked === q.a ? 'pop' : null}>
+              <Feedback key={i} trigger={picked} kind={isWrong ? 'shake' : isRight && picked === right ? 'pop' : null}>
                 <PressableScale
                   onPress={() => choose(i)}
                   haptic={false}

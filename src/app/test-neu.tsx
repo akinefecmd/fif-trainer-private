@@ -100,7 +100,7 @@ export default function TestNeu() {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: t.bg }} contentContainerStyle={{ padding: 18, paddingTop: insets.top + 14, gap: 12, paddingBottom: 48, maxWidth: 800, width: '100%', alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
       <Row>
-        <Pressable onPress={() => router.back()} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
+        <Pressable accessibilityRole="button" onPress={() => router.back()} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
           <Ionicons name="close" size={22} color={t.text} />
         </Pressable>
         <Text style={{ color: t.text, fontSize: 24, fontWeight: '800', flex: 1 }}>Neuer Test</Text>

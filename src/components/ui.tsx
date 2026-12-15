@@ -1,13 +1,19 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { router } from 'expo-router';
-import { Platform, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, TextInput, View, type AccessibilityRole, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 import { useTheme } from '../lib/theme';
 import { PressableScale } from './motion';
 
 export type IconName = React.ComponentProps<typeof Ionicons>['name'];
+
+/**
+ * Lange deutsche Wörter (z. B. „Gemeindeverkehrsfinanzierungsgesetz“) dürfen umbrechen,
+ * damit auf schmalen Displays nichts über den Rand läuft (WCAG 1.4.10 Reflow).
+ */
+export const WRAP: TextStyle = (Platform.OS === 'web' ? { wordBreak: 'break-word', hyphens: 'auto' } : {}) as TextStyle;
 
 export function Screen({ children, header }: { children: React.ReactNode; header?: React.ReactNode }) {
   const t = useTheme();
@@ -28,13 +34,26 @@ export function PageTitle({ title, subtitle }: { title: string; subtitle?: strin
   const t = useTheme();
   return (
     <View style={{ marginBottom: 4 }}>
-      <Text style={{ fontSize: 30, fontWeight: '800', color: t.text, letterSpacing: -0.5 }}>{title}</Text>
+      <Text accessibilityRole="header" style={{ fontSize: 30, fontWeight: '800', color: t.text, letterSpacing: -0.5 }}>{title}</Text>
       {subtitle ? <Text style={{ fontSize: 15, color: t.muted, marginTop: 4 }}>{subtitle}</Text> : null}
     </View>
   );
 }
 
-export function Card({ children, style, onPress }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void }) {
+export function Card({
+  children,
+  style,
+  onPress,
+  accessibilityLabel,
+  accessibilityHint,
+}: {
+  children: React.ReactNode;
+  style?: StyleProp<ViewStyle>;
+  onPress?: () => void;
+  /** Kurzer Text für Screenreader. Ohne Angabe liest der Screenreader den sichtbaren Inhalt vor. */
+  accessibilityLabel?: string;
+  accessibilityHint?: string;
+}) {
   const t = useTheme();
   const base: ViewStyle = {
     backgroundColor: t.card,
@@ -48,9 +67,9 @@ export function Card({ children, style, onPress }: { children: React.ReactNode; 
       default: { boxShadow: `0 6px 18px ${t.shadow}` } as ViewStyle,
     }),
   };
-  if (!onPress) return <View style={[base, style]}>{children}</View>;
+  if (!onPress) return <View style={[base, style]} accessibilityLabel={accessibilityLabel}>{children}</View>;
   return (
-    <PressableScale onPress={onPress} scaleTo={0.97} style={[base, style]}>
+    <PressableScale onPress={onPress} scaleTo={0.97} style={[base, style]} accessibilityLabel={accessibilityLabel} accessibilityHint={accessibilityHint}>
       {children}
     </PressableScale>
   );
@@ -60,7 +79,7 @@ export function SectionTitle({ children, right }: { children: React.ReactNode; r
   const t = useTheme();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 }}>
-      <Text style={{ fontSize: 13, fontWeight: '700', color: t.muted, textTransform: 'uppercase', letterSpacing: 1 }}>{children}</Text>
+      <Text accessibilityRole="header" style={{ fontSize: 13, fontWeight: '700', color: t.muted, textTransform: 'uppercase', letterSpacing: 1 }}>{children}</Text>
       {right}
     </View>
   );
@@ -73,6 +92,8 @@ export function Button({
   variant = 'primary',
   disabled,
   style,
+  label,
+  hint,
 }: {
   title: string;
   onPress: () => void;
@@ -80,15 +101,20 @@ export function Button({
   variant?: 'primary' | 'secondary' | 'accent' | 'ghost';
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
+  /** Pflicht bei Knöpfen nur mit Symbol (title leer): wird vom Screenreader vorgelesen. */
+  label?: string;
+  hint?: string;
 }) {
   const t = useTheme();
   const bg = { primary: t.primary, secondary: t.cardAlt, accent: t.accent, ghost: 'transparent' }[variant];
-  const fg = { primary: '#fff', secondary: t.text, accent: '#2A1F00', ghost: t.primary }[variant];
+  const fg = { primary: '#fff', secondary: t.text, accent: '#2A1F00', ghost: t.link }[variant];
   return (
     <PressableScale
       onPress={onPress}
       disabled={disabled}
       haptic={!disabled}
+      accessibilityLabel={label ?? (title || undefined)}
+      accessibilityHint={hint}
       style={[
         {
           backgroundColor: bg,
@@ -104,17 +130,23 @@ export function Button({
         style,
       ]}
     >
-      {icon ? <Ionicons name={icon} size={19} color={fg} /> : null}
+      {icon ? <Ionicons name={icon} size={19} color={fg} accessibilityElementsHidden importantForAccessibility="no" /> : null}
       {title ? <Text style={{ color: fg, fontSize: 16, fontWeight: '700' }}>{title}</Text> : null}
     </PressableScale>
   );
 }
 
-export function ProgressBar({ value, color, height = 8, track }: { value: number; color?: string; height?: number; track?: string }) {
+export function ProgressBar({ value, color, height = 8, track, label }: { value: number; color?: string; height?: number; track?: string; label?: string }) {
   const t = useTheme();
   const v = Math.max(0, Math.min(1, value || 0));
   return (
-    <View style={{ height, borderRadius: height, backgroundColor: track ?? t.cardAlt, overflow: 'hidden' }}>
+    <View
+      accessibilityRole="progressbar"
+      accessibilityLabel={label ?? 'Fortschritt'}
+      aria-label={label ?? 'Fortschritt'}
+      accessibilityValue={{ min: 0, max: 100, now: Math.round(v * 100), text: `${Math.round(v * 100)} Prozent` }}
+      style={{ height, borderRadius: height, backgroundColor: track ?? t.cardAlt, overflow: 'hidden' }}
+    >
       <View style={{ width: `${v * 100}%`, height: '100%', borderRadius: height, backgroundColor: color ?? t.primary }} />
     </View>
   );
@@ -160,13 +192,15 @@ export function Ring({
   );
 }
 
-export function Chip({ label, active, onPress, color }: { label: string; active?: boolean; onPress: () => void; color?: string }) {
+export function Chip({ label, active, onPress, color, a11yLabel }: { label: string; active?: boolean; onPress: () => void; color?: string; a11yLabel?: string }) {
   const t = useTheme();
   const c = color ?? t.primary;
   return (
     <PressableScale
       onPress={onPress}
       scaleTo={0.92}
+      accessibilityLabel={a11yLabel ?? label}
+      accessibilityState={{ selected: !!active }}
       style={{
         paddingHorizontal: 14,
         paddingVertical: 9,
@@ -202,14 +236,16 @@ export function Row({ children, style }: { children: React.ReactNode; style?: St
   return <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 12 }, style]}>{children}</View>;
 }
 
-export function Muted({ children, style }: { children: React.ReactNode; style?: object }) {
+type TextA11y = { accessibilityRole?: AccessibilityRole; accessibilityLiveRegion?: 'none' | 'polite' | 'assertive'; accessibilityLabel?: string; selectable?: boolean };
+
+export function Muted({ children, style, ...a11y }: { children: React.ReactNode; style?: StyleProp<TextStyle> } & TextA11y) {
   const t = useTheme();
-  return <Text style={[{ color: t.muted, fontSize: 14 }, style]}>{children}</Text>;
+  return <Text {...a11y} style={[{ color: t.muted, fontSize: 14 }, WRAP, style]}>{children}</Text>;
 }
 
-export function Title({ children, size = 17, style }: { children: React.ReactNode; size?: number; style?: object }) {
+export function Title({ children, size = 17, style, ...a11y }: { children: React.ReactNode; size?: number; style?: StyleProp<TextStyle> } & TextA11y) {
   const t = useTheme();
-  return <Text style={[{ color: t.text, fontSize: size, fontWeight: '700' }, style]}>{children}</Text>;
+  return <Text {...a11y} style={[{ color: t.text, fontSize: size, fontWeight: '700' }, WRAP, style]}>{children}</Text>;
 }
 
 export function Input({
@@ -220,6 +256,7 @@ export function Input({
   lines = 4,
   editable = true,
   secure = false,
+  label,
 }: {
   value: string;
   onChange: (s: string) => void;
@@ -228,10 +265,16 @@ export function Input({
   lines?: number;
   editable?: boolean;
   secure?: boolean;
+  /** Beschriftung für Screenreader (wenn die sichtbare Beschriftung nicht direkt verknüpft ist). */
+  label?: string;
 }) {
   const t = useTheme();
+  const [focused, setFocused] = React.useState(false);
   return (
     <TextInput
+      accessibilityLabel={label ?? placeholder}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
       value={value}
       onChangeText={onChange}
       placeholder={placeholder}
@@ -248,8 +291,8 @@ export function Input({
         paddingVertical: 12,
         fontSize: 16,
         color: t.text,
-        borderWidth: 1,
-        borderColor: t.border,
+        borderWidth: focused ? 2 : 1,
+        borderColor: focused ? t.primary2 : t.inputBorder,
         opacity: editable ? 1 : 0.7,
         ...(multiline ? { minHeight: lines * 22 + 24, textAlignVertical: 'top' as const } : {}),
       }}
@@ -263,11 +306,11 @@ export function BackHeader({ title, subtitle, close, right }: { title: string; s
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-      <PressableScale onPress={back} scaleTo={0.88} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
+      <PressableScale onPress={back} scaleTo={0.88} accessibilityLabel={close ? 'Schließen' : 'Zurück'} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
         <Ionicons name={close ? 'close' : 'chevron-back'} size={22} color={t.text} />
       </PressableScale>
       <View style={{ flex: 1 }}>
-        <Text style={{ color: t.text, fontSize: 24, fontWeight: '800' }}>{title}</Text>
+        <Text accessibilityRole="header" style={{ color: t.text, fontSize: 24, fontWeight: '800' }}>{title}</Text>
         {subtitle ? <Text style={{ color: t.muted, fontSize: 14 }}>{subtitle}</Text> : null}
       </View>
       {right}

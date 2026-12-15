@@ -30,6 +30,11 @@ export function tap() {
  * Knopf, der beim Drücken federnd eindrückt und beim Loslassen zurückspringt
  * (plus leichtes Vibrieren am Handy).
  */
+/** Gut sichtbarer Tastatur-Fokus (WCAG 2.4.7 / 2.4.11) – nur im Browser, am Handy zeigt das System den Fokus. */
+const FOCUS_RING: ViewStyle | null = native
+  ? null
+  : ({ outlineStyle: 'solid', outlineWidth: 3, outlineColor: '#0B6CA6', outlineOffset: 2 } as unknown as ViewStyle);
+
 export function PressableScale({
   children,
   style,
@@ -37,6 +42,7 @@ export function PressableScale({
   disabled,
   scaleTo = 0.95,
   haptic = true,
+  accessibilityRole = 'button',
   ...rest
 }: Omit<PressableProps, 'style' | 'children'> & {
   children: React.ReactNode;
@@ -46,13 +52,24 @@ export function PressableScale({
 }) {
   const reduce = useReduceMotion();
   const scale = useRef(new Animated.Value(1)).current;
+  const [focused, setFocused] = useState(false);
   const to = (v: number, bouncy: boolean) =>
     Animated.spring(scale, { toValue: v, useNativeDriver: native, speed: bouncy ? 14 : 40, bounciness: bouncy ? 12 : 0 }).start();
   return (
     <AnimatedPressable
       {...rest}
+      accessibilityRole={accessibilityRole}
+      accessibilityState={{ disabled: !!disabled, ...rest.accessibilityState }}
       disabled={disabled}
-      style={[style, { transform: [{ scale }] }]}
+      onFocus={(e) => {
+        setFocused(true);
+        rest.onFocus?.(e);
+      }}
+      onBlur={(e) => {
+        setFocused(false);
+        rest.onBlur?.(e);
+      }}
+      style={[style, { transform: [{ scale }] }, focused && FOCUS_RING]}
       onPressIn={(e) => {
         if (!reduce) to(scaleTo, false);
         rest.onPressIn?.(e);

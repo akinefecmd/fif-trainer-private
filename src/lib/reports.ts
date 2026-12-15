@@ -19,9 +19,9 @@ export interface Report {
 
 export const STATUS: Record<ReportStatus, { label: string; color: string; icon: 'create-outline' | 'hourglass-outline' | 'checkmark-circle' | 'arrow-undo' }> = {
   entwurf: { label: 'Entwurf', color: '#64748B', icon: 'create-outline' },
-  eingereicht: { label: 'Zur Prüfung', color: '#E8780C', icon: 'hourglass-outline' },
-  abgezeichnet: { label: 'Abgezeichnet', color: '#13896F', icon: 'checkmark-circle' },
-  zurueck: { label: 'Zurückgegeben', color: '#E5484D', icon: 'arrow-undo' },
+  eingereicht: { label: 'Zur Prüfung', color: '#B34700', icon: 'hourglass-outline' },
+  abgezeichnet: { label: 'Abgezeichnet', color: '#15803D', icon: 'checkmark-circle' },
+  zurueck: { label: 'Zurückgegeben', color: '#C4262E', icon: 'arrow-undo' },
 };
 
 /** ISO-8601-Kalenderwoche */

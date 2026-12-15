@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { CatalogEmpty } from '../../components/catalog-empty';
 import React, { useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Card, Chip, IconBubble, Muted, PageTitle, ProgressBar, Row, Screen, SectionTitle, Title, type IconName } from '../../components/ui';
-import { EXAMS, FAECHER, type Fach } from '../../data';
+import { EXAMS, FAECHER, type Fach, QUESTIONS } from '../../data';
 import { useCustomQuestions } from '../../lib/custom';
 import { useProgress, type QStat } from '../../lib/progress';
 import { filterQuestions, type Filter } from '../../lib/select';
@@ -46,11 +47,20 @@ export default function Ueben() {
   const color = fach ? FACH[fach as Fach].color : t.primary;
   const fachFilter = sortBy !== 'fach';
 
+  if (!QUESTIONS.length) {
+    return (
+      <Screen>
+        <PageTitle title="Üben" />
+        <CatalogEmpty />
+      </Screen>
+    );
+  }
+
   return (
     <Screen>
       <PageTitle title="Üben" subtitle="Aufgaben nach Thema, Fach oder Lehrjahr – mit Lösung und Erklärung." />
 
-      <Pressable
+      <Pressable accessibilityRole="button"
         onPress={() => router.push('/suche')}
         style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: t.card, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 13, borderWidth: 1, borderColor: t.border }}
       >
@@ -61,7 +71,7 @@ export default function Ueben() {
       {custom.length ? (
         <Card onPress={() => router.push('/fragen')} style={{ padding: 14 }}>
           <Row>
-            <IconBubble icon="create" color="#8B5CF6" />
+            <IconBubble icon="create" color="#8457EA" />
             <View style={{ flex: 1 }}>
               <Title size={16}>Fragen vom Ausbilder</Title>
               <Muted style={{ fontSize: 13 }}>{custom.length} eigene Fragen aus eurem Betrieb</Muted>
@@ -85,7 +95,7 @@ export default function Ueben() {
       <SectionTitle>Sortieren nach</SectionTitle>
       <View style={{ flexDirection: 'row', backgroundColor: t.cardAlt, borderRadius: 14, padding: 4 }}>
         {(['thema', 'fach', 'lehrjahr'] as SortBy[]).map((s) => (
-          <Pressable
+          <Pressable accessibilityRole="button"
             key={s}
             onPress={() => setSortBy(s)}
             style={{ flex: 1, paddingVertical: 10, borderRadius: 11, alignItems: 'center', backgroundColor: sortBy === s ? t.card : 'transparent' }}
@@ -207,8 +217,8 @@ export default function Ueben() {
           return (
             <View key={x}>
               {i > 0 && <View style={{ height: 1, backgroundColor: t.border, marginHorizontal: 12 }} />}
-              <Pressable
-                onPress={() => router.push({ pathname: '/quiz', params: { mode: 'custom', x, n: '9999', ordered: '1', ...(fach ? { f: fach } : {}) } })}
+              <Pressable accessibilityRole="button"
+                onPress={() => router.push({ pathname: '/quiz', params: { mode: 'custom', x, n: '9999', ...(fach ? { f: fach } : {}) } })}
                 style={({ pressed }) => ({ padding: 12, borderRadius: 16, backgroundColor: pressed ? t.cardAlt : 'transparent' })}
               >
                 <Row>
@@ -261,7 +271,7 @@ function ThemeRow({ k, flt, color, first, onPress }: { k: string; flt: Filter; c
   return (
     <View>
       {!first && <View style={{ height: 1, backgroundColor: t.border, marginHorizontal: 12 }} />}
-      <Pressable onPress={onPress} style={({ pressed }) => ({ padding: 12, borderRadius: 16, backgroundColor: pressed ? t.cardAlt : 'transparent', gap: 6 })}>
+      <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ padding: 12, borderRadius: 16, backgroundColor: pressed ? t.cardAlt : 'transparent', gap: 6 })}>
         <Row>
           <Text style={{ fontSize: 20 }}>{THEMEN[k].icon}</Text>
           <View style={{ flex: 1 }}>

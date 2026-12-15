@@ -44,9 +44,10 @@ function JoinScreen() {
     setErr(null);
     try {
       if (mode === 'login') {
-        await login({ server, name, groupCode, password: trainer ? trainerPassword : personalPassword });
+        // Azubis und Ausbilder melden sich mit ihrem persönlichen Passwort an.
+        await login({ server, name, groupCode, password: personalPassword });
       } else {
-        await join({ server, name, groupCode, azubiPassword: trainer ? undefined : azubiPassword, personalPassword: trainer ? undefined : personalPassword, trainerPassword: trainer ? trainerPassword : undefined, lehrjahr, showName });
+        await join({ server, name, groupCode, azubiPassword: trainer ? undefined : azubiPassword, personalPassword, trainerPassword: trainer ? trainerPassword : undefined, lehrjahr, showName });
       }
     } catch (e) {
       setErr(e instanceof Error ? e.message : String(e));
@@ -94,7 +95,7 @@ function JoinScreen() {
               <Title size={15}>Name in der Rangliste zeigen</Title>
               <Muted style={{ fontSize: 12 }}>Aus: Du erscheinst als „Anonym“. Ausbilder sehen deinen Namen.</Muted>
             </View>
-            <Switch value={showName} onValueChange={setShowName} trackColor={{ true: t.primary2 }} />
+            <Switch value={showName} onValueChange={setShowName} trackColor={{ true: t.primary2, false: t.inputBorder }} accessibilityLabel="Name in der Rangliste zeigen" />
           </Row>
         ) : null}
         <View style={{ gap: 8 }}>
@@ -104,16 +105,24 @@ function JoinScreen() {
             <Chip label="Ausbilder-Portal" active={trainer} onPress={() => setTrainer(true)} />
           </Row>
         </View>
-        {trainer
-          ? <Field label="Ausbilder-Passwort" value={trainerPassword} onChange={setTrainerPassword} placeholder="Dein Ausbilder-Passwort" />
-          : mode === 'join'
-            ? (
-              <>
-                <Field label="Gruppen-Azubi-Passwort" value={azubiPassword} onChange={setAzubiPassword} placeholder="Vom Ausbilder erhalten" />
-                <Field label="Eigenes neues Passwort" value={personalPassword} onChange={setPersonalPassword} placeholder="Mindestens 8 Zeichen" />
-              </>
-            )
-            : <Field label="Dein persönliches Passwort" value={personalPassword} onChange={setPersonalPassword} placeholder="Passwort eingeben" />}
+        {mode === 'join' ? (
+          <>
+            {trainer ? (
+              <Field label="Gruppen-Ausbilder-Passwort" value={trainerPassword} onChange={setTrainerPassword} placeholder="Ausbilder-Passwort der Gruppe" />
+            ) : (
+              <Field label="Gruppen-Azubi-Passwort" value={azubiPassword} onChange={setAzubiPassword} placeholder="Vom Ausbilder erhalten" />
+            )}
+            <Field label="Eigenes neues Passwort" value={personalPassword} onChange={setPersonalPassword} placeholder="Mindestens 8 Zeichen" hint="Damit meldest du dich künftig an. Niemand sonst kennt es." />
+          </>
+        ) : (
+          <Field
+            label="Dein persönliches Passwort"
+            value={personalPassword}
+            onChange={setPersonalPassword}
+            placeholder="Passwort eingeben"
+            hint={trainer ? 'Noch kein eigenes Passwort? Dann einmalig das Ausbilder-Passwort der Gruppe – danach legst du ein eigenes fest.' : undefined}
+          />
+        )}
         {editServer ? (
           <Field label="Server-Adresse" value={server} onChange={setServer} placeholder="https://… oder 192.168.178.20:8787" hint="Nur ändern, wenn dein Ausbilder es sagt." />
         ) : (
@@ -126,7 +135,7 @@ function JoinScreen() {
           title={busy ? 'Verbinde …' : mode === 'login' ? 'Anmelden' : trainer ? 'Als Ausbilder beitreten' : 'Als Azubi beitreten'}
           icon="log-in-outline"
           onPress={submit}
-          disabled={busy || name.trim().length < 2 || !groupCode || !server || (trainer ? !trainerPassword : mode === 'login' ? !personalPassword : !azubiPassword || personalPassword.length < 8)}
+          disabled={busy || name.trim().length < 2 || !groupCode || !server || (mode === 'login' ? !personalPassword : (trainer ? !trainerPassword : !azubiPassword) || personalPassword.length < 8)}
         />
       </Card>
     </ScrollView>
@@ -140,17 +149,25 @@ function Label({ children }: { children: React.ReactNode }) {
 
 function Field({ label, value, onChange, placeholder, caps, hint }: { label: string; value: string; onChange: (s: string) => void; placeholder?: string; caps?: boolean; hint?: string }) {
   const t = useTheme();
+  const [focused, setFocused] = useState(false);
+  // Passwortfelder verdeckt eingeben (vorher waren sie im Klartext sichtbar)
+  const secret = /passwort/i.test(label);
   return (
     <View style={{ gap: 6 }}>
       <Label>{label}</Label>
       <TextInput
+        accessibilityLabel={hint ? `${label}. ${hint}` : label}
         value={value}
         onChangeText={(s) => onChange(caps ? s.toUpperCase() : s)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         placeholder={placeholder}
         placeholderTextColor={t.muted}
-        autoCapitalize={caps ? 'characters' : 'words'}
+        secureTextEntry={secret}
+        autoComplete={secret ? (/neu|gruppen/i.test(label) ? 'new-password' : 'current-password') : undefined}
+        autoCapitalize={secret ? 'none' : caps ? 'characters' : 'words'}
         autoCorrect={false}
-        style={{ backgroundColor: t.cardAlt, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, color: t.text, borderWidth: 1, borderColor: t.border }}
+        style={{ backgroundColor: t.cardAlt, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, color: t.text, borderWidth: focused ? 2 : 1, borderColor: focused ? t.primary2 : t.inputBorder }}
       />
       {hint ? <Muted style={{ fontSize: 12 }}>{hint}</Muted> : null}
     </View>
@@ -161,7 +178,7 @@ function Field({ label, value, onChange, placeholder, caps, hint }: { label: str
 function Board() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
-  const { account, syncNow, lastSync, syncError, update, logout } = useAccount();
+  const { account, syncNow, lastSync, syncError, update, logout, passwordChanged } = useAccount();
   const { state } = useProgress();
   const mine = useMemo(() => computeReadiness(state), [state]);
   const [list, setList] = useState<Entry[] | null>(null);
@@ -170,7 +187,7 @@ function Board() {
   const [refreshing, setRefreshing] = useState(false);
   const [confirmOut, setConfirmOut] = useState(false);
   const [confirmLogout, setConfirmLogout] = useState(false);
-  const [passwordOpen, setPasswordOpen] = useState(false);
+  const [passwordOpen, setPasswordOpen] = useState(!!account?.mustChangePassword);
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [passwordMsg, setPasswordMsg] = useState<string | null>(null);
@@ -217,7 +234,8 @@ function Board() {
         mediaTypes: ['images'],
         allowsEditing: true,
         aspect: [1, 1],
-        quality: 0.55,
+        // Klein halten: der Server nimmt Profilbilder bis ca. 110 KB an (sonst klare Fehlermeldung).
+        quality: 0.25,
         base64: true,
       });
       if (result.canceled || !result.assets[0]?.base64) return;
@@ -255,9 +273,10 @@ function Board() {
         token: account.token,
         body: { oldPassword, newPassword },
       });
-      setPasswordMsg('Dein persönliches Passwort wurde geändert.');
+      setPasswordMsg('Dein persönliches Passwort wurde geändert. Andere Geräte wurden abgemeldet.');
       setOldPassword('');
       setNewPassword('');
+      passwordChanged();
     } catch (e) {
       setPasswordMsg(e instanceof Error ? e.message : String(e));
     } finally {
@@ -277,6 +296,15 @@ function Board() {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
     >
       <PageTitle title="Rangliste" subtitle={account.groupName} />
+
+      {account.mustChangePassword ? (
+        <Card style={{ backgroundColor: t.accentSoft, borderColor: t.accentText, borderWidth: 1, gap: 6 }}>
+          <Title size={16} accessibilityRole="header">Bitte lege jetzt dein eigenes Passwort fest</Title>
+          <Muted style={{ color: t.text }}>
+            Du hast dich mit einem Einmal-Passwort angemeldet. Bis du ein eigenes Passwort gespeichert hast, sind Fragen, Tests und Rangliste gesperrt. Das Formular steht weiter unten.
+          </Muted>
+        </Card>
+      ) : null}
 
       {account.role === 'ausbilder' ? (
         <Card onPress={() => router.push('/ausbilder')} style={{ backgroundColor: t.primary, borderColor: t.primary }}>
@@ -391,11 +419,18 @@ function Board() {
         </Row>
         {profileMsg ? <Text style={{ color: profileMsg.includes('gespeichert') || profileMsg.includes('entfernt') ? t.success : t.error, fontWeight: '600' }}>{profileMsg}</Text> : null}
         {isAzubi ? (
+          <Row style={{ justifyContent: 'space-between' }}>
+            <Text style={{ color: t.text, fontSize: 14, flex: 1 }}>Name in der Rangliste zeigen</Text>
+            <Switch
+              value={account.showName}
+              onValueChange={(v) => update({ showName: v }).then(load).catch(() => {})}
+              trackColor={{ true: t.primary2, false: t.inputBorder }}
+              accessibilityLabel="Name in der Rangliste zeigen"
+            />
+          </Row>
+        ) : null}
+        {(
           <>
-            <Row style={{ justifyContent: 'space-between' }}>
-              <Text style={{ color: t.text, fontSize: 14, flex: 1 }}>Name in der Rangliste zeigen</Text>
-              <Switch value={account.showName} onValueChange={(v) => update({ showName: v }).then(load).catch(() => {})} trackColor={{ true: t.primary2 }} />
-            </Row>
             <Button
               title={passwordOpen ? 'Passwort-Bereich schließen' : 'Mein persönliches Passwort ändern'}
               icon="key-outline"
@@ -404,10 +439,20 @@ function Board() {
             />
             {passwordOpen ? (
               <View style={{ gap: 10 }}>
-                <Muted style={{ fontSize: 12 }}>Beim ersten Mal: aktuelles Gruppen-Azubi-Passwort eingeben.</Muted>
-                <Input value={oldPassword} onChange={setOldPassword} placeholder="Aktuelles Passwort" secure />
-                <Input value={newPassword} onChange={setNewPassword} placeholder="Neues eigenes Passwort (mindestens 8 Zeichen)" secure />
-                {passwordMsg ? <Text style={{ color: passwordMsg.includes('geändert') ? t.success : t.error, fontWeight: '600' }}>{passwordMsg}</Text> : null}
+                <Muted style={{ fontSize: 12 }}>
+                  {account.mustChangePassword
+                    ? isAzubi
+                      ? 'Als aktuelles Passwort das Einmal-Passwort vom Ausbilder eingeben.'
+                      : 'Als aktuelles Passwort das bisherige Ausbilder-Passwort der Gruppe eingeben.'
+                    : `Aktuelles Passwort eingeben (bei Konten ohne eigenes Passwort: das Gruppen-${isAzubi ? 'Azubi' : 'Ausbilder'}-Passwort).`}
+                </Muted>
+                <Input value={oldPassword} onChange={setOldPassword} placeholder="Aktuelles Passwort" label="Aktuelles Passwort" secure />
+                <Input value={newPassword} onChange={setNewPassword} placeholder="Neues eigenes Passwort (mindestens 8 Zeichen)" label="Neues eigenes Passwort, mindestens 8 Zeichen" secure />
+                {passwordMsg ? (
+                  <Text accessibilityLiveRegion="polite" style={{ color: passwordMsg.includes('geändert') ? t.success : t.error, fontWeight: '600' }}>
+                    {passwordMsg}
+                  </Text>
+                ) : null}
                 <Button
                   title={passwordBusy ? 'Wird gespeichert …' : 'Eigenes Passwort speichern'}
                   icon="save-outline"
@@ -417,7 +462,7 @@ function Board() {
               </View>
             ) : null}
           </>
-        ) : null}
+        )}
         <Button
           title="Meine gespeicherten Daten herunterladen"
           icon="download-outline"

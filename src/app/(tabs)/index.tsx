@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
+import { CatalogEmpty } from '../../components/catalog-empty';
 import React, { useMemo } from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, Card, IconBubble, Muted, ProgressBar, Ring, Row, Screen, SectionTitle, Title, type IconName } from '../../components/ui';
+import { Button, Card, IconBubble, Muted, ProgressBar, Ring, Row, Screen, SectionTitle, Title, type IconName, PageTitle } from '../../components/ui';
 import { CARDS, FAECHER, QUESTIONS } from '../../data';
 import { useAccount } from '../../lib/account';
 import { computeBadges } from '../../lib/badges';
@@ -13,7 +14,7 @@ import { STATUS, weekKey, type Report } from '../../lib/reports';
 import { useRemote } from '../../lib/remote';
 import { dayKey, isMastered, streakDays, useProgress } from '../../lib/progress';
 import { dueLabel, useTests } from '../../lib/tests';
-import { dueCards, wrongQuestions } from '../../lib/select';
+import { dueCards, dueReviews, wrongQuestions } from '../../lib/select';
 import { computePlan } from '../../lib/studyplan';
 import { useDuels } from '../../lib/duels';
 import { PopIn, Pulse } from '../../components/motion';
@@ -34,6 +35,7 @@ export default function Home() {
   const today = state.days[dayKey()] ?? 0;
   const streak = streakDays(state.days);
   const wrong = useMemo(() => wrongQuestions(state.q).length, [state.q]);
+  const reviews = useMemo(() => dueReviews(state.q), [state.q]);
   const due = useMemo(() => dueCards(state.c).length, [state.c]);
 
   const perFach = useMemo(
@@ -81,6 +83,15 @@ export default function Home() {
     </LinearGradient>
   );
 
+  if (!QUESTIONS.length) {
+    return (
+      <Screen>
+        <PageTitle title="Start" />
+        <CatalogEmpty />
+      </Screen>
+    );
+  }
+
   return (
     <Screen header={header}>
       <NewsBanner />
@@ -112,7 +123,9 @@ export default function Home() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={{ color: '#fff', fontSize: 18, fontWeight: '800' }}>Weiterlernen</Text>
-            <Text style={{ color: '#CFEDE4', fontSize: 14, marginTop: 2 }}>10 Fragen – passend für dich ausgewählt</Text>
+            <Text style={{ color: '#E3EEF8', fontSize: 14, marginTop: 2 }}>
+              {reviews ? `${reviews} Wiederholungen fällig · ` : ''}10 Fragen – passend für dich ausgewählt
+            </Text>
           </View>
           <Ionicons name="arrow-forward-circle" size={34} color="#fff" />
         </Row>
@@ -132,7 +145,7 @@ export default function Home() {
         />
         <QuickTile
           icon="albums"
-          color="#8B5CF6"
+          color="#8457EA"
           title="Karten"
           sub={due ? `${due} fällig` : `${CARDS.length} Karten`}
           onPress={() => router.push({ pathname: '/karten-lernen', params: {} })}
@@ -157,7 +170,7 @@ export default function Home() {
                 {total} Fragen · {seen} bearbeitet
               </Muted>
             </View>
-            <Text style={{ color: FACH[f].color, fontWeight: '800', fontSize: 16 }}>{Math.round((mastered / total) * 100)} %</Text>
+            <Text style={{ color: t.text, fontWeight: '800', fontSize: 16 }}>{Math.round((mastered / total) * 100)} %</Text>
           </Row>
           <View style={{ marginTop: 14 }}>
             <ProgressBar value={mastered / total} color={FACH[f].color} />
@@ -178,7 +191,7 @@ function ExamPlanCard() {
     return (
       <Card onPress={() => router.push('/statistik')}>
         <Row>
-          <IconBubble icon="calendar" color="#2F6FED" />
+          <IconBubble icon="calendar" color="#2F6EEB" />
           <View style={{ flex: 1 }}>
             <Title size={16}>Prüfungstermin eintragen</Title>
             <Muted style={{ fontSize: 13 }}>Für Countdown und persönlichen Wochenplan</Muted>
@@ -191,7 +204,7 @@ function ExamPlanCard() {
   return (
     <Card style={{ gap: 12 }}>
       <Row>
-        <View style={{ width: 64, height: 64, borderRadius: 18, backgroundColor: '#2F6FED', alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: 64, height: 64, borderRadius: 18, backgroundColor: '#2F6EEB', alignItems: 'center', justifyContent: 'center' }}>
           <Text style={{ color: '#fff', fontSize: 24, fontWeight: '800' }}>{plan.days}</Text>
           <Text style={{ color: '#DCE7FF', fontSize: 11 }}>{plan.days === 1 ? 'Tag' : 'Tage'}</Text>
         </View>
@@ -210,7 +223,7 @@ function ExamPlanCard() {
           ) : null}
           <Title size={15}>Fokus diese Woche</Title>
           {plan.focus.map((f) => (
-            <Pressable key={f.t} onPress={() => router.push({ pathname: '/quiz', params: { mode: 'smart', t: f.t, n: '10' } })}>
+            <Pressable accessibilityRole="button" key={f.t} onPress={() => router.push({ pathname: '/quiz', params: { mode: 'smart', t: f.t, n: '10' } })}>
               <Row style={{ gap: 10 }}>
                 <Text style={{ fontSize: 20 }}>{THEMEN[f.t].icon}</Text>
                 <View style={{ flex: 1 }}>
@@ -260,9 +273,9 @@ function NewsBanner() {
   if (!account || account.role !== 'azubi' || !unread.length) return null;
   const n = unread[0];
   return (
-    <Card onPress={() => router.push('/nachrichten')} style={{ borderColor: n.important ? t.accent : '#2F6FED', borderWidth: 1.5 }}>
+    <Card onPress={() => router.push('/nachrichten')} style={{ borderColor: n.important ? t.accent : '#2F6EEB', borderWidth: 1.5 }}>
       <Row>
-        <IconBubble icon={n.important ? 'alert-circle' : 'megaphone'} color={n.important ? t.accent : '#2F6FED'} />
+        <IconBubble icon={n.important ? 'alert-circle' : 'megaphone'} color={n.important ? t.accent : '#2F6EEB'} />
         <View style={{ flex: 1 }}>
           <Title size={16}>{unread.length === 1 ? 'Neue Nachricht' : `${unread.length} neue Nachrichten`}</Title>
           <Muted style={{ fontSize: 13 }} >
@@ -319,9 +332,9 @@ function ExtrasRow() {
   const heftSub = !azubi ? 'Lerngruppe nötig' : back ? `${back} zurückgegeben` : cur ? STATUS[cur.status].label : 'Woche eintragen';
   return (
     <View style={{ flexDirection: 'row', gap: 12 }}>
-      <QuickTile icon="book" color="#E8780C" title="Berichtsheft" sub={heftSub} onPress={() => router.push('/berichtsheft')} />
+      <QuickTile icon="book" color="#B35C09" title="Berichtsheft" sub={heftSub} onPress={() => router.push('/berichtsheft')} />
       <QuickTile icon="medal" color="#F2A900" title="Erfolge" sub={`${won}/${badges.length}`} onPress={() => router.push('/statistik')} />
-      <QuickTile icon="search" color="#2F6FED" title="Suche" sub="alle Fragen" onPress={() => router.push('/suche')} />
+      <QuickTile icon="search" color="#2F6EEB" title="Suche" sub="alle Fragen" onPress={() => router.push('/suche')} />
     </View>
   );
 }
@@ -371,7 +384,12 @@ function TestsBanner() {
 
 function QuickTile({ icon, color, title, sub, onPress, disabled }: { icon: IconName; color: string; title: string; sub: string; onPress: () => void; disabled?: boolean }) {
   return (
-    <Card onPress={disabled ? undefined : onPress} style={{ flex: 1, padding: 14, opacity: disabled ? 0.6 : 1 }}>
+    // Nicht verfügbar: gestrichelter Rahmen statt blasser Schrift – Text bleibt lesbar (Kontrast WCAG 1.4.3).
+    <Card
+      onPress={disabled ? undefined : onPress}
+      accessibilityLabel={disabled ? `${title}, ${sub}, gerade nicht verfügbar` : undefined}
+      style={{ flex: 1, padding: 14, ...(disabled ? { borderStyle: 'dashed' as const, borderWidth: 1.5, shadowOpacity: 0, elevation: 0 } : {}) }}
+    >
       <IconBubble icon={icon} color={color} size={40} />
       <Title size={15} style={{ marginTop: 10 }}>
         {title}

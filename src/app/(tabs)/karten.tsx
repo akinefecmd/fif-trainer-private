@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { CatalogEmpty } from '../../components/catalog-empty';
 import React, { useMemo } from 'react';
 import { Text, View } from 'react-native';
 import { Card, IconBubble, Muted, PageTitle, Row, Screen, SectionTitle, Title, type IconName } from '../../components/ui';
-import { CARDS, FAECHER } from '../../data';
+import { CARDS, FAECHER, QUESTIONS } from '../../data';
 import { useProgress } from '../../lib/progress';
 import { dueCards } from '../../lib/select';
 import { FACH, useTheme } from '../../lib/theme';
@@ -20,6 +21,15 @@ export default function Karten() {
     return b;
   }, [state.c]);
   const max = Math.max(...boxes, 1);
+
+  if (!QUESTIONS.length) {
+    return (
+      <Screen>
+        <PageTitle title="Karteikarten" />
+        <CatalogEmpty />
+      </Screen>
+    );
+  }
 
   return (
     <Screen>
@@ -42,7 +52,7 @@ export default function Karten() {
           {boxes.map((n, i) => (
             <View key={i} style={{ flex: 1, alignItems: 'center', gap: 6 }}>
               <Text style={{ color: t.text, fontWeight: '700', fontSize: 13 }}>{n}</Text>
-              <View style={{ width: '100%', height: Math.max(6, (n / max) * 80), borderRadius: 8, backgroundColor: i === 5 ? t.success : i === 0 ? t.border : '#8B5CF6', opacity: i === 0 || i === 5 ? 1 : 0.45 + i * 0.12 }} />
+              <View style={{ width: '100%', height: Math.max(6, (n / max) * 80), borderRadius: 8, backgroundColor: i === 5 ? t.success : i === 0 ? t.border : '#8457EA', opacity: i === 0 || i === 5 ? 1 : 0.45 + i * 0.12 }} />
             </View>
           ))}
         </View>

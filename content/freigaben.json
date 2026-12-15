@@ -1,0 +1,32 @@
+{
+  "_hinweis": "Nutzungsrechte je Prüfung bzw. Frage. Siehe docs/RECHTLICHE-FRAGEN.md. Nach jeder Änderung: npm run data",
+  "_stufen": {
+    "oeffentlich": "Darf veröffentlicht werden. Wird in die App eingebaut und ist ohne Anmeldung sichtbar (auch in der Web-Version).",
+    "intern": "Nutzungsrecht ungeklärt oder nur intern. NICHT im App-Paket. Der Server liefert es nur an angemeldete, aktive Mitglieder der Lerngruppe.",
+    "deaktiviert": "Wird nirgends ausgeliefert. Die Frage bleibt im Repository erhalten."
+  },
+  "standard": "intern",
+  "pruefungen": {
+    "S2016": "intern",
+    "W2016": "intern",
+    "S2017": "intern",
+    "W2017": "intern",
+    "S2018": "intern",
+    "W2018": "intern",
+    "S2019": "intern",
+    "W2019": "intern",
+    "S2020": "intern",
+    "W2020": "intern",
+    "S2021": "intern",
+    "W2021": "intern",
+    "S2022": "intern",
+    "W2022": "intern",
+    "S2023": "intern",
+    "W2023": "intern",
+    "S2024": "intern",
+    "W2024": "intern",
+    "S2025": "intern",
+    "W2025": "intern"
+  },
+  "fragen": {}
+}

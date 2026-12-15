@@ -5,7 +5,7 @@ import { ActivityIndicator, Pressable, RefreshControl, ScrollView, Text, useWind
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TierBadge, TierList, type Entry } from '../components/rank';
 import { Button, Card, Chip, Input, Muted, ProgressBar, Row, SectionTitle, Title } from '../components/ui';
-import { FAECHER, QUESTION_BY_ID, type Fach } from '../data';
+import { correctOf, FAECHER, QUESTION_BY_ID, type Fach } from '../data';
 import { agoLabel, call, useAccount } from '../lib/account';
 import { dateLabel, errText } from '../lib/remote';
 import { docHtml, esc, printHtml, saveText } from '../lib/share';
@@ -33,6 +33,7 @@ interface Dash {
   themes: Record<string, { n: number; ok: number }>;
   /** Häufigste Fehlerfragen je Lehrjahr (0 = alle): [Frage-ID, Anzahl Azubis] */
   hard?: Record<string, [string, number][]>;
+  trainers?: { id: string; name: string; me: boolean; ownPassword: boolean }[];
   now: number;
 }
 
@@ -147,7 +148,7 @@ export default function Ausbilder() {
   const Header = (
     <Row style={{ justifyContent: 'space-between', flexWrap: 'wrap', rowGap: 8 }}>
       <Row>
-        <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace('/rangliste'))} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
+        <Pressable accessibilityRole="button" onPress={() => (router.canGoBack() ? router.back() : router.replace('/rangliste'))} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: t.card, alignItems: 'center', justifyContent: 'center' }}>
           <Ionicons name="chevron-back" size={22} color={t.text} />
         </Pressable>
         <View>
@@ -187,24 +188,25 @@ export default function Ausbilder() {
             <Kpi wide={wide} icon="people" color={t.primary2} value={`${view.all.length}`} label="Azubis" />
             <Kpi wide={wide} icon="ribbon" color={TIERS['1'].color} value={view.active.length ? noteExact(view.avg).toFixed(1).replace('.', ',') : '–'} label={`Ø Note (${Math.round(view.avg)} %)`} />
             <Kpi wide={wide} icon="trophy" color={TIERS['2'].color} value={`${view.ready}/${view.active.length}`} label="würden bestehen (Note 1–4)" />
-            <Kpi wide={wide} icon="pulse" color="#2F6FED" value={`${view.act7}/${view.all.length}`} label="aktiv (7 Tage)" />
+            <Kpi wide={wide} icon="pulse" color="#2F6EEB" value={`${view.act7}/${view.all.length}`} label="aktiv (7 Tage)" />
             <Kpi wide={wide} icon="flash" color={t.accent} value={`${view.weekSum}`} label="Fragen diese Woche" />
           </View>
 
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
             <Action wide={wide} icon="paper-plane" color={t.primary2} title="Tests" sub="erstellen & auswerten" onPress={() => router.push('/tests')} />
-            <Action wide={wide} icon="megaphone" color="#2F6FED" title="Nachrichten" sub="an Azubis schreiben" onPress={() => router.push('/nachrichten')} />
+            <Action wide={wide} icon="megaphone" color="#2F6EEB" title="Nachrichten" sub="an Azubis schreiben" onPress={() => router.push('/nachrichten')} />
             <Action
               wide={wide}
               icon="book"
-              color="#E8780C"
+              color="#B35C09"
               title="Berichtshefte"
               sub={view.pendingReports ? `${view.pendingReports} zum Abzeichnen` : 'alles abgezeichnet'}
               badge={view.pendingReports}
               onPress={() => router.push('/berichtsheft')}
             />
-            <Action wide={wide} icon="create" color="#8B5CF6" title="Eigene Fragen" sub="Fragen erstellen" onPress={() => router.push('/fragen')} />
-            <Action wide={wide} icon="download" color="#64748B" title="Export" sub="Lernstand als CSV (Excel)" onPress={exportCsv} />
+            <Action wide={wide} icon="create" color="#8457EA" title="Eigene Fragen" sub="Fragen erstellen" onPress={() => router.push('/fragen')} />
+            <Action wide={wide} icon="shield-checkmark" color="#B34700" title="Prüfungsinhalte" sub="Prüfungen sperren/freischalten" onPress={() => router.push('/inhalte')} />
+            <Action wide={wide} icon="download" color="#56657D" title="Export" sub="Lernstand als CSV (Excel)" onPress={exportCsv} />
           </View>
           {exportMsg ? <Muted style={{ fontSize: 13 }}>{exportMsg}</Muted> : null}
 
@@ -262,7 +264,7 @@ export default function Ausbilder() {
                 right={
                   <Row style={{ gap: 6 }}>
                     {(['reife', 'woche', 'inaktiv', 'name'] as Sort[]).map((s) => (
-                      <Pressable key={s} onPress={() => setSort(s)}>
+                      <Pressable accessibilityRole="button" key={s} onPress={() => setSort(s)}>
                         <Text style={{ color: sort === s ? t.primary2 : t.muted, fontWeight: sort === s ? '800' : '600', fontSize: 12 }}>
                           {{ reife: 'Reife', woche: 'Woche', inaktiv: 'Inaktiv', name: 'A–Z' }[s]}
                         </Text>
@@ -323,8 +325,9 @@ export default function Ausbilder() {
               </Card>
 
               <HardQuestions list={(data?.hard?.[String(lj)] ?? []).filter(([id]) => QUESTION_BY_ID[id])} lj={lj} />
+              {data?.trainers?.length ? <Trainers list={data.trainers} /> : null}
               <Muted style={{ fontSize: 11 }}>
-                Note = „wenn heute Prüfung wäre“: Anteil sicher gelernter Fragen (2× richtig in Folge = 100 %, zuletzt richtig = 60 %) über alle {view.active[0]?.total || 1476} Fragen, Mittel der drei Fächer, umgerechnet mit dem IHK-Notenschlüssel.
+                Note = „wenn heute Prüfung wäre“: Anteil sicher gelernter Fragen (2× richtig in Folge = 100 %, zuletzt richtig = 60 %) über alle {view.active[0]?.total || 1326} Fragen (wortgleiche Fragen aus mehreren Prüfungen zählen einmal), Mittel der drei Fächer, umgerechnet mit dem IHK-Notenschlüssel.
               </Muted>
             </View>
           </View>
@@ -354,7 +357,7 @@ function Action({ icon, color, title, sub, onPress, wide, badge }: { icon: React
           <Ionicons name={icon} size={20} color={color} />
         </View>
         {badge ? (
-          <View style={{ backgroundColor: '#E8780C', borderRadius: 999, minWidth: 24, height: 24, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 7 }}>
+          <View style={{ backgroundColor: '#B34700', borderRadius: 999, minWidth: 24, height: 24, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 7 }}>
             <Text style={{ color: '#fff', fontWeight: '800', fontSize: 12 }}>{badge}</Text>
           </View>
         ) : null}
@@ -567,6 +570,46 @@ function printCertificate(a: Azubi, trainer: string) {
 }
 
 /** Fragen, die gerade die meisten Azubis falsch haben – mit Knopf „als Test schicken". */
+/** Ausbilder-Konten: Einmal-Passwort für Kolleginnen und Kollegen, die ihr Passwort vergessen haben. */
+function Trainers({ list }: { list: NonNullable<Dash['trainers']> }) {
+  const t = useTheme();
+  const { account } = useAccount();
+  const [temp, setTemp] = useState<Record<string, string>>({});
+  const [err, setErr] = useState<string | null>(null);
+  const reset = async (id: string) => {
+    if (!account) return;
+    setErr(null);
+    try {
+      const r = await call<{ tempPassword: string }>(account.server, `/api/users/${id}`, { token: account.token, body: { resetPassword: true } });
+      setTemp((m) => ({ ...m, [id]: r.tempPassword }));
+    } catch (e) {
+      setErr(errText(e));
+    }
+  };
+  return (
+    <Card style={{ gap: 10 }}>
+      <Title size={16} accessibilityRole="header">Ausbilder-Konten</Title>
+      {list.map((x) => (
+        <View key={x.id} style={{ gap: 4 }}>
+          <Row style={{ justifyContent: 'space-between' }}>
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: t.text, fontWeight: '700' }}>{x.name}{x.me ? ' (du)' : ''}</Text>
+              <Muted style={{ fontSize: 12 }}>{x.ownPassword ? 'Eigenes Passwort gesetzt' : 'Noch kein eigenes Passwort'}</Muted>
+            </View>
+            {!x.me ? <Button title="Einmal-Passwort" icon="key-outline" variant="secondary" style={{ paddingVertical: 10 }} onPress={() => reset(x.id)} label={`Einmal-Passwort für ${x.name} erstellen`} /> : null}
+          </Row>
+          {temp[x.id] ? (
+            <Text selectable accessibilityLiveRegion="polite" style={{ color: t.text, fontWeight: '700' }}>
+              Einmal-Passwort für {x.name}: {temp[x.id]} (7 Tage gültig, nur jetzt sichtbar)
+            </Text>
+          ) : null}
+        </View>
+      ))}
+      {err ? <Text style={{ color: t.error }}>{err}</Text> : null}
+    </Card>
+  );
+}
+
 function HardQuestions({ list, lj }: { list: [string, number][]; lj: number }) {
   const t = useTheme();
   const [all, setAll] = useState(false);
@@ -588,7 +631,7 @@ function HardQuestions({ list, lj }: { list: [string, number][]; lj: number }) {
                 <View style={{ flex: 1 }}>
                   <Text style={{ color: t.text, fontSize: 13, lineHeight: 18 }} numberOfLines={3}>{q.q}</Text>
                   <Muted style={{ fontSize: 11, marginTop: 2 }}>
-                    {THEMEN[q.t]?.icon} {THEMEN[q.t]?.name} · {examLabel(q.x)} Nr. {q.n} · richtig: {String.fromCharCode(65 + q.a)}
+                    {THEMEN[q.t]?.icon} {THEMEN[q.t]?.name} · {examLabel(q.x)} Nr. {q.n} · richtig: {correctOf(q).map((i) => String.fromCharCode(65 + i)).join(', ')}
                   </Muted>
                 </View>
               </Row>
@@ -597,7 +640,7 @@ function HardQuestions({ list, lj }: { list: [string, number][]; lj: number }) {
         })}
         {!list.length ? <Muted>Noch keine Daten – erscheint, sobald mindestens zwei Azubis dieselbe Frage falsch haben.</Muted> : null}
         {list.length > 5 ? (
-          <Pressable onPress={() => setAll(!all)}>
+          <Pressable accessibilityRole="button" onPress={() => setAll(!all)}>
             <Text style={{ color: t.primary2, fontWeight: '700' }}>{all ? 'weniger anzeigen' : `alle ${list.length} anzeigen`}</Text>
           </Pressable>
         ) : null}
