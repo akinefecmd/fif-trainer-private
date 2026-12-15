@@ -36,10 +36,12 @@ function buildList(p: Params, stats: ReturnType<typeof useProgress>['state']['q'
     case 'ids':
     case 'test':
     case 'duel':
-      return (p.ids ?? '').split(',').map((id) => QUESTION_BY_ID[id]).filter(Boolean);
+      // Auch bei Tests und Duellen eigene Reihenfolge je Person – erschwert Abschreiben und Auswendiglernen.
+      return shuffle((p.ids ?? '').split(',').map((id) => QUESTION_BY_ID[id]).filter(Boolean));
     case 'exam':
       if (p.x === 'mix') return shuffle(QUESTIONS).slice(0, n);
-      return filterQuestions(flt).sort(byNumber).slice(0, n);
+      // Standard: zufällige Reihenfolge. "Original" nur, wenn ausdrücklich gewählt (echte Prüfungssimulation).
+      return (p.ordered ? filterQuestions(flt).sort(byNumber) : shuffle(filterQuestions(flt))).slice(0, n);
     default: {
       const qs = filterQuestions(flt);
       return (p.ordered ? qs.sort(byNumber) : shuffle(qs)).slice(0, n);
@@ -63,9 +65,11 @@ export default function Quiz() {
   // Falsch beantwortete Fragen kommen am Ende nochmal dran (max. 2 Wiederholungen je Frage).
   const [list, setList] = useState<Question[]>(base);
   const [retry, setRetry] = useState<number[]>(() => base.map(() => 0));
-  // Anzeige-Reihenfolge der Antworten (Original-Indizes). Im Übungsmodus gemischt, damit man Inhalte
-  // lernt statt Positionen. In Prüfung/Test/Duell wie im Original.
-  const [orders, setOrders] = useState<number[][]>(() => base.map((q) => orderFor(q, exam)));
+  // Anzeige-Reihenfolge der Antworten (Original-Indizes). Immer neu gemischt – in jedem Modus –,
+  // damit man Inhalte lernt statt Positionen („die richtige ist meistens C“). Ausgewertet wird über den
+  // Original-Index, deshalb ändert das Mischen nichts an der Auswertung (App und Server).
+  // Ausnahme: echte Prüfungssimulation mit „Original-Reihenfolge“.
+  const [orders, setOrders] = useState<number[][]>(() => base.map((q) => orderFor(q, params.mode === 'exam' && !!params.ordered)));
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(() => base.map(() => null));
   const [flagged, setFlagged] = useState<boolean[]>(() => base.map(() => false));

@@ -12,6 +12,8 @@ export default function Pruefung() {
   const t = useTheme();
   const { state, setPrefs } = useProgress();
   const examTime = state.examTime ?? 'auto';
+  // Reihenfolge: zufällig (Standard) oder wie im Original-Prüfungsbogen
+  const original = state.examOrder === 'original';
   /** Zeitlimit in Sekunden für eine Prüfung mit n Fragen ("" = ohne Limit). */
   const limitFor = (n: number) => (examTime === 'off' ? '' : examTime === 'auto' ? String(Math.round(n * 90)) : String(Number(examTime) * 60));
 
@@ -65,6 +67,17 @@ export default function Pruefung() {
             <Chip key={v} label={label} active={examTime === v} onPress={() => setPrefs({ examTime: v })} a11yLabel={`Zeitlimit ${label}`} />
           ))}
         </View>
+        <Row style={{ marginTop: 6 }}>
+          <Ionicons name="shuffle" size={20} color={t.text} />
+          <Title size={16} accessibilityRole="header">Reihenfolge</Title>
+        </Row>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }} accessibilityRole="radiogroup" accessibilityLabel="Reihenfolge von Fragen und Antworten">
+          <Chip label="Zufällig gemischt" active={!original} onPress={() => setPrefs({ examOrder: 'zufall' })} />
+          <Chip label="Wie im Original" active={original} onPress={() => setPrefs({ examOrder: 'original' })} />
+        </View>
+        <Muted style={{ fontSize: 12 }}>
+          Gemischt: Fragen und Antworten jedes Mal neu durcheinander – so lernst du Inhalte statt Positionen. „Wie im Original“ nur zur Generalprobe.
+        </Muted>
         <Muted style={{ fontSize: 12 }}>
           Bei Ablauf wird automatisch abgegeben. Warnung 5 Minuten und 1 Minute vorher. Die Zeiten sind Übungswerte – die echte Prüfungsdauer steht in deiner Einladung der IHK.
         </Muted>
@@ -103,7 +116,7 @@ export default function Pruefung() {
                   key={f}
                   accessibilityRole="button"
                   accessibilityHint={`${examLabel(x)}: Prüfung starten`}
-                  onPress={() => router.push({ pathname: '/quiz', params: { mode: 'exam', x, f, n: '9999', ordered: '1', limit: limitFor(n) } })}
+                  onPress={() => router.push({ pathname: '/quiz', params: { mode: 'exam', x, f, n: '9999', ...(original ? { ordered: '1' } : {}), limit: limitFor(n) } })}
                   style={({ pressed }) => ({
                     flexDirection: 'row',
                     alignItems: 'center',

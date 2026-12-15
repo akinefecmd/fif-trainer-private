@@ -16,7 +16,7 @@
 //  prefs  (Ziel, Name, Erinnerung, Prüfungstermin, Zeitlimit) – neuerer prefsTs gewinnt
 //  resetTs               "Alles zurücksetzen": Einträge älter als resetTs fallen weg
 
-const PREF_KEYS = ['goal', 'name', 'remind', 'examDate', 'examTime'];
+const PREF_KEYS = ['goal', 'name', 'remind', 'examDate', 'examTime', 'examOrder'];
 const HIST_MAX = 300;
 const QID = /^([SW]\d{4}-(PuB|PuD|WiSo)-\d+|C-[a-f0-9]{8})$/;
 const CID = /^[SW]\d{4}-(PuB|PuD|WiSo)-[\w.-]{1,30}$/;
@@ -80,6 +80,7 @@ function sanitize(s) {
   if (typeof s.remind === 'string' && /^(\d\d:\d\d)?$/.test(s.remind)) out.remind = s.remind;
   if (typeof s.examDate === 'string' && /^(\d{4}-\d\d-\d\d)?$/.test(s.examDate)) out.examDate = s.examDate;
   if (typeof s.examTime === 'string' && /^(off|auto|\d{1,3})$/.test(s.examTime)) out.examTime = s.examTime;
+  if (s.examOrder === 'zufall' || s.examOrder === 'original') out.examOrder = s.examOrder;
   return out;
 }
 

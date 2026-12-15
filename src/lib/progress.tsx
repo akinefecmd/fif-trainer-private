@@ -39,6 +39,8 @@ export interface ProgressState {
   examDate?: string;
   /** Zeitlimit für Prüfungen: "off", "auto" (1,5 min je Frage) oder Minuten, z. B. "90" */
   examTime?: string;
+  /** Prüfungen: "zufall" (Standard) oder "original" (Reihenfolge wie im Prüfungsbogen) */
+  examOrder?: string;
   /** Zeitpunkt der letzten Änderung an Einstellungen (Ziel, Name, Erinnerung, …) – für den Abgleich */
   prefsTs?: number;
   /** Zeitpunkt von "Alles zurücksetzen" – gilt auf allen Geräten */
@@ -65,7 +67,7 @@ type Action =
   | { type: 'session'; s: Session }
   | { type: 'goal'; goal: number }
   | { type: 'name'; name: string }
-  | { type: 'prefs'; patch: Partial<Pick<ProgressState, 'remind' | 'examDate' | 'examTime'>> }
+  | { type: 'prefs'; patch: Partial<Pick<ProgressState, 'remind' | 'examDate' | 'examTime' | 'examOrder'>> }
   | { type: 'merge'; remote: SyncState }
   | { type: 'reset' };
 
@@ -105,7 +107,7 @@ function reducer(s: ProgressState, a: Action): ProgressState {
       return { ...s, ...m, goal: m.goal ?? s.goal, name: m.name ?? s.name, hist: m.hist as Session[], q: m.q as Record<string, QStat> };
     }
     case 'reset':
-      return { ...initial, loaded: true, goal: s.goal, name: s.name, remind: s.remind, examDate: s.examDate, examTime: s.examTime, prefsTs: s.prefsTs, resetTs: Date.now() };
+      return { ...initial, loaded: true, goal: s.goal, name: s.name, remind: s.remind, examDate: s.examDate, examTime: s.examTime, examOrder: s.examOrder, prefsTs: s.prefsTs, resetTs: Date.now() };
   }
 }
 
@@ -116,7 +118,7 @@ interface Ctx {
   addSession: (s: Session) => void;
   setGoal: (g: number) => void;
   setName: (n: string) => void;
-  setPrefs: (p: Partial<Pick<ProgressState, 'remind' | 'examDate' | 'examTime'>>) => void;
+  setPrefs: (p: Partial<Pick<ProgressState, 'remind' | 'examDate' | 'examTime' | 'examOrder'>>) => void;
   mergeRemote: (remote: SyncState) => void;
   reset: () => void;
 }
@@ -155,7 +157,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const addSession = useCallback((s: Session) => dispatch({ type: 'session', s }), []);
   const setGoal = useCallback((goal: number) => dispatch({ type: 'goal', goal }), []);
   const setName = useCallback((name: string) => dispatch({ type: 'name', name }), []);
-  const setPrefs = useCallback((patch: Partial<Pick<ProgressState, 'remind' | 'examDate' | 'examTime'>>) => dispatch({ type: 'prefs', patch }), []);
+  const setPrefs = useCallback((patch: Partial<Pick<ProgressState, 'remind' | 'examDate' | 'examTime' | 'examOrder'>>) => dispatch({ type: 'prefs', patch }), []);
   const mergeRemote = useCallback((remote: SyncState) => dispatch({ type: 'merge', remote }), []);
   const reset = useCallback(() => dispatch({ type: 'reset' }), []);
 

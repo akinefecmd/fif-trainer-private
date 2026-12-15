@@ -13,6 +13,7 @@ export interface SyncState {
   remind?: string;
   examDate?: string;
   examTime?: string;
+  examOrder?: string;
 }
 export declare function merge(a: Partial<SyncState> | null | undefined, b: Partial<SyncState> | null | undefined): SyncState;
 export declare function sanitize(s: unknown): SyncState;

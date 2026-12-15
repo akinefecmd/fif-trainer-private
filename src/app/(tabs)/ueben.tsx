@@ -218,7 +218,7 @@ export default function Ueben() {
             <View key={x}>
               {i > 0 && <View style={{ height: 1, backgroundColor: t.border, marginHorizontal: 12 }} />}
               <Pressable accessibilityRole="button"
-                onPress={() => router.push({ pathname: '/quiz', params: { mode: 'custom', x, n: '9999', ordered: '1', ...(fach ? { f: fach } : {}) } })}
+                onPress={() => router.push({ pathname: '/quiz', params: { mode: 'custom', x, n: '9999', ...(fach ? { f: fach } : {}) } })}
                 style={({ pressed }) => ({ padding: 12, borderRadius: 16, backgroundColor: pressed ? t.cardAlt : 'transparent' })}
               >
                 <Row>
