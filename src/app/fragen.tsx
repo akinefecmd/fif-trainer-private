@@ -141,7 +141,7 @@ function Editor({ onSaved }: { onSaved: () => void }) {
             onPress={() => setA(i)}
             style={{ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: a === i ? t.success : t.cardAlt }}
           >
-            <Text style={{ color: a === i ? '#fff' : t.text, fontWeight: '800' }}>{a === i ? '✓' : LETTERS[i]}</Text>
+            <Text style={{ color: a === i ? t.onColor : t.text, fontWeight: '800' }}>{a === i ? '✓' : LETTERS[i]}</Text>
           </Pressable>
           <View style={{ flex: 1 }}>
             <Input value={x} onChange={(v) => setO(o.map((y, j) => (j === i ? v : y)))} placeholder={`Antwort ${LETTERS[i]}${i >= 2 ? ' (optional)' : ''}`} />

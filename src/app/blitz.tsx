@@ -200,7 +200,7 @@ export default function Blitz() {
       </View>
       <ScrollView contentContainerStyle={{ padding: 18, gap: 12, maxWidth: 820, width: '100%', alignSelf: 'center' }}>
         <PopIn key={idx} style={{ gap: 12 }}>
-          <Muted style={{ color: fach.color, fontWeight: '700' }}>{fach.short}</Muted>
+          <Muted style={{ color: t.text, fontWeight: '700' }}>{fach.short}</Muted>
           <Text style={{ color: t.text, fontSize: 19, fontWeight: '700', lineHeight: 26 }}>{q.q}</Text>
           {q.o.map((o, i) => {
             const show = picked !== null;

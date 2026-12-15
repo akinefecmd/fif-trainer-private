@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ServerWakeBanner } from '../components/server-wake';
 import { AccountProvider } from '../lib/account';
+import { CatalogProvider } from '../lib/catalog';
 import { CustomQuestionsProvider } from '../lib/custom';
 import { ExplanationsProvider } from '../lib/explanations';
 import { ProgressProvider } from '../lib/progress';
@@ -16,6 +17,7 @@ export default function RootLayout() {
       <ProgressProvider>
         <ReminderSync />
         <AccountProvider>
+          <CatalogProvider>
           <CustomQuestionsProvider>
           <ExplanationsProvider>
           <StatusBar style={t.dark ? 'light' : 'dark'} />
@@ -39,6 +41,7 @@ export default function RootLayout() {
           <ServerWakeBanner />
           </ExplanationsProvider>
           </CustomQuestionsProvider>
+          </CatalogProvider>
         </AccountProvider>
       </ProgressProvider>
     </SafeAreaProvider>

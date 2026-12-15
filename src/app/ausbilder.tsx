@@ -354,7 +354,7 @@ function Action({ icon, color, title, sub, onPress, wide, badge }: { icon: React
           <Ionicons name={icon} size={20} color={color} />
         </View>
         {badge ? (
-          <View style={{ backgroundColor: '#E8780C', borderRadius: 999, minWidth: 24, height: 24, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 7 }}>
+          <View style={{ backgroundColor: '#B34700', borderRadius: 999, minWidth: 24, height: 24, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 7 }}>
             <Text style={{ color: '#fff', fontWeight: '800', fontSize: 12 }}>{badge}</Text>
           </View>
         ) : null}

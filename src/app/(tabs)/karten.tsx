@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { CatalogEmpty } from '../../components/catalog-empty';
 import React, { useMemo } from 'react';
 import { Text, View } from 'react-native';
 import { Card, IconBubble, Muted, PageTitle, Row, Screen, SectionTitle, Title, type IconName } from '../../components/ui';
-import { CARDS, FAECHER } from '../../data';
+import { CARDS, FAECHER, QUESTIONS } from '../../data';
 import { useProgress } from '../../lib/progress';
 import { dueCards } from '../../lib/select';
 import { FACH, useTheme } from '../../lib/theme';
@@ -20,6 +21,15 @@ export default function Karten() {
     return b;
   }, [state.c]);
   const max = Math.max(...boxes, 1);
+
+  if (!QUESTIONS.length) {
+    return (
+      <Screen>
+        <PageTitle title="Karteikarten" />
+        <CatalogEmpty />
+      </Screen>
+    );
+  }
 
   return (
     <Screen>

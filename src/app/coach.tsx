@@ -233,7 +233,7 @@ export default function Coach() {
             scaleTo={0.85}
             style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: input.trim() && !busy ? t.accent : t.cardAlt, alignItems: 'center', justifyContent: 'center' }}
           >
-            <Ionicons name="arrow-up" size={24} color={input.trim() && !busy ? '#fff' : t.muted} />
+            <Ionicons name="arrow-up" size={24} color={input.trim() && !busy ? '#2A1F00' : t.muted} />
           </PressableScale>
         </Pulse>
       </View>

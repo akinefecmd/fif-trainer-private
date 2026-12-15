@@ -89,7 +89,7 @@ export default function KartenLernen() {
         <Animated.View style={[face, { backgroundColor: t.card, borderWidth: 1, borderColor: t.border, transform: [{ perspective: 1200 }, { rotateY: front }] }]}>
           <Row style={{ gap: 8 }}>
             <View style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: fach.color + '22' }}>
-              <Text style={{ color: fach.color, fontWeight: '700', fontSize: 12 }}>{fach.short}</Text>
+              <Text style={{ color: t.text, fontWeight: '700', fontSize: 12 }}>{fach.short}</Text>
             </View>
             <Muted style={{ fontSize: 12 }}>
               {THEMEN[c.t]?.icon} {examLabel(c.x)}

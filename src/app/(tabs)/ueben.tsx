@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { CatalogEmpty } from '../../components/catalog-empty';
 import React, { useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Card, Chip, IconBubble, Muted, PageTitle, ProgressBar, Row, Screen, SectionTitle, Title, type IconName } from '../../components/ui';
-import { EXAMS, FAECHER, type Fach } from '../../data';
+import { EXAMS, FAECHER, type Fach, QUESTIONS } from '../../data';
 import { useCustomQuestions } from '../../lib/custom';
 import { useProgress, type QStat } from '../../lib/progress';
 import { filterQuestions, type Filter } from '../../lib/select';
@@ -45,6 +46,15 @@ export default function Ueben() {
 
   const color = fach ? FACH[fach as Fach].color : t.primary;
   const fachFilter = sortBy !== 'fach';
+
+  if (!QUESTIONS.length) {
+    return (
+      <Screen>
+        <PageTitle title="Üben" />
+        <CatalogEmpty />
+      </Screen>
+    );
+  }
 
   return (
     <Screen>

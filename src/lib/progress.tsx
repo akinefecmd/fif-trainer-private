@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef } from 'react';
+import { merge, syncable, type SyncState } from '../../shared/progress-sync.cjs';
 
 export interface QStat {
   r: number; // richtig
@@ -12,6 +13,7 @@ export interface QStat {
 export interface CStat {
   box: number; // Leitner-Fach 0..5
   due: number; // Zeitstempel
+  ts?: number; // zuletzt bewertet (für den Abgleich zwischen Geräten)
 }
 
 export interface Session {
@@ -35,6 +37,12 @@ export interface ProgressState {
   remind?: string;
   /** Prüfungstermin "YYYY-MM-DD"; leer = nicht gesetzt */
   examDate?: string;
+  /** Zeitlimit für Prüfungen: "off", "auto" (1,5 min je Frage) oder Minuten, z. B. "90" */
+  examTime?: string;
+  /** Zeitpunkt der letzten Änderung an Einstellungen (Ziel, Name, Erinnerung, …) – für den Abgleich */
+  prefsTs?: number;
+  /** Zeitpunkt von "Alles zurücksetzen" – gilt auf allen Geräten */
+  resetTs?: number;
   loaded: boolean;
 }
 
@@ -57,7 +65,8 @@ type Action =
   | { type: 'session'; s: Session }
   | { type: 'goal'; goal: number }
   | { type: 'name'; name: string }
-  | { type: 'prefs'; patch: Partial<Pick<ProgressState, 'remind' | 'examDate'>> }
+  | { type: 'prefs'; patch: Partial<Pick<ProgressState, 'remind' | 'examDate' | 'examTime'>> }
+  | { type: 'merge'; remote: SyncState }
   | { type: 'reset' };
 
 function reducer(s: ProgressState, a: Action): ProgressState {
@@ -79,18 +88,24 @@ function reducer(s: ProgressState, a: Action): ProgressState {
     case 'card': {
       const old = s.c[a.id] ?? { box: 0, due: 0 };
       const box = a.known ? Math.min(old.box + 1, 5) : 0;
-      return { ...s, c: { ...s.c, [a.id]: { box, due: Date.now() + BOX_DAYS[box] * DAY } } };
+      const now = Date.now();
+      return { ...s, c: { ...s.c, [a.id]: { box, due: now + BOX_DAYS[box] * DAY, ts: now } } };
     }
     case 'session':
       return { ...s, hist: [...s.hist, a.s].slice(-300) };
     case 'goal':
-      return { ...s, goal: a.goal };
+      return { ...s, goal: a.goal, prefsTs: Date.now() };
     case 'name':
-      return { ...s, name: a.name };
+      return { ...s, name: a.name, prefsTs: Date.now() };
     case 'prefs':
-      return { ...s, ...a.patch };
+      return { ...s, ...a.patch, prefsTs: Date.now() };
+    case 'merge': {
+      // Stand vom Server mit dem lokalen zusammenführen (nichts geht verloren, siehe shared/progress-sync.cjs)
+      const m = merge(syncable(s as Partial<SyncState>), a.remote);
+      return { ...s, ...m, goal: m.goal ?? s.goal, name: m.name ?? s.name, hist: m.hist as Session[], q: m.q as Record<string, QStat> };
+    }
     case 'reset':
-      return { ...initial, loaded: true, goal: s.goal, name: s.name, remind: s.remind, examDate: s.examDate };
+      return { ...initial, loaded: true, goal: s.goal, name: s.name, remind: s.remind, examDate: s.examDate, examTime: s.examTime, prefsTs: s.prefsTs, resetTs: Date.now() };
   }
 }
 
@@ -101,7 +116,8 @@ interface Ctx {
   addSession: (s: Session) => void;
   setGoal: (g: number) => void;
   setName: (n: string) => void;
-  setPrefs: (p: Partial<Pick<ProgressState, 'remind' | 'examDate'>>) => void;
+  setPrefs: (p: Partial<Pick<ProgressState, 'remind' | 'examDate' | 'examTime'>>) => void;
+  mergeRemote: (remote: SyncState) => void;
   reset: () => void;
 }
 
@@ -113,7 +129,15 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     AsyncStorage.getItem(KEY)
-      .then((raw) => dispatch({ type: 'load', state: raw ? JSON.parse(raw) : {} }))
+      .then((raw) => {
+        try {
+          dispatch({ type: 'load', state: raw ? JSON.parse(raw) : {} });
+        } catch {
+          // Beschädigter Speicher: Rohdaten sichern, statt sie gleich mit einem leeren Stand zu überschreiben.
+          AsyncStorage.setItem(`${KEY}-defekt-${Date.now()}`, raw ?? '').catch(() => {});
+          dispatch({ type: 'load', state: {} });
+        }
+      })
       .catch(() => dispatch({ type: 'load', state: {} }));
   }, []);
 
@@ -131,12 +155,13 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const addSession = useCallback((s: Session) => dispatch({ type: 'session', s }), []);
   const setGoal = useCallback((goal: number) => dispatch({ type: 'goal', goal }), []);
   const setName = useCallback((name: string) => dispatch({ type: 'name', name }), []);
-  const setPrefs = useCallback((patch: Partial<Pick<ProgressState, 'remind' | 'examDate'>>) => dispatch({ type: 'prefs', patch }), []);
+  const setPrefs = useCallback((patch: Partial<Pick<ProgressState, 'remind' | 'examDate' | 'examTime'>>) => dispatch({ type: 'prefs', patch }), []);
+  const mergeRemote = useCallback((remote: SyncState) => dispatch({ type: 'merge', remote }), []);
   const reset = useCallback(() => dispatch({ type: 'reset' }), []);
 
   const value = useMemo(
-    () => ({ state, answer, rateCard, addSession, setGoal, setName, setPrefs, reset }),
-    [state, answer, rateCard, addSession, setGoal, setName, setPrefs, reset],
+    () => ({ state, answer, rateCard, addSession, setGoal, setName, setPrefs, mergeRemote, reset }),
+    [state, answer, rateCard, addSession, setGoal, setName, setPrefs, mergeRemote, reset],
   );
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }

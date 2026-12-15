@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
+import { CatalogEmpty } from '../../components/catalog-empty';
 import React, { useMemo } from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, Card, IconBubble, Muted, ProgressBar, Ring, Row, Screen, SectionTitle, Title, type IconName } from '../../components/ui';
+import { Button, Card, IconBubble, Muted, ProgressBar, Ring, Row, Screen, SectionTitle, Title, type IconName, PageTitle } from '../../components/ui';
 import { CARDS, FAECHER, QUESTIONS } from '../../data';
 import { useAccount } from '../../lib/account';
 import { computeBadges } from '../../lib/badges';
@@ -80,6 +81,15 @@ export default function Home() {
       </Row>
     </LinearGradient>
   );
+
+  if (!QUESTIONS.length) {
+    return (
+      <Screen>
+        <PageTitle title="Start" />
+        <CatalogEmpty />
+      </Screen>
+    );
+  }
 
   return (
     <Screen header={header}>
@@ -157,7 +167,7 @@ export default function Home() {
                 {total} Fragen · {seen} bearbeitet
               </Muted>
             </View>
-            <Text style={{ color: FACH[f].color, fontWeight: '800', fontSize: 16 }}>{Math.round((mastered / total) * 100)} %</Text>
+            <Text style={{ color: t.text, fontWeight: '800', fontSize: 16 }}>{Math.round((mastered / total) * 100)} %</Text>
           </Row>
           <View style={{ marginTop: 14 }}>
             <ProgressBar value={mastered / total} color={FACH[f].color} />

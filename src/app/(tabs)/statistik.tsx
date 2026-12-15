@@ -1,3 +1,4 @@
+import { CatalogEmpty } from '../../components/catalog-empty';
 import React, { useMemo, useState } from 'react';
 import { Alert, Platform, Pressable, Text, View } from 'react-native';
 import { Button, Card, Input, Muted, PageTitle, ProgressBar, Row, Screen, SectionTitle, Title } from '../../components/ui';
@@ -69,6 +70,15 @@ export default function Statistik() {
       { text: 'Löschen', style: 'destructive', onPress: reset },
     ]);
   };
+
+  if (!QUESTIONS.length) {
+    return (
+      <Screen>
+        <PageTitle title="Statistik" />
+        <CatalogEmpty />
+      </Screen>
+    );
+  }
 
   return (
     <Screen>

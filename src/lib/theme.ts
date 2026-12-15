@@ -1,23 +1,31 @@
 import { useColorScheme } from 'react-native';
 import type { Fach } from '../data';
 
+// Markenfarben (Navy, Blau, Orange) bleiben erhalten. Für Text und Bedienelemente werden Töne
+// verwendet, die den WCAG-2.2-AA-Kontrast erreichen (Text ≥ 4,5:1, Bedienelemente/Grafiken ≥ 3:1).
+// Geprüft mit tests/contrast.test.mjs.
 const brand = {
   primary: '#1F3562',
-  primary2: '#1488CA',
   accent: '#FF6900',
-  success: '#1488CA',
-  error: '#E5484D',
+  /** Text/Symbole auf kräftigen Flächen (primary2, success, error) */
+  onColor: '#FFFFFF',
 };
 
 export const light = {
   ...brand,
+  primary2: '#0B6CA6',
+  success: '#15803D',
+  error: '#C4262E',
+  link: '#0B6CA6',
+  accentText: '#B34700',
+  inputBorder: '#7D8BA0',
   dark: false,
   bg: '#F3F5F8',
   card: '#FFFFFF',
   cardAlt: '#EDF1F6',
   border: '#DFE5EE',
   text: '#13213D',
-  muted: '#66758C',
+  muted: '#56657D',
   primarySoft: '#DFEAF4',
   successSoft: '#DCFCE7',
   errorSoft: '#FDE4E4',
@@ -28,6 +36,13 @@ export const light = {
 
 export const dark: typeof light = {
   ...brand,
+  primary2: '#4FB3EA',
+  success: '#4ADE80',
+  error: '#F87171',
+  link: '#4FB3EA',
+  accentText: '#FF8A3D',
+  inputBorder: '#6B83A8',
+  onColor: '#0B1324',
   dark: true,
   bg: '#0B1324',
   card: '#14233D',
@@ -50,9 +65,10 @@ export function useTheme(): Theme {
 }
 
 export const FACH: Record<Fach, { name: string; short: string; color: string; icon: string }> = {
-  PuB: { name: 'Personenverkehr & Beförderungsleistungen', short: 'Personenverkehr', color: '#1F3562', icon: 'people' },
-  PuD: { name: 'Planung & Disposition des Fahrbetriebes', short: 'Planung & Disposition', color: '#1488CA', icon: 'git-network' },
-  WiSo: { name: 'Wirtschafts- & Sozialkunde', short: 'WiSo', color: '#FF6900', icon: 'briefcase' },
+  // Fachfarben: weiße Schrift darauf ≥ 4,5:1 und als Grafik im Dunkelmodus ≥ 3:1 sichtbar.
+  PuB: { name: 'Personenverkehr & Beförderungsleistungen', short: 'Personenverkehr', color: '#5074B7', icon: 'people' },
+  PuD: { name: 'Planung & Disposition des Fahrbetriebes', short: 'Planung & Disposition', color: '#127AB6', icon: 'git-network' },
+  WiSo: { name: 'Wirtschafts- & Sozialkunde', short: 'WiSo', color: '#C45100', icon: 'briefcase' },
 };
 
 /**

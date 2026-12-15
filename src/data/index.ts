@@ -27,15 +27,47 @@ export interface Card {
   a: string;
 }
 
-export const QUESTIONS = content.questions as Question[];
-export const CARDS = content.cards as Card[];
-export const EXAMS = content.exams as string[];
-export const FAECHER: Fach[] = ['PuB', 'PuD', 'WiSo'];
+export interface Catalog {
+  version?: string;
+  exams: string[];
+  questions: Question[];
+  cards: Card[];
+}
 
-export const QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
+// Fragenkatalog.
+// Im App-Paket steckt nur, was in content/freigaben.json als "oeffentlich" freigegeben ist (derzeit nichts).
+// Interne Inhalte (Nutzungsrechte ungeklärt) lädt die App nach der Anmeldung vom Gruppenserver
+// und hält sie offline vor (src/lib/catalog.tsx). Die Arrays werden dabei an Ort und Stelle ersetzt,
+// damit alle bestehenden Importe (QUESTIONS, CARDS, …) weiter funktionieren.
+const BUNDLED = content as unknown as Catalog;
+
+export const QUESTIONS: Question[] = [];
+export const CARDS: Card[] = [];
+export const EXAMS: string[] = [];
+export const FAECHER: Fach[] = ['PuB', 'PuD', 'WiSo'];
+export const QUESTION_BY_ID: Record<string, Question> = {};
 
 /** Eigene Fragen der Ausbilder (vom Server). Zählen nicht zur IHK-Prüfungsreife. */
 export const EXTRA: Question[] = [];
+
+/** Ersetzt den Katalog. Öffentliche Inhalte aus dem App-Paket bleiben immer dabei. */
+export function setCatalog(c: Catalog | null) {
+  const qs = new Map<string, Question>();
+  const cs = new Map<string, Card>();
+  for (const q of [...BUNDLED.questions, ...(c?.questions ?? [])]) qs.set(q.id, q);
+  for (const k of [...BUNDLED.cards, ...(c?.cards ?? [])]) cs.set(k.id, k);
+  const exams = Array.from(new Set([...(c?.exams ?? []), ...BUNDLED.exams]));
+  QUESTIONS.splice(0, QUESTIONS.length, ...qs.values());
+  CARDS.splice(0, CARDS.length, ...cs.values());
+  EXAMS.splice(0, EXAMS.length, ...exams);
+  for (const k of Object.keys(QUESTION_BY_ID)) delete QUESTION_BY_ID[k];
+  for (const q of QUESTIONS) QUESTION_BY_ID[q.id] = q;
+  for (const q of EXTRA) QUESTION_BY_ID[q.id] = q;
+}
+setCatalog(null);
+
+/** Anzahl der Fragen, die nur über den Gruppenserver kommen (nicht im App-Paket). */
+export const BUNDLED_COUNT = BUNDLED.questions.length;
 
 export function setExtraQuestions(qs: Question[]) {
   for (const q of EXTRA) delete QUESTION_BY_ID[q.id];

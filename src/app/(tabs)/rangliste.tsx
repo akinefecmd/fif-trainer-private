@@ -140,17 +140,25 @@ function Label({ children }: { children: React.ReactNode }) {
 
 function Field({ label, value, onChange, placeholder, caps, hint }: { label: string; value: string; onChange: (s: string) => void; placeholder?: string; caps?: boolean; hint?: string }) {
   const t = useTheme();
+  const [focused, setFocused] = useState(false);
+  // Passwortfelder verdeckt eingeben (vorher waren sie im Klartext sichtbar)
+  const secret = /passwort/i.test(label);
   return (
     <View style={{ gap: 6 }}>
       <Label>{label}</Label>
       <TextInput
+        accessibilityLabel={hint ? `${label}. ${hint}` : label}
         value={value}
         onChangeText={(s) => onChange(caps ? s.toUpperCase() : s)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         placeholder={placeholder}
         placeholderTextColor={t.muted}
-        autoCapitalize={caps ? 'characters' : 'words'}
+        secureTextEntry={secret}
+        autoComplete={secret ? 'password' : undefined}
+        autoCapitalize={secret ? 'none' : caps ? 'characters' : 'words'}
         autoCorrect={false}
-        style={{ backgroundColor: t.cardAlt, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, color: t.text, borderWidth: 1, borderColor: t.border }}
+        style={{ backgroundColor: t.cardAlt, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, color: t.text, borderWidth: focused ? 2 : 1, borderColor: focused ? t.primary2 : t.inputBorder }}
       />
       {hint ? <Muted style={{ fontSize: 12 }}>{hint}</Muted> : null}
     </View>
@@ -161,7 +169,7 @@ function Field({ label, value, onChange, placeholder, caps, hint }: { label: str
 function Board() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
-  const { account, syncNow, lastSync, syncError, update, logout } = useAccount();
+  const { account, syncNow, lastSync, syncError, update, logout, passwordChanged } = useAccount();
   const { state } = useProgress();
   const mine = useMemo(() => computeReadiness(state), [state]);
   const [list, setList] = useState<Entry[] | null>(null);
@@ -170,7 +178,7 @@ function Board() {
   const [refreshing, setRefreshing] = useState(false);
   const [confirmOut, setConfirmOut] = useState(false);
   const [confirmLogout, setConfirmLogout] = useState(false);
-  const [passwordOpen, setPasswordOpen] = useState(false);
+  const [passwordOpen, setPasswordOpen] = useState(!!account?.mustChangePassword);
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [passwordMsg, setPasswordMsg] = useState<string | null>(null);
@@ -255,9 +263,10 @@ function Board() {
         token: account.token,
         body: { oldPassword, newPassword },
       });
-      setPasswordMsg('Dein persönliches Passwort wurde geändert.');
+      setPasswordMsg('Dein persönliches Passwort wurde geändert. Andere Geräte wurden abgemeldet.');
       setOldPassword('');
       setNewPassword('');
+      passwordChanged();
     } catch (e) {
       setPasswordMsg(e instanceof Error ? e.message : String(e));
     } finally {
@@ -277,6 +286,15 @@ function Board() {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
     >
       <PageTitle title="Rangliste" subtitle={account.groupName} />
+
+      {account.mustChangePassword ? (
+        <Card style={{ backgroundColor: t.accentSoft, borderColor: t.accentText, borderWidth: 1, gap: 6 }}>
+          <Title size={16} accessibilityRole="header">Bitte lege jetzt dein eigenes Passwort fest</Title>
+          <Muted style={{ color: t.text }}>
+            Du hast dich mit einem Einmal-Passwort angemeldet. Bis du ein eigenes Passwort gespeichert hast, sind Fragen, Tests und Rangliste gesperrt. Das Formular steht weiter unten.
+          </Muted>
+        </Card>
+      ) : null}
 
       {account.role === 'ausbilder' ? (
         <Card onPress={() => router.push('/ausbilder')} style={{ backgroundColor: t.primary, borderColor: t.primary }}>
@@ -404,10 +422,16 @@ function Board() {
             />
             {passwordOpen ? (
               <View style={{ gap: 10 }}>
-                <Muted style={{ fontSize: 12 }}>Beim ersten Mal: aktuelles Gruppen-Azubi-Passwort eingeben.</Muted>
-                <Input value={oldPassword} onChange={setOldPassword} placeholder="Aktuelles Passwort" secure />
-                <Input value={newPassword} onChange={setNewPassword} placeholder="Neues eigenes Passwort (mindestens 8 Zeichen)" secure />
-                {passwordMsg ? <Text style={{ color: passwordMsg.includes('geändert') ? t.success : t.error, fontWeight: '600' }}>{passwordMsg}</Text> : null}
+                <Muted style={{ fontSize: 12 }}>
+                  {account.mustChangePassword ? 'Als aktuelles Passwort das Einmal-Passwort vom Ausbilder eingeben.' : 'Aktuelles Passwort eingeben (bei Konten ohne eigenes Passwort: das Gruppen-Azubi-Passwort).'}
+                </Muted>
+                <Input value={oldPassword} onChange={setOldPassword} placeholder="Aktuelles Passwort" label="Aktuelles Passwort" secure />
+                <Input value={newPassword} onChange={setNewPassword} placeholder="Neues eigenes Passwort (mindestens 8 Zeichen)" label="Neues eigenes Passwort, mindestens 8 Zeichen" secure />
+                {passwordMsg ? (
+                  <Text accessibilityLiveRegion="polite" style={{ color: passwordMsg.includes('geändert') ? t.success : t.error, fontWeight: '600' }}>
+                    {passwordMsg}
+                  </Text>
+                ) : null}
                 <Button
                   title={passwordBusy ? 'Wird gespeichert …' : 'Eigenes Passwort speichern'}
                   icon="save-outline"

@@ -1,6 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
+import { fingerprint, syncable, type SyncState } from '../../shared/progress-sync.cjs';
+import { QUESTIONS } from '../data';
 import { useProgress } from './progress';
 import { syncPayload } from './readiness';
 
@@ -14,6 +16,15 @@ export interface Account {
   showName: boolean;
   profilePicture?: string;
   groupName: string;
+  /** Nach einem Einmal-Passwort: erst eigenes Passwort setzen, vorher sperrt der Server alles andere. */
+  mustChangePassword?: boolean;
+}
+
+/** Fehler vom Server mit HTTP-Status und optionalem Code (z. B. PASSWORT_AENDERN). */
+export class ApiError extends Error {
+  constructor(message: string, public status: number, public code?: string) {
+    super(message);
+  }
 }
 
 const KEY = 'fif-trainer-account-v1';
@@ -122,7 +133,8 @@ async function callOnce<T>(server: string, path: string, method: string, opts: {
   if (!res.ok) {
     // Render liefert beim Aufwachen/Neustart manchmal kurz 502/503 ohne JSON.
     if ((res.status === 502 || res.status === 503) && !data.error) throw new NetError(false);
-    throw new Error(data.error ?? `Fehler ${res.status}`);
+    if (res.status === 401) throw new ApiError('Deine Anmeldung ist abgelaufen. Bitte unter „Rangliste“ abmelden und neu anmelden.', 401, 'SITZUNG');
+    throw new ApiError(data.error ?? `Fehler ${res.status} – bitte später nochmal versuchen.`, res.status, data.code);
   }
   return data as T;
 }
@@ -137,12 +149,14 @@ interface Ctx {
   update: (p: Partial<Pick<Account, 'name' | 'lehrjahr' | 'showName' | 'profilePicture'>>) => Promise<void>;
   logout: (deleteOnServer: boolean) => Promise<void>;
   syncNow: () => Promise<void>;
+  /** Nach erfolgreicher Passwortänderung (Einmal-Passwort erledigt) */
+  passwordChanged: () => void;
 }
 
 const AccountContext = createContext<Ctx | null>(null);
 
 export function AccountProvider({ children }: { children: React.ReactNode }) {
-  const { state } = useProgress();
+  const { state, mergeRemote } = useProgress();
   const [account, setAccount] = useState<Account | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [lastSync, setLastSync] = useState<number | null>(null);
@@ -162,23 +176,35 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     else AsyncStorage.removeItem(KEY).catch(() => {});
   }, []);
 
+  const syncing = useRef(false);
   const syncNow = useCallback(async () => {
-    if (!account || account.role !== 'azubi' || !stateRef.current.loaded) return;
+    if (!account || account.mustChangePassword || !stateRef.current.loaded || syncing.current) return;
+    syncing.current = true;
     try {
-      await call(account.server, '/api/sync', { token: account.token, body: { stats: syncPayload(stateRef.current) } });
+      // 1) Lernfortschritt sichern und mit anderen Geräten abgleichen.
+      //    Der Server führt zusammen statt zu überschreiben – offline Gelerntes geht nicht verloren.
+      const local = syncable(stateRef.current as Partial<SyncState>);
+      const r = await call<{ state: SyncState | null }>(account.server, '/api/progress', { token: account.token, body: { state: local } });
+      if (r.state && fingerprint(r.state) !== fingerprint(local)) mergeRemote(r.state);
+      // 2) Kennzahlen für Rangliste/Dashboard – nur mit geladenem Fragenkatalog, sonst stünde dort 0 %.
+      if (account.role === 'azubi' && QUESTIONS.length) {
+        await call(account.server, '/api/sync', { token: account.token, body: { stats: syncPayload(stateRef.current) } });
+      }
       setLastSync(Date.now());
       setSyncError(null);
     } catch (e) {
       setSyncError(e instanceof Error ? e.message : String(e));
+    } finally {
+      syncing.current = false;
     }
-  }, [account]);
+  }, [account, mergeRemote]);
 
   // Nach dem Lernen (Fortschritt geändert) gebündelt synchronisieren
   useEffect(() => {
     if (!account || !state.loaded) return;
     const t = setTimeout(syncNow, 4000);
     return () => clearTimeout(t);
-  }, [state.q, state.hist, account, state.loaded, syncNow]);
+  }, [state.q, state.c, state.hist, state.days, state.prefsTs, state.resetTs, account, state.loaded, syncNow]);
 
   // Beim Öffnen der App synchronisieren
   useEffect(() => {
@@ -220,12 +246,24 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   const logout: Ctx['logout'] = useCallback(
     async (deleteOnServer) => {
       if (account && deleteOnServer) await call(account.server, '/api/me', { token: account.token, method: 'DELETE' }).catch(() => {});
+      else if (account) {
+        // Vorher noch einmal sichern, dann nur diese Sitzung beenden (andere Geräte bleiben angemeldet).
+        await syncNow().catch(() => {});
+        await call(account.server, '/api/logout', { token: account.token, method: 'POST' }).catch(() => {});
+      }
       persist(null);
     },
-    [account, persist],
+    [account, persist, syncNow],
   );
 
-  const value = useMemo(() => ({ account, loaded, lastSync, syncError, join, login, update, logout, syncNow }), [account, loaded, lastSync, syncError, join, login, update, logout, syncNow]);
+  const passwordChanged = useCallback(() => {
+    if (account) persist({ ...account, mustChangePassword: false });
+  }, [account, persist]);
+
+  const value = useMemo(
+    () => ({ account, loaded, lastSync, syncError, join, login, update, logout, syncNow, passwordChanged }),
+    [account, loaded, lastSync, syncError, join, login, update, logout, syncNow, passwordChanged],
+  );
   return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>;
 }
 
