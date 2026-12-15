@@ -52,7 +52,7 @@ export default function Karten() {
           {boxes.map((n, i) => (
             <View key={i} style={{ flex: 1, alignItems: 'center', gap: 6 }}>
               <Text style={{ color: t.text, fontWeight: '700', fontSize: 13 }}>{n}</Text>
-              <View style={{ width: '100%', height: Math.max(6, (n / max) * 80), borderRadius: 8, backgroundColor: i === 5 ? t.success : i === 0 ? t.border : '#8B5CF6', opacity: i === 0 || i === 5 ? 1 : 0.45 + i * 0.12 }} />
+              <View style={{ width: '100%', height: Math.max(6, (n / max) * 80), borderRadius: 8, backgroundColor: i === 5 ? t.success : i === 0 ? t.border : '#8457EA', opacity: i === 0 || i === 5 ? 1 : 0.45 + i * 0.12 }} />
             </View>
           ))}
         </View>

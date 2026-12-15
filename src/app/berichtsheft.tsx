@@ -148,10 +148,13 @@ function AzubiHeft({ name, lehrjahr }: { name: string; lehrjahr: number }) {
 }
 
 function StatusPill({ r }: { r?: Report }) {
-  const s = r ? STATUS[r.status] : { label: 'Noch nicht angelegt', color: '#94A3B8' };
+  const t = useTheme();
+  const s = r ? STATUS[r.status] : { label: 'Noch nicht angelegt', color: '#6B7584' };
+  // Text in Textfarbe (Kontrast in hell und dunkel), Status-Farbe als Punkt und Tönung
   return (
-    <View style={{ backgroundColor: s.color + '22', paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, marginTop: 4 }}>
-      <Text style={{ color: s.color, fontWeight: '700', fontSize: 12 }}>{s.label}</Text>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', backgroundColor: s.color + '22', paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, marginTop: 4 }}>
+      <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: s.color }} />
+      <Text style={{ color: t.text, fontWeight: '700', fontSize: 12 }}>{s.label}</Text>
     </View>
   );
 }

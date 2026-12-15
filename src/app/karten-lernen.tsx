@@ -82,7 +82,7 @@ export default function KartenLernen() {
           </Text>
           <View style={{ width: 40 }} />
         </Row>
-        <ProgressBar value={idx / list.length} color="#8B5CF6" />
+        <ProgressBar value={idx / list.length} color="#8457EA" />
       </View>
 
       <Pressable accessibilityRole="button" onPress={flip} style={{ flex: 1, margin: 18 }}>

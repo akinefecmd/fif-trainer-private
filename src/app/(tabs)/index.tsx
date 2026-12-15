@@ -145,7 +145,7 @@ export default function Home() {
         />
         <QuickTile
           icon="albums"
-          color="#8B5CF6"
+          color="#8457EA"
           title="Karten"
           sub={due ? `${due} fällig` : `${CARDS.length} Karten`}
           onPress={() => router.push({ pathname: '/karten-lernen', params: {} })}
@@ -191,7 +191,7 @@ function ExamPlanCard() {
     return (
       <Card onPress={() => router.push('/statistik')}>
         <Row>
-          <IconBubble icon="calendar" color="#2F6FED" />
+          <IconBubble icon="calendar" color="#2F6EEB" />
           <View style={{ flex: 1 }}>
             <Title size={16}>Prüfungstermin eintragen</Title>
             <Muted style={{ fontSize: 13 }}>Für Countdown und persönlichen Wochenplan</Muted>
@@ -204,7 +204,7 @@ function ExamPlanCard() {
   return (
     <Card style={{ gap: 12 }}>
       <Row>
-        <View style={{ width: 64, height: 64, borderRadius: 18, backgroundColor: '#2F6FED', alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: 64, height: 64, borderRadius: 18, backgroundColor: '#2F6EEB', alignItems: 'center', justifyContent: 'center' }}>
           <Text style={{ color: '#fff', fontSize: 24, fontWeight: '800' }}>{plan.days}</Text>
           <Text style={{ color: '#DCE7FF', fontSize: 11 }}>{plan.days === 1 ? 'Tag' : 'Tage'}</Text>
         </View>
@@ -273,9 +273,9 @@ function NewsBanner() {
   if (!account || account.role !== 'azubi' || !unread.length) return null;
   const n = unread[0];
   return (
-    <Card onPress={() => router.push('/nachrichten')} style={{ borderColor: n.important ? t.accent : '#2F6FED', borderWidth: 1.5 }}>
+    <Card onPress={() => router.push('/nachrichten')} style={{ borderColor: n.important ? t.accent : '#2F6EEB', borderWidth: 1.5 }}>
       <Row>
-        <IconBubble icon={n.important ? 'alert-circle' : 'megaphone'} color={n.important ? t.accent : '#2F6FED'} />
+        <IconBubble icon={n.important ? 'alert-circle' : 'megaphone'} color={n.important ? t.accent : '#2F6EEB'} />
         <View style={{ flex: 1 }}>
           <Title size={16}>{unread.length === 1 ? 'Neue Nachricht' : `${unread.length} neue Nachrichten`}</Title>
           <Muted style={{ fontSize: 13 }} >
@@ -332,9 +332,9 @@ function ExtrasRow() {
   const heftSub = !azubi ? 'Lerngruppe nötig' : back ? `${back} zurückgegeben` : cur ? STATUS[cur.status].label : 'Woche eintragen';
   return (
     <View style={{ flexDirection: 'row', gap: 12 }}>
-      <QuickTile icon="book" color="#E8780C" title="Berichtsheft" sub={heftSub} onPress={() => router.push('/berichtsheft')} />
+      <QuickTile icon="book" color="#B35C09" title="Berichtsheft" sub={heftSub} onPress={() => router.push('/berichtsheft')} />
       <QuickTile icon="medal" color="#F2A900" title="Erfolge" sub={`${won}/${badges.length}`} onPress={() => router.push('/statistik')} />
-      <QuickTile icon="search" color="#2F6FED" title="Suche" sub="alle Fragen" onPress={() => router.push('/suche')} />
+      <QuickTile icon="search" color="#2F6EEB" title="Suche" sub="alle Fragen" onPress={() => router.push('/suche')} />
     </View>
   );
 }

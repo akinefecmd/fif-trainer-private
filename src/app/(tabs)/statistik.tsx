@@ -253,6 +253,7 @@ function ExamDate() {
 }
 
 function Erfolge() {
+  const t = useTheme();
   const { state } = useProgress();
   const [all, setAll] = useState(false);
   const badges = useMemo(() => computeBadges(state), [state]);
@@ -265,7 +266,7 @@ function Erfolge() {
       <SectionTitle
         right={
           <Pressable accessibilityRole="button" onPress={() => setAll(!all)}>
-            <Text style={{ color: '#13896F', fontWeight: '700' }}>{all ? 'weniger' : `alle ${badges.length}`}</Text>
+            <Text style={{ color: t.link, fontWeight: '700' }}>{all ? 'weniger' : `alle ${badges.length}`}</Text>
           </Pressable>
         }
       >
@@ -283,7 +284,7 @@ function Erfolge() {
 function BadgeTile({ b }: { b: Badge }) {
   const t = useTheme();
   return (
-    <Card style={{ flexBasis: '30%', flexGrow: 1, padding: 12, gap: 4, alignItems: 'center', opacity: b.done ? 1 : 0.75, backgroundColor: b.done ? t.accentSoft : t.card, borderColor: b.done ? t.accent : t.border }}>
+    <Card style={{ flexBasis: '30%', flexGrow: 1, padding: 12, gap: 4, alignItems: 'center', backgroundColor: b.done ? t.accentSoft : t.card, borderColor: b.done ? t.accent : t.border }}>
       <Text style={{ fontSize: 30, opacity: b.done ? 1 : 0.35 }}>{b.emoji}</Text>
       <Text style={{ color: t.text, fontWeight: '800', fontSize: 13, textAlign: 'center' }}>{b.title}</Text>
       <Muted style={{ fontSize: 11, textAlign: 'center' }}>{b.desc}</Muted>

@@ -60,6 +60,6 @@ export function docHtml(title: string, body: string): string {
   .sig div { flex: 1; border-top: 1px solid #10201C; padding-top: 4px; font-size: 9pt; color: #5B6B66; }
   .week { page-break-inside: avoid; border: 1px solid #DCE5E1; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
   .pre { white-space: pre-wrap; }
-  .stamp { color: #13896F; font-weight: 700; }
+  .stamp { color: #15803D; font-weight: 700; }
   </style></head><body>${body}</body></html>`;
 }

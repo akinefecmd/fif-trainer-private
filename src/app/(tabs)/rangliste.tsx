@@ -164,7 +164,7 @@ function Field({ label, value, onChange, placeholder, caps, hint }: { label: str
         placeholder={placeholder}
         placeholderTextColor={t.muted}
         secureTextEntry={secret}
-        autoComplete={secret ? 'password' : undefined}
+        autoComplete={secret ? (/neu|gruppen/i.test(label) ? 'new-password' : 'current-password') : undefined}
         autoCapitalize={secret ? 'none' : caps ? 'characters' : 'words'}
         autoCorrect={false}
         style={{ backgroundColor: t.cardAlt, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, color: t.text, borderWidth: focused ? 2 : 1, borderColor: focused ? t.primary2 : t.inputBorder }}

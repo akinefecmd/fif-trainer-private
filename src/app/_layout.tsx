@@ -1,4 +1,5 @@
 import { Stack } from 'expo-router';
+import { Platform } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ServerWakeBanner } from '../components/server-wake';
@@ -9,6 +10,10 @@ import { ExplanationsProvider } from '../lib/explanations';
 import { ProgressProvider } from '../lib/progress';
 import { ReminderSync } from '../lib/reminder';
 import { useTheme } from '../lib/theme';
+
+// Seitensprache Deutsch (WCAG 3.1.1): sonst liest der Screenreader mit englischer Aussprache vor,
+// und die automatische Silbentrennung langer Wörter greift nicht.
+if (Platform.OS === 'web' && typeof document !== 'undefined') document.documentElement.lang = 'de';
 
 export default function RootLayout() {
   const t = useTheme();

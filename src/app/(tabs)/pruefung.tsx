@@ -72,7 +72,7 @@ export default function Pruefung() {
 
       <Card
         onPress={() => router.push({ pathname: '/quiz', params: { mode: 'exam', x: 'mix', n: '25', limit: limitFor(25) } })}
-        accessibilityLabel={`Zufallsprüfung starten: 25 Fragen aus allen Jahrgängen${limitFor(25) ? `, Zeitlimit ${Math.round(Number(limitFor(25)) / 60)} Minuten` : ', ohne Zeitlimit'}`}
+        accessibilityHint={limitFor(25) ? `Startet die Prüfung mit ${Math.round(Number(limitFor(25)) / 60)} Minuten Zeitlimit` : 'Startet die Prüfung ohne Zeitlimit'}
         style={{ backgroundColor: t.primary, borderColor: t.primary }}
       >
         <Row>
@@ -102,7 +102,7 @@ export default function Pruefung() {
                 <Pressable
                   key={f}
                   accessibilityRole="button"
-                  accessibilityLabel={`${examLabel(x)}, ${FACH[f].short}, ${n} Fragen${note ? `, bestes Ergebnis ${b} Prozent, Note ${note.note}` : ''}. Prüfung starten`}
+                  accessibilityHint={`${examLabel(x)}: Prüfung starten`}
                   onPress={() => router.push({ pathname: '/quiz', params: { mode: 'exam', x, f, n: '9999', ordered: '1', limit: limitFor(n) } })}
                   style={({ pressed }) => ({
                     flexDirection: 'row',

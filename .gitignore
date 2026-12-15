@@ -48,3 +48,4 @@ screenshots/
 # APK-Dateien nicht ins Repo
 *.apk
 *.aab
+qa-ergebnisse/

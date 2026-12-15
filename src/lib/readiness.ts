@@ -78,12 +78,12 @@ export function syncPayload(state: ProgressState) {
 export type Tier = '1' | '2' | '3' | '4' | '5' | '6';
 
 export const TIERS: Record<Tier, { min: number; label: string; color: string; emoji: string }> = {
-  '1': { min: 92, label: 'sehr gut', color: '#F2A900', emoji: '🏆' },
-  '2': { min: 81, label: 'gut', color: '#13896F', emoji: '🚀' },
-  '3': { min: 67, label: 'befriedigend', color: '#2F6FED', emoji: '📈' },
-  '4': { min: 50, label: 'ausreichend', color: '#8B5CF6', emoji: '🧩' },
-  '5': { min: 30, label: 'mangelhaft', color: '#E8780C', emoji: '📚' },
-  '6': { min: 0, label: 'ungenügend', color: '#94A3B8', emoji: '🌱' },
+  '1': { min: 92, label: 'sehr gut', color: '#9B6C00', emoji: '🏆' },
+  '2': { min: 81, label: 'gut', color: '#12846B', emoji: '🚀' },
+  '3': { min: 67, label: 'befriedigend', color: '#2F6EEB', emoji: '📈' },
+  '4': { min: 50, label: 'ausreichend', color: '#8457EA', emoji: '🧩' },
+  '5': { min: 30, label: 'mangelhaft', color: '#B35C09', emoji: '📚' },
+  '6': { min: 0, label: 'ungenügend', color: '#6B7584', emoji: '🌱' },
 };
 export const TIER_ORDER: Tier[] = ['1', '2', '3', '4', '5', '6'];
 

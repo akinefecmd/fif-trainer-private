@@ -6,7 +6,7 @@ import { AccessibilityInfo, Platform, ScrollView, Text, View } from 'react-nativ
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Explanation } from '../components/explanation';
 import { Feedback, PressableScale } from '../components/motion';
-import { Button, Card, Muted, ProgressBar, Ring, Row, Title } from '../components/ui';
+import { Button, Card, Muted, ProgressBar, Ring, Row, Title, WRAP } from '../components/ui';
 import { remaining, score, shuffleOrder } from '../../shared/scoring.cjs';
 import { QUESTIONS, QUESTION_BY_ID, type Question } from '../data';
 import { call, useAccount } from '../lib/account';
@@ -311,7 +311,7 @@ export default function Quiz() {
             {flagged[idx] ? <Tag label="🚩 Markiert" color={t.accentText} /> : null}
           </View>
 
-          <Text accessibilityRole="header" style={{ color: t.text, fontSize: 20, fontWeight: '700', lineHeight: 28 }}>
+          <Text accessibilityRole="header" style={[{ color: t.text, fontSize: 20, fontWeight: '700', lineHeight: 28 }, WRAP]}>
             {q.q}
           </Text>
 
@@ -354,6 +354,7 @@ export default function Quiz() {
                     scaleTo={revealed ? 1 : 0.97}
                     accessibilityRole="radio"
                     accessibilityState={{ checked: chosen === orig, disabled: revealed }}
+                    aria-checked={chosen === orig}
                     accessibilityLabel={`Antwort ${LETTERS[pos]}: ${opt}${state}`}
                     style={{
                       flexDirection: 'row',
@@ -365,13 +366,12 @@ export default function Quiz() {
                       borderWidth: 2,
                       borderColor: border,
                       backgroundColor: bg,
-                      opacity: revealed && orig !== q.a && orig !== chosen ? 0.6 : 1,
                     }}
                   >
                     <View style={{ width: 34, height: 34, borderRadius: 11, backgroundColor: badgeBg, alignItems: 'center', justifyContent: 'center' }}>
                       <Text style={{ color: badgeFg, fontWeight: '800' }}>{LETTERS[pos]}</Text>
                     </View>
-                    <Text style={{ flex: 1, color: t.text, fontSize: 16, lineHeight: 22 }}>{opt}</Text>
+                    <Text style={[{ flex: 1, color: revealed && orig !== q.a && orig !== chosen ? t.muted : t.text, fontSize: 16, lineHeight: 22 }, WRAP]}>{opt}</Text>
                     {icon ? <Ionicons name={icon} size={24} color={orig === q.a && revealed ? t.success : revealed ? t.error : t.primary2} /> : null}
                   </PressableScale>
                 </Feedback>
@@ -390,7 +390,7 @@ export default function Quiz() {
                   {account ? (
                     <PressableScale
                       onPress={() => router.push({ pathname: '/coach', params: { qid: q.id } })}
-                      accessibilityLabel="KI-Coach zu dieser Frage fragen"
+                      accessibilityLabel="KI-Coach fragen (zu dieser Frage)"
                       style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10, alignSelf: 'flex-start', backgroundColor: t.card, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 10, minHeight: 44 }}
                     >
                       <Text style={{ fontSize: 15 }} accessibilityElementsHidden importantForAccessibility="no">🤖</Text>

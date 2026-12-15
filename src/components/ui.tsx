@@ -9,6 +9,12 @@ import { PressableScale } from './motion';
 
 export type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
+/**
+ * Lange deutsche Wörter (z. B. „Gemeindeverkehrsfinanzierungsgesetz“) dürfen umbrechen,
+ * damit auf schmalen Displays nichts über den Rand läuft (WCAG 1.4.10 Reflow).
+ */
+export const WRAP: TextStyle = (Platform.OS === 'web' ? { wordBreak: 'break-word', hyphens: 'auto' } : {}) as TextStyle;
+
 export function Screen({ children, header }: { children: React.ReactNode; header?: React.ReactNode }) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
@@ -136,7 +142,8 @@ export function ProgressBar({ value, color, height = 8, track, label }: { value:
   return (
     <View
       accessibilityRole="progressbar"
-      accessibilityLabel={label}
+      accessibilityLabel={label ?? 'Fortschritt'}
+      aria-label={label ?? 'Fortschritt'}
       accessibilityValue={{ min: 0, max: 100, now: Math.round(v * 100), text: `${Math.round(v * 100)} Prozent` }}
       style={{ height, borderRadius: height, backgroundColor: track ?? t.cardAlt, overflow: 'hidden' }}
     >
@@ -233,12 +240,12 @@ type TextA11y = { accessibilityRole?: AccessibilityRole; accessibilityLiveRegion
 
 export function Muted({ children, style, ...a11y }: { children: React.ReactNode; style?: StyleProp<TextStyle> } & TextA11y) {
   const t = useTheme();
-  return <Text {...a11y} style={[{ color: t.muted, fontSize: 14 }, style]}>{children}</Text>;
+  return <Text {...a11y} style={[{ color: t.muted, fontSize: 14 }, WRAP, style]}>{children}</Text>;
 }
 
 export function Title({ children, size = 17, style, ...a11y }: { children: React.ReactNode; size?: number; style?: StyleProp<TextStyle> } & TextA11y) {
   const t = useTheme();
-  return <Text {...a11y} style={[{ color: t.text, fontSize: size, fontWeight: '700' }, style]}>{children}</Text>;
+  return <Text {...a11y} style={[{ color: t.text, fontSize: size, fontWeight: '700' }, WRAP, style]}>{children}</Text>;
 }
 
 export function Input({

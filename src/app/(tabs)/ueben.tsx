@@ -71,7 +71,7 @@ export default function Ueben() {
       {custom.length ? (
         <Card onPress={() => router.push('/fragen')} style={{ padding: 14 }}>
           <Row>
-            <IconBubble icon="create" color="#8B5CF6" />
+            <IconBubble icon="create" color="#8457EA" />
             <View style={{ flex: 1 }}>
               <Title size={16}>Fragen vom Ausbilder</Title>
               <Muted style={{ fontSize: 13 }}>{custom.length} eigene Fragen aus eurem Betrieb</Muted>

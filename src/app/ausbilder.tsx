@@ -188,25 +188,25 @@ export default function Ausbilder() {
             <Kpi wide={wide} icon="people" color={t.primary2} value={`${view.all.length}`} label="Azubis" />
             <Kpi wide={wide} icon="ribbon" color={TIERS['1'].color} value={view.active.length ? noteExact(view.avg).toFixed(1).replace('.', ',') : '–'} label={`Ø Note (${Math.round(view.avg)} %)`} />
             <Kpi wide={wide} icon="trophy" color={TIERS['2'].color} value={`${view.ready}/${view.active.length}`} label="würden bestehen (Note 1–4)" />
-            <Kpi wide={wide} icon="pulse" color="#2F6FED" value={`${view.act7}/${view.all.length}`} label="aktiv (7 Tage)" />
+            <Kpi wide={wide} icon="pulse" color="#2F6EEB" value={`${view.act7}/${view.all.length}`} label="aktiv (7 Tage)" />
             <Kpi wide={wide} icon="flash" color={t.accent} value={`${view.weekSum}`} label="Fragen diese Woche" />
           </View>
 
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
             <Action wide={wide} icon="paper-plane" color={t.primary2} title="Tests" sub="erstellen & auswerten" onPress={() => router.push('/tests')} />
-            <Action wide={wide} icon="megaphone" color="#2F6FED" title="Nachrichten" sub="an Azubis schreiben" onPress={() => router.push('/nachrichten')} />
+            <Action wide={wide} icon="megaphone" color="#2F6EEB" title="Nachrichten" sub="an Azubis schreiben" onPress={() => router.push('/nachrichten')} />
             <Action
               wide={wide}
               icon="book"
-              color="#E8780C"
+              color="#B35C09"
               title="Berichtshefte"
               sub={view.pendingReports ? `${view.pendingReports} zum Abzeichnen` : 'alles abgezeichnet'}
               badge={view.pendingReports}
               onPress={() => router.push('/berichtsheft')}
             />
-            <Action wide={wide} icon="create" color="#8B5CF6" title="Eigene Fragen" sub="Fragen erstellen" onPress={() => router.push('/fragen')} />
+            <Action wide={wide} icon="create" color="#8457EA" title="Eigene Fragen" sub="Fragen erstellen" onPress={() => router.push('/fragen')} />
             <Action wide={wide} icon="shield-checkmark" color="#B34700" title="Prüfungsinhalte" sub="Prüfungen sperren/freischalten" onPress={() => router.push('/inhalte')} />
-            <Action wide={wide} icon="download" color="#64748B" title="Export" sub="Lernstand als CSV (Excel)" onPress={exportCsv} />
+            <Action wide={wide} icon="download" color="#56657D" title="Export" sub="Lernstand als CSV (Excel)" onPress={exportCsv} />
           </View>
           {exportMsg ? <Muted style={{ fontSize: 13 }}>{exportMsg}</Muted> : null}
 
