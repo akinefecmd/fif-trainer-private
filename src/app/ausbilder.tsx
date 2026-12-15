@@ -469,11 +469,13 @@ function Manage({ a, onChanged }: { a: Azubi; onChanged: () => void }) {
   const { account } = useAccount();
   const [confirm, setConfirm] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [temp, setTemp] = useState<string | null>(null);
   const api = async (method: 'POST' | 'DELETE', body?: object) => {
     if (!account) return;
     setErr(null);
     try {
-      await call(account.server, `/api/users/${a.id}`, { token: account.token, method, body });
+      const r = await call<{ tempPassword?: string }>(account.server, `/api/users/${a.id}`, { token: account.token, method, body });
+      if (r?.tempPassword) setTemp(r.tempPassword);
       onChanged();
     } catch (e) {
       setErr(errText(e));
@@ -499,6 +501,13 @@ function Manage({ a, onChanged }: { a: Azubi; onChanged: () => void }) {
           onPress={() => api('POST', { inactive: !a.inactive })}
         />
         <Button
+          title="Einmal-Passwort"
+          icon="key-outline"
+          variant="secondary"
+          style={{ paddingVertical: 10 }}
+          onPress={() => api('POST', { resetPassword: true })}
+        />
+        <Button
           title={confirm ? 'Endgültig löschen? Nochmal tippen' : 'Entfernen'}
           icon="trash-outline"
           variant="ghost"
@@ -506,6 +515,13 @@ function Manage({ a, onChanged }: { a: Azubi; onChanged: () => void }) {
           onPress={() => (confirm ? api('DELETE') : setConfirm(true))}
         />
       </Row>
+      {temp ? (
+        <Text selectable style={{ color: t.text, fontSize: 14, fontWeight: '700' }}>
+          Einmal-Passwort für {a.name}: {temp}
+          {'\n'}
+          <Text style={{ fontWeight: '400', fontSize: 12, color: t.muted }}>Nur jetzt sichtbar. Persönlich weitergeben; der Azubi sollte es danach ändern. Alte Anmeldungen sind beendet.</Text>
+        </Text>
+      ) : null}
       <Muted style={{ fontSize: 11 }}>Deaktiviert: kann sich nicht mehr anmelden, erscheint nicht in der Rangliste, Daten bleiben erhalten. Entfernen löscht alle Daten (auch Berichtsheft).</Muted>
       {err ? <Text style={{ color: t.error, fontSize: 13 }}>{err}</Text> : null}
     </View>
