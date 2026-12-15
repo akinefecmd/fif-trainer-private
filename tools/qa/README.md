@@ -11,6 +11,7 @@ Diese Skripte spielen die Web-App in einem echten Chrome durch. Sie ergänzen `n
 | `axe.py light` / `axe.py dark` | Automatischer WCAG-2.2-A/AA-Scan (axe-core) von 29 Seiten |
 | `reflow.py` | Nichts läuft bei 320 px Breite über den Rand (WCAG 1.4.10) |
 | `ankreuzen.py` | Ankreuzen ohne sofortige Auflösung, „Antwort prüfen“, Mehrfachauswahl, Mischen von Fragen und Antworten |
+| `iphone.py` | iPhone-Simulation: App-Symbol, Vollbild-Einstellungen, Manifest, Startseite |
 | `karten.py` | Karteikarten: Lösung steht erst nach dem Umdrehen auf der Seite (nicht durchscheinend, nicht markierbar) |
 
 ## Ausführen

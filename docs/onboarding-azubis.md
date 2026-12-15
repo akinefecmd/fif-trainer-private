@@ -16,9 +16,16 @@ Karteikarten, Prüfungssimulation, Rangliste der Gruppe und Tests von deinem Aus
 4. App **FiF Trainer** öffnen. Tipp: Unter **Statistik → Tägliche Erinnerung** eine Uhrzeit wählen und
    Benachrichtigungen **erlauben** – dann erinnert dich die App ans Lernen.
 
-**iPhone oder PC (Web-Version):**
-1. Im Browser öffnen: **https://fif-trainer-api.onrender.com**
-2. iPhone: In Safari auf **Teilen** → **Zum Home-Bildschirm** – dann hast du ein App-Symbol.
+**iPhone (so wird es wie eine App):**
+1. In **Safari** öffnen (nicht Chrome): **https://fif-trainer-api.onrender.com**
+2. Unten auf **Teilen** (Quadrat mit Pfeil nach oben) → nach unten scrollen → **Zum Home-Bildschirm** → **Hinzufügen**.
+3. Ab jetzt die App über das grüne **FiF-Trainer-Symbol** auf dem Home-Bildschirm öffnen – sie startet
+   im Vollbild ohne Safari-Leiste. Deine Anmeldung und dein Fortschritt bleiben gespeichert.
+
+Hinweis: Tägliche Erinnerungen und Vibration gibt es auf dem iPhone nicht (dafür bräuchte es eine
+App aus dem App Store). Alles andere funktioniert gleich.
+
+**PC (Web-Version):** Im Browser öffnen: **https://fif-trainer-api.onrender.com**
 
 > Beim ersten Öffnen nach einer Pause kann es **bis zu einer Minute** dauern
 > („Server wacht auf …“). Einfach kurz warten.
