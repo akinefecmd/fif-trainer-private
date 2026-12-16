@@ -41,7 +41,8 @@ export class CoachError extends Error {
 // Gemini: Google benennt die Gratis-Modelle oft um. Darum fragt der Server beim
 // ersten Mal ab, welche Modelle der Schlüssel nutzen darf, und nimmt das erste
 // passende aus dieser Liste (oder GEMINI_MODEL, falls gesetzt).
-const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
+// GEMINI_BASE_URL nur für Tests (Attrappe statt Google)
+const GEMINI_BASE = (process.env.GEMINI_BASE_URL ?? '').trim() || 'https://generativelanguage.googleapis.com/v1beta';
 const GEMINI_PREFER = [
   'gemini-flash-latest',
   'gemini-3.8-flash',
@@ -50,7 +51,6 @@ const GEMINI_PREFER = [
   'gemini-3.5-flash-lite',
   'gemini-flash-lite-latest',
   'gemini-3.1-flash-lite',
-  'gemini-2.5-flash',
 ];
 let geminiModels = null; // Reihenfolge der Kandidaten
 async function geminiCandidates() {

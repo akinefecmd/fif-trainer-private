@@ -24,7 +24,7 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renam
 import { dirname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { networkInterfaces } from 'node:os';
-import { COACH_KEY, COACH_LIMIT, CoachError, coachReply } from './lib/coach.mjs';
+import { COACH_KEY, COACH_LIMIT, COACH_SYSTEM, CoachError, coachReply } from './lib/coach.mjs';
 import { seedDemo } from './lib/demo.mjs';
 import { readBody, send, serveStatic } from './lib/http.mjs';
 import { clientIp, eq, failed, hashToken, limited, passwordHash, recent, tries, verifyPersonalPassword } from './lib/security.mjs';
