@@ -15,8 +15,7 @@
       },
       "env": {
         "EXPO_PUBLIC_API_URL": "https://fif-trainer-api.onrender.com"
-      },
-      "channel": "preview"
+      }
     },
     "production": {
       "android": {
@@ -28,8 +27,7 @@
       "ios": {
         "buildConfiguration": "Release"
       },
-      "autoIncrement": false,
-      "channel": "production"
+      "autoIncrement": false
     }
   },
   "submit": {
@@ -37,9 +35,6 @@
       "android": {
         "track": "internal",
         "releaseStatus": "draft"
-      },
-      "ios": {
-        "ascAppId": "BITTE_EINTRAGEN_NACH_APP_STORE_CONNECT"
       }
     }
   }

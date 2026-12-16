@@ -35,3 +35,9 @@ Screenshots landen in `qa-ergebnisse/`.
 Beschriftungen). Bedienung mit TalkBack/VoiceOver und Verständlichkeit müssen von Hand geprüft werden.
 
 Stand 15.12.2026: `axe.py` 0 Verstöße hell und dunkel, `reflow.py` 0 Überläufe, alle Abläufe grün.
+
+## Neu in 3.0
+- `python tools/qa/screens.py <ordner> <tag>` – Bildschirmfotos aller Haupt-Screens hell/dunkel.
+  Größe über `W=… H=…` (z. B. `W=320 H=640`, `W=820 H=1180`).
+- `python tools/qa/perf.py` – Bildrate beim Einblenden, Scrollen, Umdrehen und Bewerten, normal und mit 4-fach gedrosselter CPU.
+- App-Icons neu erzeugen: `pip install cairocffi && python tools/brand-icons.py <ausgabeordner>`.
