@@ -68,7 +68,7 @@ und der **Ausbilder-Code**. Die Codes stehen in `server/data/config.json` und la
 **Was wird geteilt?** Nur Kennzahlen: Prüfungsreife je Fach, Anzahl beantworteter Fragen, Lerntage,
 Trefferquote je Thema und Ergebnisse der Prüfungssimulationen. Keine einzelnen Antworten.
 Azubis können ihren Namen in der Rangliste ausblenden („Anonym“) – Ausbilder sehen ihn trotzdem.
-„Gruppe verlassen“ löscht das Konto auf dem Server.
+„Konto löschen“ (Rangliste → Konto) löscht das Konto und alle Daten auf dem Server.
 
 **Prüfungsreife:** Jede Frage zählt (seit 2.0 zählen 150 wortgleiche Wiederholungen aus mehreren Prüfungen nur einmal, also 1326 statt 1476): sicher gelernt (2× hintereinander richtig) = 100 %,
 zuletzt richtig = 60 %, falsch/nie gesehen = 0 %. Mittelwert je Fach, Gesamtwert = Mittel der drei Fächer.

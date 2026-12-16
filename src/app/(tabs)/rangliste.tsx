@@ -137,6 +137,8 @@ function JoinScreen() {
           onPress={submit}
           disabled={busy || name.trim().length < 2 || !groupCode || !server || (mode === 'login' ? !personalPassword : (trainer ? !trainerPassword : !azubiPassword) || personalPassword.length < 8)}
         />
+        <Muted style={{ fontSize: 12, textAlign: 'center' }}>Mit dem Beitritt werden dein Name und dein Lernfortschritt auf dem Server deiner Lerngruppe gespeichert.</Muted>
+        <Button title="Datenschutz & Impressum" icon="shield-checkmark-outline" variant="ghost" onPress={() => router.push('/rechtliches')} />
       </Card>
     </ScrollView>
   );
@@ -312,7 +314,7 @@ function Board() {
             <Ionicons name="speedometer" size={30} color="#fff" />
             <View style={{ flex: 1 }}>
               <Text style={{ color: '#fff', fontSize: 17, fontWeight: '800' }}>Ausbilder-Dashboard öffnen</Text>
-              <Text style={{ color: '#ffffffcc', fontSize: 13 }}>Lernstand, Aktivität und Schwachstellen aller Azubis</Text>
+              <Text style={{ color: '#FFFFFF', fontSize: 13 }}>Lernstand, Aktivität und Schwachstellen aller Azubis</Text>
             </View>
             <Ionicons name="chevron-forward" size={22} color="#fff" />
           </Row>
@@ -480,11 +482,12 @@ function Board() {
           onPress={() => (confirmLogout ? logout(false) : setConfirmLogout(true))}
         />
         <Button
-          title={confirmOut ? 'Konto auf dem Server löschen? Nochmal tippen' : 'Gruppe verlassen'}
+          title={confirmOut ? 'Konto und alle Daten endgültig löschen? Nochmal tippen' : 'Konto löschen'}
           icon="trash-outline"
           variant="ghost"
           onPress={() => (confirmOut ? logout(true) : setConfirmOut(true))}
         />
+        <Button title="Datenschutz & Impressum" icon="shield-checkmark-outline" variant="ghost" onPress={() => router.push('/rechtliches')} />
       </Card>
     </ScrollView>
   );
@@ -509,7 +512,7 @@ function WeekList({ list }: { list: Entry[] }) {
                 {e.week} <Text style={{ color: t.muted, fontWeight: '500' }}>{e.streak ? `· ${e.streak} 🔥` : ''}</Text>
               </Text>
             </Row>
-            <ProgressBar value={e.week / max} color={e.me ? t.accent : t.primary2} height={6} />
+            <ProgressBar value={e.week / max} color={e.me ? t.accentText : t.primary2} height={6} />
           </View>
         </Row>
       ))}

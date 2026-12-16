@@ -58,9 +58,9 @@ function NewsCard({ n, fresh, trainer, onDeleted }: { n: News; fresh: boolean; t
     onDeleted();
   };
   return (
-    <Card style={{ gap: 8, borderColor: n.important ? t.accent : fresh ? t.primary2 : t.border, borderWidth: n.important || fresh ? 1.5 : undefined }}>
+    <Card style={{ gap: 8, borderColor: n.important ? t.accentText : fresh ? t.primary2 : t.border, borderWidth: n.important || fresh ? 1.5 : undefined }}>
       <Row style={{ alignItems: 'flex-start' }}>
-        <Ionicons name={n.important ? 'alert-circle' : 'megaphone-outline'} size={22} color={n.important ? t.accent : t.primary2} />
+        <Ionicons name={n.important ? 'alert-circle' : 'megaphone-outline'} size={22} color={n.important ? t.accentText : t.primary2} />
         <View style={{ flex: 1 }}>
           <Title size={16}>
             {n.title} {fresh ? <Text style={{ color: t.primary2, fontSize: 12 }}>● neu</Text> : null}
@@ -138,7 +138,7 @@ function Compose({ onSent }: { onSent: () => void }) {
       ) : null}
       <Row style={{ justifyContent: 'space-between' }}>
         <Text style={{ color: t.text, flex: 1 }}>Als wichtig markieren</Text>
-        <Switch value={important} onValueChange={setImportant} trackColor={{ true: t.accent, false: t.inputBorder }} accessibilityLabel="Als wichtig markieren" />
+        <Switch value={important} onValueChange={setImportant} trackColor={{ true: t.accentText, false: t.inputBorder }} accessibilityLabel="Als wichtig markieren" />
       </Row>
       {msg ? <Text style={{ color: msg.ok ? t.success : t.error, fontWeight: '600' }}>{msg.text}</Text> : null}
       <Button

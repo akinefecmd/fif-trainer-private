@@ -78,7 +78,7 @@ function Grade({ r, n }: { r: number; n: number }) {
   const t = useTheme();
   const p = n ? Math.round((r / n) * 100) : 0;
   const note = ihkNote(p);
-  const c = p >= 81 ? t.success : p >= 50 ? t.accent : t.error;
+  const c = p >= 81 ? t.success : p >= 50 ? t.accentText : t.error;
   return (
     <View style={{ alignItems: 'center', minWidth: 64 }}>
       <Text style={{ color: c, fontSize: 22, fontWeight: '900' }}>{note.note}</Text>
@@ -100,7 +100,7 @@ function AzubiTest({ test: x }: { test: TestInfo }) {
     <Card onPress={x.result ? undefined : () => setPrompt(true)} style={{ gap: 8 }}>
       <Row>
         <View style={{ width: 46, height: 46, borderRadius: 14, backgroundColor: x.result ? t.successSoft : t.accentSoft, alignItems: 'center', justifyContent: 'center' }}>
-          <Ionicons name={x.result ? 'checkmark-done' : 'document-text'} size={24} color={x.result ? t.success : t.accent} />
+          <Ionicons name={x.result ? 'checkmark-done' : 'document-text'} size={24} color={x.result ? t.success : t.accentText} />
         </View>
         <View style={{ flex: 1 }}>
           <Title size={16}>{x.title}</Title>

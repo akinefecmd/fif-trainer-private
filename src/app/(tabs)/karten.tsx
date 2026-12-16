@@ -40,7 +40,7 @@ export default function Karten() {
           <Ionicons name="albums" size={28} color="#fff" />
           <View style={{ flex: 1 }}>
             <Text style={{ color: '#fff', fontWeight: '800', fontSize: 17 }}>{due ? `${due} Karten fällig` : 'Alles wiederholt ✨'}</Text>
-            <Text style={{ color: 'rgba(255,255,255,0.85)', fontSize: 13, marginTop: 2 }}>{due ? 'Jetzt eine Runde mit bis zu 20 Karten' : 'Trotzdem eine Runde üben'}</Text>
+            <Text style={{ color: '#FFFFFF', fontSize: 13, marginTop: 2 }}>{due ? 'Jetzt eine Runde mit bis zu 20 Karten' : 'Trotzdem eine Runde üben'}</Text>
           </View>
           <Ionicons name="play-circle" size={32} color="#fff" />
         </Row>

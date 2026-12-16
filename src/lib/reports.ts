@@ -19,7 +19,7 @@ export interface Report {
 
 export const STATUS: Record<ReportStatus, { label: string; color: string; icon: 'create-outline' | 'hourglass-outline' | 'checkmark-circle' | 'arrow-undo' }> = {
   entwurf: { label: 'Entwurf', color: '#64748B', icon: 'create-outline' },
-  eingereicht: { label: 'Zur Prüfung', color: '#B34700', icon: 'hourglass-outline' },
+  eingereicht: { label: 'Zur Prüfung', color: '#8A5A00', icon: 'hourglass-outline' },
   abgezeichnet: { label: 'Abgezeichnet', color: '#15803D', icon: 'checkmark-circle' },
   zurueck: { label: 'Zurückgegeben', color: '#C4262E', icon: 'arrow-undo' },
 };

@@ -32,7 +32,7 @@ export default function Fragen() {
             <Ionicons name="play-circle" size={34} color="#fff" />
             <View style={{ flex: 1 }}>
               <Text style={{ color: '#fff', fontSize: 17, fontWeight: '800' }}>Alle {questions.length} Fragen üben</Text>
-              <Text style={{ color: '#ffffffcc', fontSize: 13 }}>{done} davon zuletzt richtig beantwortet</Text>
+              <Text style={{ color: '#FFFFFF', fontSize: 13 }}>{done} davon zuletzt richtig beantwortet</Text>
             </View>
           </Row>
         </Card>

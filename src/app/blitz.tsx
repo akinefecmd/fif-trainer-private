@@ -134,12 +134,12 @@ export default function Blitz() {
             <Card style={{ alignItems: 'center', gap: 6 }}>
               <Text style={{ fontSize: 54 }}>{newBest ? '🏆' : right >= 8 ? '⚡' : '💪'}</Text>
               <Title size={22}>{newBest ? 'Neuer Rekord!' : 'Zeit ist um!'}</Title>
-              <Text style={{ color: t.accent, fontSize: 44, fontWeight: '900' }}>{score}</Text>
+              <Text style={{ color: t.accentText, fontSize: 44, fontWeight: '900' }}>{score}</Text>
               <Muted>Punkte</Muted>
               <Row style={{ gap: 18, marginTop: 8 }}>
                 <Stat label="richtig" value={right} color={t.success} />
                 <Stat label="falsch" value={wrong} color={t.error} />
-                <Stat label="beste Serie" value={maxCombo} color={t.accent} />
+                <Stat label="beste Serie" value={maxCombo} color={t.accentText} />
               </Row>
             </Card>
           </PopIn>
@@ -173,7 +173,7 @@ export default function Blitz() {
     return (
       <View style={{ flex: 1, backgroundColor: t.bg, alignItems: 'center', justifyContent: 'center' }}>
         <PopIn key={count}>
-          <Text style={{ fontSize: 120, fontWeight: '900', color: t.accent }}>{count || 'Los!'}</Text>
+          <Text style={{ fontSize: 120, fontWeight: '900', color: t.accentText }}>{count || 'Los!'}</Text>
         </PopIn>
       </View>
     );
@@ -191,12 +191,12 @@ export default function Blitz() {
           </Row>
           {combo >= 2 ? (
             <PopIn key={combo}>
-              <Text style={{ color: t.accent, fontWeight: '900', fontSize: 16 }}>🔥 {combo}er-Serie</Text>
+              <Text style={{ color: t.accentText, fontWeight: '900', fontSize: 16 }}>🔥 {combo}er-Serie</Text>
             </PopIn>
           ) : null}
           <Text style={{ color: t.text, fontWeight: '900', fontSize: 22 }}>{score}</Text>
         </Row>
-        <ProgressBar value={left / SECONDS} color={left <= 10 ? t.error : t.accent} />
+        <ProgressBar value={left / SECONDS} color={left <= 10 ? t.error : t.accentText} />
       </View>
       <ScrollView contentContainerStyle={{ padding: 18, gap: 12, maxWidth: 820, width: '100%', alignSelf: 'center' }}>
         <PopIn key={idx} style={{ gap: 12 }}>

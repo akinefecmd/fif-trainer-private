@@ -83,7 +83,7 @@ export default function Fokus() {
 
   const mm = String(Math.floor(left / 60)).padStart(2, '0');
   const ss = String(left % 60).padStart(2, '0');
-  const color = phase === 'work' ? t.primary2 : t.accent;
+  const color = phase === 'work' ? t.primary2 : t.accentText;
 
   return (
     <Page>

@@ -20,8 +20,9 @@ const brand = (() => {
   for (const m of body.matchAll(/(\w+): '(#[0-9A-Fa-f]{6})'/g)) out[m[1]] = m[2];
   return out;
 })();
-const light = { ...brand, ...block('light') };
-const dark = { ...brand, ...block('dark') };
+const grad = (name) => [...src.slice(src.indexOf(`export const ${name}`)).match(/heroGradient: \[([^\]]+)\]/)[1].matchAll(/'(#[0-9A-Fa-f]{6})'/g)].map((m) => m[1]);
+const light = { ...brand, ...block('light'), heroGradient: grad('light') };
+const dark = { ...brand, ...block('dark'), heroGradient: grad('dark') };
 const fach = [...src.matchAll(/color: '(#[0-9A-Fa-f]{6})', icon/g)].map((m) => m[1]);
 
 const lum = (h) => {
@@ -50,7 +51,8 @@ for (const [name, t] of [['hell', light], ['dunkel', dark]]) {
       assert.ok(r >= 4.5, `${f} auf ${b}: ${r.toFixed(2)}:1`);
     }
     assert.ok(ratio('#FFFFFF', t.primary) >= 4.5, 'weiß auf primary');
-    assert.ok(ratio('#2A1F00', t.accent) >= 4.5, 'dunkle Schrift auf accent (Akzent-Knopf)');
+    assert.ok(ratio(t.onAccent, t.accent) >= 4.5, 'dunkle Schrift auf accent (Akzent-Knopf)');
+    assert.ok(ratio('#FFFFFF', t.heroGradient[0]) >= 4.5 && ratio('#FFFFFF', t.heroGradient[t.heroGradient.length - 1]) >= 4.5, 'weiße Schrift auf dem Hero-Verlauf');
   });
   test(`Kontraste ${name}: Bedienelemente ≥ 3:1`, () => {
     for (const bg of ['card', 'cardAlt']) assert.ok(ratio(t.inputBorder, t[bg]) >= 3, `Eingabefeld-Rahmen auf ${bg}: ${ratio(t.inputBorder, t[bg]).toFixed(2)}`);
@@ -61,4 +63,8 @@ for (const [name, t] of [['hell', light], ['dunkel', dark]]) {
 test('Fachfarben: weiße Schrift darauf ≥ 4,5:1', () => {
   assert.equal(fach.length, 3);
   for (const c of fach) assert.ok(ratio('#FFFFFF', c) >= 4.5, `${c}: ${ratio('#FFFFFF', c).toFixed(2)}`);
+});
+
+test('Dunkelmodus: ausgewählte Elemente (primary) heben sich vom Grund ab ≥ 3:1', () => {
+  for (const bg of ['card', 'cardAlt', 'bg']) assert.ok(ratio(dark.primary, dark[bg]) >= 3, `primary auf ${bg}: ${ratio(dark.primary, dark[bg]).toFixed(2)}`);
 });

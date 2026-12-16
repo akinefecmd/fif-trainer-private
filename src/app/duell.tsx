@@ -85,14 +85,14 @@ export default function DuellScreen() {
 
           {myTurn.length ? <SectionTitle>Du bist dran</SectionTitle> : null}
           {myTurn.map((d) => (
-            <Card key={d.id} onPress={() => play(d, d.opponent.name)} style={{ borderColor: t.accent, borderWidth: 1.5 }}>
+            <Card key={d.id} onPress={() => play(d, d.opponent.name)} style={{ borderColor: t.accentText, borderWidth: 1.5 }}>
               <Row>
                 <Text style={{ fontSize: 24 }}>⚔️</Text>
                 <View style={{ flex: 1 }}>
                   <Title size={16}>{d.opponent.name} fordert dich heraus</Title>
                   <Muted style={{ fontSize: 13 }}>{d.qids.length} Fragen · jetzt spielen</Muted>
                 </View>
-                <Ionicons name="play-circle" size={30} color={t.accent} />
+                <Ionicons name="play-circle" size={30} color={t.accentText} />
               </Row>
             </Card>
           ))}
