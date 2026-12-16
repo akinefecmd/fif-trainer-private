@@ -39,7 +39,7 @@ async def main():
         await p.get_by_label("Übersicht aller Fragen", exact=False).click(); await scan(p,"azubi pruefung-uebersicht",results)
         ctx2 = await b.new_context(viewport={"width":1200,"height":900}, color_scheme=mode, bypass_csp=True)
         t = await login(ctx2,"Axe Ausbilder "+mode,"axe-ausb-geheim",trainer=True,join="trainer")
-        for path in ["/ausbilder","/inhalte","/tests","/test-neu","/nachrichten","/berichtsheft","/fragen"]:
+        for path in ["/rechtliches","/ausbilder","/inhalte","/tests","/test-neu","/nachrichten","/berichtsheft","/fragen"]:
             await t.goto(BASE+path, wait_until="networkidle"); await scan(t,"ausbilder "+path,results)
         await b.close()
     agg=collections.defaultdict(lambda:{"pages":[],"n":0,"impact":"","help":"","ex":[]})
