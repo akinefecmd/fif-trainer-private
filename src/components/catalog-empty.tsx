@@ -5,6 +5,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { useAccount } from '../lib/account';
 import { useCatalog } from '../lib/catalog';
 import { useTheme } from '../lib/theme';
+import { Skeleton } from './premium';
 import { Button, Card, Muted, Title } from './ui';
 
 /**
@@ -18,12 +19,29 @@ export function CatalogEmpty() {
   const { status, error, refresh } = useCatalog();
 
   if (account && !account.mustChangePassword && status !== 'fehler') {
+    // Skeleton: zeigt schon die Form der kommenden Inhalte, statt nur eines Ladekreises
     return (
-      <Card accessibilityLabel="Fragen werden geladen" style={{ alignItems: 'center', gap: 12, paddingVertical: 28 }}>
-        <ActivityIndicator color={t.primary2} />
-        <Title>Fragen werden geladen …</Title>
-        <Muted style={{ textAlign: 'center' }}>Beim ersten Mal kann das bis zu einer Minute dauern, wenn der Server gerade aufwacht.</Muted>
-      </Card>
+      <View style={{ gap: 14 }}>
+        <Card accessibilityLabel="Fragen werden geladen" style={{ gap: 12, paddingVertical: 22 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <ActivityIndicator color={t.primary2} />
+            <Title>Fragen werden geladen …</Title>
+          </View>
+          <Muted>Beim ersten Mal kann das bis zu einer Minute dauern, wenn der Server gerade aufwacht.</Muted>
+        </Card>
+        {[0, 1, 2].map((i) => (
+          <Card key={i} style={{ gap: 10 }}>
+            <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+              <Skeleton width={44} height={44} radius={14} />
+              <View style={{ flex: 1, gap: 8 }}>
+                <Skeleton width="60%" height={14} />
+                <Skeleton width="40%" height={12} />
+              </View>
+            </View>
+            <Skeleton height={8} radius={4} />
+          </Card>
+        ))}
+      </View>
     );
   }
   return (

@@ -2,7 +2,7 @@
   "expo": {
     "name": "FiF Trainer",
     "slug": "fif-trainer",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -10,30 +10,62 @@
       "supportsTablet": true,
       "bundleIdentifier": "de.fif.trainer",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "de",
+        "CFBundleAllowMixedLocalizations": true
+      },
+      "buildNumber": "1",
+      "config": {
+        "usesNonExemptEncryption": false
       }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#0B5E4F",
-        "foregroundImage": "./assets/adaptive-icon.png"
+        "backgroundColor": "#0B1E46",
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "monochromeImage": "./assets/monochrome-icon.png"
       },
       "package": "de.fif.trainer",
-      "versionCode": 3
+      "versionCode": 4,
+      "blockedPermissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png",
       "output": "single",
-      "bundler": "metro"
+      "bundler": "metro",
+      "name": "FiF Trainer",
+      "shortName": "FiF Trainer",
+      "themeColor": "#0B1E46",
+      "backgroundColor": "#0B1E46"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Der FiF Trainer greift nur auf deine Fotos zu, wenn du selbst ein Profilbild auswählst.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/monochrome-icon.png",
+          "color": "#1D5AE0"
+        }
+      ]
     ],
     "scheme": "fiftrainer",
     "splash": {
-      "image": "./assets/icon.png",
+      "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0B5E4F"
+      "backgroundColor": "#0B1E46"
     },
     "extra": {
       "router": {
@@ -45,6 +77,8 @@
         "projectId": "4bdee3ee-76db-4f68-9694-7932c07879e6"
       }
     },
-    "owner": "akinefes-team"
+    "owner": "akinefes-team",
+    "description": "Lern-App zur Vorbereitung auf die Abschlussprüfung Fachkraft im Fahrbetrieb.",
+    "backgroundColor": "#0B1E46"
   }
 }

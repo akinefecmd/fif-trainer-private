@@ -1,16 +1,46 @@
 {
-  "cli": { "version": ">= 16.0.0", "appVersionSource": "local" },
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "local"
+  },
   "build": {
     "preview": {
       "distribution": "internal",
-      "android": { "buildType": "apk" },
-      "ios": { "buildConfiguration": "Release", "distribution": "internal" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://fif-trainer-api.onrender.com" }
+      "android": {
+        "buildType": "apk"
+      },
+      "ios": {
+        "buildConfiguration": "Release",
+        "distribution": "internal"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://fif-trainer-api.onrender.com"
+      },
+      "channel": "preview"
     },
     "production": {
-      "android": { "buildType": "app-bundle" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://fif-trainer-api.onrender.com" },
-      "ios": { "buildConfiguration": "Release" }
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://fif-trainer-api.onrender.com"
+      },
+      "ios": {
+        "buildConfiguration": "Release"
+      },
+      "autoIncrement": false,
+      "channel": "production"
+    }
+  },
+  "submit": {
+    "production": {
+      "android": {
+        "track": "internal",
+        "releaseStatus": "draft"
+      },
+      "ios": {
+        "ascAppId": "BITTE_EINTRAGEN_NACH_APP_STORE_CONNECT"
+      }
     }
   }
 }

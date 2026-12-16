@@ -122,7 +122,6 @@ export default function Home() {
       <PopIn>
         <Tilt3D
           onPress={() => router.push({ pathname: '/quiz', params: { mode: 'smart', n: '10' } })}
-          accessibilityLabel={`Weiterlernen. ${reviews ? `${reviews} Wiederholungen fällig. ` : ''}10 Fragen, passend für dich ausgewählt.`}
           style={{ borderRadius: 26, ...depth(t, true) }}
         >
           <LinearGradient colors={t.dark ? ['#132A5E', '#0E1E45'] : ['#FFFFFF', '#F3F7FF']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 26, padding: 18, borderWidth: 1, borderColor: t.dark ? '#2A4280' : '#D7E3FA' }}>

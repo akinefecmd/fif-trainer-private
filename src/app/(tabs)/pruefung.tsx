@@ -92,7 +92,7 @@ export default function Pruefung() {
           <Ionicons name="sparkles" size={26} color={t.accent} />
           <View style={{ flex: 1 }}>
             <Text style={{ color: '#fff', fontWeight: '800', fontSize: 17 }}>Zufallsprüfung</Text>
-            <Text style={{ color: '#C9D8F5', fontSize: 13, marginTop: 2 }}>25 Fragen aus allen Jahrgängen und Fächern</Text>
+            <Text style={{ color: '#FFFFFF', fontSize: 13, marginTop: 2 }}>25 Fragen aus allen Jahrgängen und Fächern</Text>
           </View>
           <Ionicons name="play-circle" size={32} color="#fff" />
         </Row>

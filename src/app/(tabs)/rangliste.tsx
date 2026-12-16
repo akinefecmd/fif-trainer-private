@@ -312,7 +312,7 @@ function Board() {
             <Ionicons name="speedometer" size={30} color="#fff" />
             <View style={{ flex: 1 }}>
               <Text style={{ color: '#fff', fontSize: 17, fontWeight: '800' }}>Ausbilder-Dashboard öffnen</Text>
-              <Text style={{ color: '#ffffffcc', fontSize: 13 }}>Lernstand, Aktivität und Schwachstellen aller Azubis</Text>
+              <Text style={{ color: '#FFFFFF', fontSize: 13 }}>Lernstand, Aktivität und Schwachstellen aller Azubis</Text>
             </View>
             <Ionicons name="chevron-forward" size={22} color="#fff" />
           </Row>

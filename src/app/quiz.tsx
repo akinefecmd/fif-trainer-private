@@ -5,13 +5,14 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Platform, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Explanation } from '../components/explanation';
-import { Feedback, PressableScale } from '../components/motion';
-import { AnimatedRing, Celebration, CountUp } from '../components/premium';
+import { Feedback, PopIn, PressableScale } from '../components/motion';
+import { AnimatedRing, Celebration, CountUp, Glow, Shine, Tilt3D } from '../components/premium';
 import { Button, Card, Muted, ProgressBar, Row, Title, WRAP } from '../components/ui';
 import { isCorrect, remaining, score, shuffleOrder } from '../../shared/scoring.cjs';
 import { correctOf, isMulti, QUESTIONS, QUESTION_BY_ID, type Question } from '../data';
 import { call, useAccount } from '../lib/account';
 import { useProgress, type Session } from '../lib/progress';
+import { computeXp, levelOf, levelTitle } from '../lib/xp';
 import { filterQuestions, pickSmart, shuffle, wrongQuestions } from '../lib/select';
 import { FACH, THEMEN, examLabel, ihkNote, useTheme } from '../lib/theme';
 
@@ -55,6 +56,8 @@ export default function Quiz() {
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<Params>();
   const { state, answer, addSession } = useProgress();
+  // Level beim Start merken – für die Level-up-Karte im Ergebnis
+  const startLevel = useRef(levelOf(computeXp(state)).level).current;
   const { account } = useAccount();
   const isTest = params.mode === 'test' && !!params.testId;
   const isDuel = params.mode === 'duel' && !!params.duelId;
@@ -178,7 +181,7 @@ export default function Quiz() {
     );
   }
 
-  if (done) return <Result list={firstList} answers={firstAnswers} retries={retries} fixed={fixed} secs={Math.min(secs, limit || secs)} exam={exam && !isDuel} params={params} onClose={close} sendState={isTest || isDuel ? sendState : undefined} timeUp={timeUp} />;
+  if (done) return <Result list={firstList} answers={firstAnswers} retries={retries} fixed={fixed} secs={Math.min(secs, limit || secs)} exam={exam && !isDuel} params={params} onClose={close} sendState={isTest || isDuel ? sendState : undefined} timeUp={timeUp} startLevel={startLevel} />;
 
   const q = list[idx];
   const order = orders[idx] ?? q.o.map((_, i) => i);
@@ -611,7 +614,9 @@ function Result({
   retries = 0,
   fixed = 0,
   timeUp = false,
+  startLevel,
 }: {
+  startLevel?: number;
   timeUp?: boolean;
   retries?: number;
   fixed?: number;
@@ -665,6 +670,8 @@ function Result({
           </View>
         ) : null}
       </Card>
+
+      {startLevel ? <LevelUp from={startLevel} /> : null}
 
       {retries ? (
         <Card style={{ backgroundColor: t.accentSoft, borderColor: 'transparent' }}>
@@ -756,5 +763,34 @@ function Stat({ label, value }: { label: string; value: string }) {
       <Muted style={{ fontSize: 12 }}>{label}</Muted>
       <Text style={{ color: t.text, fontWeight: '700', fontSize: 15 }}>{value}</Text>
     </View>
+  );
+}
+
+/** Level-up: räumliche Karte, die sich aus der Tiefe nach vorn dreht – nur wenn wirklich ein Level erreicht wurde. */
+function LevelUp({ from }: { from: number }) {
+  const { state } = useProgress();
+  const lvl = levelOf(computeXp(state));
+  if (lvl.level <= from) return null;
+  return (
+    <PopIn>
+      <Tilt3D style={{ borderRadius: 24 }} tilt={8}>
+        <View accessible accessibilityRole="summary" accessibilityLabel={`Level-up! Du bist jetzt Level ${lvl.level}: ${levelTitle(lvl.level)}`} style={{ borderRadius: 24, overflow: 'hidden', backgroundColor: '#0B1E46', padding: 20 }}>
+          <Glow size={240} style={{ top: -110, right: -80 }} />
+          <Shine delay={300} />
+          <Row style={{ gap: 16 }}>
+            <AnimatedRing value={lvl.into / lvl.need} size={72} stroke={8} track="rgba(255,255,255,0.16)" from="#22D3EE" to="#F2B640">
+              <Text style={{ color: '#fff', fontSize: 22, fontWeight: '800' }}>{lvl.level}</Text>
+            </AnimatedRing>
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: '#F2B640', fontSize: 12, fontWeight: '800', letterSpacing: 1.2 }}>LEVEL-UP</Text>
+              <Text style={{ color: '#fff', fontSize: 20, fontWeight: '800', marginTop: 2 }}>{levelTitle(lvl.level)}</Text>
+              <Text style={{ color: '#E3EBFC', fontSize: 13, marginTop: 2 }}>
+                Noch {lvl.need - lvl.into} XP bis Level {lvl.level + 1}
+              </Text>
+            </View>
+          </Row>
+        </View>
+      </Tilt3D>
+    </PopIn>
   );
 }

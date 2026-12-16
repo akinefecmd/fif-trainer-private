@@ -173,22 +173,24 @@ export function CountUp({ value, suffix = '', style, decimals = 0 }: { value: nu
 export function Glow({ size = 220, color, style }: { size?: number; color?: string; style?: StyleProp<ViewStyle> }) {
   const t = useTheme();
   const c = color ?? t.cyan;
+  const hidden = { 'aria-hidden': true, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' as const };
+  if (!native) {
+    // Web: echter weicher Lichtverlauf per CSS
+    const rgb = c.replace('#', '').match(/../g)!.map((x) => parseInt(x, 16)).join(',');
+    return (
+      <View
+        pointerEvents="none"
+        {...hidden}
+        style={[{ position: 'absolute', width: size, height: size, borderRadius: size, backgroundImage: `radial-gradient(circle, rgba(${rgb},0.42) 0%, rgba(${rgb},0.14) 42%, rgba(${rgb},0) 70%)` } as unknown as ViewStyle, style]}
+      />
+    );
+  }
+  // Nativ: viele sehr transparente Kreise ergeben einen weichen Übergang (ohne zusätzliche Bibliothek)
+  const steps = [1, 0.86, 0.72, 0.6, 0.48, 0.36, 0.26];
   return (
-    <View pointerEvents="none" aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[{ position: 'absolute', width: size, height: size }, style]}>
-      {[1, 0.72, 0.46].map((k, i) => (
-        <View
-          key={i}
-          style={{
-            position: 'absolute',
-            left: (size * (1 - k)) / 2,
-            top: (size * (1 - k)) / 2,
-            width: size * k,
-            height: size * k,
-            borderRadius: size,
-            backgroundColor: c,
-            opacity: 0.1 + i * 0.05,
-          }}
-        />
+    <View pointerEvents="none" {...hidden} style={[{ position: 'absolute', width: size, height: size }, style]}>
+      {steps.map((k, i) => (
+        <View key={i} style={{ position: 'absolute', left: (size * (1 - k)) / 2, top: (size * (1 - k)) / 2, width: size * k, height: size * k, borderRadius: size, backgroundColor: c, opacity: 0.05 }} />
       ))}
     </View>
   );

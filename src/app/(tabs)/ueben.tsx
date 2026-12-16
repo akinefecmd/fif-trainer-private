@@ -128,7 +128,7 @@ export default function Ueben() {
               <Ionicons name="shuffle" size={26} color="#fff" />
               <View style={{ flex: 1 }}>
                 <Text style={{ color: '#fff', fontWeight: '800', fontSize: 17 }}>Gemischt üben</Text>
-                <Text style={{ color: 'rgba(255,255,255,0.85)', fontSize: 13, marginTop: 2 }}>{fach ? FACH[fach as Fach].short : 'Alle Fächer'} · alle Themen</Text>
+                <Text style={{ color: '#FFFFFF', fontSize: 13, marginTop: 2 }}>{fach ? FACH[fach as Fach].short : 'Alle Fächer'} · alle Themen</Text>
               </View>
               <Ionicons name="play-circle" size={32} color="#fff" />
             </Row>
@@ -149,7 +149,7 @@ export default function Ueben() {
                     <IconBubble icon={FACH[f].icon as IconName} color="#ffffff" />
                     <View style={{ flex: 1 }}>
                       <Text style={{ color: '#fff', fontWeight: '800', fontSize: 17 }}>{FACH[f].short}</Text>
-                      <Text style={{ color: 'rgba(255,255,255,0.85)', fontSize: 13 }}>
+                      <Text style={{ color: '#FFFFFF', fontSize: 13 }}>
                         {s.total} Fragen · {s.seen} bearbeitet · gemischt üben
                       </Text>
                     </View>
