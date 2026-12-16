@@ -500,3 +500,38 @@ test('Server-Log enthält keine Passwörter oder Codes', () => {
   }
   assert.match(log, /nicht ins Log geschrieben/);
 });
+
+test('KI-Coach mit Gemini-Schlüssel antwortet (Attrappe statt Google)', async () => {
+  const { createServer } = await import('node:http');
+  const seen = [];
+  const fake = createServer((req, res) => {
+    let body = '';
+    req.on('data', (d) => (body += d));
+    req.on('end', () => {
+      seen.push({ url: req.url, key: req.headers['x-goog-api-key'], body });
+      res.setHeader('Content-Type', 'application/json');
+      if (req.url.startsWith('/models?')) return res.end(JSON.stringify({ models: [{ name: 'models/gemini-flash-latest', supportedGenerationMethods: ['generateContent'] }] }));
+      res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'Hallo! Frag mich gern etwas.' }] }, finishReason: 'STOP' }] }));
+    });
+  });
+  await new Promise((r) => fake.listen(0, '127.0.0.1', r));
+  try {
+    const s = await startServer({ env: { GEMINI_API_KEY: 'test-key', GEMINI_BASE_URL: `http://127.0.0.1:${fake.address().port}` } });
+    const api = client(s.base);
+    const j = await api('/api/join', { body: { name: 'Coach Azubi', groupCode: ENV.GROUP_CODE, azubiPassword: ENV.AZUBI_PASSWORD, personalPassword: 'coach-passwort-1' } });
+    assert.ok(j.data.token, JSON.stringify(j.data));
+    const info = await api('/api/coach', { token: j.data.token });
+    assert.equal(info.data.enabled, true);
+    const r = await api('/api/coach', { body: { messages: [{ role: 'user', content: 'Hallo' }], context: 'Frage X' }, token: j.data.token });
+    assert.equal(r.status, 200, JSON.stringify(r.data) + '\n' + s.log());
+    assert.equal(r.data.reply, 'Hallo! Frag mich gern etwas.');
+    assert.equal(r.data.left, info.data.limit - 1);
+    const gen = seen.find((x) => x.url.includes(':generateContent'));
+    assert.equal(gen.key, 'test-key');
+    const sent = JSON.parse(gen.body);
+    assert.match(sent.systemInstruction.parts[0].text, /KI-Lerncoach/);
+    assert.match(sent.systemInstruction.parts[0].text, /Frage X/);
+  } finally {
+    fake.close();
+  }
+});
