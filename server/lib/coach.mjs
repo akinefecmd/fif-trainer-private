@@ -77,10 +77,28 @@ async function geminiCandidates() {
   console.log('KI-Coach (Gemini) Modelle:', geminiModels.join(', ') || '–');
   return geminiModels;
 }
+// Zeitbudget: Die App wartet höchstens 75 s. Der Server gibt spätestens nach COACH_BUDGET_MS
+// eine klare Meldung zurück, statt mehrere langsame Modelle nacheinander abzuwarten.
+const COACH_BUDGET_MS = Math.max(10_000, Number(process.env.COACH_BUDGET_MS) || 50_000);
+const PER_MODEL_MS = 30_000;
+// Gemini 3 „denkt“ standardmäßig mittel bis viel nach – für Lernfragen reicht wenig Nachdenken
+// und die Antwort kommt deutlich schneller.
+const THINKING = (process.env.GEMINI_THINKING ?? 'low').trim();
+const noThinking = new Set(); // Modelle, die thinkingConfig ablehnen
+
 async function geminiReply(system, msgs) {
   const models = await geminiCandidates();
+  const deadline = Date.now() + COACH_BUDGET_MS;
   let last = new CoachError(502, 'Der KI-Coach antwortet gerade nicht. Bitte später nochmal versuchen.');
-  for (const model of models) {
+  for (let i = 0; i < models.length; i++) {
+    const model = models[i];
+    const left = deadline - Date.now();
+    if (left < 3000) {
+      last = new CoachError(504, 'Der KI-Coach braucht gerade zu lange. Bitte stell die Frage nochmal, gern etwas kürzer.');
+      break;
+    }
+    const generationConfig = { maxOutputTokens: 2048 };
+    if (THINKING && THINKING !== 'off' && !noThinking.has(model)) generationConfig.thinkingConfig = { thinkingLevel: THINKING };
     let r;
     try {
       r = await fetch(`${GEMINI_BASE}/models/${encodeURIComponent(model)}:generateContent`, {
@@ -89,12 +107,13 @@ async function geminiReply(system, msgs) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: system }] },
           contents: msgs.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
-          generationConfig: { maxOutputTokens: 4000 },
+          generationConfig,
         }),
-        signal: AbortSignal.timeout(60000),
+        signal: AbortSignal.timeout(Math.min(PER_MODEL_MS, left)),
       });
     } catch (e) {
       console.error(`Gemini ${model}:`, e.message ?? e);
+      if (/abort|timeout/i.test(String(e?.name) + String(e?.message))) last = new CoachError(504, 'Der KI-Coach braucht gerade zu lange. Bitte stell die Frage nochmal, gern etwas kürzer.');
       continue;
     }
     const j = await r.json().catch(() => ({}));
@@ -104,6 +123,11 @@ async function geminiReply(system, msgs) {
       if (r.status === 400 && /api key/i.test(msg)) throw new CoachError(401, 'Der Gemini-Schlüssel ist ungültig.');
       if (r.status === 401 || r.status === 403) throw new CoachError(401, 'Der Gemini-Schlüssel ist ungültig.');
       if (r.status === 429) last = new CoachError(429, 'Das kostenlose Kontingent des KI-Coaches ist gerade aufgebraucht. Bitte in ein paar Minuten nochmal versuchen.');
+      // Modell kennt die Denk-Einstellung nicht: gleich nochmal ohne sie
+      if (r.status === 400 && /thinking/i.test(msg) && !noThinking.has(model)) {
+        noThinking.add(model);
+        i--;
+      }
       continue; // nächstes Modell probieren (z. B. nicht im Gratis-Tarif oder umbenannt)
     }
     const cand = j.candidates?.[0];

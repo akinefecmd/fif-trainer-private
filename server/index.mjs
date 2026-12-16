@@ -928,7 +928,7 @@ async function api(req, res, path, query) {
       return send(res, 200, { reply: r.reply || 'Hm, dazu habe ich gerade keine Antwort. Versuch es anders formuliert.', left: coachLeft(me.id) });
     } catch (e) {
       if (!(e instanceof CoachError)) console.error('KI-Coach Fehler:', e?.message ?? e);
-      return send(res, e instanceof CoachError && e.status === 429 ? 429 : 502, { error: e instanceof CoachError ? e.message : 'Der KI-Coach antwortet gerade nicht. Bitte später nochmal versuchen.' });
+      return send(res, e instanceof CoachError && (e.status === 429 || e.status === 504) ? e.status : 502, { error: e instanceof CoachError ? e.message : 'Der KI-Coach antwortet gerade nicht. Bitte später nochmal versuchen.' });
     }
   }
 

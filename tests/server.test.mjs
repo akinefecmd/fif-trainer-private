@@ -531,6 +531,67 @@ test('KI-Coach mit Gemini-Schlüssel antwortet (Attrappe statt Google)', async (
     const sent = JSON.parse(gen.body);
     assert.match(sent.systemInstruction.parts[0].text, /KI-Lerncoach/);
     assert.match(sent.systemInstruction.parts[0].text, /Frage X/);
+    assert.equal(sent.generationConfig.thinkingConfig.thinkingLevel, 'low', 'wenig Nachdenken = schnelle Antwort');
+  } finally {
+    fake.close();
+  }
+});
+
+async function fakeGemini(handler) {
+  const { createServer } = await import('node:http');
+  const fake = createServer((req, res) => {
+    let body = '';
+    req.on('data', (d) => (body += d));
+    req.on('end', () => {
+      res.setHeader('Content-Type', 'application/json');
+      if (req.url.startsWith('/models?'))
+        return res.end(JSON.stringify({ models: ['gemini-flash-latest', 'gemini-3.6-flash'].map((n) => ({ name: 'models/' + n, supportedGenerationMethods: ['generateContent'] })) }));
+      handler(req, res, JSON.parse(body || '{}'));
+    });
+  });
+  await new Promise((r) => fake.listen(0, '127.0.0.1', r));
+  return fake;
+}
+async function coachAzubi(env) {
+  const s = await startServer({ env });
+  const api = client(s.base);
+  const j = await api('/api/join', { body: { name: 'Coach Zeit', groupCode: ENV.GROUP_CODE, azubiPassword: ENV.AZUBI_PASSWORD, personalPassword: 'coach-passwort-1' } });
+  return { api, token: j.data.token, s };
+}
+
+test('KI-Coach: hängt Google, kommt nach dem Zeitbudget eine klare Meldung statt eines Abbruchs', async () => {
+  const fake = await fakeGemini(() => {}); // antwortet nie
+  try {
+    const { api, token } = await coachAzubi({ GEMINI_API_KEY: 'k', GEMINI_BASE_URL: `http://127.0.0.1:${fake.address().port}`, COACH_BUDGET_MS: '10000' });
+    const t0 = Date.now();
+    const r = await api('/api/coach', { body: { messages: [{ role: 'user', content: 'Hallo' }] }, token });
+    const ms = Date.now() - t0;
+    assert.equal(r.status, 504);
+    assert.match(r.data.error, /zu lange/);
+    assert.ok(ms < 14000, `nach ${ms} ms – muss deutlich unter den 75 s der App liegen`);
+  } finally {
+    fake.closeAllConnections?.();
+    fake.close();
+  }
+});
+
+test('KI-Coach: Modell ohne Denk-Einstellung wird ohne sie erneut gefragt', async () => {
+  const calls = [];
+  const fake = await fakeGemini((req, res, body) => {
+    calls.push({ url: req.url, thinking: !!body.generationConfig?.thinkingConfig });
+    if (body.generationConfig?.thinkingConfig) {
+      res.statusCode = 400;
+      return res.end(JSON.stringify({ error: { message: 'Thinking level is not supported for this model.' } }));
+    }
+    res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'Antwort ohne Nachdenken' }] } }] }));
+  });
+  try {
+    const { api, token } = await coachAzubi({ GEMINI_API_KEY: 'k', GEMINI_BASE_URL: `http://127.0.0.1:${fake.address().port}` });
+    const r = await api('/api/coach', { body: { messages: [{ role: 'user', content: 'Hallo' }] }, token });
+    assert.equal(r.status, 200, JSON.stringify(r.data));
+    assert.equal(r.data.reply, 'Antwort ohne Nachdenken');
+    assert.deepEqual(calls.map((c) => c.thinking), [true, false]);
+    assert.ok(calls.every((c) => c.url.includes('gemini-flash-latest')), 'gleiches Modell erneut, nicht das nächste');
   } finally {
     fake.close();
   }
