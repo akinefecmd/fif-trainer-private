@@ -9,6 +9,7 @@ async def main():
         def watch(page):
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.on("console", lambda m: errors.append("console:"+m.text) if m.type=="error" else None)
+            page.on("response", lambda r: errors.append(f"Failed to load resource HTTP {r.status} {r.url}") if r.status >= 400 else None)
         # Azubi
         a = await (await b.new_context(viewport={"width":420,"height":900})).new_page(); watch(a)
         await a.goto(BASE+"/rangliste", wait_until="networkidle"); await a.wait_for_timeout(800)
@@ -63,5 +64,6 @@ async def main():
         print("Nach Änderung Fragen geladen:", "Sommer 2025" in body, "| W2025 gesperrt:", "Winter 2025/26" not in body)
         print("Browser-Fehler (inkl. CSP):", [e for e in errors if "Failed to load resource" not in e][:6])
         print("Ressourcenfehler:", len([e for e in errors if "Failed to load resource" in e]))
+        print("  Details:", sorted(set(e[:140] for e in errors if "Failed to load resource" in e)))
         await b.close()
 asyncio.run(main())

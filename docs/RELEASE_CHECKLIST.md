@@ -25,7 +25,7 @@ Legende: ✅ erledigt · ⬜ offen (du) · ⚠️ rechtlich ungeklärt – **blo
 - ✅ `ITSAppUsesNonExemptEncryption: false` (nur HTTPS)
 - ✅ Produktions-API `https://fif-trainer-api.onrender.com` in `eas.json`
 - ✅ KI-Schlüssel nur auf dem Server, nicht in der App
-- ✅ `npm test` 48/48, Typprüfung ohne Fehler, Web-Build ok
+- ✅ `npm test` 47/47, Typprüfung ohne Fehler, Web-Build ok
 - ⬜ `npx expo install expo-splash-screen` + Plugin eintragen (hier wegen Netzsperre nicht möglich)
 - ⬜ `npx expo-doctor` auf deinem Rechner (Schema-Prüfung brauchte Internet)
 - ⬜ `eas-cli` aus `devDependencies` entfernen (Expo-Empfehlung; Workflow nutzt `npx eas`)
